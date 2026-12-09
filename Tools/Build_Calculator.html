@@ -3518,13 +3518,13 @@ function computeAndRenderTotals(){
   const list = document.getElementById('totalsList');
   const atkDisplay = totals.atkLow === totals.atkHigh ? `${round(totals.atkLow)}` : `${round(totals.atkLow)} to ${round(totals.atkHigh)}`;
   list.innerHTML = `
-    <li><span class="stat-name">Max HP</span><span class="stat-val">${round(totals.hp)}</span></li>
-    <li><span class="stat-name">ATK</span><span class="stat-val">${atkDisplay}</span></li>
-    <li><span class="stat-name">Crit Rate</span><span class="stat-val">${round(totals.cr)}%</span></li>
-    <li><span class="stat-name">Crit Value</span><span class="stat-val">${round(totals.cv)}<small class="stat-sub">Crit Dmg ${round(critDamagePct(totals.cv))}%</small></span></li>
-    <li><span class="stat-name">Def Rate</span><span class="stat-val">${round(totals.dr)}%${capTag(rawDr)}</span></li>
-    <li><span class="stat-name">Def Value</span><span class="stat-val">${round(totals.dv)}<small class="stat-sub">Dmg Cut ${round(dvCut)}%${dvCut >= DV_CUT_MAX ? ' (max)' : ''}</small></span></li>
-    <li><span class="stat-name">Dexterity</span><span class="stat-val">${round(totals.dodge)}<small class="stat-sub">DEX Rate ${round(dodgeRate)}%${dodgeRate >= DODGE_RATE_MAX ? ' (max)' : ''}</small></span></li>
+    <li><span class="stat-name">❤️ Max HP</span><span class="stat-val">${round(totals.hp)}</span></li>
+    <li><span class="stat-name">⚔️ ATK</span><span class="stat-val">${atkDisplay}</span></li>
+    <li><span class="stat-name">🎯 Crit Rate</span><span class="stat-val">${round(totals.cr)}%</span></li>
+    <li><span class="stat-name">💥 Crit Value</span><span class="stat-val">${round(totals.cv)}<small class="stat-sub">Crit Dmg ${round(critDamagePct(totals.cv))}%</small></span></li>
+    <li><span class="stat-name">🛡️ Def Rate</span><span class="stat-val">${round(totals.dr)}%${capTag(rawDr)}</span></li>
+    <li><span class="stat-name">🔰 Def Value</span><span class="stat-val">${round(totals.dv)}<small class="stat-sub">Dmg Cut ${round(dvCut)}%${dvCut >= DV_CUT_MAX ? ' (max)' : ''}</small></span></li>
+    <li><span class="stat-name">💨 Dexterity</span><span class="stat-val">${round(totals.dodge)}<small class="stat-sub">DEX Rate ${round(dodgeRate)}%${dodgeRate >= DODGE_RATE_MAX ? ' (max)' : ''}</small></span></li>
   `;
 
   // Render bonus list
@@ -6318,7 +6318,7 @@ function getShareData(){
   const t = currentTotals || { hp:0, atkLow:0, atkHigh:0, cr:0, cv:0, dr:0, dv:0, dodge:0 };
   const wl = worldLevelForAR(state.ar);
   const star = v => v ? ' ' + starGlyph(v) : '';
-  const data = { ar: state.ar, wl, gear: [], stats: [], sets: [], skills: [], trees: [], treeCards: [] };
+  const data = { ar: state.ar, wl, gear: [], stats: [], sets: [], skills: [], trees: [], treeCards: [], dps: null };
 
   const w = weapons.find(x => x.name === state.weapon);
   if(w){
@@ -6379,6 +6379,18 @@ function getShareData(){
     ['Dexterity', `${round(t.dodge)} (${round(dexRate)}% rate)`]
   ];
 
+  // Avg DPS: expected basic-attack hit using the DPS panel's current settings, without the
+  // Vigilance/Bash follow-up (temporarily cleared so it isn't included).
+  if(state.weapon){
+    const savedFollow = state.dpsFollowUp;
+    try{
+      state.dpsFollowUp = '';
+      const v = computeDpsForLoadout(state.weapon, t);
+      if(isFinite(v)) data.dps = v;
+    }catch(e){ /* leave DPS out if it can't be computed */ }
+    finally{ state.dpsFollowUp = savedFollow; }
+  }
+
   const setCounts = {};
   SLOTS.forEach(slot => { const a = state.artifacts[slot]; if(a) setCounts[a.setName] = (setCounts[a.setName] || 0) + 1; });
   Object.entries(setCounts).forEach(([setName, count]) => {
@@ -6420,6 +6432,7 @@ function buildShareText(d){
   L.push('');
   L.push('Final Stats');
   d.stats.forEach(([k, v]) => L.push(`  ${k}: ${v}`));
+  if(d.dps != null) L.push(`  Avg DPS: ${round(d.dps)}`);
   if(d.sets.length){ L.push(''); L.push('Set Bonuses'); d.sets.forEach(s => L.push(`  ${s}`)); }
   if(d.skills.length){ L.push(''); L.push('Skills'); d.skills.forEach(s => L.push(`  ${s}`)); }
   if(d.trees.length){ L.push(''); L.push('Trees'); d.trees.forEach(s => L.push(`  ${s}`)); }
@@ -6486,6 +6499,7 @@ async function renderShareImage(d, withIcons){
   // Note: backgrounds and boxes are painted last, behind everything (destination-over),
   // so we can size them after the content height is known.
   const boxes = [];
+  const STAT_EMOJI = { 'Max HP':'❤️', 'ATK':'⚔️', 'Crit Rate':'🎯', 'Crit Value':'💥', 'Def Rate':'🛡️', 'Def Value':'🔰', 'Dexterity':'💨' };
   const hline = (x1, x2, yy) => { ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x1, yy); ctx.lineTo(x2, yy); ctx.stroke(); };
 
   // Header
@@ -6524,7 +6538,10 @@ async function renderShareImage(d, withIcons){
 
   d.stats.forEach(([label, value]) => {
     hline(PAD + 12, PAD + LW - 12, ly);
-    ctx.fillStyle = C.dim; ctx.font = `400 10px ${MONO}`; ctx.fillText(label.toUpperCase(), PAD + 16, ly + 9);
+    const emo = STAT_EMOJI[label];
+    ctx.font = `11px ${EMOJI}`; ctx.fillStyle = C.ink;
+    if(emo) ctx.fillText(emo, PAD + 16, ly + 8);
+    ctx.fillStyle = C.dim; ctx.font = `400 10px ${MONO}`; ctx.fillText(label.toUpperCase(), PAD + 16 + (emo ? 20 : 0), ly + 9);
     ctx.fillStyle = C.ink; ctx.font = `600 15px ${MONO}`; ctx.fillText(value, PAD + 16, ly + 24);
     ly += 52;
   });
@@ -6543,7 +6560,10 @@ async function renderShareImage(d, withIcons){
       ly += 3;
     });
   }
-  ly += 8;
+
+  // Avg DPS bar is drawn later, pinned to the bottom of the Stats box; just reserve room for it here.
+  if(d.dps != null) ly += 4 + 30;
+  ly += 12;
 
   // ----- Right column -----
   // Draws one gear row (or an "Empty" placeholder) and returns its height.
@@ -6630,6 +6650,17 @@ async function renderShareImage(d, withIcons){
   // Footer + finish
   const bottom = Math.max(ly, ry) + 4;
   boxes.push([PAD, top, LW, bottom - top, 12]);
+  if(d.dps != null){
+    const gold = col('--gold') || C.ink;
+    const dy = bottom - 12 - 30;
+    ctx.fillStyle = C.bg; shareRoundRect(ctx, PAD + 12, dy, LW - 24, 30, 8); ctx.fill();
+    ctx.strokeStyle = gold; ctx.lineWidth = 1.5; shareRoundRect(ctx, PAD + 12, dy, LW - 24, 30, 8); ctx.stroke();
+    ctx.fillStyle = C.dim; ctx.font = `600 10px ${MONO}`; ctx.textAlign = 'left';
+    ctx.fillText('AVG DPS', PAD + 24, dy + 10);
+    ctx.fillStyle = C.ink; ctx.font = `700 14px ${MONO}`; ctx.textAlign = 'right';
+    ctx.fillText(String(round(d.dps)), PAD + LW - 24, dy + 8);
+    ctx.textAlign = 'left';
+  }
   ctx.fillStyle = C.dim; ctx.font = `400 10px ${MONO}`; ctx.textAlign = 'center';
   ctx.fillText("Adventurer's Build Calculator", W / 2, bottom + 12);
   ctx.textAlign = 'left';
