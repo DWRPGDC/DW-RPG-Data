@@ -725,6 +725,19 @@
   .build-row-actions{ display:flex; gap:5px; flex-shrink:0; }
   .build-row-actions button{ font-size:.68rem; padding:5px 8px; }
 
+  /* ---------- Share Build modal ---------- */
+  .share-modal{ max-width:760px; width:100%; max-height:88vh; }
+  .share-body{ padding:14px 16px 16px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; }
+  .share-preview img{ width:100%; display:block; border:1.5px solid var(--line); border-radius:8px; }
+  .share-btn-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .share-btn-grid button{ padding:9px 8px; font-size:.74rem; }
+  .share-btn-grid button:disabled{ opacity:.4; cursor:not-allowed; }
+  .share-hint{ font-size:.68rem; color:var(--ink-dim); line-height:1.45; }
+  @media(max-width:600px){
+    #shareOverlay{ align-items:center; padding:16px; }
+    #shareOverlay .picker-modal{ max-width:760px; max-height:88vh; height:auto; border-radius:var(--radius); }
+  }
+
   /* ---------- How to Use modal ---------- */
   .howto-modal{ max-width:560px; }
   .howto-body{ padding:6px 18px 18px; overflow-y:auto; }
@@ -797,6 +810,7 @@
       <div id="specialList"><div class="empty-hint">None</div></div>
     </div>
     <button type="button" id="dpsOpenBtn" style="width:100%; margin-top:14px;">📊 Show Avg DPS</button>
+    <button type="button" id="shareOpenBtn" style="width:100%; margin-top:8px;">📤 Share Build</button>
   </section>
 
   <section class="panel" id="skillsPanel">
@@ -1204,6 +1218,25 @@
     <div class="builds-body">
       <button type="button" class="settings-full-btn" id="saveNewBuildBtn">💾 Save Current as New Build</button>
       <div id="buildsList"></div>
+    </div>
+  </div>
+</div>
+
+<div id="shareOverlay" class="picker-overlay">
+  <div class="picker-modal share-modal">
+    <div class="picker-modal-head">
+      <div class="picker-modal-title">📤 Share Build</div>
+      <button class="picker-close" id="shareCloseBtn">✕</button>
+    </div>
+    <div class="share-body">
+      <div class="share-preview" id="sharePreview"><div class="empty-hint">Generating image…</div></div>
+      <div class="share-btn-grid">
+        <button type="button" class="primary" id="shareCopyTextBtn">📋 Copy as Text</button>
+        <button type="button" id="shareCopyImageBtn">🖼️ Copy Image</button>
+        <button type="button" id="shareDownloadImageBtn">⬇ Save Image</button>
+        <button type="button" id="shareNativeBtn" style="display:none;">📲 Share…</button>
+      </div>
+      <div class="share-hint" id="shareHint">Shows your current weapon, artifacts, final stats, set bonuses and skills. On mobile you can also long-press the preview to save it.</div>
     </div>
   </div>
 </div>
@@ -6269,6 +6302,449 @@ function activeSkillCritBonuses(){
   }).filter(Boolean);
 }
 
+// ---------- Share Build (copy as text / image) ----------
+let shareModal = null;
+let shareImageBlob = null;
+let shareImageUrl = null;
+let shareRenderToken = 0;
+
+function shareStatLabelShort(k){
+  const canon = ROLL_TO_STATKEY[k] || String(k).toUpperCase();
+  return ({HP:'HP', ATK:'ATK', CR:'CR', CV:'CV', DR:'DR', DV:'DV', DODGE:'DEX'})[canon] || k;
+}
+
+// Gathers everything the share text/image shows, using the same math as the Final Stats panel.
+function getShareData(){
+  const t = currentTotals || { hp:0, atkLow:0, atkHigh:0, cr:0, cv:0, dr:0, dv:0, dodge:0 };
+  const wl = worldLevelForAR(state.ar);
+  const star = v => v ? ' ' + starGlyph(v) : '';
+  const data = { ar: state.ar, wl, gear: [], stats: [], sets: [], skills: [], trees: [], treeCards: [] };
+
+  const w = weapons.find(x => x.name === state.weapon);
+  if(w){
+    const wr = state.weaponRolls || {};
+    const pfx = state.weaponPrefix || 'None';
+    const sm = starMult(state.weaponStarred);
+    const ench = state.weaponEnchants || {};
+    const eff = (key, val, canon) => val * prefixFactor(pfx, key) * sm + enchantBonus(ench, canon);
+    const chips = [];
+    if(wr.atk !== undefined){
+      chips.push(`ATK ${round(eff('atk', wr.atk, 'ATK'))}`);
+    } else if(wr.atkMin !== undefined || wr.atkMax !== undefined){
+      const lo = wr.atkMin !== undefined ? eff('atkMin', wr.atkMin, 'ATK') : null;
+      const hi = wr.atkMax !== undefined ? eff('atkMax', wr.atkMax, 'ATK') : null;
+      chips.push(lo !== null && hi !== null ? `ATK ${round(lo)}–${round(hi)}` : `ATK ${round(lo !== null ? lo : hi)}`);
+    }
+    [['hp','HP','HP',''], ['critRate','CR','CR','%'], ['critValue','CV','CV',''],
+     ['defRate','DR','DR','%'], ['defValue','DV','DV',''], ['dodge','DEX','DODGE','']].forEach(([key, label, canon, suf]) => {
+      if(wr[key] !== undefined) chips.push(`${label} ${round(eff(key, wr[key], canon))}${suf}`);
+    });
+    data.gear.push({
+      slot: 'Weapon', name: w.name + star(state.weaponStarred),
+      sub: [w.type, `WL${w.worldLevel}`, pfx !== 'None' ? pfx : null].filter(Boolean).join(' · '),
+      chips, icon: WEAPON_ICON_PATH + w.icon
+    });
+  }
+
+  SLOTS.forEach(slot => {
+    const a = state.artifacts[slot];
+    if(!a) return;
+    const pfx = a.prefix || 'None';
+    const sm = starMult(a.starred);
+    const chips = [];
+    Object.entries(a.rolls || {}).forEach(([k, v]) => {
+      if(v === undefined) return;
+      const canon = ROLL_TO_STATKEY[k] || String(k).toUpperCase();
+      const val = artifactStat(v, sm, prefixFactor(pfx, k)) + enchantBonus(a.enchants, canon);
+      chips.push(`${shareStatLabelShort(k)} ${round(val)}${isPctStat(k) ? '%' : ''}`);
+    });
+    if(a.special && a.specialRoll !== undefined) chips.push(`${a.special.label} ${a.specialRoll}${a.special.suffix || ''}`);
+    data.gear.push({
+      slot: SLOT_LABELS[slot], name: a.pieceName + star(a.starred),
+      sub: [a.setName, pfx !== 'None' ? pfx : null].filter(Boolean).join(' · '),
+      chips, icon: ARTIFACT_ICON_PATH + a.icon
+    });
+  });
+
+  const dvCut = dvDamageCutPct(t.dv, wl);
+  const dexRate = Math.min(DODGE_RATE_MAX, dodgeRatePct(t.dodge));
+  const atk = t.atkLow === t.atkHigh ? `${round(t.atkLow)}` : `${round(t.atkLow)}–${round(t.atkHigh)}`;
+  data.stats = [
+    ['Max HP', `${round(t.hp)}`],
+    ['ATK', atk],
+    ['Crit Rate', `${round(t.cr)}%`],
+    ['Crit Value', `${round(t.cv)} (${round(critDamagePct(t.cv))}% dmg)`],
+    ['Def Rate', `${round(t.dr)}%`],
+    ['Def Value', `${round(t.dv)} (${round(dvCut)}% cut)`],
+    ['Dexterity', `${round(t.dodge)} (${round(dexRate)}% rate)`]
+  ];
+
+  const setCounts = {};
+  SLOTS.forEach(slot => { const a = state.artifacts[slot]; if(a) setCounts[a.setName] = (setCounts[a.setName] || 0) + 1; });
+  Object.entries(setCounts).forEach(([setName, count]) => {
+    const setDef = artifactSets.find(s => s.setName === setName);
+    if(!setDef) return;
+    if(count >= 4 && setDef.setBonus4pcStats) data.sets.push(`${setName} (${count}pc) — 4pc: ${setDef.setBonus4pc}`);
+    else if(count >= 2 && setDef.setBonus2pcStats) data.sets.push(`${setName} (${count}pc) — 2pc: ${setDef.setBonus2pc}`);
+  });
+
+  activeSkillCritBonuses().forEach(b => {
+    const parts = [];
+    if(b.cr) parts.push(`+${b.cr}% CR`);
+    if(b.cv) parts.push(`+${b.cv} CV`);
+    if(b.dodge) parts.push(`+${b.dodge} DEX`);
+    data.skills.push(`${b.label}${parts.length ? ': ' + parts.join(', ') : ''}`);
+  });
+
+  if(frostTreeUnlocked() && (state.frostTreeLevel || 0) > 0){
+    data.trees.push(`Frostbearing Tree Lv${state.frostTreeLevel} (+${frostTreeBonusHP(state.frostTreeLevel)} Max HP)`);
+    data.treeCards.push({ emoji: '🌲', lv: state.frostTreeLevel, bonus: `+${frostTreeBonusHP(state.frostTreeLevel)} HP` });
+  }
+  if(sakuraTreeUnlocked() && (state.sakuraTreeLevel || 0) > 0){
+    data.trees.push(`Sacred Sakura Lv${state.sakuraTreeLevel} (+${sakuraTreeBonusATK(state.sakuraTreeLevel)} ATK)`);
+    data.treeCards.push({ emoji: '🌸', lv: state.sakuraTreeLevel, bonus: `+${sakuraTreeBonusATK(state.sakuraTreeLevel)} ATK` });
+  }
+  return data;
+}
+
+function buildShareText(d){
+  const L = [];
+  L.push(`⚔️ Adventurer Build — AR ${d.ar} (WL ${d.wl})`);
+  L.push('');
+  L.push('Gear');
+  if(!d.gear.length) L.push('  (nothing equipped)');
+  d.gear.forEach(g => {
+    L.push(`  ${g.slot}: ${g.name}${g.sub ? ` [${g.sub}]` : ''}`);
+    if(g.chips.length) L.push(`    ${g.chips.join(', ')}`);
+  });
+  L.push('');
+  L.push('Final Stats');
+  d.stats.forEach(([k, v]) => L.push(`  ${k}: ${v}`));
+  if(d.sets.length){ L.push(''); L.push('Set Bonuses'); d.sets.forEach(s => L.push(`  ${s}`)); }
+  if(d.skills.length){ L.push(''); L.push('Skills'); d.skills.forEach(s => L.push(`  ${s}`)); }
+  if(d.trees.length){ L.push(''); L.push('Trees'); d.trees.forEach(s => L.push(`  ${s}`)); }
+  return L.join('\n');
+}
+
+function shareRoundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function shareWrap(ctx, text, maxW){
+  const words = String(text).split(' ');
+  const lines = [];
+  let cur = '';
+  words.forEach(word => {
+    const test = cur ? cur + ' ' + word : word;
+    if(cur && ctx.measureText(test).width > maxW){ lines.push(cur); cur = word; }
+    else cur = test;
+  });
+  if(cur) lines.push(cur);
+  return lines;
+}
+
+function shareLoadImg(src){
+  return new Promise(res => {
+    const img = new Image();
+    img.onload = () => res(img);
+    img.onerror = () => res(null);
+    img.src = src;
+  });
+}
+
+// Draws the build onto a canvas using the current light/dark theme colors.
+// Layout: left column = Stats (with tree tiles), right column = Weapon, artifacts, set bonuses.
+async function renderShareImage(d, withIcons){
+  const css = getComputedStyle(document.documentElement);
+  const col = n => (css.getPropertyValue(n) || '').trim();
+  const C = { bg: col('--bg') || '#fff', card: col('--card') || '#fafafa', line: col('--line') || '#999', ink: col('--ink') || '#000', dim: col('--ink-dim') || '#555' };
+  try{
+    await Promise.all([
+      document.fonts.load('600 20px Cinzel'), document.fonts.load('400 12px Inter'), document.fonts.load('600 14px Inter'),
+      document.fonts.load('400 11px "JetBrains Mono"'), document.fonts.load('600 11px "JetBrains Mono"')
+    ]);
+  }catch(e){ /* fall back to system fonts */ }
+
+  const icons = {};
+  if(withIcons) await Promise.all(d.gear.map(async g => { icons[g.icon] = await shareLoadImg(g.icon); }));
+
+  const W = 920, SC = 2, MAXH = 3000, PAD = 20, GAP = 16, LW = 300;
+  const RX = PAD + LW + GAP, RW = W - PAD - RX;
+  const SANS = 'Inter, sans-serif', MONO = '"JetBrains Mono", monospace', SERIF = 'Cinzel, serif';
+  const EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+  const big = document.createElement('canvas');
+  big.width = W * SC; big.height = MAXH * SC;
+  const ctx = big.getContext('2d');
+  ctx.scale(SC, SC);
+  ctx.textBaseline = 'top';
+  // Note: backgrounds and boxes are painted last, behind everything (destination-over),
+  // so we can size them after the content height is known.
+  const boxes = [];
+  const hline = (x1, x2, yy) => { ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x1, yy); ctx.lineTo(x2, yy); ctx.stroke(); };
+
+  // Header
+  const top0 = PAD;
+  ctx.fillStyle = C.ink; ctx.font = `600 20px ${SERIF}`; ctx.textAlign = 'left';
+  ctx.fillText("Adventurer's Build", PAD, top0);
+  ctx.font = `600 12px ${MONO}`;
+  const badge = `AR ${d.ar} · WL ${d.wl}`;
+  const bw = ctx.measureText(badge).width + 24;
+  ctx.strokeStyle = C.line; ctx.lineWidth = 1.5;
+  shareRoundRect(ctx, W - PAD - bw, top0 - 2, bw, 26, 13); ctx.stroke();
+  ctx.fillStyle = C.ink; ctx.fillText(badge, W - PAD - bw + 12, top0 + 4);
+  const top = top0 + 40;
+
+  // ----- Left column: Stats -----
+  let ly = top + 14;
+  ctx.fillStyle = C.ink; ctx.font = `600 28px ${SERIF}`; ctx.textAlign = 'left';
+  ctx.fillText('Stats', PAD + 16, ly);
+
+  const tiles = d.treeCards || [];
+  const TW = 64, TH = 56;
+  const tx0 = PAD + LW - 16 - tiles.length * TW - Math.max(0, tiles.length - 1) * 8;
+  tiles.forEach((t, i) => {
+    const tx = tx0 + i * (TW + 8);
+    ctx.fillStyle = C.bg; shareRoundRect(ctx, tx, ly - 2, TW, TH, 8); ctx.fill();
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1; shareRoundRect(ctx, tx, ly - 2, TW, TH, 8); ctx.stroke();
+    ctx.font = `28px ${EMOJI}`; ctx.textAlign = 'center'; ctx.fillStyle = C.ink;
+    ctx.fillText(t.emoji, tx + TW / 2, ly + 6);
+    ctx.font = `600 9px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = C.dim;
+    ctx.fillText(`Lv ${t.lv}`, tx + 6, ly + 38);
+    ctx.font = `600 10px ${MONO}`; ctx.textAlign = 'center'; ctx.fillStyle = C.ink;
+    ctx.fillText(t.bonus, tx + TW / 2, ly + 58);
+  });
+  ctx.textAlign = 'left';
+  ly += tiles.length ? 86 : 46;
+
+  d.stats.forEach(([label, value]) => {
+    hline(PAD + 12, PAD + LW - 12, ly);
+    ctx.fillStyle = C.dim; ctx.font = `400 10px ${MONO}`; ctx.fillText(label.toUpperCase(), PAD + 16, ly + 9);
+    ctx.fillStyle = C.ink; ctx.font = `600 15px ${MONO}`; ctx.fillText(value, PAD + 16, ly + 24);
+    ly += 52;
+  });
+
+  if(d.skills.length){
+    hline(PAD + 12, PAD + LW - 12, ly);
+    ly += 10;
+    ctx.fillStyle = C.dim; ctx.font = `600 10px ${MONO}`; ctx.fillText('SKILLS', PAD + 16, ly); ly += 18;
+    ctx.font = `400 11px ${SANS}`; ctx.fillStyle = C.ink;
+    d.skills.forEach(item => {
+      shareWrap(ctx, item, LW - 32 - 12).forEach((line, idx) => {
+        if(idx === 0) ctx.fillText('•', PAD + 16, ly);
+        ctx.fillText(line, PAD + 28, ly);
+        ly += 16;
+      });
+      ly += 3;
+    });
+  }
+  ly += 8;
+
+  // ----- Right column -----
+  // Draws one gear row (or an "Empty" placeholder) and returns its height.
+  const drawGear = (g, label, x, y, w, ICON, nameSize) => {
+    const icon = g ? icons[g.icon] : null;
+    const tx = x + 14 + (icon ? ICON + 12 : 0);
+    const tw = x + w - 14 - tx;
+    if(!g){
+      ctx.fillStyle = C.dim; ctx.font = `600 10px ${MONO}`; ctx.fillText(label.toUpperCase(), tx, y + 12);
+      ctx.font = `italic 400 12px ${SANS}`; ctx.fillText('Empty', tx, y + 28);
+      return 52;
+    }
+    ctx.font = `600 ${nameSize}px ${SANS}`;
+    const nameLines = shareWrap(ctx, g.name, tw);
+    // Stat pills: lay out left-to-right, wrapping to new rows
+    ctx.font = `600 11px ${MONO}`;
+    const PH = 20, PG = 6;
+    const pillRows = [];
+    let curRow = [], curW = 0;
+    g.chips.forEach(c => {
+      const pw = ctx.measureText(c).width + 16;
+      if(curRow.length && curW + PG + pw > tw){ pillRows.push(curRow); curRow = []; curW = 0; }
+      curRow.push({ text: c, w: pw }); curW += (curRow.length > 1 ? PG : 0) + pw;
+    });
+    if(curRow.length) pillRows.push(curRow);
+    const lineH = Math.round(nameSize * 1.3);
+    const textH = 14 + nameLines.length * lineH + (g.sub ? 15 : 0) + (pillRows.length ? 4 + pillRows.length * (PH + PG) - PG : 0);
+    const rowH = Math.max(textH + 24, ICON + 24);
+    if(icon) ctx.drawImage(icon, x + 14, y + 12, ICON, ICON);
+    let ty = y + 12;
+    ctx.fillStyle = C.dim; ctx.font = `600 10px ${MONO}`; ctx.fillText(label.toUpperCase(), tx, ty); ty += 14;
+    ctx.fillStyle = C.ink; ctx.font = `600 ${nameSize}px ${SANS}`;
+    nameLines.forEach(l => { ctx.fillText(l, tx, ty); ty += lineH; });
+    if(g.sub){ ctx.fillStyle = C.dim; ctx.font = `400 11px ${MONO}`; ctx.fillText(g.sub, tx, ty); ty += 15; }
+    if(pillRows.length) ty += 4;
+    const pillFill = col('--gold') || C.ink;
+    pillRows.forEach(row => {
+      let px = tx;
+      row.forEach(pl => {
+        ctx.fillStyle = C.bg; shareRoundRect(ctx, px, ty, pl.w, PH, PH / 2); ctx.fill();
+        ctx.strokeStyle = pillFill; ctx.lineWidth = 1.5; shareRoundRect(ctx, px, ty, pl.w, PH, PH / 2); ctx.stroke();
+        ctx.fillStyle = C.ink; ctx.font = `600 11px ${MONO}`; ctx.fillText(pl.text, px + 8, ty + 5);
+        px += pl.w + PG;
+      });
+      ty += PH + PG;
+    });
+    return rowH;
+  };
+
+  let ry = top;
+  // Weapon
+  const wg = d.gear.find(g => g.slot === 'Weapon');
+  const wh = drawGear(wg, 'Weapon', RX, ry, RW, 64, 20);
+  boxes.push([RX, ry, RW, wh, 12]);
+  ry += wh + GAP;
+
+  // Artifacts (one box, rows separated by lines)
+  const ay = ry;
+  SLOTS.forEach((slot, i) => {
+    const label = SLOT_LABELS[slot];
+    const g = d.gear.find(x => x.slot === label);
+    const h = drawGear(g, label, RX, ry, RW, 44, 14);
+    ry += h;
+    if(i < SLOTS.length - 1) hline(RX, RX + RW, ry);
+  });
+  boxes.push([RX, ay, RW, ry - ay, 12]);
+  ry += GAP;
+
+  // Set bonuses
+  ctx.fillStyle = C.ink; ctx.font = `600 13px ${MONO}`;
+  ctx.fillText('SET BONUS', RX + 4, ry); ry += 20;
+  ctx.font = `400 12px ${SANS}`;
+  if(!d.sets.length){
+    ctx.fillStyle = C.dim; ctx.fillText('No set bonus active.', RX + 4, ry); ry += 20;
+  } else {
+    d.sets.forEach((item, i) => {
+      hline(RX, RX + RW, ry); ry += 8;
+      ctx.fillStyle = C.ink;
+      shareWrap(ctx, item, RW - 8).forEach(line => { ctx.fillText(line, RX + 4, ry); ry += 17; });
+      ry += 6;
+    });
+  }
+
+  // Footer + finish
+  const bottom = Math.max(ly, ry) + 4;
+  boxes.push([PAD, top, LW, bottom - top, 12]);
+  ctx.fillStyle = C.dim; ctx.font = `400 10px ${MONO}`; ctx.textAlign = 'center';
+  ctx.fillText("Adventurer's Build Calculator", W / 2, bottom + 12);
+  ctx.textAlign = 'left';
+  const H = Math.min(bottom + 12 + 14 + PAD, MAXH);
+
+  // Paint boxes then background behind all the content just drawn.
+  ctx.globalCompositeOperation = 'destination-over';
+  boxes.forEach(([x, y, w, h, r]) => {
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; shareRoundRect(ctx, x, y, w, h, r); ctx.stroke();
+    ctx.fillStyle = C.card; shareRoundRect(ctx, x, y, w, h, r); ctx.fill();
+  });
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, MAXH);
+  ctx.globalCompositeOperation = 'source-over';
+
+  const out = document.createElement('canvas');
+  out.width = W * SC; out.height = Math.ceil(H * SC);
+  out.getContext('2d').drawImage(big, 0, 0, out.width, out.height, 0, 0, out.width, out.height);
+  return out;
+}
+
+// Tries with item icons first; if the browser blocks exporting (e.g. page opened from file://),
+// retries without icons so sharing still works.
+async function makeShareBlob(d){
+  for(const withIcons of [true, false]){
+    try{
+      const canvas = await renderShareImage(d, withIcons);
+      return await new Promise((res, rej) => {
+        try{ canvas.toBlob(b => b ? res(b) : rej(new Error('empty blob')), 'image/png'); }
+        catch(e){ rej(e); }
+      });
+    }catch(e){ console.warn('Share image render failed (icons: ' + withIcons + ')', e); }
+  }
+  return null;
+}
+
+function shareFileName(){ return `build-AR${state.ar}.png`; }
+
+async function copyTextToClipboard(text){
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); return true; }
+  }catch(e){ /* fall through to legacy path */ }
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  }catch(e){ return false; }
+}
+
+function initShareModal(){
+  shareModal = bindSimpleOverlay('shareOverlay', 'shareCloseBtn');
+  const copyTextBtn = document.getElementById('shareCopyTextBtn');
+  const copyImgBtn = document.getElementById('shareCopyImageBtn');
+  const dlBtn = document.getElementById('shareDownloadImageBtn');
+  const nativeBtn = document.getElementById('shareNativeBtn');
+
+  copyTextBtn.addEventListener('click', async () => {
+    const ok = await copyTextToClipboard(buildShareText(getShareData()));
+    showToast(ok ? 'Build copied as text' : 'Could not copy — your browser blocked it');
+  });
+  copyImgBtn.addEventListener('click', async () => {
+    if(!shareImageBlob) return;
+    if(!(navigator.clipboard && window.ClipboardItem)){ showToast('Image copy not supported here — use Save Image'); return; }
+    try{
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': shareImageBlob })]);
+      showToast('Image copied');
+    }catch(e){ showToast('Could not copy image — use Save Image'); }
+  });
+  dlBtn.addEventListener('click', () => {
+    if(!shareImageBlob) return;
+    const a = document.createElement('a');
+    a.href = shareImageUrl; a.download = shareFileName();
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  nativeBtn.addEventListener('click', async () => {
+    if(!shareImageBlob) return;
+    try{
+      const file = new File([shareImageBlob], shareFileName(), { type: 'image/png' });
+      await navigator.share({ files: [file], text: buildShareText(getShareData()) });
+    }catch(e){ /* user cancelled */ }
+  });
+}
+
+async function openShareModal(){
+  shareModal.open();
+  const token = ++shareRenderToken;
+  const preview = document.getElementById('sharePreview');
+  const imgBtns = ['shareCopyImageBtn', 'shareDownloadImageBtn', 'shareNativeBtn'].map(id => document.getElementById(id));
+  imgBtns.forEach(b => { b.disabled = true; });
+  document.getElementById('shareNativeBtn').style.display = 'none';
+  preview.innerHTML = '<div class="empty-hint">Generating image…</div>';
+  shareImageBlob = null;
+
+  const blob = await makeShareBlob(getShareData());
+  if(token !== shareRenderToken) return;
+  if(!blob){
+    preview.innerHTML = '<div class="empty-hint">Couldn\'t generate the image — Copy as Text still works.</div>';
+    return;
+  }
+  shareImageBlob = blob;
+  if(shareImageUrl) URL.revokeObjectURL(shareImageUrl);
+  shareImageUrl = URL.createObjectURL(blob);
+  preview.innerHTML = '';
+  const img = document.createElement('img');
+  img.src = shareImageUrl; img.alt = 'Build preview';
+  preview.appendChild(img);
+  imgBtns.forEach(b => { b.disabled = false; });
+  try{
+    const f = new File([blob], shareFileName(), { type: 'image/png' });
+    if(navigator.canShare && navigator.canShare({ files: [f] })) document.getElementById('shareNativeBtn').style.display = '';
+  }catch(e){ /* share not supported */ }
+}
+
 // ---------- Init ----------
 async function init(){
   loadBuild();
@@ -6281,6 +6757,7 @@ async function init(){
   initSettingsModal();
   initDpsModal();
   initHowToUseModal();
+  initShareModal();
   initQuickAddModal();
   initBuildsModal();
   initBagBulkPaste();
@@ -6332,6 +6809,7 @@ async function init(){
   });
   document.getElementById('settingsToggleBtn').addEventListener('click', openSettingsModal);
   document.getElementById('dpsOpenBtn').addEventListener('click', openDpsModal);
+  document.getElementById('shareOpenBtn').addEventListener('click', openShareModal);
   document.getElementById('dpsOptimizeBtn').addEventListener('click', runDpsOptimizer);
   (function(){
     const trigger = document.getElementById('dpsOptimizeToggle');
