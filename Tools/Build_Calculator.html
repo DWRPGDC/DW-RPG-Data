@@ -1230,6 +1230,10 @@
     </div>
     <div class="share-body">
       <div class="share-preview" id="sharePreview"><div class="empty-hint">Generating image…</div></div>
+      <div class="dps-toggle-row" style="margin-bottom:0;">
+        <label for="shareDpsToggle">📊 Show Avg DPS</label>
+        <div class="dps-toggle" id="shareDpsToggle"></div>
+      </div>
       <div class="share-btn-grid">
         <button type="button" class="primary" id="shareCopyTextBtn">📋 Copy as Text</button>
         <button type="button" id="shareCopyImageBtn">🖼️ Copy Image</button>
@@ -6381,7 +6385,7 @@ function getShareData(){
 
   // Avg DPS: expected basic-attack hit using the DPS panel's current settings, without the
   // Vigilance/Bash follow-up (temporarily cleared so it isn't included).
-  if(state.weapon){
+  if(state.weapon && state.shareShowDps !== false){
     const savedFollow = state.dpsFollowUp;
     try{
       state.dpsFollowUp = '';
@@ -6718,6 +6722,13 @@ function initShareModal(){
   const copyImgBtn = document.getElementById('shareCopyImageBtn');
   const dlBtn = document.getElementById('shareDownloadImageBtn');
   const nativeBtn = document.getElementById('shareNativeBtn');
+  const dpsToggle = document.getElementById('shareDpsToggle');
+  dpsToggle.addEventListener('click', () => {
+    state.shareShowDps = state.shareShowDps === false;
+    dpsToggle.classList.toggle('is-active', state.shareShowDps !== false);
+    scheduleAutosave();
+    refreshShareImage();
+  });
 
   copyTextBtn.addEventListener('click', async () => {
     const ok = await copyTextToClipboard(buildShareText(getShareData()));
@@ -6746,8 +6757,13 @@ function initShareModal(){
   });
 }
 
-async function openShareModal(){
+function openShareModal(){
   shareModal.open();
+  document.getElementById('shareDpsToggle').classList.toggle('is-active', state.shareShowDps !== false);
+  return refreshShareImage();
+}
+
+async function refreshShareImage(){
   const token = ++shareRenderToken;
   const preview = document.getElementById('sharePreview');
   const imgBtns = ['shareCopyImageBtn', 'shareDownloadImageBtn', 'shareNativeBtn'].map(id => document.getElementById(id));
