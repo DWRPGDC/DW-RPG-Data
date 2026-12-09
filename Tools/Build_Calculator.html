@@ -1391,6 +1391,9 @@ function makePrefixSelect(currentValue, onChange){
 // The game floors a piece's stat after applying Prefix x Anvil Star (e.g. 460.5 -> 460, -10.5 -> -11).
 // The tiny epsilon stops float error (17.9999999) from dropping an exact whole number.
 function floorStat(x){ return Math.floor(x + 1e-9); }
+// The game applies the Anvil/Evolve star first and floors, THEN applies the prefix and floors again
+// (e.g. Salty ✪ ATK roll 215: floor(215 x 1.5) = 322, x 2 = 644, not floor(215 x 3) = 645).
+function artifactStat(val, starM, pfxM){ return floorStat(floorStat(val * starM) * pfxM); }
 
 // Anvil star enhancement multipliers (level 0 = off). Shared by weapons and artifacts.
 // A "starred" value packs the star level (bits 0-1, 0-3) and the Evolve flag (bit 2, value 4):
@@ -3002,8 +3005,8 @@ function renderArtifactSlotDetail(slot, options){
       slotDiv.appendChild(makeSlider(statLabel(statKey), statKey, range, val => {
         current.rolls[statKey] = val; renderTotals();
       }, current.rolls[statKey], isPctStat(statKey) ? '%' : '', (v) => {
-        const m = prefixFactor(current.prefix, statKey) * starMult(current.starred);
-        return m !== 1 ? floorStat(v * m) : null;
+        const sm = starMult(current.starred), pm = prefixFactor(current.prefix, statKey);
+        return (sm !== 1 || pm !== 1) ? artifactStat(v, sm, pm) : null;
       }));
     });
 
@@ -3437,7 +3440,7 @@ function computeAndRenderTotals(){
     const aStar = starMult(a.starred);
     Object.entries(a.rolls).forEach(([statKey, val]) => {
       if(val === undefined) return;
-      addStatToTotals(totals, statKey, floorStat(val * prefixFactor(aPfx, statKey) * aStar));
+      addStatToTotals(totals, statKey, artifactStat(val, aStar, prefixFactor(aPfx, statKey)));
     });
     applyEnchants(totals, a.enchants);
     if(a.special && a.specialRoll !== undefined){
@@ -3974,8 +3977,8 @@ function renderQuickAddEditor(){
       body.appendChild(makeSlider(statLabel(statKey), statKey, range, val => {
         quickAdd.rolls[statKey] = val;
       }, quickAdd.rolls[statKey], isPctStat(statKey) ? '%' : '', (v) => {
-        const m = prefixFactor(quickAdd.prefix, statKey) * starMult(quickAdd.starred);
-        return m !== 1 ? floorStat(v * m) : null;
+        const sm = starMult(quickAdd.starred), pm = prefixFactor(quickAdd.prefix, statKey);
+        return (sm !== 1 || pm !== 1) ? artifactStat(v, sm, pm) : null;
       }));
     });
 
@@ -5466,7 +5469,7 @@ function computeTotalsForLoadout(weaponRolls, weaponPrefix, weaponStarred, artif
     const aStar = starMult(a.starred);
     Object.entries(a.rolls || {}).forEach(([statKey, val]) => {
       if(val === undefined) return;
-      addStatToTotals(totals, statKey, floorStat(val * prefixFactor(aPfx, statKey) * aStar));
+      addStatToTotals(totals, statKey, artifactStat(val, aStar, prefixFactor(aPfx, statKey)));
     });
     applyEnchants(totals, a.enchants);
   });
@@ -5664,7 +5667,7 @@ function precomputeArtifactDelta(a){
   const aStar = starMult(a.starred);
   Object.entries(a.rolls || {}).forEach(([statKey, val]) => {
     if(val === undefined) return;
-    addStatToTotals(delta, statKey, floorStat(val * prefixFactor(aPfx, statKey) * aStar));
+    addStatToTotals(delta, statKey, artifactStat(val, aStar, prefixFactor(aPfx, statKey)));
   });
   applyEnchants(delta, a.enchants);
   return delta;
