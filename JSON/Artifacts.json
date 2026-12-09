@@ -2,7 +2,7 @@
   {
     "setName": "Adventurer",
     "worldLevel": 1,
-    "crucible": 20,
+    "crucible": 25,
     "weights": {
       "flower": 0.5,
       "plume": 0.3,
@@ -84,7 +84,7 @@
   {
     "setName": "Traveling Doctor",
     "worldLevel": 1,
-    "crucible": 20,
+    "crucible": 25,
     "weights": {
       "flower": 0.5,
       "plume": 0.3,
@@ -166,7 +166,7 @@
   {
     "setName": "Lucky Dog",
     "worldLevel": 1,
-    "crucible": 20,
+    "crucible": 25,
     "weights": {
       "flower": 0.5,
       "plume": 0.3,
@@ -181,7 +181,7 @@
         "value": 3
       }
     ],
-    "setBonus4pc": "+6% CR, +6% CV",
+    "setBonus4pc": "+6% CR, +6 CV",
     "setBonus4pcStats": [
       {
         "stat": "CR",
@@ -275,7 +275,7 @@
         "value": 5
       }
     ],
-    "setBonus4pc": "-30 HP, +6 ATK, +10% CR, +10% CV",
+    "setBonus4pc": "-30 HP, +6 ATK, +10% CR, +10 CV",
     "setBonus4pcStats": [
       {
         "stat": "HP",
@@ -519,7 +519,7 @@
         "value": -8
       }
     ],
-    "setBonus4pc": "+8 ATK, +7% CR, +10% CV, -5% DR, -18 DV",
+    "setBonus4pc": "+8 ATK, +7% CR, +10 CV, -5% DR, -18 DV",
     "setBonus4pcStats": [
       {
         "stat": "ATK",
@@ -642,7 +642,7 @@
       "goblet": 0.4,
       "circlet": 0.15
     },
-    "setBonus2pc": "-10 HP, +4 ATK, +12% CR, +14% CV",
+    "setBonus2pc": "-10 HP, +4 ATK, +12% CR, +14 CV",
     "setBonus2pcStats": [
       {
         "stat": "HP",
@@ -661,7 +661,7 @@
         "value": 14
       }
     ],
-    "setBonus4pc": "-30 HP, +12 ATK, +18% CR, +34% CV",
+    "setBonus4pc": "-30 HP, +12 ATK, +18% CR, +34 CV",
     "setBonus4pcStats": [
       {
         "stat": "HP",
@@ -787,7 +787,7 @@
         "value": 25
       }
     ],
-    "setBonus4pc": "+50 HP, +10% CR, +12% CV",
+    "setBonus4pc": "+50 HP, +10% CR, +12 CV",
     "setBonus4pcStats": [
       {
         "stat": "HP",
@@ -893,7 +893,7 @@
         "value": 8
       }
     ],
-    "setBonus4pc": "+12 ATK, +10% CR, +12% CV",
+    "setBonus4pc": "+12 ATK, +10% CR, +12 CV",
     "setBonus4pcStats": [
       {
         "stat": "ATK",
@@ -992,8 +992,12 @@
       "goblet": 0.4,
       "circlet": 0.15
     },
-    "setBonus2pc": "+9 ATK, +14 DV, +3% Dodge",
+    "setBonus2pc": "+15 HP, +9 ATK, +14 DV",
     "setBonus2pcStats": [
+      {
+        "stat": "HP",
+        "value": 15
+      },
       {
         "stat": "ATK",
         "value": 9
@@ -1001,14 +1005,14 @@
       {
         "stat": "DV",
         "value": 14
-      },
-      {
-        "stat": "DODGE",
-        "value": 3
       }
     ],
-    "setBonus4pc": "+15 ATK, +26 DV, +6% Dodge",
+    "setBonus4pc": "+30 HP, +15 ATK, +26 DV",
     "setBonus4pcStats": [
+      {
+        "stat": "HP",
+        "value": 30
+      },
       {
         "stat": "ATK",
         "value": 15
@@ -1016,10 +1020,6 @@
       {
         "stat": "DV",
         "value": 26
-      },
-      {
-        "stat": "DODGE",
-        "value": 6
       }
     ],
     "pieces": {
@@ -1035,7 +1035,7 @@
             "min": 8,
             "max": 14
           },
-          "DODGE": {
+          "DEX": {
             "min": 1,
             "max": 2
           }
@@ -1053,7 +1053,7 @@
             "min": 5,
             "max": 10
           },
-          "DODGE": {
+          "DEX": {
             "min": 1,
             "max": 2
           }
@@ -1071,7 +1071,7 @@
             "min": 10,
             "max": 15
           },
-          "DODGE": {
+          "DEX": {
             "min": 1,
             "max": 2
           }
@@ -1089,7 +1089,7 @@
             "min": 12,
             "max": 18
           },
-          "DODGE": {
+          "DEX": {
             "min": 1,
             "max": 2
           }
@@ -1107,7 +1107,7 @@
             "min": 8,
             "max": 14
           },
-          "DODGE": {
+          "DEX": {
             "min": 1,
             "max": 2
           }
@@ -1126,18 +1126,18 @@
       "goblet": 0.4,
       "circlet": 0.15
     },
-    "setBonus2pc": "+13% CR, +13% CV",
+    "setBonus2pc": "+10% CR, +13 CV",
     "setBonus2pcStats": [
       {
         "stat": "CR",
-        "value": 13
+        "value": 10
       },
       {
         "stat": "CV",
         "value": 13
       }
     ],
-    "setBonus4pc": "+6 ATK, +20% CR, +29% CV",
+    "setBonus4pc": "+6 ATK, +15% CR, +29 CV",
     "setBonus4pcStats": [
       {
         "stat": "ATK",
@@ -1145,7 +1145,7 @@
       },
       {
         "stat": "CR",
-        "value": 20
+        "value": 15
       },
       {
         "stat": "CV",
@@ -1240,7 +1240,7 @@
   {
     "setName": "Bloodstained Chivalry",
     "worldLevel": 5,
-    "crucible": 125,
+    "crucible": 120,
     "weights": {
       "flower": 0.5,
       "plume": 0.3,
@@ -1248,14 +1248,14 @@
       "goblet": 0.4,
       "circlet": 0.15
     },
-    "setBonus2pc": "+28% CV",
+    "setBonus2pc": "+28 CV",
     "setBonus2pcStats": [
       {
         "stat": "CV",
         "value": 28
       }
     ],
-    "setBonus4pc": "+60% CV",
+    "setBonus4pc": "+60 CV",
     "setBonus4pcStats": [
       {
         "stat": "CV",
@@ -1342,7 +1342,7 @@
   {
     "setName": "Maiden Beloved",
     "worldLevel": 5,
-    "crucible": 125,
+    "crucible": 120,
     "weights": {
       "flower": 0.5,
       "plume": 0.3,
@@ -1420,7 +1420,7 @@
   {
     "setName": "Blizzard Strayer",
     "worldLevel": 5,
-    "crucible": 125,
+    "crucible": 120,
     "weights": {
       "flower": 0.5,
       "plume": 0.3,
@@ -1428,45 +1428,17 @@
       "goblet": 0.4,
       "circlet": 0.15
     },
-    "setBonus2pc": "+35 HP, +8% CR, +12 DV, +8% Dodge",
+    "setBonus2pc": "+8% CR",
     "setBonus2pcStats": [
       {
-        "stat": "HP",
-        "value": 35
-      },
-      {
         "stat": "CR",
-        "value": 8
-      },
-      {
-        "stat": "DV",
-        "value": 12
-      },
-      {
-        "stat": "DODGE",
         "value": 8
       }
     ],
-    "setBonus4pc": "+70 HP, +14% CR, +12% DR, +38 DV, +16% Dodge",
+    "setBonus4pc": "+16% CR",
     "setBonus4pcStats": [
       {
-        "stat": "HP",
-        "value": 70
-      },
-      {
         "stat": "CR",
-        "value": 14
-      },
-      {
-        "stat": "DR",
-        "value": 12
-      },
-      {
-        "stat": "DV",
-        "value": 38
-      },
-      {
-        "stat": "DODGE",
         "value": 16
       }
     ],
@@ -1475,9 +1447,13 @@
         "name": "Snowswept Memory",
         "icon": "Blizzard_Flower.webp",
         "stats": {
-          "DODGE": {
-            "min": 2,
-            "max": 4
+          "ATK": {
+            "min": -30,
+            "max": -15
+          },
+          "DEX": {
+            "min": 1,
+            "max": 5
           }
         }
       },
@@ -1485,9 +1461,13 @@
         "name": "Icebreaker's Resolve",
         "icon": "Blizzard_Plume.webp",
         "stats": {
-          "DODGE": {
-            "min": 2,
-            "max": 4
+          "ATK": {
+            "min": -30,
+            "max": -15
+          },
+          "DEX": {
+            "min": 1,
+            "max": 5
           }
         }
       },
@@ -1495,9 +1475,13 @@
         "name": "Frozen Homeland's Demise",
         "icon": "Blizzard_Sands.webp",
         "stats": {
-          "DODGE": {
-            "min": 2,
-            "max": 4
+          "ATK": {
+            "min": -30,
+            "max": -15
+          },
+          "DEX": {
+            "min": 1,
+            "max": 5
           }
         }
       },
@@ -1505,9 +1489,13 @@
         "name": "Frost-Weaved Dignity",
         "icon": "Blizzard_Goblet.webp",
         "stats": {
-          "DODGE": {
-            "min": 2,
-            "max": 4
+          "ATK": {
+            "min": -30,
+            "max": -15
+          },
+          "DEX": {
+            "min": 1,
+            "max": 5
           }
         }
       },
@@ -1515,9 +1503,13 @@
         "name": "Broken Rime's Echo",
         "icon": "Blizzard_Circlet.webp",
         "stats": {
-          "DODGE": {
-            "min": 10,
-            "max": 20
+          "ATK": {
+            "min": -60,
+            "max": -30
+          },
+          "DEX": {
+            "min": 5,
+            "max": 10
           }
         }
       }
@@ -1526,7 +1518,7 @@
   {
     "setName": "Pale Flame",
     "worldLevel": 6,
-    "crucible": 150,
+    "crucible": 140,
     "weights": {
       "flower": 0.5,
       "plume": 0.3,
@@ -1534,7 +1526,7 @@
       "goblet": 0.4,
       "circlet": 0.15
     },
-    "setBonus2pc": "+50 ATK, -8% CR, -10% CV",
+    "setBonus2pc": "+50 ATK, -8% CR, -10 CV",
     "setBonus2pcStats": [
       {
         "stat": "ATK",
@@ -1549,7 +1541,7 @@
         "value": -10
       }
     ],
-    "setBonus4pc": "+110 ATK, -16% CR, -20% CV",
+    "setBonus4pc": "+110 ATK, -16% CR, -20 CV",
     "setBonus4pcStats": [
       {
         "stat": "ATK",
@@ -1644,7 +1636,7 @@
   {
     "setName": "Viridescent Venerer",
     "worldLevel": 6,
-    "crucible": 150,
+    "crucible": 140,
     "weights": {
       "flower": 0.5,
       "plume": 0.3,
@@ -1652,7 +1644,7 @@
       "goblet": 0.4,
       "circlet": 0.15
     },
-    "setBonus2pc": "+60 HP, +10% CR, +12% CV",
+    "setBonus2pc": "+60 HP, +10% CR, +12 CV",
     "setBonus2pcStats": [
       {
         "stat": "HP",
@@ -1667,7 +1659,7 @@
         "value": 12
       }
     ],
-    "setBonus4pc": "+120 HP, +18% CR, +28% CV",
+    "setBonus4pc": "+120 HP, +18% CR, +28 CV",
     "setBonus4pcStats": [
       {
         "stat": "HP",
@@ -1778,7 +1770,7 @@
   {
     "setName": "Archaic Petra",
     "worldLevel": 6,
-    "crucible": 150,
+    "crucible": 140,
     "weights": {
       "flower": 0.5,
       "plume": 0.3,
@@ -1904,7 +1896,7 @@
   {
     "setName": "Thundering Fury",
     "worldLevel": 7,
-    "crucible": 175,
+    "crucible": 160,
     "weights": {
       "flower": 0.5,
       "plume": 0.3,
@@ -2010,7 +2002,7 @@
   {
     "setName": "Husk of Opulent Dreams",
     "worldLevel": 7,
-    "crucible": 175,
+    "crucible": 160,
     "weights": {
       "flower": 0.5,
       "plume": 0.3,
@@ -2046,12 +2038,12 @@
             "max": 16
           },
           "CR": {
-            "min": 2,
-            "max": 4
+            "min": 6,
+            "max": 10
           },
           "CV": {
-            "min": 3,
-            "max": 5
+            "min": 8,
+            "max": 14
           },
           "DR": {
             "min": 6,
@@ -2076,12 +2068,12 @@
             "max": 22
           },
           "CR": {
-            "min": 2,
-            "max": 4
+            "min": 10,
+            "max": 16
           },
           "CV": {
-            "min": 3,
-            "max": 5
+            "min": 16,
+            "max": 22
           },
           "DR": {
             "min": 6,
@@ -2106,12 +2098,12 @@
             "max": 18
           },
           "CR": {
-            "min": 2,
-            "max": 4
+            "min": 8,
+            "max": 14
           },
           "CV": {
-            "min": 3,
-            "max": 5
+            "min": 12,
+            "max": 18
           },
           "DR": {
             "min": 7,
@@ -2136,12 +2128,12 @@
             "max": 18
           },
           "CR": {
-            "min": 2,
-            "max": 4
+            "min": 5,
+            "max": 9
           },
           "CV": {
-            "min": 3,
-            "max": 5
+            "min": 12,
+            "max": 18
           },
           "DR": {
             "min": 6,
@@ -2166,12 +2158,12 @@
             "max": 16
           },
           "CR": {
-            "min": 3,
-            "max": 5
+            "min": 12,
+            "max": 18
           },
           "CV": {
-            "min": 4,
-            "max": 6
+            "min": 14,
+            "max": 20
           },
           "DR": {
             "min": 8,
@@ -2188,7 +2180,7 @@
   {
     "setName": "Shimenawa's Reminiscence",
     "worldLevel": 7,
-    "crucible": 175,
+    "crucible": 160,
     "weights": {
       "flower": 0.5,
       "plume": 0.3,
@@ -2211,7 +2203,7 @@
         "value": -8
       }
     ],
-    "setBonus4pc": "+150 HP, -40 ATK, -16% CR, -20% CV",
+    "setBonus4pc": "+150 HP, -40 ATK, -16% CR, -20 CV",
     "setBonus4pcStats": [
       {
         "stat": "HP",
@@ -2246,6 +2238,10 @@
           "CR": {
             "min": -8,
             "max": -4
+          },
+          "DV": {
+            "min": 85,
+            "max": 195
           }
         }
       },
@@ -2264,6 +2260,10 @@
           "CV": {
             "min": -12,
             "max": -6
+          },
+          "DV": {
+            "min": 75,
+            "max": 190
           }
         }
       },
@@ -2282,6 +2282,10 @@
           "CR": {
             "min": -10,
             "max": -5
+          },
+          "DV": {
+            "min": 80,
+            "max": 205
           }
         }
       },
@@ -2300,6 +2304,10 @@
           "CR": {
             "min": -10,
             "max": -5
+          },
+          "DV": {
+            "min": 80,
+            "max": 200
           }
         }
       },
@@ -2315,9 +2323,427 @@
             "min": -40,
             "max": -20
           },
+          "CR": {
+            "min": 12,
+            "max": 18
+          },
           "CV": {
-            "min": -14,
-            "max": -8
+            "min": 14,
+            "max": 20
+          },
+          "DV": {
+            "min": 80,
+            "max": 210
+          }
+        }
+      }
+    }
+  },
+  {
+    "setName": "Gilded Dreams",
+    "worldLevel": 8,
+    "crucible": 180,
+    "weights": {
+      "flower": 0.5,
+      "plume": 0.3,
+      "sands": 0.25,
+      "goblet": 0.4,
+      "circlet": 0.15
+    },
+    "setBonus2pc": "-8% DR, +10 DEX",
+    "setBonus2pcStats": [
+      {
+        "stat": "DR",
+        "value": -8
+      },
+      {
+        "stat": "DEX",
+        "value": 10
+      }
+    ],
+    "setBonus4pc": "+120 ATK, -20% DR, -120 DV, +25 DEX",
+    "setBonus4pcStats": [
+      {
+        "stat": "ATK",
+        "value": 120
+      },
+      {
+        "stat": "DR",
+        "value": -20
+      },
+      {
+        "stat": "DV",
+        "value": -120
+      },
+      {
+        "stat": "DEX",
+        "value": 25
+      }
+    ],
+    "pieces": {
+      "flower": {
+        "name": "Dreaming Steelbloom",
+        "icon": "Gilded_Flower.webp",
+        "stats": {
+          "ATK": {
+            "min": 150,
+            "max": 200
+          },
+          "DR": {
+            "min": -6,
+            "max": -3
+          },
+          "DV": {
+            "min": -50,
+            "max": -25
+          },
+          "DEX": {
+            "min": 5,
+            "max": 8
+          }
+        }
+      },
+      "plume": {
+        "name": "Feather of Judgment",
+        "icon": "Gilded_Plume.webp",
+        "stats": {
+          "ATK": {
+            "min": 160,
+            "max": 210
+          },
+          "DR": {
+            "min": -6,
+            "max": -3
+          },
+          "DV": {
+            "min": -50,
+            "max": -25
+          },
+          "DEX": {
+            "min": 5,
+            "max": 8
+          }
+        }
+      },
+      "sands": {
+        "name": "The Sunken Years",
+        "icon": "Gilded_Sands.webp",
+        "stats": {
+          "ATK": {
+            "min": 140,
+            "max": 190
+          },
+          "DR": {
+            "min": -7,
+            "max": -4
+          },
+          "DV": {
+            "min": -55,
+            "max": -30
+          },
+          "DEX": {
+            "min": 6,
+            "max": 9
+          }
+        }
+      },
+      "goblet": {
+        "name": "Honeyed Final Feast",
+        "icon": "Gilded_Goblet.webp",
+        "stats": {
+          "ATK": {
+            "min": 170,
+            "max": 220
+          },
+          "DR": {
+            "min": -6,
+            "max": -3
+          },
+          "DV": {
+            "min": -50,
+            "max": -25
+          },
+          "DEX": {
+            "min": 4,
+            "max": 7
+          }
+        }
+      },
+      "circlet": {
+        "name": "Shadow of the Sand King",
+        "icon": "Gilded_Circlet.webp",
+        "stats": {
+          "ATK": {
+            "min": 130,
+            "max": 180
+          },
+          "DR": {
+            "min": -7,
+            "max": -4
+          },
+          "DV": {
+            "min": -60,
+            "max": -30
+          },
+          "DEX": {
+            "min": 7,
+            "max": 11
+          }
+        }
+      }
+    }
+  },
+  {
+    "setName": "Deepwood Memories",
+    "worldLevel": 8,
+    "crucible": 180,
+    "weights": {
+      "flower": 0.5,
+      "plume": 0.3,
+      "sands": 0.25,
+      "goblet": 0.4,
+      "circlet": 0.15
+    },
+    "setBonus2pc": "+400 HP",
+    "setBonus2pcStats": [
+      {
+        "stat": "HP",
+        "value": 400
+      }
+    ],
+    "setBonus4pc": "+1000 HP, -40 CV",
+    "setBonus4pcStats": [
+      {
+        "stat": "HP",
+        "value": 1000
+      },
+      {
+        "stat": "CV",
+        "value": -40
+      }
+    ],
+    "pieces": {
+      "flower": {
+        "name": "Labyrinth Wayfarer",
+        "icon": "Deepwood_Flower.webp",
+        "stats": {
+          "HP": {
+            "min": 580,
+            "max": 700
+          },
+          "CV": {
+            "min": -28,
+            "max": -16
+          }
+        }
+      },
+      "plume": {
+        "name": "Scholar of Vines",
+        "icon": "Deepwood_Plume.webp",
+        "stats": {
+          "HP": {
+            "min": 550,
+            "max": 670
+          },
+          "CV": {
+            "min": -26,
+            "max": -14
+          }
+        }
+      },
+      "sands": {
+        "name": "A Time of Insight",
+        "icon": "Deepwood_Sands.webp",
+        "stats": {
+          "HP": {
+            "min": 560,
+            "max": 680
+          },
+          "CV": {
+            "min": -30,
+            "max": -18
+          }
+        }
+      },
+      "goblet": {
+        "name": "Lamp of the Lost",
+        "icon": "Deepwood_Goblet.webp",
+        "stats": {
+          "HP": {
+            "min": 600,
+            "max": 720
+          },
+          "CV": {
+            "min": -30,
+            "max": -18
+          }
+        }
+      },
+      "circlet": {
+        "name": "Laurel Coronet",
+        "icon": "Deepwood_Circlet.webp",
+        "stats": {
+          "HP": {
+            "min": 540,
+            "max": 660
+          },
+          "CV": {
+            "min": -24,
+            "max": -12
+          }
+        }
+      }
+    }
+  },
+  {
+    "setName": "Vourukasha's Glow",
+    "worldLevel": 8,
+    "crucible": 180,
+    "weights": {
+      "flower": 0.5,
+      "plume": 0.3,
+      "sands": 0.25,
+      "goblet": 0.4,
+      "circlet": 0.15
+    },
+    "setBonus2pc": "+8% DR, +80 DV",
+    "setBonus2pcStats": [
+      {
+        "stat": "DR",
+        "value": 8
+      },
+      {
+        "stat": "DV",
+        "value": 80
+      }
+    ],
+    "setBonus4pc": "-150 ATK, +90 CV, +20% DR, +180 DV",
+    "setBonus4pcStats": [
+      {
+        "stat": "ATK",
+        "value": -150
+      },
+      {
+        "stat": "CV",
+        "value": 90
+      },
+      {
+        "stat": "DR",
+        "value": 20
+      },
+      {
+        "stat": "DV",
+        "value": 180
+      }
+    ],
+    "pieces": {
+      "flower": {
+        "name": "Stamen of Khvarena's Origin",
+        "icon": "VG_Flower.webp",
+        "stats": {
+          "ATK": {
+            "min": -50,
+            "max": -30
+          },
+          "CV": {
+            "min": 28,
+            "max": 40
+          },
+          "DR": {
+            "min": 6,
+            "max": 9
+          },
+          "DV": {
+            "min": 100,
+            "max": 150
+          }
+        }
+      },
+      "plume": {
+        "name": "Vibrant Pinion",
+        "icon": "VG_Plume.webp",
+        "stats": {
+          "ATK": {
+            "min": -55,
+            "max": -35
+          },
+          "CV": {
+            "min": 30,
+            "max": 42
+          },
+          "DR": {
+            "min": 7,
+            "max": 10
+          },
+          "DV": {
+            "min": 90,
+            "max": 140
+          }
+        }
+      },
+      "sands": {
+        "name": "Ancient Abscission",
+        "icon": "VG_Sands.webp",
+        "stats": {
+          "ATK": {
+            "min": -50,
+            "max": -30
+          },
+          "CV": {
+            "min": 26,
+            "max": 38
+          },
+          "DR": {
+            "min": 6,
+            "max": 9
+          },
+          "DV": {
+            "min": 110,
+            "max": 160
+          }
+        }
+      },
+      "goblet": {
+        "name": "Feast of Boundless Joy",
+        "icon": "VG_Goblet.webp",
+        "stats": {
+          "ATK": {
+            "min": -60,
+            "max": -40
+          },
+          "CV": {
+            "min": 32,
+            "max": 44
+          },
+          "DR": {
+            "min": 6,
+            "max": 9
+          },
+          "DV": {
+            "min": 100,
+            "max": 150
+          }
+        }
+      },
+      "circlet": {
+        "name": "Heart of Khvarena's Brilliance",
+        "icon": "VG_Circlet.webp",
+        "stats": {
+          "ATK": {
+            "min": -55,
+            "max": -35
+          },
+          "CV": {
+            "min": 36,
+            "max": 50
+          },
+          "DR": {
+            "min": 8,
+            "max": 12
+          },
+          "DV": {
+            "min": 90,
+            "max": 140
           }
         }
       }
