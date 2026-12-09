@@ -1299,7 +1299,7 @@ const BASE_STATS = { hp:100, atkLow:5, atkHigh:7, cr:0, cv:100, dr:0, dv:0, dodg
 const DEFENSE_CAP = 80;
 const capDef = (v) => Math.min(DEFENSE_CAP, v);
 // Artifact stat keys that are shown/entered as percentages.
-const isPctStat = (k) => ['CR','CV','DR'].includes(String(k).toUpperCase());
+const isPctStat = (k) => ['CR','DR'].includes(String(k).toUpperCase()); // CV is a flat stat (no %)
 
 // Def Value -> damage cut: dv / (dv + amt), max 78%. amt depends on the player's World Level.
 // (No amt was given for WL1, so it uses the WL2 value.)
@@ -3488,7 +3488,7 @@ function computeAndRenderTotals(){
     <li><span class="stat-name">Max HP</span><span class="stat-val">${round(totals.hp)}</span></li>
     <li><span class="stat-name">ATK</span><span class="stat-val">${atkDisplay}</span></li>
     <li><span class="stat-name">Crit Rate</span><span class="stat-val">${round(totals.cr)}%</span></li>
-    <li><span class="stat-name">Crit Value</span><span class="stat-val">${round(totals.cv)}%${totals.cv > 200 ? ` (${round(critDamagePct(totals.cv))}% dmg)` : ''}</span></li>
+    <li><span class="stat-name">Crit Value</span><span class="stat-val">${round(totals.cv)}<small class="stat-sub">Crit Dmg ${round(critDamagePct(totals.cv))}%</small></span></li>
     <li><span class="stat-name">Def Rate</span><span class="stat-val">${round(totals.dr)}%${capTag(rawDr)}</span></li>
     <li><span class="stat-name">Def Value</span><span class="stat-val">${round(totals.dv)}<small class="stat-sub">Dmg Cut ${round(dvCut)}%${dvCut >= DV_CUT_MAX ? ' (max)' : ''}</small></span></li>
     <li><span class="stat-name">Dexterity</span><span class="stat-val">${round(totals.dodge)}<small class="stat-sub">DEX Rate ${round(dodgeRate)}%${dodgeRate >= DODGE_RATE_MAX ? ' (max)' : ''}</small></span></li>
@@ -3507,7 +3507,7 @@ function computeAndRenderTotals(){
   skillBonuses.forEach(b => {
     const parts = [];
     if(b.cr) parts.push(`+${b.cr}% CR`);
-    if(b.cv) parts.push(`+${b.cv}% CV`);
+    if(b.cv) parts.push(`+${b.cv} CV`);
     if(b.dodge) parts.push(`+${b.dodge} DEX`);
     specials.push(`${b.label}: ${parts.join(', ')}`);
   });
@@ -6116,9 +6116,9 @@ let lastOptimizerTop = [];
 function optimizerStatLine(entry){
   const atkBit = round(entry.atk) + ' ATK';
   const crBit = round(entry.cr) + '% CR';
-  const cvBit = round(entry.cv) + '% CV';
+  const cvBit = round(entry.cv) + ' CV';
   const drBit = round(entry.dr) + '% DR';
-  const dvBit = round(entry.dv) + '% DV';
+  const dvBit = round(entry.dv) + ' DV';
   const hpBit = Math.round(entry.hp) + ' HP';
   return `${hpBit} · ${atkBit} · ${crBit} · ${cvBit} · ${drBit} · ${dvBit}`;
 }
@@ -6235,7 +6235,7 @@ function renderSkillsPanel(){
     group.options.forEach(opt => {
       const o = document.createElement('option');
       o.value = `${opt.skillId}|${opt.level}`;
-      o.textContent = `${opt.emoji ? opt.emoji + ' ' : ''}${opt.skillName} (Lv${opt.level}) — ${opt.cr ? opt.cr+'% CR ' : ''}${opt.cv ? opt.cv+'% CV ' : ''}${opt.dodge ? opt.dodge+' DEX' : ''}`.trim();
+      o.textContent = `${opt.emoji ? opt.emoji + ' ' : ''}${opt.skillName} (Lv${opt.level}) — ${opt.cr ? opt.cr+'% CR ' : ''}${opt.cv ? opt.cv+' CV ' : ''}${opt.dodge ? opt.dodge+' DEX' : ''}`.trim();
       if(current && current.skillId === opt.skillId && current.level === opt.level) o.selected = true;
       select.appendChild(o);
     });
