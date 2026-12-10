@@ -136,6 +136,14 @@
     font-family:'JetBrains Mono', monospace; font-size:.68rem; color:var(--gold-dim);
     text-align:right; margin-top:2px;
   }
+  .stat-row .eff-input{
+    width:5.5em; padding:1px 4px; border:1px solid var(--line); border-radius:4px;
+    background:var(--bg-alt); color:var(--ink); font-family:'JetBrains Mono', monospace;
+    font-size:.68rem; text-align:right; margin:0; -moz-appearance:textfield;
+  }
+  .stat-row .eff-input::-webkit-outer-spin-button,
+  .stat-row .eff-input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+  .stat-row .eff-input:focus{ outline:none; border-color:var(--gold-dim); }
   .stat-row .roll-quality{
     font-family:'JetBrains Mono', monospace; font-size:.68rem; font-weight:400;
     text-align:right; margin-top:1px; display:none; color:var(--ink-dim);
@@ -1487,10 +1495,27 @@ function makeEnchantControl(enchants, keys, onChange){
   const box = document.createElement('div');
   box.className = 'enchant-box';
   const used = enchantTotalCount(enchants);
+  const isOpen = enchantOpenSet.has(enchants);
   const head = document.createElement('div');
   head.className = 'enchant-head';
-  head.innerHTML = `<span>Enchants</span><span>${used}/${ENCHANT_MAX}</span>`;
+  head.style.cursor = 'pointer';
+  head.style.userSelect = 'none';
+  head.setAttribute('role', 'button');
+  head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  head.innerHTML = `<span><span class="enchant-caret" style="display:inline-block;width:1em;">${isOpen ? '▼' : '▶'}</span>Enchants</span><span>${used}/${ENCHANT_MAX}</span>`;
+  head.style.marginBottom = isOpen ? '4px' : '0';
   box.appendChild(head);
+  const body = document.createElement('div');
+  body.style.display = isOpen ? 'block' : 'none';
+  box.appendChild(body);
+  head.addEventListener('click', () => {
+    const open = body.style.display === 'none';
+    body.style.display = open ? 'block' : 'none';
+    head.style.marginBottom = open ? '4px' : '0';
+    head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    head.querySelector('.enchant-caret').textContent = open ? '▼' : '▶';
+    if(open) enchantOpenSet.add(enchants); else enchantOpenSet.delete(enchants);
+  });
   keys.forEach(k => {
     const n = enchants[k] | 0;
     const row = document.createElement('div');
@@ -1511,14 +1536,16 @@ function makeEnchantControl(enchants, keys, onChange){
     plus.addEventListener('click', () => { enchants[k] = n + 1; onChange(); });
     controls.appendChild(minus); controls.appendChild(val); controls.appendChild(plus);
     row.appendChild(lab); row.appendChild(controls);
-    box.appendChild(row);
+    body.appendChild(row);
   });
   const hint = document.createElement('div');
   hint.className = 'enchant-hint';
   hint.textContent = 'Flat bonus, added after Prefix / Anvil / Evolve.';
-  box.appendChild(hint);
+  body.appendChild(hint);
   return box;
 }
+// Remembers which enchant boxes the user expanded, so re-rendering a slot doesn't collapse them again.
+const enchantOpenSet = new WeakSet();
 function starLabel(v){ return (starGlyph(v) + (isEvolved(v) ? ' Evolved' : ' Anvil')).trim(); }
 function evolveEligible(itemWL){
   return itemWL != null && worldLevelForAR(state.ar) - itemWL >= EVOLVE_WL_GAP;
@@ -2601,10 +2628,7 @@ function renderWeaponSlot(){
 
   // ATK
   const weaponMult = (rollKey) => prefixFactor(state.weaponPrefix, rollKey) * starMult(state.weaponStarred);
-  const effFn = (rollKey) => (v) => {
-    const m = weaponMult(rollKey);
-    return m !== 1 ? v * m : null;
-  };
+  const effFn = (rollKey) => makeWeaponEff(() => weaponMult(rollKey));
   if(w.atkType === 'flat'){
     const range = parseRange(w.atkRoll);
     if(range) slotDiv.appendChild(makeSlider('ATK Roll', 'atk', range, val => {
@@ -2801,6 +2825,37 @@ function makeRemoveButton(label, onConfirm){
   return btn;
 }
 
+// Builders for the "final value" display next to a slider. Each returns a function
+// (roll -> final value, or null to hide) with a .reverse(finalValue, range, step) -> roll.
+function makeWeaponEff(getMult){
+  const fn = (v) => { const m = getMult(); return m !== 1 ? v * m : null; };
+  fn.reverse = (target) => { const m = getMult(); return m ? target / m : null; };
+  return fn;
+}
+function makeArtifactEff(getStarM, getPrefixM){
+  const fn = (v) => {
+    const sm = getStarM(), pm = getPrefixM();
+    return (sm !== 1 || pm !== 1) ? artifactStat(v, sm, pm) : null;
+  };
+  fn.reverse = (target, range, step) => {
+    const sm = getStarM(), pm = getPrefixM();
+    if(!sm || !pm) return null;
+    const s = step || 1;
+    const base = Math.round((target / (sm * pm)) / s);
+    let best = null, bestErr = Infinity;
+    for(let i = base - 4; i <= base + 4; i++){
+      const cand = Math.min(range.max, Math.max(range.min, i * s));
+      const err = Math.abs(artifactStat(cand, sm, pm) - target);
+      // Prefer the smallest error; on ties, the one closest to the straight division.
+      if(err < bestErr || (err === bestErr && Math.abs(cand - target / (sm * pm)) < Math.abs(best - target / (sm * pm)))){
+        best = cand; bestErr = err;
+      }
+    }
+    return best;
+  };
+  return fn;
+}
+
 function makeSlider(label, key, range, onChange, currentVal, suffix='', getEffective=null){
   const row = document.createElement('div');
   row.className = 'stat-row';
@@ -2818,14 +2873,23 @@ function makeSlider(label, key, range, onChange, currentVal, suffix='', getEffec
   }
 
   let effectiveSpan = null;
+  let effInput = null;
   if(getEffective){
     effectiveSpan = document.createElement('div');
     effectiveSpan.className = 'stat-effective';
+    effectiveSpan.appendChild(document.createTextNode('→ '));
+    effInput = document.createElement('input');
+    effInput.type = 'number';
+    effInput.className = 'eff-input';
+    effInput.step = 'any';
+    effInput.title = 'Final value after Prefix / Anvil — type here to set the roll';
+    effectiveSpan.appendChild(effInput);
+    if(suffix) effectiveSpan.appendChild(document.createTextNode(suffix));
     row.appendChild(effectiveSpan);
     const refreshEffective = (v) => {
       const eff = getEffective(v);
-      effectiveSpan.textContent = eff !== null ? `→ ${round(eff)}${suffix}` : '';
       effectiveSpan.style.display = eff !== null ? '' : 'none';
+      if(eff !== null && document.activeElement !== effInput) effInput.value = round(eff);
     };
     refreshEffective(val);
     row._refreshEffective = refreshEffective;
@@ -2888,6 +2952,24 @@ function makeSlider(label, key, range, onChange, currentVal, suffix='', getEffec
   numInput.addEventListener('keydown', e=>{
     if(e.key === 'Enter') numInput.blur();
   });
+
+  // Typing a final (post-Prefix/Anvil) value works backwards to the roll and updates everything.
+  if(effInput){
+    effInput.addEventListener('input', ()=>{
+      const t = parseFloat(effInput.value);
+      if(isNaN(t) || !getEffective.reverse) return;
+      let r = getEffective.reverse(t, range, step);
+      if(r === null || isNaN(r)) return;
+      r = Math.min(range.max, Math.max(range.min, Math.round(r / step) * step));
+      r = Math.round(r * 100) / 100;
+      numInput.value = r;
+      input.value = r;
+      onChange(r);
+      if(qualitySpan) row._refreshQuality(r);
+    });
+    effInput.addEventListener('blur', ()=> row._refreshEffective(parseFloat(input.value)));
+    effInput.addEventListener('keydown', e=>{ if(e.key === 'Enter') effInput.blur(); });
+  }
 
   row.appendChild(input);
   return row;
@@ -3041,10 +3123,8 @@ function renderArtifactSlotDetail(slot, options){
     Object.entries(current.statsDef).forEach(([statKey, range]) => {
       slotDiv.appendChild(makeSlider(statLabel(statKey), statKey, range, val => {
         current.rolls[statKey] = val; renderTotals();
-      }, current.rolls[statKey], isPctStat(statKey) ? '%' : '', (v) => {
-        const sm = starMult(current.starred), pm = prefixFactor(current.prefix, statKey);
-        return (sm !== 1 || pm !== 1) ? artifactStat(v, sm, pm) : null;
-      }));
+      }, current.rolls[statKey], isPctStat(statKey) ? '%' : '',
+        makeArtifactEff(() => starMult(current.starred), () => prefixFactor(current.prefix, statKey))));
     });
 
     if(current.special){
@@ -3946,10 +4026,7 @@ function renderQuickAddEditor(){
     }, w.worldLevel));
 
     const weaponMult = (rollKey) => prefixFactor(quickAdd.prefix, rollKey) * starMult(quickAdd.starred);
-    const effFn = (rollKey) => (v) => {
-      const m = weaponMult(rollKey);
-      return m !== 1 ? v * m : null;
-    };
+    const effFn = (rollKey) => makeWeaponEff(() => weaponMult(rollKey));
     if(w.atkType === 'flat'){
       const range = parseRange(w.atkRoll);
       if(range) body.appendChild(makeSlider('ATK Roll', 'atk', range, val => {
@@ -4013,10 +4090,8 @@ function renderQuickAddEditor(){
     Object.entries(o.stats).forEach(([statKey, range]) => {
       body.appendChild(makeSlider(statLabel(statKey), statKey, range, val => {
         quickAdd.rolls[statKey] = val;
-      }, quickAdd.rolls[statKey], isPctStat(statKey) ? '%' : '', (v) => {
-        const sm = starMult(quickAdd.starred), pm = prefixFactor(quickAdd.prefix, statKey);
-        return (sm !== 1 || pm !== 1) ? artifactStat(v, sm, pm) : null;
-      }));
+      }, quickAdd.rolls[statKey], isPctStat(statKey) ? '%' : '',
+        makeArtifactEff(() => starMult(quickAdd.starred), () => prefixFactor(quickAdd.prefix, statKey))));
     });
 
     if(o.special){
