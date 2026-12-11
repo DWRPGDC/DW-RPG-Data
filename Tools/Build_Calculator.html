@@ -7223,9 +7223,9 @@ async function renderBotShareImage(d, withIcons){
   const statLines = [
     [ { emo:'⚔️', label:'Attack:',     txt:atkTxt,                  v: 1 }, // Attack is always shown, even at 0
       { emo:'💨', label:'Dexterity:',  txt:String(round(tt.dodge)), v: round(tt.dodge) } ],
-    [ { emo:'🎯', label:'Crit Rate:',  txt:`${round(tt.cr)}%`,      v: round(tt.cr) },
+    [ { emo:'🎯', label:'Crit Rate:',  txt:`${Math.min(100, round(tt.cr))}%`,      v: round(tt.cr) }, // shown capped at 100%
       { emo:'💥', label:'Crit Value:', txt:String(round(tt.cv)),    v: round(tt.cv) } ],
-    [ { emo:'🛡️', label:'Def Rate:',   txt:`${round(tt.dr)}%`,      v: round(tt.dr) },
+    [ { emo:'🛡️', label:'Def Rate:',   txt:`${Math.min(100, round(tt.dr))}%`,      v: round(tt.dr) }, // shown capped at 100%
       { emo:'🔰', label:'Def Value:',  txt:String(round(tt.dv)),    v: round(tt.dv) } ]
   ].map(line => line.filter(it => it.v > 0)).filter(line => line.length);
   const DO = (statLines.length - 2) * 56; // extra (or fewer) rows vs. the usual 2 stat lines
