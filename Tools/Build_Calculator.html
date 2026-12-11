@@ -7206,7 +7206,8 @@ async function renderBotShareImage(d, withIcons){
   const locImg = (withIcons && shareBot.location) ? await shareLoadImg(`${SHARE_LOC_PATH}${shareLocFile(shareBot.location)}.png`) : null;
 
   const W = 1280, SC = 2, LW = 896, RX = 928, RW = W - RX;
-  const n = 1 + SLOTS.length; // always full size: weapon + every artifact slot, even when some are empty
+  const hasGear = d.gear.length > 0;
+  const n = hasGear ? 1 + SLOTS.length : 0; // full size (weapon + every artifact slot) once anything is equipped, even if some slots are empty; nothing equipped = short card
   const effs = shareActiveEffects();
   const hasAlign = effs.some(e => e.id === 'Goodwill' || e.id === 'Evildoer');
   const hasBadOmen = effs.some(e => e.id === 'Bad Omen');
@@ -7223,12 +7224,12 @@ async function renderBotShareImage(d, withIcons){
     [ { emo:'⚔️', label:'Attack:',     txt:atkTxt,                  v: 1 }, // Attack is always shown, even at 0
       { emo:'💨', label:'Dexterity:',  txt:String(round(tt.dodge)), v: round(tt.dodge) } ],
     [ { emo:'🎯', label:'Crit Rate:',  txt:`${round(tt.cr)}%`,      v: round(tt.cr) },
-      { emo:'💥', label:'Crit Value:', txt:String(round(tt.cv)),    v: round(tt.cv) } ],
+      { emo:'💥', label:'Crit Value:', txt:String(round(tt.cv)),    v: round(tt.cr) > 0 ? round(tt.cv) : 0 } ], // Crit Value hidden while Crit Rate is 0
     [ { emo:'🛡️', label:'Def Rate:',   txt:`${round(tt.dr)}%`,      v: round(tt.dr) },
       { emo:'🔰', label:'Def Value:',  txt:String(round(tt.dv)),    v: round(tt.dv) } ]
   ].map(line => line.filter(it => it.v > 0)).filter(line => line.length);
   const DO = (statLines.length - 2) * 56; // extra (or fewer) rows vs. the usual 2 stat lines
-  const H = Math.max(236 + MO + DO + n * 92 + 48, (shareBot.location ? 740 : 0) + RPH_extra);
+  const H = Math.max(236 + MO + DO + n * 92 + 48, (shareBot.location ? 694 : 0) + RPH_extra);
   const RPH = H - RPH_extra; // right profile panel height
   const cv = document.createElement('canvas');
   cv.width = W * SC; cv.height = H * SC;
@@ -7283,6 +7284,11 @@ async function renderBotShareImage(d, withIcons){
     });
     segs(36, 136 + MO + li * 56, list);
   });
+
+  if(!hasGear){
+    ctx.font = `600 34px ${FONT}`; ctx.fillStyle = K.dim;
+    ctx.fillText('You have nothing equipped', 36, 92 + MO + 144 + DO + 69);
+  }
 
   // star badge: filled circle with a star cut out (upside-down + red when Evolved)
   const starBadge = (cx, cy, evolved) => {
@@ -7341,7 +7347,7 @@ async function renderBotShareImage(d, withIcons){
   const EXP_GRAD_TOP = '#FFE27A', EXP_GRAD_BOTTOM = '#C9A832';
   const expGrad = ctx.createLinearGradient(0, cy - 110, 0, cy + 110);
   expGrad.addColorStop(0, EXP_GRAD_TOP); expGrad.addColorStop(1, EXP_GRAD_BOTTOM);
-  ctx.strokeStyle = expGrad; ctx.beginPath(); ctx.arc(cx, cy, 110, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac); ctx.stroke();
+  if(frac > 0){ ctx.strokeStyle = expGrad; ctx.beginPath(); ctx.arc(cx, cy, 110, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac); ctx.stroke(); }
   const AV = 96; // picture radius: gap to the ring = 110 - ring width/2 - AV
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, AV, 0, Math.PI * 2); ctx.clip();
