@@ -876,7 +876,7 @@
         </div>
         <div class="dps-toggle-row" id="dpsHomaRow" style="display:none;">
           <label for="dpsHomaHp">🩸 Current HP %
-            <span class="dps-term-def">The Staff of Homa deals more damage the lower your HP is. Enter your current HP as a percent of your max HP (100% = full health).</span>
+            <span class="dps-term-def">The Staff of Homa deals more damage the lower your HP is. Enter your current HP as a percent of your max HP (100% = full health). Multiplier: 2x at 50% or below, 3x at 20% or below, 4x at 5% or below.</span>
           </label>
           <div class="val-wrap"><input type="range" id="dpsHomaHpRange" min="0" max="100" step="0.1" style="width:100px;"><input type="number" id="dpsHomaHp" min="0" max="100" step="0.1" style="width:60px;"><span class="val">%</span></div>
         </div>
@@ -931,8 +931,8 @@
           <div class="dps-toggle" id="dpsKatzleinToggle"></div>
         </div>
         <div class="dps-toggle-row" id="dpsSobpRow" style="display:none;">
-          <label for="dpsSobpToggle">🎶 Song of Broken Pines — this is the 4th attack
-            <span class="dps-term-def">Weapon ability: every 4th attack deals 10x damage. Applies to Basic Attacks and Heavy Attacks alike.</span>
+          <label for="dpsSobpToggle">🎶 Song of Broken Pines — this is the 5th attack
+            <span class="dps-term-def">Weapon ability: every 5th attack deals 5x damage. Applies to Basic Attacks and Heavy Attacks alike.</span>
           </label>
           <div class="dps-toggle" id="dpsSobpToggle"></div>
         </div>
@@ -1300,6 +1300,7 @@
           <li><strong>Anvil Star</strong> is a separate multiplier stacked on top of the prefix, also applied to that piece's own rolls. It has 4 levels: OFF, ✪, ✪✪, and ✪✪✪ — weapons and artifacts both scale 1.5x / 2x / 2.5x per star.</li>
           <li><strong>Evolve</strong> is an on/off toggle under the Anvil Star control. When on, the stars become ⍟ and scale 3x / 4x / 5x instead. It isn't limited by World Level, since higher-WL players can trade evolved items to lower-WL players.</li>
           <li><strong>Enchants</strong> (Tamaki's <code>/rpg enchant</code>) add a flat bonus to a stat the piece already has: ATK +10, DV +5, DR +1%, HP +20, CV +2, CR +1%, DEX +1 each, up to 10 per piece. Set them in the <strong>Enchants</strong> box on a weapon or artifact; the bonus is added after Prefix / Anvil / Evolve, not multiplied by them.</li>
+          <li><strong>Crimson Moon's Semblance Souls:</strong> type your Souls (or the Soul ATK if that's all you know) in the <strong>Souls</strong> box. Souls buy ATK in tiers: 1 Soul per +1 ATK up to +1000, 2 up to +2000, 3 up to +4000, 4 up to +8000, and so on. It's a flat ATK bonus added after Prefix / Anvil / Evolve.</li>
           <li>Change how you set the Anvil Star level in <strong>Settings → Anvil Star Control</strong>: <strong>Tap to Cycle</strong> (tap through OFF → ✪ → ✪✪ → ✪✪✪ → back to OFF), <strong>Dropdown</strong> (pick a level directly), or <strong>+ / − Buttons</strong> (step one level at a time).</li>
         </ul>
       </div>
@@ -1546,6 +1547,89 @@ function makeEnchantControl(enchants, keys, onChange){
 }
 // Remembers which enchant boxes the user expanded, so re-rendering a slot doesn't collapse them again.
 const enchantOpenSet = new WeakSet();
+
+// ---------- Crimson Moon's Semblance: Souls ----------
+// Each kill gives the weapon 1 Soul. Souls buy permanent ATK in tiers:
+// 1 Soul per +1 ATK up to +1000, 2 up to +2000, 3 up to +4000, 4 up to +8000, ...
+// (each tier's cap doubles, cost per ATK goes up by 1). Stored as rolls.souls.
+// Treated as a flat ATK bonus like enchants (added after Prefix / Anvil / Evolve).
+const SOULS_WEAPON = "Crimson Moon's Semblance";
+function soulTiers(){ // [{from, to, cost}] generated lazily, enough for any sane number
+  const t = []; let from = 0, to = 1000, cost = 1;
+  while(cost <= 40){ t.push({from, to, cost}); from = to; to *= 2; cost++; }
+  return t;
+}
+const SOUL_TIERS = soulTiers();
+function soulsToAtk(souls){
+  souls = Math.max(0, Math.floor(souls || 0));
+  let atk = 0;
+  for(const t of SOUL_TIERS){
+    const span = t.to - t.from, full = span * t.cost;
+    if(souls >= full){ atk += span; souls -= full; continue; }
+    atk += Math.floor(souls / t.cost); break;
+  }
+  return atk;
+}
+function atkToSouls(atk){ // minimum souls needed for +atk
+  atk = Math.max(0, Math.floor(atk || 0));
+  let souls = 0;
+  for(const t of SOUL_TIERS){
+    const take = Math.min(atk, t.to - t.from);
+    souls += take * t.cost; atk -= take;
+    if(atk <= 0) break;
+  }
+  return souls;
+}
+function soulsInfo(souls){
+  souls = Math.max(0, Math.floor(souls || 0));
+  const atk = soulsToAtk(souls);
+  const tier = SOUL_TIERS.find(t => atk < t.to) || SOUL_TIERS[SOUL_TIERS.length - 1];
+  const spent = atkToSouls(atk);
+  const leftover = souls - spent;
+  return { atk, cost: tier.cost, tierCap: tier.to, nextAtkIn: tier.cost - leftover, toTierCap: atkToSouls(tier.to) - souls };
+}
+function soulAtk(rolls){ return rolls && rolls.souls ? soulsToAtk(rolls.souls) : 0; }
+function addSoulAtk(totals, rolls){ const v = soulAtk(rolls); if(v){ totals.atkLow += v; totals.atkHigh += v; } }
+// Souls box: type Souls or the Soul ATK shown in-game; the other one updates to match.
+function makeSoulsControl(rolls, onChange){
+  const box = document.createElement('div');
+  box.className = 'enchant-box';
+  const head = document.createElement('div');
+  head.className = 'enchant-head';
+  head.innerHTML = '<span>🩸 Souls</span><span class="souls-atk"></span>';
+  box.appendChild(head);
+  const mkRow = (label, ph) => {
+    const row = document.createElement('div'); row.className = 'enchant-row';
+    const lab = document.createElement('span'); lab.className = 'enchant-stat'; lab.textContent = label;
+    const inp = document.createElement('input'); inp.type = 'number'; inp.min = '0'; inp.step = '1'; inp.inputMode = 'numeric';
+    inp.placeholder = ph; inp.style.width = '110px';
+    row.appendChild(lab); row.appendChild(inp); box.appendChild(row);
+    return inp;
+  };
+  const soulsIn = mkRow('Souls', '0');
+  const atkIn = mkRow('Soul ATK (if you only know this)', '0');
+  const hint = document.createElement('div'); hint.className = 'enchant-hint'; box.appendChild(hint);
+  const refresh = (skip) => {
+    const info = soulsInfo(rolls.souls || 0);
+    if(skip !== soulsIn) soulsIn.value = rolls.souls ? rolls.souls : '';
+    if(skip !== atkIn) atkIn.value = info.atk ? info.atk : '';
+    head.querySelector('.souls-atk').textContent = `+${info.atk} ATK`;
+    hint.textContent = `Now ${info.cost} Soul${info.cost > 1 ? 's' : ''} per +1 ATK (up to +${info.tierCap}). Next +1 ATK in ${info.nextAtkIn} Soul${info.nextAtkIn === 1 ? '' : 's'}; ${info.toTierCap} more to reach +${info.tierCap}. Flat bonus, added after Prefix / Anvil / Evolve.`;
+  };
+  soulsIn.addEventListener('input', () => {
+    const v = Math.max(0, Math.floor(parseFloat(soulsIn.value) || 0));
+    if(v) rolls.souls = v; else delete rolls.souls;
+    refresh(soulsIn); onChange();
+  });
+  atkIn.addEventListener('input', () => {
+    const v = Math.max(0, Math.floor(parseFloat(atkIn.value) || 0));
+    const sv = atkToSouls(v);
+    if(sv) rolls.souls = sv; else delete rolls.souls;
+    refresh(atkIn); onChange();
+  });
+  refresh();
+  return box;
+}
 function starLabel(v){ return (starGlyph(v) + (isEvolved(v) ? ' Evolved' : ' Anvil')).trim(); }
 function evolveEligible(itemWL){
   return itemWL != null && worldLevelForAR(state.ar) - itemWL >= EVOLVE_WL_GAP;
@@ -1558,6 +1642,78 @@ function stripIneligibleEvolve(v, itemWL){
 function weaponWorldLevel(name){
   const w = (weapons || []).find(x => x.name === name);
   return w ? w.worldLevel : null;
+}
+
+// ---------- Ascension (special weapons) ----------
+// Ascending raises the weapon's WL by 1 per step (e.g. Staff of Homa WL4 -> WL5) and re-rolls
+// its stats. The real roll rule is unknown, so ascended weapons get every range's max doubled
+// as a rough guide, and the typed box accepts any value: put in what the bot shows.
+// Stored as rolls.asc (number of steps). Staff of Homa also gains a negative DR stat.
+const MAX_WL = 8;
+const ASC_DR_RANGE = { 'Staff of Homa': { min:-22, max:0 } }; // only known example: -11% DR
+function canAscend(w){ return !!(w && w.special); }
+function ascSteps(rolls){ return Math.max(0, (rolls && rolls.asc) | 0); }
+function weaponEffWL(w, rolls){ return w ? w.worldLevel + (canAscend(w) ? ascSteps(rolls) : 0) : null; }
+// WL a player needs to use the weapon: its (ascended) WL, +2 if Evolved.
+function weaponUseWL(w, rolls, starred){ const wl = weaponEffWL(w, rolls); return wl == null ? null : wl + (isEvolved(starred) ? EVOLVE_WL_GAP : 0); }
+function weaponUsable(w, rolls, starred){ const need = weaponUseWL(w, rolls, starred); return need == null || worldLevelForAR(state.ar) >= need; }
+function ascRange(range, rolls){
+  if(!range || !ascSteps(rolls)) return range;
+  const r = { min: range.min, max: range.max, free: true };
+  if(r.max > 0) r.max = r.max * 2; else r.min = r.min * 2; // negative-only stats: double the bad end
+  return r;
+}
+// Stat ranges for a weapon, ascension included. key: atk / atkMin / atkMax / hp / critRate / ...
+function weaponStatRange(w, key, rolls){
+  const src = key === 'atk' ? w.atkRoll : key === 'atkMin' ? w.atkRollMin : key === 'atkMax' ? w.atkRollMax : w[key];
+  let range = parseRange(src);
+  if(!range && key === 'defRate' && ascSteps(rolls) && ASC_DR_RANGE[w.name]) return { ...ASC_DR_RANGE[w.name], free: true };
+  return ascRange(range, rolls);
+}
+// Pulls rolls back into range and drops ascension-only stats when ascension is lowered.
+function clampWeaponRolls(w, rolls){
+  ['atk','atkMin','atkMax','hp','critRate','critValue','defRate','defValue','dodge'].forEach(k => {
+    if(rolls[k] === undefined) return;
+    const r = weaponStatRange(w, k, rolls);
+    if(!r){ delete rolls[k]; return; }
+    rolls[k] = Math.min(r.max, Math.max(r.min, rolls[k]));
+  });
+}
+function makeAscendControl(w, rolls, onChange){
+  const box = document.createElement('div');
+  box.className = 'enchant-box';
+  const steps = ascSteps(rolls);
+  const maxSteps = Math.max(0, MAX_WL - w.worldLevel);
+  const head = document.createElement('div');
+  head.className = 'enchant-head';
+  head.innerHTML = `<span>🔺 Ascension</span><span>${steps ? `WL${w.worldLevel} → WL${w.worldLevel + steps}` : 'None'}</span>`;
+  box.appendChild(head);
+  const row = document.createElement('div'); row.className = 'enchant-row';
+  const lab = document.createElement('span'); lab.className = 'enchant-stat'; lab.textContent = 'Ascended WL';
+  const ctr = document.createElement('div'); ctr.className = 'enchant-ctr'; ctr.style.display = 'flex'; ctr.style.gap = '6px'; ctr.style.alignItems = 'center';
+  const minus = document.createElement('button'); minus.type = 'button'; minus.textContent = '−'; minus.disabled = steps <= 0;
+  const val = document.createElement('span'); val.textContent = `WL${w.worldLevel + steps}`;
+  const plus = document.createElement('button'); plus.type = 'button'; plus.textContent = '+'; plus.disabled = steps >= maxSteps;
+  minus.addEventListener('click', () => { if(steps > 1) rolls.asc = steps - 1; else delete rolls.asc; clampWeaponRolls(w, rolls); onChange(); });
+  plus.addEventListener('click', () => { rolls.asc = steps + 1; onChange(); });
+  ctr.appendChild(minus); ctr.appendChild(val); ctr.appendChild(plus);
+  row.appendChild(lab); row.appendChild(ctr); box.appendChild(row);
+  const hint = document.createElement('div'); hint.className = 'enchant-hint';
+  hint.textContent = steps
+    ? 'Ascension rolls are random and the real rule is unknown: type the stats the bot shows after ascending (the boxes accept any value; slider max is just doubled as a rough guide).' + (ASC_DR_RANGE[w.name] ? ' Staff of Homa also gets a negative Def Rate.' : '')
+    : 'Special weapons can be ascended: +1 WL per ascension, with new stat rolls.';
+  box.appendChild(hint);
+  return box;
+}
+// Warning line when the player's WL is too low to use this weapon (ascended WL, +2 if Evolved).
+function makeWeaponUseWarning(w, rolls, starred){
+  if(weaponUsable(w, rolls, starred)) return null;
+  const d = document.createElement('div');
+  d.className = 'enchant-hint';
+  d.style.cssText = 'color:var(--bad, #d9534f); font-weight:600; margin:4px 0 8px;';
+  const eff = weaponEffWL(w, rolls);
+  d.textContent = `⚠ Needs WL${weaponUseWL(w, rolls, starred)} to use` + (isEvolved(starred) ? ` (Evolved WL${eff} weapon counts as WL${eff + EVOLVE_WL_GAP}).` : '.') + ` You're WL${worldLevelForAR(state.ar)}.`;
+  return d;
 }
 function setWorldLevel(setName){
   const set = (artifactSets || []).find(x => x.setName === setName);
@@ -1672,7 +1828,7 @@ let state = {
   dpsGuashua: false,    // DPS panel: Guashua Arts active (Sword) — +5% dmg on non-crit hits
   dpsFavonius: 0,       // DPS panel: Favonius Bladework (Sword) — turns elapsed this battle, +3% dmg each, cumulative
   dpsKatzlein: false,   // DPS panel: Katzlein Style (Sword) — this is the 5th basic attack, +50% dmg
-  dpsSobp: false,       // DPS panel: Song of Broken Pines — this is the 4th attack (Basic/Heavy), 10x damage
+  dpsSobp: false,       // DPS panel: Song of Broken Pines — this is the 5th attack (Basic/Heavy), 5x damage
   dpsUniqueUltimate: '', // DPS panel: '' / 'kindness' / 'pride' / 'wrath' — Unique alignment skill damage multiplier
   dpsKindnessEnemies: 1, // DPS panel: enemies still alive, used by Kindness (2x damage per enemy alive)
   dpsOptimizeGoal: 'dps', // Bag Optimizer: 'dps' / 'balanced' / 'tanky' / 'custom' / 'stats' / 'upgrade' — what the optimizer scores builds on
@@ -2598,7 +2754,7 @@ function renderWeaponSlot(){
   head.appendChild(iconImg(w.icon, WEAPON_ICON_PATH, w.name));
   const nameWrap = document.createElement('div');
   nameWrap.className = 'slot-head-name';
-  nameWrap.innerHTML = `<div class="name">${w.name}${state.weaponStarred ? ' ' + starGlyph(state.weaponStarred) : ''}</div><div class="sub">${w.type} · WL${w.worldLevel}</div>`;
+  nameWrap.innerHTML = `<div class="name">${w.name}${state.weaponStarred ? ' ' + starGlyph(state.weaponStarred) : ''}</div><div class="sub">${w.type} · WL${weaponEffWL(w, state.weaponRolls)}${ascSteps(state.weaponRolls) && canAscend(w) ? ' (Ascended)' : ''}</div>`;
   head.appendChild(nameWrap);
   const removeBtn = makeRemoveButton('weapon', ()=>{
     state.weapon = null;
@@ -2624,19 +2780,23 @@ function renderWeaponSlot(){
     if(weaponPickerBtn) weaponPickerBtn.refresh();
     renderWeaponSlot();
     renderTotals();
-  }, w.worldLevel));
+  }, weaponEffWL(w, state.weaponRolls)));
+
+  if(canAscend(w)) slotDiv.appendChild(makeAscendControl(w, state.weaponRolls, () => { renderWeaponSlot(); renderTotals(); }));
+  const useWarn = makeWeaponUseWarning(w, state.weaponRolls, state.weaponStarred);
+  if(useWarn) slotDiv.appendChild(useWarn);
 
   // ATK
   const weaponMult = (rollKey) => prefixFactor(state.weaponPrefix, rollKey) * starMult(state.weaponStarred);
   const effFn = (rollKey) => makeWeaponEff(() => weaponMult(rollKey));
   if(w.atkType === 'flat'){
-    const range = parseRange(w.atkRoll);
+    const range = weaponStatRange(w, 'atk', state.weaponRolls);
     if(range) slotDiv.appendChild(makeSlider('ATK Roll', 'atk', range, val => {
       state.weaponRolls.atk = val; renderTotals();
     }, state.weaponRolls.atk, '', effFn('atk')));
   } else if(w.atkType === 'minMax'){
-    const minR = parseRange(w.atkRollMin);
-    const maxR = parseRange(w.atkRollMax);
+    const minR = weaponStatRange(w, 'atkMin', state.weaponRolls);
+    const maxR = weaponStatRange(w, 'atkMax', state.weaponRolls);
     if(minR) slotDiv.appendChild(makeSlider('ATK Roll (low end)', 'atkMin', minR, val => {
       state.weaponRolls.atkMin = val; renderTotals();
     }, state.weaponRolls.atkMin, '', effFn('atkMin')));
@@ -2651,7 +2811,7 @@ function renderWeaponSlot(){
     ['defRate','Def Rate'], ['defValue','Def Value'], ['dodge','DEX']
   ];
   secondary.forEach(([key,label])=>{
-    const range = parseRange(w[key]);
+    const range = weaponStatRange(w, key, state.weaponRolls);
     if(range) slotDiv.appendChild(makeSlider(label, key, range, val => {
       state.weaponRolls[key] = val; renderTotals();
     }, state.weaponRolls[key], key==='critRate'||key==='defRate' ? '%' : '', effFn(key)));
@@ -2663,6 +2823,8 @@ function renderWeaponSlot(){
     p.textContent = w.ability;
     slotDiv.appendChild(p);
   }
+
+  if(w.name === SOULS_WEAPON) slotDiv.appendChild(makeSoulsControl(state.weaponRolls, () => renderTotals()));
 
   if(!state.weaponEnchants) state.weaponEnchants = {};
   slotDiv.appendChild(makeEnchantControl(state.weaponEnchants, weaponEnchantKeys(w), () => { renderWeaponSlot(); renderTotals(); }));
@@ -2682,7 +2844,8 @@ function renderWeaponSlot(){
 
 // Short meta line: item type, world level, and prefix (if any).
 function weaponBagMeta(item){
-  const parts = [item.type, `WL${item.worldLevel}`];
+  const asc = ascSteps(item.rolls);
+  const parts = [item.type, asc ? `WL${item.worldLevel + asc} (Ascended)` : `WL${item.worldLevel}`];
   if(item.prefix && item.prefix !== 'None') parts.push(item.prefix);
   return parts.join(' · ');
 }
@@ -2704,6 +2867,7 @@ function weaponBagChips(item){
   if(rolls.defRate !== undefined) chips.push(`DR ${rolls.defRate}%`);
   if(rolls.defValue !== undefined) chips.push(`DV ${rolls.defValue}`);
   if(rolls.dodge !== undefined) chips.push(`DEX ${rolls.dodge}`);
+  if(rolls.souls) chips.push(`Souls ${rolls.souls} (+${soulsToAtk(rolls.souls)} ATK)`);
   if(item.starred) chips.push(starLabel(item.starred));
   chips.push(...enchantChips(item));
   return chips;
@@ -2923,6 +3087,7 @@ function makeSlider(label, key, range, onChange, currentVal, suffix='', getEffec
     if(isNaN(v)) return parseFloat(input.value);
     return Math.min(range.max, Math.max(range.min, v));
   }
+  const typed = (v) => range.free ? v : clamp(v); // ascended stats: typed values aren't clamped
 
   input.addEventListener('input', ()=>{
     const v = parseFloat(input.value);
@@ -2936,9 +3101,9 @@ function makeSlider(label, key, range, onChange, currentVal, suffix='', getEffec
     const v = parseFloat(numInput.value);
     if(!isNaN(v)){
       input.value = clamp(v);
-      onChange(clamp(v));
-      if(effectiveSpan) row._refreshEffective(clamp(v));
-      if(qualitySpan) row._refreshQuality(clamp(v));
+      onChange(typed(v));
+      if(effectiveSpan) row._refreshEffective(typed(v));
+      if(qualitySpan) row._refreshQuality(typed(v));
     }
   });
   numInput.addEventListener('blur', ()=>{
@@ -3547,6 +3712,7 @@ function computeAndRenderTotals(){
   if(wr.defValue !== undefined) totals.dv += wr.defValue * prefixFactor(wPfx,'defValue') * wStar;
   if(wr.dodge !== undefined) totals.dodge += wr.dodge * prefixFactor(wPfx,'dodge') * wStar;
   applyEnchants(totals, state.weaponEnchants);
+  addSoulAtk(totals, wr);
 
   // Artifact piece contributions (prefix multiplies that piece's own rolls)
   const specials = [];
@@ -4023,18 +4189,19 @@ function renderQuickAddEditor(){
     body.appendChild(makeStarToggle(quickAdd.starred, (val) => {
       quickAdd.starred = val;
       renderQuickAddEditor();
-    }, w.worldLevel));
+    }, weaponEffWL(w, quickAdd.rolls)));
+    if(canAscend(w)) body.appendChild(makeAscendControl(w, quickAdd.rolls, renderQuickAddEditor));
 
     const weaponMult = (rollKey) => prefixFactor(quickAdd.prefix, rollKey) * starMult(quickAdd.starred);
     const effFn = (rollKey) => makeWeaponEff(() => weaponMult(rollKey));
     if(w.atkType === 'flat'){
-      const range = parseRange(w.atkRoll);
+      const range = weaponStatRange(w, 'atk', quickAdd.rolls);
       if(range) body.appendChild(makeSlider('ATK Roll', 'atk', range, val => {
         quickAdd.rolls.atk = val;
       }, quickAdd.rolls.atk, '', effFn('atk')));
     } else if(w.atkType === 'minMax'){
-      const minR = parseRange(w.atkRollMin);
-      const maxR = parseRange(w.atkRollMax);
+      const minR = weaponStatRange(w, 'atkMin', quickAdd.rolls);
+      const maxR = weaponStatRange(w, 'atkMax', quickAdd.rolls);
       if(minR) body.appendChild(makeSlider('ATK Roll (low end)', 'atkMin', minR, val => {
         quickAdd.rolls.atkMin = val;
       }, quickAdd.rolls.atkMin, '', effFn('atkMin')));
@@ -4048,7 +4215,7 @@ function renderQuickAddEditor(){
       ['defRate','Def Rate'], ['defValue','Def Value'], ['dodge','DEX']
     ];
     secondary.forEach(([key,label])=>{
-      const range = parseRange(w[key]);
+      const range = weaponStatRange(w, key, quickAdd.rolls);
       if(range) body.appendChild(makeSlider(label, key, range, val => {
         quickAdd.rolls[key] = val;
       }, quickAdd.rolls[key], key==='critRate'||key==='defRate' ? '%' : '', effFn(key)));
@@ -4061,6 +4228,7 @@ function renderQuickAddEditor(){
       body.appendChild(p);
     }
 
+    if(w.name === SOULS_WEAPON) body.appendChild(makeSoulsControl(quickAdd.rolls, () => {}));
     body.appendChild(makeEnchantControl(quickAdd.enchants, weaponEnchantKeys(w), renderQuickAddEditor));
 
     appendOverallRollQuality(body);
@@ -4715,13 +4883,15 @@ function getFollowUpOptions(){
   return opts;
 }
 
-// Staff of Homa: "deal more damage the lower your HP is." Matches the formula
-// from the bot's snapshotUniqueWeaponCombatantParams (lowHpDamageScale).
+// Staff of Homa: tiered low-HP multiplier (wiki): 2x at 50% HP or below,
+// 3x at 20% or below, 4x at 5% or below. Not active vs Weekly Bosses.
 function homaMultiplier(currentHp, maxHp){
   if(maxHp <= 0) return 1;
-  const ratio = Math.max(1 / maxHp, Math.min(currentHp, maxHp) / maxHp);
-  if(ratio >= 0.01) return 1 / ratio;
-  return (1 / ratio) * Math.pow(4, Math.log10(0.01 / ratio));
+  const pct = Math.min(currentHp, maxHp) / maxHp * 100;
+  if(pct <= 5) return 4;
+  if(pct <= 20) return 3;
+  if(pct <= 50) return 2;
+  return 1;
 }
 
 // Spell actions (catalyst-only): Chihayaburu, the Fireball line, Meteor, Stormeye, the Icicle line.
@@ -5012,7 +5182,7 @@ function renderDpsPanel(){
   }
   if(katzleinToggle) katzleinToggle.classList.toggle('is-active', !!state.dpsKatzlein);
 
-  // Song of Broken Pines: every 4th attack (Basic or Heavy) deals 10x damage.
+  // Song of Broken Pines: every 5th attack (Basic or Heavy) deals 5x damage.
   const isSobp = state.weapon === 'Song of Broken Pines';
   const sobpRow = document.getElementById('dpsSobpRow');
   const sobpToggle = document.getElementById('dpsSobpToggle');
@@ -5422,7 +5592,7 @@ function renderDpsPanel(){
     }
     if(favoniusPct > 0) dmg *= (1 + favoniusPct / 100);
     if(state.dpsKatzlein && equippedWeaponType === 'sword') dmg *= 1.5;
-    if(state.dpsSobp && isSobp) dmg *= 10;
+    if(state.dpsSobp && isSobp) dmg *= 5;
     if(uniqueMult !== 1) dmg *= uniqueMult;
     return dmg;
   }
@@ -5440,7 +5610,7 @@ function renderDpsPanel(){
     notes.push(`Katzlein Style: this is your 5th basic attack — +50% damage.`);
   }
   if(state.dpsSobp && isSobp){
-    notes.push(`Song of Broken Pines: this is your 4th attack — 10x damage.`);
+    notes.push(`Song of Broken Pines: this is your 5th attack — 5x damage.`);
   }
   if(uniqueMult !== 1){
     const label = state.dpsUniqueUltimate === 'pride' ? 'Pride: 3x damage (never act first).'
@@ -5573,6 +5743,7 @@ function computeTotalsForLoadout(weaponRolls, weaponPrefix, weaponStarred, artif
   if(wr.defRate !== undefined) totals.dr += wr.defRate * prefixFactor(wPfx,'defRate') * wStar;
   if(wr.defValue !== undefined) totals.dv += wr.defValue * prefixFactor(wPfx,'defValue') * wStar;
   applyEnchants(totals, weaponEnchants);
+  addSoulAtk(totals, wr);
 
   SLOTS.forEach(slot => {
     const a = artifactsObj[slot];
@@ -5652,7 +5823,7 @@ function computeDpsForLoadout(weaponName, totals){
     }
     if(favoniusPct > 0) dmg *= (1 + favoniusPct / 100);
     if(state.dpsKatzlein && isSword) dmg *= 1.5;
-    if(state.dpsSobp && isSobp) dmg *= 10;
+    if(state.dpsSobp && isSobp) dmg *= 5;
     if(uniqueMult !== 1) dmg *= uniqueMult;
     return dmg;
   }
@@ -5766,6 +5937,7 @@ function precomputeWeaponDelta(wc){
   if(wr.defRate !== undefined) delta.dr += wr.defRate * prefixFactor(wPfx,'defRate') * wStar;
   if(wr.defValue !== undefined) delta.dv += wr.defValue * prefixFactor(wPfx,'defValue') * wStar;
   applyEnchants(delta, wc.enchants);
+  addSoulAtk(delta, wr);
   return delta;
 }
 
@@ -5862,7 +6034,7 @@ function computeDpsFast(weaponCtx, totals, dpsConst){
   }
   if(weaponCtx.favoniusPct > 0) dmg *= (1 + weaponCtx.favoniusPct / 100);
   if(state.dpsKatzlein && weaponCtx.isSword) dmg *= 1.5;
-  if(state.dpsSobp && weaponCtx.isSobp) dmg *= 10;
+  if(state.dpsSobp && weaponCtx.isSobp) dmg *= 5;
   if(dpsConst.uniqueMult !== 1) dmg *= dpsConst.uniqueMult;
 
   let hit1 = dmg, hit2 = 0;
@@ -6405,7 +6577,7 @@ function getShareData(){
     const pfx = state.weaponPrefix || 'None';
     const sm = starMult(state.weaponStarred);
     const ench = state.weaponEnchants || {};
-    const eff = (key, val, canon) => val * prefixFactor(pfx, key) * sm + enchantBonus(ench, canon);
+    const eff = (key, val, canon) => val * prefixFactor(pfx, key) * sm + enchantBonus(ench, canon) + (canon === 'ATK' ? soulAtk(wr) : 0);
     const chips = [];
     if(wr.atk !== undefined){
       chips.push(`ATK ${round(eff('atk', wr.atk, 'ATK'))}`);
@@ -6418,6 +6590,7 @@ function getShareData(){
      ['defRate','DR','DR','%'], ['defValue','DV','DV',''], ['dodge','DEX','DODGE','']].forEach(([key, label, canon, suf]) => {
       if(wr[key] !== undefined) chips.push(`${label} ${round(eff(key, wr[key], canon))}${suf}`);
     });
+    if(wr.souls) chips.push(`Souls ${wr.souls}`);
     data.gear.push({
       slot: 'Weapon', name: w.name + star(state.weaponStarred),
       sub: [w.type, `WL${w.worldLevel}`, pfx !== 'None' ? pfx : null].filter(Boolean).join(' · '),
