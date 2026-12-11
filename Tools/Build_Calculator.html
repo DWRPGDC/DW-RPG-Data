@@ -2425,9 +2425,9 @@ function initNicknameModal(){
   nicknameEl.cancelBtn.addEventListener('click', closeNicknameModal);
 }
 
-function openNicknameModal(title, onConfirm){
+function openNicknameModal(title, onConfirm, initial){
   nicknameEl.title.textContent = title;
-  nicknameEl.input.value = '';
+  nicknameEl.input.value = initial || '';
   nicknameConfirmCallback = onConfirm;
   nicknameEl.modal.open();
   const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
@@ -4151,7 +4151,7 @@ function artifactSearchText(item){
 // Shared shell for a bag row: icon + name/meta/stat-chips + Fav/Equip/Duplicate/✕ actions.
 // Both weapon and artifact rows only differ in icon path, text content, and
 // what their buttons do — so that's all callers need to supply.
-function buildBagRow({icon, iconPath, iconAlt, nameHtml, metaHtml, chips, favorite, onToggleFavorite, onEquip, onDuplicate, onDelete}){
+function buildBagRow({icon, iconPath, iconAlt, nameHtml, metaHtml, chips, favorite, onToggleFavorite, onEquip, onDuplicate, onRename, onDelete}){
   const isGrid = bagViewMode === 'grid';
   const row = document.createElement('div');
   row.className = 'bag-item' + (isGrid ? ' is-grid-item' : '') + (favorite ? ' is-favorite' : '');
@@ -4193,6 +4193,13 @@ function buildBagRow({icon, iconPath, iconAlt, nameHtml, metaHtml, chips, favori
     dupBtn.addEventListener('click', onDuplicate);
     actions.appendChild(dupBtn);
   }
+  if(onRename){
+    const renBtn = document.createElement('button');
+    renBtn.textContent = '✎';
+    renBtn.title = 'Rename';
+    renBtn.addEventListener('click', onRename);
+    actions.appendChild(renBtn);
+  }
   const delBtn = document.createElement('button');
   delBtn.textContent = '✕';
   delBtn.title = 'Remove from bag';
@@ -4214,6 +4221,7 @@ function buildWeaponBagRow(item, showSlotTag){
     onToggleFavorite: () => toggleWeaponBagFavorite(item.id),
     onEquip: () => equipWeaponFromBag(item.id),
     onDuplicate: () => duplicateWeaponBagItem(item.id),
+    onRename: () => renameBagItem(item, 'weapon'),
     onDelete: () => openConfirmModal('Remove weapon?', 'Remove this weapon from your bag?', 'Remove', () => deleteWeaponFromBag(item.id))
   });
 }
@@ -4230,8 +4238,19 @@ function buildArtifactBagRow(slot, item, showSlotTag){
     onToggleFavorite: () => toggleArtifactBagFavorite(slot, item.id),
     onEquip: () => equipFromBag(slot, item.id),
     onDuplicate: () => duplicateArtifactBagItem(slot, item.id),
+    onRename: () => renameBagItem(item, 'piece'),
     onDelete: () => openConfirmModal('Remove piece?', 'Remove this piece from your bag?', 'Remove', () => deleteFromBag(slot, item.id))
   });
+}
+
+// ---------- Rename (change a bag item's nickname any time) ----------
+function renameBagItem(item, what){
+  openNicknameModal(`Rename this ${what}`, (nickname) => {
+    item.nickname = nickname;
+    if(what === 'weapon') saveWeaponBagToStorage(); else saveBagToStorage();
+    refreshBagUI();
+    setStatus(nickname ? 'Renamed.' : 'Nickname cleared.');
+  }, item.nickname || '');
 }
 
 // ---------- Favorites ----------
@@ -6778,6 +6797,16 @@ function equippedWeaponFavorite(){
   const key = JSON.stringify(state.weaponRolls || {});
   return (state.weaponBag || []).some(i => i.favorite && i.weaponName === state.weapon && JSON.stringify(i.rolls || {}) === key);
 }
+function equippedWeaponNickname(){
+  const key = JSON.stringify(state.weaponRolls || {});
+  const it = (state.weaponBag || []).find(i => i.nickname && i.weaponName === state.weapon && JSON.stringify(i.rolls || {}) === key);
+  return it ? it.nickname : '';
+}
+function equippedArtifactNickname(slot, a){
+  const key = JSON.stringify(a.rolls || {});
+  const it = ((state.bag || {})[slot] || []).find(i => i.nickname && i.pieceName === a.pieceName && i.setName === a.setName && JSON.stringify(i.rolls || {}) === key);
+  return it ? it.nickname : '';
+}
 function equippedArtifactFavorite(slot, a){
   const key = JSON.stringify(a.rolls || {});
   return ((state.bag || {})[slot] || []).some(i => i.favorite && i.pieceName === a.pieceName && i.setName === a.setName && JSON.stringify(i.rolls || {}) === key);
@@ -6825,7 +6854,7 @@ function getShareData(){
       slot: 'Weapon', name: w.name + star(state.weaponStarred),
       sub: [w.type, `WL${w.worldLevel}`, pfx !== 'None' ? pfx : null].filter(Boolean).join(' · '),
       chips, icon: WEAPON_ICON_PATH + w.icon,
-      botName: w.name, prefix: pfx !== 'None' ? pfx : '', starLvl: starLevel(state.weaponStarred), evolved: isEvolved(state.weaponStarred),
+      botName: equippedWeaponNickname() || w.name, prefix: pfx !== 'None' ? pfx : '', starLvl: starLevel(state.weaponStarred), evolved: isEvolved(state.weaponStarred),
       favorite: equippedWeaponFavorite(), parts,
       bracket: (w.name === SOULS_WEAPON && wr.souls)
         ? '(+' + (BOT_SOUL_BRACKET === 'count' ? Math.floor(wr.souls) : round(soulAtk(wr))) + ')'
@@ -6854,7 +6883,7 @@ function getShareData(){
       slot: SLOT_LABELS[slot], name: a.pieceName + star(a.starred),
       sub: [a.setName, pfx !== 'None' ? pfx : null].filter(Boolean).join(' · '),
       chips, icon: ARTIFACT_ICON_PATH + a.icon,
-      botName: a.pieceName, prefix: pfx !== 'None' ? pfx : '', starLvl: starLevel(a.starred), evolved: isEvolved(a.starred),
+      botName: equippedArtifactNickname(slot, a) || a.pieceName, prefix: pfx !== 'None' ? pfx : '', starLvl: starLevel(a.starred), evolved: isEvolved(a.starred),
       favorite: equippedArtifactFavorite(slot, a), parts
     });
   });
