@@ -7338,8 +7338,8 @@ async function renderBotShareImage(d, withIcons){
   ctx.restore();
   if(shareBot.element){
     ctx.fillStyle = K.strip;
-    ctx.beginPath(); ctx.arc(cx, 298, 25, 0, Math.PI * 2); ctx.fill();
-    if(elImg) ctx.drawImage(elImg, cx - 20.5, 298 - 20.5, 41, 41);
+    ctx.beginPath(); ctx.arc(cx, 298, 34, 0, Math.PI * 2); ctx.fill(); // badge circle (matches the real profile)
+    if(elImg) ctx.drawImage(elImg, cx - 24, 298 - 24, 48, 48); // element icon size
   }
   ctx.textAlign = 'center';
   ctx.font = `700 46px ${FONT}`; ctx.fillStyle = K.ink; ctx.fillText(`AR ${d.ar}`, cx, 370);
