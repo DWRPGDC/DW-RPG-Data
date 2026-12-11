@@ -7224,7 +7224,7 @@ async function renderBotShareImage(d, withIcons){
     [ { emo:'⚔️', label:'Attack:',     txt:atkTxt,                  v: 1 }, // Attack is always shown, even at 0
       { emo:'💨', label:'Dexterity:',  txt:String(round(tt.dodge)), v: round(tt.dodge) } ],
     [ { emo:'🎯', label:'Crit Rate:',  txt:`${round(tt.cr)}%`,      v: round(tt.cr) },
-      { emo:'💥', label:'Crit Value:', txt:String(round(tt.cv)),    v: round(tt.cr) > 0 ? round(tt.cv) : 0 } ], // Crit Value hidden while Crit Rate is 0
+      { emo:'💥', label:'Crit Value:', txt:String(round(tt.cv)),    v: round(tt.cv) } ],
     [ { emo:'🛡️', label:'Def Rate:',   txt:`${round(tt.dr)}%`,      v: round(tt.dr) },
       { emo:'🔰', label:'Def Value:',  txt:String(round(tt.dv)),    v: round(tt.dv) } ]
   ].map(line => line.filter(it => it.v > 0)).filter(line => line.length);
