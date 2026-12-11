@@ -7318,9 +7318,14 @@ async function renderBotShareImage(d, withIcons){
   let frac = 1, expTxt = '';
   const m = String(shareBot.exp || '').match(/(\d+)\s*\/\s*(\d+)/);
   if(m && +m[2] > 0){ frac = Math.min(1, +m[1] / +m[2]); expTxt = `(${m[1]}/${m[2]} EXP)`; }
-  ctx.lineWidth = 18; ctx.lineCap = 'round';
+  ctx.lineWidth = 12; ctx.lineCap = 'round'; // EXP ring thickness
   ctx.strokeStyle = K.track; ctx.beginPath(); ctx.arc(cx, cy, 110, 0, Math.PI * 2); ctx.stroke();
-  ctx.strokeStyle = K.gold; ctx.beginPath(); ctx.arc(cx, cy, 110, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac); ctx.stroke();
+  // EXP ring fill: top-to-bottom gradient (the real bot's ring is a gradient). Set the two
+  // colours below.
+  const EXP_GRAD_TOP = '#FFE27A', EXP_GRAD_BOTTOM = '#C9A832';
+  const expGrad = ctx.createLinearGradient(0, cy - 110, 0, cy + 110);
+  expGrad.addColorStop(0, EXP_GRAD_TOP); expGrad.addColorStop(1, EXP_GRAD_BOTTOM);
+  ctx.strokeStyle = expGrad; ctx.beginPath(); ctx.arc(cx, cy, 110, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac); ctx.stroke();
   const AV = 94; // picture radius: leaves a clear gap inside the ring
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, AV, 0, Math.PI * 2); ctx.clip();
@@ -7333,8 +7338,8 @@ async function renderBotShareImage(d, withIcons){
   ctx.restore();
   if(shareBot.element){
     ctx.fillStyle = K.strip;
-    ctx.beginPath(); ctx.arc(cx, 298, 34, 0, Math.PI * 2); ctx.fill();
-    if(elImg) ctx.drawImage(elImg, cx - 28, 298 - 28, 56, 56);
+    ctx.beginPath(); ctx.arc(cx, 298, 28, 0, Math.PI * 2); ctx.fill();
+    if(elImg) ctx.drawImage(elImg, cx - 23, 298 - 23, 46, 46);
   }
   ctx.textAlign = 'center';
   ctx.font = `700 46px ${FONT}`; ctx.fillStyle = K.ink; ctx.fillText(`AR ${d.ar}`, cx, 370);
