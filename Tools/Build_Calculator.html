@@ -6832,7 +6832,7 @@ function getShareData(){
   const dexRate = Math.min(DODGE_RATE_MAX, dodgeRatePct(t.dodge));
   const finalSoulAtk = w ? soulAtk(state.weaponRolls) : 0;
   const atk = t.atkLow === t.atkHigh ? `${round(t.atkLow)}` : `${round(t.atkLow)}–${round(t.atkHigh)}`;
-  data.totals = { hp: t.hp, atkLow: t.atkLow, atkHigh: t.atkHigh, cr: t.cr, cv: t.cv, dodge: t.dodge };
+  data.totals = { hp: t.hp, atkLow: t.atkLow, atkHigh: t.atkHigh, cr: t.cr, cv: t.cv, dodge: t.dodge, dr: t.dr, dv: t.dv };
   data.stats = [
     ['Max HP', `${round(t.hp)}`],
     ['ATK', atk, finalSoulAtk > 0 ? `incl. +${round(finalSoulAtk)} Soul ATK` : null],
@@ -7215,7 +7215,20 @@ async function renderBotShareImage(d, withIcons){
   const RPH_extra = effs.length ? PILL_H + PILL_GAP : 0;
   const showMana = hasAlign && shareBot.mana !== false;
   const MO = showMana ? 56 : 0; // extra height for the Mana row
-  const H = Math.max(236 + MO + n * 92 + 48, (shareBot.location ? 740 : 0) + RPH_extra);
+  // Stat lines: a stat is only shown when its value is above 0 (zero / negative stats are hidden);
+  // a line with nothing left is dropped and the card shrinks / grows to fit. Normal is 2 lines.
+  const tt = d.totals || { hp:0, atkLow:0, atkHigh:0, cr:0, cv:0, dodge:0, dr:0, dv:0 };
+  const atkTxt = round(tt.atkLow) === round(tt.atkHigh) ? `${round(tt.atkLow)}` : `${round(tt.atkLow)}–${round(tt.atkHigh)}`;
+  const statLines = [
+    [ { emo:'⚔️', label:'Attack:',     txt:atkTxt,                  v: 1 }, // Attack is always shown, even at 0
+      { emo:'💨', label:'Dexterity:',  txt:String(round(tt.dodge)), v: round(tt.dodge) } ],
+    [ { emo:'🎯', label:'Crit Rate:',  txt:`${round(tt.cr)}%`,      v: round(tt.cr) },
+      { emo:'💥', label:'Crit Value:', txt:String(round(tt.cv)),    v: round(tt.cv) } ],
+    [ { emo:'🛡️', label:'Def Rate:',   txt:`${round(tt.dr)}%`,      v: round(tt.dr) },
+      { emo:'🔰', label:'Def Value:',  txt:String(round(tt.dv)),    v: round(tt.dv) } ]
+  ].map(line => line.filter(it => it.v > 0)).filter(line => line.length);
+  const DO = (statLines.length - 2) * 56; // extra (or fewer) rows vs. the usual 2 stat lines
+  const H = Math.max(236 + MO + DO + n * 92 + 48, (shareBot.location ? 740 : 0) + RPH_extra);
   const RPH = H - RPH_extra; // right profile panel height
   const cv = document.createElement('canvas');
   cv.width = W * SC; cv.height = H * SC;
@@ -7230,7 +7243,7 @@ async function renderBotShareImage(d, withIcons){
   if(effs.length){ shareRoundRect(ctx, RX, H - PILL_H, RW, PILL_H, 28); ctx.fill(); }
   ctx.save();
   shareRoundRect(ctx, 0, 0, LW, H, 28); ctx.clip();
-  ctx.fillStyle = K.strip; ctx.fillRect(0, 92 + MO, LW, 144);
+  ctx.fillStyle = K.strip; ctx.fillRect(0, 92 + MO, LW, 144 + DO);
   ctx.restore();
 
   const t = d.totals || { hp:0, atkLow:0, atkHigh:0, cr:0, cv:0, dodge:0 };
@@ -7261,12 +7274,15 @@ async function renderBotShareImage(d, withIcons){
   }
 
   // stats strip
-  const atk = round(t.atkLow) === round(t.atkHigh) ? `${round(t.atkLow)}` : `${round(t.atkLow)}–${round(t.atkHigh)}`;
   const SS = 30; // stats text/emoji size = same as the Health line
-  segs(36, 136 + MO, [{ t:'⚔️', e:true, s:SS, gap:10 }, { t:'Attack:', c:dimC, s:SS, gap:12 }, { t:atk, s:SS, gap:14 }, { t:'|', c:dimC, s:SS, gap:14 },
-                 { t:'💨', e:true, s:SS, gap:10 }, { t:'Dexterity:', c:dimC, s:SS, gap:12 }, { t:String(round(t.dodge)), s:SS }]);
-  segs(36, 192 + MO, [{ t:'🎯', e:true, s:SS, gap:10 }, { t:'Crit Rate:', c:dimC, s:SS, gap:12 }, { t:`${round(t.cr)}%`, s:SS, gap:14 }, { t:'|', c:dimC, s:SS, gap:14 },
-                 { t:'💥', e:true, s:SS, gap:10 }, { t:'Crit Value:', c:dimC, s:SS, gap:12 }, { t:String(round(t.cv)), s:SS }]);
+  statLines.forEach((line, li) => {
+    const list = [];
+    line.forEach((it, k) => {
+      if(k > 0) list.push({ t:'|', c:dimC, s:SS, gap:14 });
+      list.push({ t:it.emo, e:true, s:SS, gap:10 }, { t:it.label, c:dimC, s:SS, gap:12 }, { t:it.txt, s:SS, gap:k < line.length - 1 ? 14 : 0 });
+    });
+    segs(36, 136 + MO + li * 56, list);
+  });
 
   // star badge: filled circle with a star cut out (upside-down + red when Evolved)
   const starBadge = (cx, cy, evolved) => {
@@ -7285,7 +7301,7 @@ async function renderBotShareImage(d, withIcons){
 
   // gear rows
   d.gear.forEach((g, i) => {
-    const ny = 279 + MO + i * 92, sy = 314 + MO + i * 92;
+    const ny = 279 + MO + DO + i * 92, sy = 314 + MO + DO + i * 92;
     const ic = icons[g.icon];
     if(ic){
       const IS = 46, isc = Math.min(IS / ic.width, IS / ic.height);
