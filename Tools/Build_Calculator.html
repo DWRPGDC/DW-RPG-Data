@@ -7345,7 +7345,7 @@ async function renderBotShareImage(d, withIcons){
   const AV = 96; // picture radius: gap to the ring = 110 - ring width/2 - AV
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, AV, 0, Math.PI * 2); ctx.clip();
-  ctx.fillStyle = '#ffffff'; ctx.fillRect(cx - AV, cy - AV, AV * 2, AV * 2);
+  ctx.fillStyle = '#000000'; ctx.fillRect(cx - AV, cy - AV, AV * 2, AV * 2); // black behind transparent pictures / when no picture is set
   if(avImg){
     const sc = Math.max(AV * 2 / avImg.width, AV * 2 / avImg.height);
     const dw = avImg.width * sc, dh = avImg.height * sc;
