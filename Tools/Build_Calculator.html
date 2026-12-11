@@ -1298,7 +1298,7 @@
         <ul>
           <li><strong>Prefix</strong> multiplies that specific weapon or artifact piece's own rolled stats — pick one from the dropdown on its detail panel. Hover/read the option text to see exactly which stats it affects and by how much.</li>
           <li><strong>Anvil Star</strong> is a separate multiplier stacked on top of the prefix, also applied to that piece's own rolls. It has 4 levels: OFF, ✪, ✪✪, and ✪✪✪ — weapons and artifacts both scale 1.5x / 2x / 2.5x per star.</li>
-          <li><strong>Evolve</strong> is an on/off toggle under the Anvil Star control. When on, the stars become ⍟ and scale 3x / 4x / 5x instead. It isn't limited by World Level, since higher-WL players can trade evolved items to lower-WL players.</li>
+          <li><strong>Evolve</strong> is an on/off toggle under the Anvil Star control. When on, the stars become ⍟ and scale 3x / 4x / 5x instead. You can only evolve an item if you're at least 2 WL above it (an ascended weapon counts at its ascended WL, so a WL7 weapon needs you at WL9). An evolved item also counts as +2 WL to use, so lower-WL players can't use it.</li>
           <li><strong>Enchants</strong> (Tamaki's <code>/rpg enchant</code>) add a flat bonus to a stat the piece already has: ATK +10, DV +5, DR +1%, HP +20, CV +2, CR +1%, DEX +1 each, up to 10 per piece. Set them in the <strong>Enchants</strong> box on a weapon or artifact; the bonus is added after Prefix / Anvil / Evolve, not multiplied by them.</li>
           <li><strong>Crimson Moon's Semblance Souls:</strong> type your Souls (or the Soul ATK if that's all you know) in the <strong>Souls</strong> box. Souls buy ATK in tiers: 1 Soul per +1 ATK up to +1000, 2 up to +2000, 3 up to +4000, 4 up to +8000, and so on. It's a flat ATK bonus added after Prefix / Anvil / Evolve.</li>
           <li>Change how you set the Anvil Star level in <strong>Settings → Anvil Star Control</strong>: <strong>Tap to Cycle</strong> (tap through OFF → ✪ → ✪✪ → ✪✪✪ → back to OFF), <strong>Dropdown</strong> (pick a level directly), or <strong>+ / − Buttons</strong> (step one level at a time).</li>
@@ -1547,6 +1547,36 @@ function makeEnchantControl(enchants, keys, onChange){
 }
 // Remembers which enchant boxes the user expanded, so re-rendering a slot doesn't collapse them again.
 const enchantOpenSet = new WeakSet();
+const soulsOpenSet = new WeakSet();
+const ascOpenSet = new WeakSet();
+// Turns an .enchant-box into a collapsible one like Enchants: everything except the head goes into
+// a body that toggles open/closed. Open state is remembered per key object (the weapon's rolls).
+function collapsify(box, head, openSet, key){
+  const isOpen = openSet.has(key);
+  const body = document.createElement('div');
+  body.style.display = isOpen ? 'block' : 'none';
+  Array.from(box.children).forEach(c => { if(c !== head) body.appendChild(c); });
+  box.appendChild(body);
+  const first = head.firstElementChild;
+  const caret = document.createElement('span');
+  caret.className = 'enchant-caret';
+  caret.style.cssText = 'display:inline-block;width:1em;';
+  caret.textContent = isOpen ? '▼' : '▶';
+  first.insertBefore(caret, first.firstChild);
+  head.style.cursor = 'pointer';
+  head.style.userSelect = 'none';
+  head.style.marginBottom = isOpen ? '4px' : '0';
+  head.setAttribute('role', 'button');
+  head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  head.addEventListener('click', () => {
+    const open = body.style.display === 'none';
+    body.style.display = open ? 'block' : 'none';
+    head.style.marginBottom = open ? '4px' : '0';
+    head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    caret.textContent = open ? '▼' : '▶';
+    if(open) openSet.add(key); else openSet.delete(key);
+  });
+}
 
 // ---------- Crimson Moon's Semblance: Souls ----------
 // Each kill gives the weapon 1 Soul. Souls buy permanent ATK in tiers:
@@ -1628,6 +1658,7 @@ function makeSoulsControl(rolls, onChange){
     refresh(atkIn); onChange();
   });
   refresh();
+  collapsify(box, head, soulsOpenSet, rolls);
   return box;
 }
 function starLabel(v){ return (starGlyph(v) + (isEvolved(v) ? ' Evolved' : ' Anvil')).trim(); }
@@ -1646,8 +1677,8 @@ function weaponWorldLevel(name){
 
 // ---------- Ascension (special weapons) ----------
 // Ascending raises the weapon's WL by 1 per step (e.g. Staff of Homa WL4 -> WL5) and re-rolls
-// its stats. The real roll rule is unknown, so ascended weapons get every range's max doubled
-// as a rough guide, and the typed box accepts any value: put in what the bot shows.
+// its stats. The real roll rule is unknown, so ascended weapons get every range's max scaled
+// (x2 at 1 step, x3 at 2 ...) as a rough guide, and the typed box accepts any value: put in what the bot shows.
 // Stored as rolls.asc (number of steps). Staff of Homa also gains a negative DR stat.
 const MAX_WL = 8;
 const ASC_DR_RANGE = { 'Staff of Homa': { min:-22, max:0 } }; // only known example: -11% DR
@@ -1657,17 +1688,21 @@ function weaponEffWL(w, rolls){ return w ? w.worldLevel + (canAscend(w) ? ascSte
 // WL a player needs to use the weapon: its (ascended) WL, +2 if Evolved.
 function weaponUseWL(w, rolls, starred){ const wl = weaponEffWL(w, rolls); return wl == null ? null : wl + (isEvolved(starred) ? EVOLVE_WL_GAP : 0); }
 function weaponUsable(w, rolls, starred){ const need = weaponUseWL(w, rolls, starred); return need == null || worldLevelForAR(state.ar) >= need; }
+// Each ascension raises the max again: 1 step = x2 (30-100 -> 30-200), 2 steps = x3, 3 steps = x4 ...
+// Real numbers unknown, so this is only a rough slider guide; typed values are never clamped.
+function ascMult(rolls){ return 1 + ascSteps(rolls); }
 function ascRange(range, rolls){
   if(!range || !ascSteps(rolls)) return range;
+  const m = ascMult(rolls);
   const r = { min: range.min, max: range.max, free: true };
-  if(r.max > 0) r.max = r.max * 2; else r.min = r.min * 2; // negative-only stats: double the bad end
+  if(r.max > 0) r.max = r.max * m; else r.min = r.min * m; // negative-only stats: scale the bad end
   return r;
 }
 // Stat ranges for a weapon, ascension included. key: atk / atkMin / atkMax / hp / critRate / ...
 function weaponStatRange(w, key, rolls){
   const src = key === 'atk' ? w.atkRoll : key === 'atkMin' ? w.atkRollMin : key === 'atkMax' ? w.atkRollMax : w[key];
   let range = parseRange(src);
-  if(!range && key === 'defRate' && ascSteps(rolls) && ASC_DR_RANGE[w.name]) return { ...ASC_DR_RANGE[w.name], free: true };
+  if(!range && key === 'defRate' && ascSteps(rolls) && ASC_DR_RANGE[w.name]) return { min: -50 * ascSteps(rolls), max: 0, free: true };
   return ascRange(range, rolls);
 }
 // Pulls rolls back into range and drops ascension-only stats when ascension is lowered.
@@ -1700,9 +1735,10 @@ function makeAscendControl(w, rolls, onChange){
   row.appendChild(lab); row.appendChild(ctr); box.appendChild(row);
   const hint = document.createElement('div'); hint.className = 'enchant-hint';
   hint.textContent = steps
-    ? 'Ascension rolls are random and the real rule is unknown: type the stats the bot shows after ascending (the boxes accept any value; slider max is just doubled as a rough guide).' + (ASC_DR_RANGE[w.name] ? ' Staff of Homa also gets a negative Def Rate.' : '')
+    ? 'Ascension rolls are random and the real rule is unknown: type the stats the bot shows after ascending (the boxes accept any value; slider max grows with each ascension: x2, x3, x4 ... as a rough guide).' + (ASC_DR_RANGE[w.name] ? ' Staff of Homa also gets a negative Def Rate.' : '')
     : 'Special weapons can be ascended: +1 WL per ascension, with new stat rolls.';
   box.appendChild(hint);
+  collapsify(box, head, ascOpenSet, rolls);
   return box;
 }
 // Warning line when the player's WL is too low to use this weapon (ascended WL, +2 if Evolved).
@@ -1720,7 +1756,8 @@ function setWorldLevel(setName){
   return set ? set.worldLevel : null;
 }
 
-// Anvil Star control + Evolve on/off toggle (never gated by WL).
+// Anvil Star control + Evolve on/off toggle. Evolve can only be switched ON when the player's WL is
+// at least EVOLVE_WL_GAP above the item's (ascended) WL; it can always be switched OFF.
 function makeStarToggle(currentValue, onChange, itemWL){
   const box = document.createElement('div');
   box.appendChild(makeStarControl(currentValue, onChange));
@@ -1730,8 +1767,20 @@ function makeStarToggle(currentValue, onChange, itemWL){
   btn.type = 'button';
   btn.className = 'star-toggle' + (evo ? ' is-active' : '');
   btn.innerHTML = `<span>Evolve</span><span>${evo ? '⍟ ON' : 'OFF'}</span>`;
-  btn.addEventListener('click', () => onChange(evo ? (currentValue & 3) : ((currentValue & 3) | EVOLVE_FLAG)));
+  const canEvo = evo || itemWL == null || evolveEligible(itemWL);
+  if(!canEvo){
+    btn.disabled = true;
+    btn.style.opacity = '.5';
+    btn.style.cursor = 'not-allowed';
+  }
+  btn.addEventListener('click', () => { if(!canEvo) return; onChange(evo ? (currentValue & 3) : ((currentValue & 3) | EVOLVE_FLAG)); });
   box.appendChild(btn);
+  if(!canEvo){
+    const n = document.createElement('div');
+    n.className = 'enchant-hint';
+    n.textContent = `Can't evolve: WL${itemWL} item needs you at WL${itemWL + EVOLVE_WL_GAP}+ (you're WL${worldLevelForAR(state.ar)}).`;
+    box.appendChild(n);
+  }
   return box;
 }
 
@@ -6577,14 +6626,15 @@ function getShareData(){
     const pfx = state.weaponPrefix || 'None';
     const sm = starMult(state.weaponStarred);
     const ench = state.weaponEnchants || {};
-    const eff = (key, val, canon) => val * prefixFactor(pfx, key) * sm + enchantBonus(ench, canon) + (canon === 'ATK' ? soulAtk(wr) : 0);
+    const eff = (key, val, canon) => val * prefixFactor(pfx, key) * sm + enchantBonus(ench, canon);
+    const soulPart = soulAtk(wr) > 0 ? ` (+${round(soulAtk(wr))} Soul ATK)` : '';
     const chips = [];
     if(wr.atk !== undefined){
-      chips.push(`ATK ${round(eff('atk', wr.atk, 'ATK'))}`);
+      chips.push(`ATK ${round(eff('atk', wr.atk, 'ATK'))}${soulPart}`);
     } else if(wr.atkMin !== undefined || wr.atkMax !== undefined){
       const lo = wr.atkMin !== undefined ? eff('atkMin', wr.atkMin, 'ATK') : null;
       const hi = wr.atkMax !== undefined ? eff('atkMax', wr.atkMax, 'ATK') : null;
-      chips.push(lo !== null && hi !== null ? `ATK ${round(lo)}–${round(hi)}` : `ATK ${round(lo !== null ? lo : hi)}`);
+      chips.push((lo !== null && hi !== null ? `ATK ${round(lo)}–${round(hi)}` : `ATK ${round(lo !== null ? lo : hi)}`) + soulPart);
     }
     [['hp','HP','HP',''], ['critRate','CR','CR','%'], ['critValue','CV','CV',''],
      ['defRate','DR','DR','%'], ['defValue','DV','DV',''], ['dodge','DEX','DODGE','']].forEach(([key, label, canon, suf]) => {
@@ -6620,10 +6670,11 @@ function getShareData(){
 
   const dvCut = dvDamageCutPct(t.dv, wl);
   const dexRate = Math.min(DODGE_RATE_MAX, dodgeRatePct(t.dodge));
+  const finalSoulAtk = w ? soulAtk(state.weaponRolls) : 0;
   const atk = t.atkLow === t.atkHigh ? `${round(t.atkLow)}` : `${round(t.atkLow)}–${round(t.atkHigh)}`;
   data.stats = [
     ['Max HP', `${round(t.hp)}`],
-    ['ATK', atk],
+    ['ATK', atk + (finalSoulAtk > 0 ? ` (incl. +${round(finalSoulAtk)} Soul ATK)` : '')],
     ['Crit Rate', `${round(t.cr)}%`],
     ['Crit Value', `${round(t.cv)} (${round(critDamagePct(t.cv))}% dmg)`],
     ['Def Rate', `${round(t.dr)}%`],
