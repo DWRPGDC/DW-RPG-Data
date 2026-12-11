@@ -7206,7 +7206,7 @@ async function renderBotShareImage(d, withIcons){
   const locImg = (withIcons && shareBot.location) ? await shareLoadImg(`${SHARE_LOC_PATH}${shareLocFile(shareBot.location)}.png`) : null;
 
   const W = 1280, SC = 2, LW = 896, RX = 928, RW = W - RX;
-  const n = d.gear.length;
+  const n = 1 + SLOTS.length; // always full size: weapon + every artifact slot, even when some are empty
   const effs = shareActiveEffects();
   const hasAlign = effs.some(e => e.id === 'Goodwill' || e.id === 'Evildoer');
   const hasBadOmen = effs.some(e => e.id === 'Bad Omen');
