@@ -7360,7 +7360,7 @@ async function renderBotShareImage(d, withIcons){
     ctx.beginPath();
     const a0 = evolved ? Math.PI / 2 : -Math.PI / 2;
     for(let i = 0; i < 10; i++){
-      const r = i % 2 === 0 ? 7.2 : 3.2, ang = a0 + i * Math.PI / 5;
+      const r = i % 2 === 0 ? 11 : 4.9, ang = a0 + i * Math.PI / 5;
       const px = cx + Math.cos(ang) * r, py = cy + Math.sin(ang) * r;
       if(i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
     }
@@ -7379,8 +7379,16 @@ async function renderBotShareImage(d, withIcons){
     const TX = 100;
     let x = TX;
     if(g.favorite){
-      ctx.font = `600 26px ${FONT}`; ctx.fillStyle = K.gold; ctx.fillText('★', x, ny + 1);
-      x += ctx.measureText('★').width + 8;
+      // favourite star: drawn as a path so it can be centred exactly on the text's height
+      const FR = 12, fcx = x + FR, fcy = ny + 1; // FR = star radius (size), fcy = vertical centre
+      ctx.fillStyle = K.gold; ctx.beginPath();
+      for(let q = 0; q < 10; q++){
+        const rr = q % 2 === 0 ? FR : FR * 0.46, an = -Math.PI / 2 + q * Math.PI / 5;
+        const sx = fcx + Math.cos(an) * rr, sy2 = fcy + Math.sin(an) * rr * 1;
+        if(q === 0) ctx.moveTo(sx, sy2); else ctx.lineTo(sx, sy2);
+      }
+      ctx.closePath(); ctx.fill();
+      x += FR * 2 + 8;
     }
     if(g.prefix){
       ctx.font = `600 30px ${FONT}`; ctx.fillStyle = K.purple; ctx.fillText(g.prefix, x, ny);
