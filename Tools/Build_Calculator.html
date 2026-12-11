@@ -5,7 +5,7 @@
 <title>Adventurer's Build Calculator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Fredoka:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:            #ffffff;
@@ -225,40 +225,6 @@
     border-radius:20px; background:var(--bg-alt); border:1.5px solid var(--line);
   }
   #dpsReadableToggle.is-active{ border-color:var(--gold); color:var(--gold-dim); }
-  /* Easier-to-read mode: bigger type, no uppercase/letterspacing, more breathing room,
-     labels stacked above their controls, and plain-language help text shown inline. */
-  .dps-body.readable-mode{ font-size:1.05rem; line-height:1.6; }
-  .dps-body.readable-mode .dps-toggle-row{
-    flex-direction:column; align-items:flex-start; gap:6px; margin-bottom:18px;
-    padding-bottom:14px; border-bottom:1px dashed var(--divider);
-  }
-  .dps-body.readable-mode .dps-toggle-row:last-of-type{ border-bottom:none; }
-  .dps-body.readable-mode .dps-toggle-row label{
-    font-family:'Georgia', 'Times New Roman', serif; font-size:.95rem; text-transform:none;
-    letter-spacing:normal; color:var(--ink); line-height:1.5;
-  }
-  .dps-body.readable-mode .val-wrap{ align-self:flex-start; }
-  .dps-body.readable-mode select,
-  .dps-body.readable-mode input[type="number"]{
-    font-size:1rem; padding:8px 10px;
-  }
-  .dps-body.readable-mode .dps-hint,
-  .dps-body.readable-mode .dps-note{
-    font-size:.88rem; line-height:1.6; font-family:'Georgia','Times New Roman', serif;
-  }
-  .dps-body.readable-mode .dps-subhead{
-    font-family:'Georgia','Times New Roman', serif; font-size:.95rem; text-transform:none;
-    letter-spacing:normal; color:var(--ink); font-weight:600; margin-top:22px;
-  }
-  .dps-body.readable-mode .dps-row{
-    font-family:'Georgia','Times New Roman', serif; font-size:.95rem; margin-bottom:14px;
-  }
-  .dps-body.readable-mode .dps-row .dps-val{ font-size:1.05rem; }
-  .dps-body.readable-mode .dps-term-def{ display:block; }
-  .dps-term-def{
-    display:none; font-size:.8rem; color:var(--ink-dim); margin-top:4px; line-height:1.5;
-    font-family:'Georgia','Times New Roman', serif;
-  }
   .empty-hint{ font-size:.8rem; color:var(--ink-dim); text-align:center; padding:10px 0; }
   .totals-list{ list-style:none; margin:0; padding:0; }
   .ar-row{
@@ -791,6 +757,89 @@
   .howto-section ul{ margin:0; padding-left:18px; }
   .howto-section li + li{ margin-top:4px; }
   .howto-section strong{ color:var(--ink); }
+  /* ===== Readability pass: Avg Damage panel + Skills ===== */
+  .dps-body, #skillsPanel{ --rf:'Atkinson Hyperlegible','Inter',sans-serif; --on:#2e9e5b; }
+  #dpsOverlay .picker-modal{ max-width:540px; max-height:92vh; }
+  #dpsOverlay .picker-modal-head{ padding:12px 16px; }
+  #dpsOverlay .picker-modal-title{ font-family:var(--rf); font-size:1.05rem; white-space:nowrap; }
+  #dpsReadableToggle{ font-family:var(--rf); font-size:.8rem; padding:5px 10px; white-space:nowrap; }
+  .dps-body{ padding:0 16px 28px; overflow-y:auto; font-family:var(--rf); font-size:.95rem; line-height:1.55; letter-spacing:.01em; text-align:left; }
+  .dps-body .dps-toggle-row label, .dps-body .dps-row, .dps-body .dps-note, .dps-body .dps-hint,
+  .dps-body .dps-subhead, .dps-body button, .dps-body select, .dps-body input{ font-family:var(--rf); }
+
+  .dps-hero{
+    position:sticky; top:0; z-index:6; margin:0 -16px 14px; padding:12px 16px;
+    background:var(--panel); border-bottom:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+  }
+  .dps-hero-label{ font-size:.9rem; font-weight:600; color:var(--ink-dim); }
+  .dps-hero-val{ font-size:1.9rem; font-weight:700; line-height:1.1; color:var(--ink); }
+
+  .dps-sec{ border:1px solid var(--line); border-radius:12px; background:var(--card); margin-bottom:12px; }
+  .dps-sec > summary{
+    list-style:none; cursor:pointer; padding:12px 16px; font-weight:700; font-size:.95rem; color:var(--ink);
+    background:var(--bg-alt); border-radius:11px;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+  }
+  .dps-sec[open] > summary{ border-radius:11px 11px 0 0; }
+  .dps-sec > summary::-webkit-details-marker{ display:none; }
+  .dps-sec > summary::after{ content:'▾'; color:var(--ink-dim); transition:transform .15s ease; }
+  .dps-sec:not([open]) > summary::after{ transform:rotate(-90deg); }
+
+  .dps-body .dps-toggle-row{
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px;
+    padding:12px 16px; margin:0; border-top:1px solid var(--divider);
+  }
+  .dps-body .dps-toggle-row label{
+    flex:1 1 55%; margin:0; font-size:.95rem; font-weight:500; color:var(--ink);
+    text-transform:none; letter-spacing:inherit; line-height:1.45;
+  }
+  .dps-body .dps-toggle-row[style*="display:block"] label{ margin-bottom:6px; }
+  .dps-body .dps-toggle-row > .custom-select{ flex:1 1 100%; }
+  .dps-term-def{ display:none; flex-basis:100%; font-size:.85rem; font-weight:400; color:var(--ink-dim); margin-top:4px; line-height:1.55; }
+  .dps-body.readable-mode .dps-term-def{ display:block; }
+
+  .dps-body .dps-toggle{ width:44px; height:26px; border-radius:26px; }
+  .dps-body .dps-toggle::after{ width:18px; height:18px; top:3px; left:3px; }
+  .dps-body .dps-toggle.is-active{ background:var(--gold); border-color:var(--gold); }
+  .dps-body .dps-toggle.is-active::after{ left:21px; background:var(--bg); }
+
+  .dps-body input[type="number"]{
+    font-size:.95rem; padding:6px 8px; min-height:36px; border:1.5px solid var(--line);
+    border-radius:8px; background:var(--bg-alt); color:var(--ink);
+  }
+  .dps-body .custom-select{ display:block; width:100%; }
+  .dps-body .custom-select-trigger{ width:100%; font-size:.95rem; padding:9px 12px; white-space:normal; margin-bottom:0; }
+  .dps-body .custom-select-option{ font-size:.95rem; padding:10px 12px; }
+  .dps-body .dps-hint{ font-size:.88rem; line-height:1.5; color:var(--ink-dim); margin:2px 0 8px; }
+  .dps-sec > .dps-hint{ padding:0 16px; }
+
+  .dps-body .dps-results{ margin:0; padding:4px 16px 12px; border-top:1px solid var(--divider); }
+  .dps-body .dps-row{ font-size:.95rem; padding:9px 0; margin:0; border-bottom:1px dashed var(--divider); }
+  .dps-body .dps-row:last-of-type{ border-bottom:none; }
+  .dps-body .dps-row .dps-val{ font-size:1rem; }
+  .dps-body #dpsResults .dps-total{ display:none; }
+  .dps-body .dps-note{ font-size:.88rem; line-height:1.55; color:var(--ink-dim); margin-top:10px; }
+  .dps-body > .dps-note{ margin:8px 4px 0; }
+
+  .dps-body .dps-subhead.dps-collapse-trigger{
+    border:1px solid var(--line); border-radius:12px; background:var(--bg-alt);
+    padding:12px 16px; margin:0 0 12px; font-size:.95rem; font-weight:700; color:var(--ink);
+    text-transform:none; letter-spacing:inherit;
+  }
+  .dps-body .dps-collapse-body.is-open{ padding:0 0 12px; }
+  .dps-body button{ font-size:.88rem; padding:9px 12px; }
+
+  #skillsPanel h2{ font-family:var(--rf); font-size:1.25rem; text-transform:none; letter-spacing:.01em; }
+  #skillsContent{ display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:12px; font-family:var(--rf); }
+  .skill-card{ border:1.5px solid var(--line); border-radius:12px; background:var(--card); padding:13px 14px; }
+  .skill-card.is-set{ border-color:var(--on); box-shadow:0 0 0 1px var(--on); }
+  .skill-card-title{ font-size:1.08rem; font-weight:700; color:var(--ink); margin-bottom:8px; line-height:1.4; }
+  .skill-card-summary{ font-size:.95rem; color:var(--ink-dim); margin-top:8px; line-height:1.5; }
+  .skill-card.is-set .skill-card-summary{ color:var(--ink); font-weight:700; }
+  .skill-card .custom-select{ display:block; width:100%; }
+  .skill-card .custom-select-trigger{ width:100%; font-size:1rem; padding:11px 12px; white-space:normal; margin-bottom:0; font-family:var(--rf); }
+  .skill-card .custom-select-option{ font-size:1rem; padding:11px 14px; font-family:var(--rf); }
 </style>
 </head>
 <body>
@@ -864,13 +913,16 @@
       <div class="picker-modal-head">
         <div class="picker-modal-title">📊 Expected Damage</div>
         <div style="display:flex; align-items:center; gap:6px;">
-          <button type="button" id="dpsReadableToggle" title="Toggle easier-to-read mode (bigger text, plain language, less clutter)">🔤 Easier to read</button>
+          <button type="button" id="dpsReadableToggle" title="Show or hide the plain-language help under each option">ⓘ Details</button>
           <button class="picker-close" id="dpsCloseBtn">✕</button>
         </div>
       </div>
       <div class="dps-body">
+        <div class="dps-hero" id="dpsHero"><span class="dps-hero-label">Avg damage</span><span class="dps-hero-val" id="dpsHeroVal">—</span></div>
+        <details class="dps-sec" open>
+        <summary>Action</summary>
         <div class="dps-toggle-row" style="display:block;">
-          <label for="dpsActionSelect" style="display:block; margin-bottom:4px;">🎯 What are you doing this turn?</label>
+          <label for="dpsActionSelect" style="display:block; margin-bottom:4px;">Action this turn</label>
           <select id="dpsActionSelect">
             <option value="basic">Basic Attack</option>
             <option value="curseNormal">Cast Curse (a spell — uses your whole turn)</option>
@@ -886,7 +938,9 @@
           </select>
         </div>
 
-        <div class="dps-subhead">Vigilance / Bash</div>
+        </details>
+        <details class="dps-sec" open>
+        <summary>Follow-up</summary>
         <div class="dps-toggle-row" style="display:block;">
           <label for="dpsVigilanceSelect" style="display:block; margin-bottom:4px;">Your unlocked tier (for the follow-up hit)</label>
           <span class="dps-term-def">This is the bonus follow-up attack you get from your Vigilance / Bash skill. Pick the tier you've unlocked so the follow-up hit is included in the total.</span>
@@ -900,7 +954,9 @@
           <div class="dps-toggle" id="dpsSlashTurnOne"></div>
         </div>
 
-        <div class="dps-subhead">Modifiers</div>
+        </details>
+        <details class="dps-sec" open>
+        <summary>Modifiers</summary>
         <div class="dps-toggle-row">
           <label for="dpsPaladinToggle">🛡 Paladin active
             <span class="dps-term-def">Turn this on if your Paladin class effect is active. It swaps your ATK and DV stats for this turn's damage.</span>
@@ -936,7 +992,7 @@
           <label for="dpsCurseStacks">☠️ Curse stacks on enemy
             <span class="dps-term-def">If the enemy already has Curse stacks on them, enter how many. Each stack makes your next basic attack hit harder (1.5x per stack).</span>
           </label>
-          <input type="number" id="dpsCurseStacks" min="0" max="6" step="1" value="0" style="width:56px; margin-bottom:0;">
+          <input type="number" id="dpsCurseStacks" min="0" max="5" step="1" value="0" style="width:56px; margin-bottom:0;">
         </div>
 
         <div class="dps-toggle-row">
@@ -1004,7 +1060,11 @@
           <input type="number" id="dpsKindnessInput" min="1" max="10" step="1" value="1" style="width:56px; margin-bottom:0;">
         </div>
 
+        </details>
+        <details class="dps-sec" open>
+        <summary>Breakdown</summary>
         <div class="dps-results" id="dpsResults"></div>
+        </details>
 
         <div class="dps-subhead dps-collapse-trigger" id="dpsOptimizeToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="dpsOptimizeBody">
           <span>Bag Optimizer</span>
@@ -1051,7 +1111,7 @@
         </div>
 
         <div class="dps-note">Assumes a non-crit roll averages the ATK range midpoint; crit rolls apply Crit Value as a bonus multiplier on top of the roll. Ignores enemy DR/DV (raw output).</div>
-        <div class="dps-note dps-term-def">In plain terms: this ignores the enemy's defense stats and just shows the raw damage your hit would deal before their armor reduces it.</div>
+        
       </div>
     </div>
   </div>
@@ -2886,6 +2946,7 @@ function openWeaponPicker(){
     ],
     onSelect: (w) => {
       state.weapon = w ? w.name : null;
+      state.weaponBagId = null;
       state.weaponRolls = {};
       state.weaponPrefix = 'None';
       state.weaponStarred = 0;
@@ -2925,6 +2986,7 @@ function renderWeaponSlot(){
   head.appendChild(nameWrap);
   const removeBtn = makeRemoveButton('weapon', ()=>{
     state.weapon = null;
+    state.weaponBagId = null;
     state.weaponRolls = {};
     state.weaponPrefix = 'None';
     state.weaponStarred = 0;
@@ -3072,6 +3134,7 @@ function equipWeaponFromBag(id){
   const item = (state.weaponBag || []).find(b => b.id === id);
   if(!item) return;
   state.weapon = item.weaponName;
+  state.weaponBagId = item.id;
   state.weaponRolls = {...item.rolls};
   state.weaponPrefix = item.prefix || 'None';
   state.weaponStarred = stripIneligibleEvolve(item.starred, weaponWorldLevel(item.weaponName));
@@ -3539,6 +3602,7 @@ function equipFromBag(slot, id){
   const item = (state.bag[slot] || []).find(b => b.id === id);
   if(!item) return;
   state.artifacts[slot] = {
+    bagId: item.id,
     setName: item.setName,
     pieceName: item.pieceName,
     icon: item.icon,
@@ -4238,7 +4302,6 @@ function buildArtifactBagRow(slot, item, showSlotTag){
     onToggleFavorite: () => toggleArtifactBagFavorite(slot, item.id),
     onEquip: () => equipFromBag(slot, item.id),
     onDuplicate: () => duplicateArtifactBagItem(slot, item.id),
-    onRename: () => renameBagItem(item, 'piece'),
     onDelete: () => openConfirmModal('Remove piece?', 'Remove this piece from your bag?', 'Remove', () => deleteFromBag(slot, item.id))
   });
 }
@@ -5281,9 +5344,11 @@ function renderDpsPanel(){
   const curseInput = document.getElementById('dpsCurseStacks');
   if(curseInput && !curseInput.dataset.wired){
     curseInput.dataset.wired = '1';
+    state.dpsCurseStacks = Math.min(5, state.dpsCurseStacks || 0);
     curseInput.value = state.dpsCurseStacks || 0;
     curseInput.addEventListener('input', () => {
-      state.dpsCurseStacks = Math.max(0, parseInt(curseInput.value, 10) || 0);
+      state.dpsCurseStacks = Math.min(5, Math.max(0, parseInt(curseInput.value, 10) || 0));
+      if(parseInt(curseInput.value, 10) > 5) curseInput.value = 5;
       scheduleAutosave();
       renderDpsPanel();
     });
@@ -5938,6 +6003,8 @@ function renderDpsPanel(){
     ${spellLabel2 ? `<div class="dps-row"><span>${spellLabel2}</span><span class="dps-val">${spellDmg2 == null ? '—' : round(spellDmg2)}</span></div>` : ''}
     <div class="dps-row dps-total"><span>Total expected (this turn)</span><span class="dps-val">${total ? round(total) : (spellDmg == null ? '—' : 0)}</span></div>
   `;
+  const heroVal = document.getElementById('dpsHeroVal');
+  if(heroVal) heroVal.textContent = total ? Number(round(total)).toLocaleString() : (spellDmg == null ? '—' : '0');
   if(notes.length){
     resultsDiv.innerHTML += `<div class="dps-note">${notes.join('<br>')}</div>`;
   }
@@ -6076,10 +6143,10 @@ function computeDpsForLoadout(weaponName, totals){
 function gatherWeaponCandidates(){
   const list = [];
   if(state.weapon){
-    list.push({ label: 'Equipped', weaponName: state.weapon, rolls: {...state.weaponRolls}, prefix: state.weaponPrefix || 'None', starred: stripIneligibleEvolve(state.weaponStarred, weaponWorldLevel(state.weapon)), enchants: cleanEnchants(state.weaponEnchants) });
+    list.push({ bagId: state.weaponBagId || null, label: 'Equipped', weaponName: state.weapon, rolls: {...state.weaponRolls}, prefix: state.weaponPrefix || 'None', starred: stripIneligibleEvolve(state.weaponStarred, weaponWorldLevel(state.weapon)), enchants: cleanEnchants(state.weaponEnchants) });
   }
   (state.weaponBag || []).forEach(item => {
-    list.push({ label: item.nickname || item.weaponName, weaponName: item.weaponName, rolls: {...item.rolls}, prefix: item.prefix || 'None', starred: stripIneligibleEvolve(item.starred, weaponWorldLevel(item.weaponName)), enchants: cleanEnchants(item.enchants) });
+    list.push({ bagId: item.id, label: item.nickname || item.weaponName, weaponName: item.weaponName, rolls: {...item.rolls}, prefix: item.prefix || 'None', starred: stripIneligibleEvolve(item.starred, weaponWorldLevel(item.weaponName)), enchants: cleanEnchants(item.enchants) });
   });
   return list;
 }
@@ -6549,6 +6616,7 @@ function findBestDpsBuild(info, onProgress, onDone){
 function applyBestDpsBuild(result){
   const { weapon, artifacts } = result;
   state.weapon = weapon.weaponName;
+  state.weaponBagId = weapon.bagId || null;
   state.weaponRolls = { ...weapon.rolls };
   state.weaponPrefix = weapon.prefix;
   state.weaponStarred = weapon.starred;
@@ -6557,6 +6625,7 @@ function applyBestDpsBuild(result){
     const a = artifacts[slot];
     if(a){
       state.artifacts[slot] = {
+        bagId: a.id || a.bagId || null,
         setName: a.setName, pieceName: a.pieceName, icon: a.icon, statsDef: a.statsDef,
         special: a.special, weight: a.weight, rolls: { ...a.rolls }, specialRoll: a.specialRoll,
         prefix: a.prefix || 'None', starred: a.starred|0, enchants: cleanEnchants(a.enchants)
@@ -6728,14 +6797,23 @@ function renderSkillsPanel(){
   }
   groups.forEach(group => {
     const wrap = document.createElement('div');
-    wrap.style.marginBottom = '14px';
+    wrap.className = 'skill-card';
 
-    const label = document.createElement('label');
+    const label = document.createElement('div');
+    label.className = 'skill-card-title';
     label.textContent = `${group.rootEmoji ? group.rootEmoji + ' ' : ''}${group.rootName}`;
-    label.style.display = 'block';
-    label.style.fontSize = '.72rem';
-    label.style.marginBottom = '2px';
     wrap.appendChild(label);
+
+    const summary = document.createElement('div');
+    summary.className = 'skill-card-summary';
+    const updateSummary = () => {
+      const c = state.skillChoices[group.rootId];
+      const opt = c && group.options.find(o => o.skillId === c.skillId && o.level === c.level);
+      wrap.classList.toggle('is-set', !!opt);
+      summary.textContent = opt
+        ? `Active: ${opt.skillName} Lv${opt.level} → ${[opt.cr ? '+'+opt.cr+'% Crit Rate' : '', opt.cv ? '+'+opt.cv+' Crit Value' : '', opt.dodge ? '+'+opt.dodge+' DEX' : ''].filter(Boolean).join(', ')}`
+        : 'Not picked';
+    };
 
     const select = document.createElement('select');
     const noneOpt = document.createElement('option');
@@ -6759,12 +6837,15 @@ function renderSkillsPanel(){
         const [skillId, levelStr] = select.value.split('|');
         state.skillChoices[group.rootId] = { skillId, level: parseInt(levelStr, 10) };
       }
+      updateSummary();
       renderTotals();
     });
 
     wrap.appendChild(select);
     const enhanced = enhanceSelectEl(select);
     if(enhanced) enhanced.wrap.classList.add('full-width');
+    wrap.appendChild(summary);
+    updateSummary();
     container.appendChild(wrap);
   });
 }
@@ -6798,13 +6879,12 @@ function equippedWeaponFavorite(){
   return (state.weaponBag || []).some(i => i.favorite && i.weaponName === state.weapon && JSON.stringify(i.rolls || {}) === key);
 }
 function equippedWeaponNickname(){
+  if(state.weaponBagId){
+    const src = (state.weaponBag || []).find(i => i.id === state.weaponBagId && i.weaponName === state.weapon);
+    if(src) return src.nickname || '';
+  }
   const key = JSON.stringify(state.weaponRolls || {});
   const it = (state.weaponBag || []).find(i => i.nickname && i.weaponName === state.weapon && JSON.stringify(i.rolls || {}) === key);
-  return it ? it.nickname : '';
-}
-function equippedArtifactNickname(slot, a){
-  const key = JSON.stringify(a.rolls || {});
-  const it = ((state.bag || {})[slot] || []).find(i => i.nickname && i.pieceName === a.pieceName && i.setName === a.setName && JSON.stringify(i.rolls || {}) === key);
   return it ? it.nickname : '';
 }
 function equippedArtifactFavorite(slot, a){
@@ -6883,7 +6963,7 @@ function getShareData(){
       slot: SLOT_LABELS[slot], name: a.pieceName + star(a.starred),
       sub: [a.setName, pfx !== 'None' ? pfx : null].filter(Boolean).join(' · '),
       chips, icon: ARTIFACT_ICON_PATH + a.icon,
-      botName: equippedArtifactNickname(slot, a) || a.pieceName, prefix: pfx !== 'None' ? pfx : '', starLvl: starLevel(a.starred), evolved: isEvolved(a.starred),
+      botName: a.pieceName, prefix: pfx !== 'None' ? pfx : '', starLvl: starLevel(a.starred), evolved: isEvolved(a.starred),
       favorite: equippedArtifactFavorite(slot, a), parts
     });
   });
