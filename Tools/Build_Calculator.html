@@ -6674,7 +6674,7 @@ function getShareData(){
   const atk = t.atkLow === t.atkHigh ? `${round(t.atkLow)}` : `${round(t.atkLow)}–${round(t.atkHigh)}`;
   data.stats = [
     ['Max HP', `${round(t.hp)}`],
-    ['ATK', atk + (finalSoulAtk > 0 ? ` (incl. +${round(finalSoulAtk)} Soul ATK)` : '')],
+    ['ATK', atk, finalSoulAtk > 0 ? `incl. +${round(finalSoulAtk)} Soul ATK` : null],
     ['Crit Rate', `${round(t.cr)}%`],
     ['Crit Value', `${round(t.cv)} (${round(critDamagePct(t.cv))}% dmg)`],
     ['Def Rate', `${round(t.dr)}%`],
@@ -6734,7 +6734,7 @@ function buildShareText(d){
   });
   L.push('');
   L.push('Final Stats');
-  d.stats.forEach(([k, v]) => L.push(`  ${k}: ${v}`));
+  d.stats.forEach(([k, v, n]) => L.push(`  ${k}: ${v}${n ? ` (${n})` : ''}`));
   if(d.dps != null) L.push(`  Avg DPS: ${round(d.dps)}`);
   if(d.sets.length){ L.push(''); L.push('Set Bonuses'); d.sets.forEach(s => L.push(`  ${s}`)); }
   if(d.skills.length){ L.push(''); L.push('Skills'); d.skills.forEach(s => L.push(`  ${s}`)); }
@@ -6839,14 +6839,15 @@ async function renderShareImage(d, withIcons){
   ctx.textAlign = 'left';
   ly += tiles.length ? 86 : 46;
 
-  d.stats.forEach(([label, value]) => {
+  d.stats.forEach(([label, value, note]) => {
     hline(PAD + 12, PAD + LW - 12, ly);
     const emo = STAT_EMOJI[label];
     ctx.font = `11px ${EMOJI}`; ctx.fillStyle = C.ink;
     if(emo) ctx.fillText(emo, PAD + 16, ly + 8);
     ctx.fillStyle = C.dim; ctx.font = `400 10px ${MONO}`; ctx.fillText(label.toUpperCase(), PAD + 16 + (emo ? 20 : 0), ly + 9);
     ctx.fillStyle = C.ink; ctx.font = `600 15px ${MONO}`; ctx.fillText(value, PAD + 16, ly + 24);
-    ly += 52;
+    if(note){ ctx.fillStyle = C.dim; ctx.font = `400 11px ${MONO}`; ctx.fillText(`(${note})`, PAD + 16, ly + 44); }
+    ly += note ? 66 : 52;
   });
 
   if(d.skills.length){
