@@ -5,7 +5,7 @@
 <title>Adventurer's Build Calculator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:            #ffffff;
@@ -740,6 +740,31 @@
   .share-btn-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
   .share-btn-grid button{ padding:9px 8px; font-size:.74rem; }
   .share-btn-grid button:disabled{ opacity:.4; cursor:not-allowed; }
+  .share-opts{ display:none; flex-direction:column; gap:12px; padding:12px; border:1.5px solid var(--line); border-radius:10px; background:var(--panel-2); }
+  .share-opts-title{ font-family:'JetBrains Mono', monospace; font-size:.68rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-dim); }
+  .share-field-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px 12px; }
+  .share-field{ display:flex; flex-direction:column; gap:5px; min-width:0; }
+  .share-field > label, .share-field-label{ font-family:'JetBrains Mono', monospace; font-size:.66rem; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.04em; }
+  .share-field input[type=text], .share-field .custom-select-trigger{ margin-bottom:0; height:38px; padding:0 11px; box-sizing:border-box; }
+  .share-field .custom-select{ display:block; width:100%; }
+  .share-field .custom-select-trigger{ width:100%; }
+  .share-avatar-row{ display:flex; align-items:center; gap:12px; padding-bottom:12px; border-bottom:1px dashed var(--line); }
+  .share-avatar-thumb{ width:46px; height:46px; flex:0 0 auto; border-radius:50%; border:2px solid var(--line); background:var(--bg-alt) center/cover no-repeat; display:flex; align-items:center; justify-content:center; font-size:1.1rem; overflow:hidden; }
+  .share-avatar-thumb.has-img{ border-color:var(--gold); font-size:0; }
+  .share-avatar-meta{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:3px; }
+  .share-avatar-hint{ font-size:.72rem; color:var(--ink-dim); }
+  .share-avatar-row button{ flex:0 0 auto; }
+  .share-fx-list{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .share-fx-row{ display:flex; align-items:center; gap:8px; min-height:38px; padding:5px 10px; box-sizing:border-box; border:1.5px solid var(--line); border-radius:8px; background:var(--bg-alt); font-family:'Inter', sans-serif; font-size:.82rem; color:var(--ink); text-transform:none; letter-spacing:0; cursor:pointer; }
+  .share-fx-row input[type=checkbox]{ width:16px; height:16px; margin:0; accent-color:var(--gold); flex:0 0 auto; }
+  .share-fx-row.is-on{ border-color:var(--gold-dim); }
+  .share-fx-row.is-locked{ opacity:.45; cursor:not-allowed; }
+  .share-fx-row .share-fx-auto{ margin-left:auto; font-size:.66rem; color:var(--ink-dim); font-family:'JetBrains Mono', monospace; }
+  .share-fx-row input.share-fx-timer{ margin:0 0 0 auto; width:66px; height:26px; padding:0 8px; font-size:.78rem; box-sizing:border-box; }
+  @media (max-width:520px){ .share-fx-list{ grid-template-columns:1fr; } }
+  .share-check{ grid-column:1 / -1; display:none; align-items:center; gap:8px; font-size:.8rem; color:var(--ink); cursor:pointer; padding:8px 11px; border:1.5px solid var(--line); border-radius:8px; background:var(--bg-alt); }
+  .share-check input{ width:16px; height:16px; margin:0; accent-color:var(--gold); }
+  @media (max-width:520px){ .share-field-grid{ grid-template-columns:1fr; } .share-avatar-hint{ display:none; } }
   .share-hint{ font-size:.68rem; color:var(--ink-dim); line-height:1.45; }
   @media(max-width:600px){
     #shareOverlay{ align-items:center; padding:16px; }
@@ -904,6 +929,25 @@
             <span class="dps-term-def">If the enemy already has Curse stacks on them, enter how many. Each stack makes your next basic attack hit harder (1.5x per stack).</span>
           </label>
           <input type="number" id="dpsCurseStacks" min="0" max="6" step="1" value="0" style="width:56px; margin-bottom:0;">
+        </div>
+
+        <div class="dps-toggle-row">
+          <label for="dpsSluggishToggle">🐌 Sluggish
+            <span class="dps-term-def">Status effect: reduces your final damage by 10%. Can stack with Fear.</span>
+          </label>
+          <div class="dps-toggle" id="dpsSluggishToggle"></div>
+        </div>
+        <div class="dps-toggle-row">
+          <label for="dpsFearToggle">😨 Fear
+            <span class="dps-term-def">Status effect: reduces your final damage by 20%. Can stack with Sluggish (both together = x0.9 x 0.8 = x0.72).</span>
+          </label>
+          <div class="dps-toggle" id="dpsFearToggle"></div>
+        </div>
+        <div class="dps-toggle-row">
+          <label for="dpsBadOmenToggle">🌑 Bad Omen
+            <span class="dps-term-def">Status effect: reduces your Max HP by 10%. Affects skills that deal damage based on your max HP (Inferno etc.) and the Staff of Homa HP value.</span>
+          </label>
+          <div class="dps-toggle" id="dpsBadOmenToggle"></div>
         </div>
 
         <div class="dps-toggle-row" id="dpsMasteryRow" style="display:none;">
@@ -1239,6 +1283,46 @@
     <div class="share-body">
       <div class="share-preview" id="sharePreview"><div class="empty-hint">Generating image…</div></div>
       <div class="dps-toggle-row" style="margin-bottom:0;">
+        <label for="shareStyleSelect">🎨 Style</label>
+        <select id="shareStyleSelect"><option value="classic">Classic</option><option value="bot">Bot card</option></select>
+      </div>
+      <div id="shareBotOptions" class="share-opts">
+        <div class="share-opts-title">Profile card</div>
+        <div class="share-avatar-row">
+          <div class="share-avatar-thumb" id="shareAvatarThumb">🖼️</div>
+          <div class="share-avatar-meta">
+            <div class="share-field-label">Profile picture</div>
+            <div class="share-avatar-hint" id="shareAvatarHint">No picture yet</div>
+          </div>
+          <button type="button" id="shareAvatarPick">Upload</button>
+          <button type="button" id="shareAvatarClear">Remove</button>
+          <input type="file" id="shareAvatarInput" accept="image/*" hidden>
+        </div>
+        <div class="share-field-grid">
+          <div class="share-field">
+            <label for="shareElementSelect">🔮 Element</label>
+            <select id="shareElementSelect"><option value="">None</option></select>
+          </div>
+          <div class="share-field">
+            <label for="shareLocationSelect">📍 Location</label>
+            <select id="shareLocationSelect"><option value="">None</option></select>
+          </div>
+          <div class="share-field">
+            <label for="shareExpInput">✨ EXP</label>
+            <input type="text" id="shareExpInput" placeholder="19013/34865">
+          </div>
+          <div class="share-field">
+            <label for="shareExploredInput">🗺️ Explored %</label>
+            <input type="text" id="shareExploredInput" placeholder="40">
+          </div>
+          <div class="share-field" style="grid-column:1 / -1;">
+            <label>🧿 Status effects</label>
+            <div class="share-fx-list" id="shareFxList"></div>
+          </div>
+          <label class="share-check" id="shareManaRow"><input type="checkbox" id="shareManaCheck"> 💧 Show Mana bar</label>
+        </div>
+      </div>
+      <div class="dps-toggle-row" id="shareDpsRow" style="margin-bottom:0;">
         <label for="shareDpsToggle">📊 Show Avg DPS</label>
         <div class="dps-toggle" id="shareDpsToggle"></div>
       </div>
@@ -1867,6 +1951,9 @@ let state = {
   frostTreeLevel: 0,    // Frostbearing Tree level (0-100). Unlocks at WL4. Milestones grant permanent Max HP.
   dpsPaladin: false,    // DPS panel: is the Paladin skill (ATK<->DV swap) toggled on
   dpsSlashTurnOne: false, // DPS panel: is this turn 1? (Slash is locked turn 1 unless Vigilance/Bash also procs)
+  dpsSluggish: false,   // DPS panel: Sluggish debuff — final damage x0.9
+  dpsFear: false,       // DPS panel: Fear debuff — final damage x0.8 (stacks with Sluggish)
+  dpsBadOmen: false,    // DPS panel: Bad Omen debuff — Max HP x0.9
   dpsBowElement: false, // DPS panel: does the enemy have an element? (Bows deal 20% less damage to elemental enemies)
   dpsFollowUp: '',      // DPS panel: "vigilance|1" / "bash|2" etc, or '' for none
   dpsLostPrayerSpell: '', // DPS panel: "chihayaburu|1" etc — the bonus spell cast from Lost Prayer's extra turn, or '' for none
@@ -4932,6 +5019,15 @@ function getFollowUpOptions(){
   return opts;
 }
 
+// Status effects (DPS panel). Sluggish: -10% final damage. Fear: -20% final damage (both stack
+// multiplicatively). Bad Omen: -10% Max HP.
+function dpsFinalDamageMult(){
+  return (state.dpsSluggish ? 0.9 : 1) * (state.dpsFear ? 0.8 : 1);
+}
+function dpsMaxHpMult(){
+  return state.dpsBadOmen ? 0.9 : 1;
+}
+
 // Staff of Homa: tiered low-HP multiplier (wiki): 2x at 50% HP or below,
 // 3x at 20% or below, 4x at 5% or below. Not active vs Weekly Bosses.
 function homaMultiplier(currentHp, maxHp){
@@ -5522,6 +5618,20 @@ function renderDpsPanel(){
   }
   if(paladinToggle) paladinToggle.classList.toggle('is-active', !!state.dpsPaladin);
 
+  [['dpsSluggishToggle','dpsSluggish'],['dpsFearToggle','dpsFear'],['dpsBadOmenToggle','dpsBadOmen']].forEach(([elId, key]) => {
+    const el = document.getElementById(elId);
+    if(!el) return;
+    if(!el.dataset.wired){
+      el.dataset.wired = '1';
+      el.addEventListener('click', () => {
+        state[key] = !state[key];
+        scheduleAutosave();
+        renderDpsPanel();
+      });
+    }
+    el.classList.toggle('is-active', !!state[key]);
+  });
+
   const slashTurnRow = document.getElementById('dpsSlashTurnRow');
   const slashTurnToggle = document.getElementById('dpsSlashTurnOne');
   if(slashTurnRow) slashTurnRow.style.display = isPjws ? 'flex' : 'none';
@@ -5555,7 +5665,7 @@ function renderDpsPanel(){
   const homaAbsRow = document.getElementById('dpsHomaAbsRow');
   const homaAbsInput = document.getElementById('dpsHomaHpAbs');
   const homaMaxHpLabel = document.getElementById('dpsHomaMaxHpLabel');
-  const homaMaxHp = (currentTotals && currentTotals.hp) || 0;
+  const homaMaxHp = ((currentTotals && currentTotals.hp) || 0) * dpsMaxHpMult();
   if(homaRow) homaRow.style.display = isHoma ? 'flex' : 'none';
   if(homaAbsRow) homaAbsRow.style.display = isHoma ? 'flex' : 'none';
   function setHomaHp(v){
@@ -5592,7 +5702,18 @@ function renderDpsPanel(){
 
   // Work off a copy so toggling Paladin doesn't mutate the real totals used elsewhere.
   let { atkLow, atkHigh, cr, cv, dv, hp: maxHp } = currentTotals;
+  maxHp = maxHp * dpsMaxHpMult(); // Bad Omen: -10% Max HP
+  const finalMult = dpsFinalDamageMult(); // Sluggish / Fear
   const notes = [];
+  if(state.dpsBadOmen){
+    notes.push(`Bad Omen: Max HP -10% (${round(currentTotals.hp)} → ${round(maxHp)}).`);
+  }
+  if(finalMult !== 1){
+    const parts = [];
+    if(state.dpsSluggish) parts.push('Sluggish -10%');
+    if(state.dpsFear) parts.push('Fear -20%');
+    notes.push(`${parts.join(' & ')}: final damage x${round(finalMult)}.`);
+  }
   if(state.dpsPaladin){
     // Paladin: DV becomes ATK (flat, both ends of the range), current (lowest) ATK becomes the new DV.
     const newDv = atkLow;
@@ -5746,6 +5867,14 @@ function renderDpsPanel(){
     }
   }
 
+  // Sluggish / Fear: reduce the FINAL damage of every hit (applied last).
+  if(finalMult !== 1){
+    hit1 *= finalMult; hit2 *= finalMult; slashDmg *= finalMult; heavyDmg *= finalMult;
+    slashHeal = slashDmg * 0.10;
+    if(spellDmg != null) spellDmg *= finalMult;
+    if(spellDmg2 != null) spellDmg2 *= finalMult;
+  }
+
   const total = hit1 + hit2 + slashDmg + heavyDmg + (spellDmg || 0) + (spellDmg2 || 0);
   const showBasicHit = action === 'basic';
 
@@ -5891,7 +6020,7 @@ function computeDpsForLoadout(weaponName, totals){
       }
     }
   }
-  return hit1 + hit2;
+  return (hit1 + hit2) * dpsFinalDamageMult();
 }
 
 function gatherWeaponCandidates(){
@@ -6092,7 +6221,7 @@ function computeDpsFast(weaponCtx, totals, dpsConst){
       ? avgRoll(atkLow, atkHigh) * (dpsConst.followUp.pct / 100)
       : hit1 * (dpsConst.followUp.pct / 100);
   }
-  return hit1 + hit2;
+  return (hit1 + hit2) * dpsFinalDamageMult();
 }
 
 // Rough "how hard is this build is to kill" figure, used only by the Bag Optimizer's
@@ -6614,7 +6743,22 @@ function shareStatLabelShort(k){
 }
 
 // Gathers everything the share text/image shows, using the same math as the Final Stats panel.
+function equippedWeaponFavorite(){
+  const key = JSON.stringify(state.weaponRolls || {});
+  return (state.weaponBag || []).some(i => i.favorite && i.weaponName === state.weapon && JSON.stringify(i.rolls || {}) === key);
+}
+function equippedArtifactFavorite(slot, a){
+  const key = JSON.stringify(a.rolls || {});
+  return ((state.bag || {})[slot] || []).some(i => i.favorite && i.pieceName === a.pieceName && i.setName === a.setName && JSON.stringify(i.rolls || {}) === key);
+}
+// Bot-style profile: red bracket after Crimson Moon's Semblance, e.g. "(+65)".
+// Not sure yet if the bot shows Soul ATK or the raw Soul count there. They only differ once
+// souls go past 1000 (1 Soul = +1 ATK up to +1000, then 2 Souls per +1 ATK, etc.), so check
+// against a user with 1001+ souls. Set to 'atk' or 'count'.
+const BOT_SOUL_BRACKET = 'atk';
+
 function getShareData(){
+  const sgn = n => (n >= 0 ? '+' : '') + n;
   const t = currentTotals || { hp:0, atkLow:0, atkHigh:0, cr:0, cv:0, dr:0, dv:0, dodge:0 };
   const wl = worldLevelForAR(state.ar);
   const star = v => v ? ' ' + starGlyph(v) : '';
@@ -6628,23 +6772,33 @@ function getShareData(){
     const ench = state.weaponEnchants || {};
     const eff = (key, val, canon) => val * prefixFactor(pfx, key) * sm + enchantBonus(ench, canon);
     const soulPart = soulAtk(wr) > 0 ? ` (+${round(soulAtk(wr))} Soul ATK)` : '';
-    const chips = [];
+    const chips = [], parts = [];
     if(wr.atk !== undefined){
       chips.push(`ATK ${round(eff('atk', wr.atk, 'ATK'))}${soulPart}`);
+      parts.push(`${sgn(round(eff('atk', wr.atk, 'ATK')))} ATK`);
     } else if(wr.atkMin !== undefined || wr.atkMax !== undefined){
       const lo = wr.atkMin !== undefined ? eff('atkMin', wr.atkMin, 'ATK') : null;
       const hi = wr.atkMax !== undefined ? eff('atkMax', wr.atkMax, 'ATK') : null;
       chips.push((lo !== null && hi !== null ? `ATK ${round(lo)}–${round(hi)}` : `ATK ${round(lo !== null ? lo : hi)}`) + soulPart);
+      parts.push((lo !== null && hi !== null ? `+${round(lo)}–${round(hi)} ATK` : `${sgn(round(lo !== null ? lo : hi))} ATK`));
     }
     [['hp','HP','HP',''], ['critRate','CR','CR','%'], ['critValue','CV','CV',''],
      ['defRate','DR','DR','%'], ['defValue','DV','DV',''], ['dodge','DEX','DODGE','']].forEach(([key, label, canon, suf]) => {
-      if(wr[key] !== undefined) chips.push(`${label} ${round(eff(key, wr[key], canon))}${suf}`);
+      if(wr[key] !== undefined){
+        chips.push(`${label} ${round(eff(key, wr[key], canon))}${suf}`);
+        parts.push(`${sgn(round(eff(key, wr[key], canon)))}${suf} ${label}`);
+      }
     });
     if(wr.souls) chips.push(`Souls ${wr.souls}`);
     data.gear.push({
       slot: 'Weapon', name: w.name + star(state.weaponStarred),
       sub: [w.type, `WL${w.worldLevel}`, pfx !== 'None' ? pfx : null].filter(Boolean).join(' · '),
-      chips, icon: WEAPON_ICON_PATH + w.icon
+      chips, icon: WEAPON_ICON_PATH + w.icon,
+      botName: w.name, prefix: pfx !== 'None' ? pfx : '', starLvl: starLevel(state.weaponStarred), evolved: isEvolved(state.weaponStarred),
+      favorite: equippedWeaponFavorite(), parts,
+      bracket: (w.name === SOULS_WEAPON && wr.souls)
+        ? '(+' + (BOT_SOUL_BRACKET === 'count' ? Math.floor(wr.souls) : round(soulAtk(wr))) + ')'
+        : ''
     });
   }
 
@@ -6653,18 +6807,24 @@ function getShareData(){
     if(!a) return;
     const pfx = a.prefix || 'None';
     const sm = starMult(a.starred);
-    const chips = [];
+    const chips = [], parts = [];
     Object.entries(a.rolls || {}).forEach(([k, v]) => {
       if(v === undefined) return;
       const canon = ROLL_TO_STATKEY[k] || String(k).toUpperCase();
       const val = artifactStat(v, sm, prefixFactor(pfx, k)) + enchantBonus(a.enchants, canon);
       chips.push(`${shareStatLabelShort(k)} ${round(val)}${isPctStat(k) ? '%' : ''}`);
+      parts.push(`${sgn(round(val))}${isPctStat(k) ? '%' : ''} ${shareStatLabelShort(k)}`);
     });
-    if(a.special && a.specialRoll !== undefined) chips.push(`${a.special.label} ${a.specialRoll}${a.special.suffix || ''}`);
+    if(a.special && a.specialRoll !== undefined){
+      chips.push(`${a.special.label} ${a.specialRoll}${a.special.suffix || ''}`);
+      parts.push(`${a.special.label} ${a.specialRoll}${a.special.suffix || ''}`);
+    }
     data.gear.push({
       slot: SLOT_LABELS[slot], name: a.pieceName + star(a.starred),
       sub: [a.setName, pfx !== 'None' ? pfx : null].filter(Boolean).join(' · '),
-      chips, icon: ARTIFACT_ICON_PATH + a.icon
+      chips, icon: ARTIFACT_ICON_PATH + a.icon,
+      botName: a.pieceName, prefix: pfx !== 'None' ? pfx : '', starLvl: starLevel(a.starred), evolved: isEvolved(a.starred),
+      favorite: equippedArtifactFavorite(slot, a), parts
     });
   });
 
@@ -6672,6 +6832,7 @@ function getShareData(){
   const dexRate = Math.min(DODGE_RATE_MAX, dodgeRatePct(t.dodge));
   const finalSoulAtk = w ? soulAtk(state.weaponRolls) : 0;
   const atk = t.atkLow === t.atkHigh ? `${round(t.atkLow)}` : `${round(t.atkLow)}–${round(t.atkHigh)}`;
+  data.totals = { hp: t.hp, atkLow: t.atkLow, atkHigh: t.atkHigh, cr: t.cr, cv: t.cv, dodge: t.dodge };
   data.stats = [
     ['Max HP', `${round(t.hp)}`],
     ['ATK', atk, finalSoulAtk > 0 ? `incl. +${round(finalSoulAtk)} Soul ATK` : null],
@@ -6765,13 +6926,18 @@ function shareWrap(ctx, text, maxW){
   return lines;
 }
 
+// Loaded images are cached, so re-rendering after a toggle doesn't re-download/decode every icon.
+const shareImgCache = new Map();
 function shareLoadImg(src){
-  return new Promise(res => {
+  if(shareImgCache.has(src)) return shareImgCache.get(src);
+  const p = new Promise(res => {
     const img = new Image();
     img.onload = () => res(img);
-    img.onerror = () => res(null);
+    img.onerror = () => { shareImgCache.delete(src); res(null); };
     img.src = src;
   });
+  shareImgCache.set(src, p);
+  return p;
 }
 
 // Draws the build onto a canvas using the current light/dark theme colors.
@@ -6985,22 +7151,261 @@ async function renderShareImage(d, withIcons){
   return out;
 }
 
+
+// ---------- Bot-card share style (looks like the RPG bot's profile card) ----------
+// Put the bot's font file somewhere and set this path (e.g. '../Fonts/MyFont.ttf'). Empty = use Fredoka.
+const BOT_FONT_URL = '../Textures/zh-cn.ttf';
+const BOT_FONT_FALLBACK_URL = '../Textures/zh-cn.tff'; // in case the file extension was typed .tff
+const SHARE_ELEMENTS = ['Anemo','Cryo','Dendro','Electro','Geo','Hydro','Pyro'];
+const SHARE_ELEMENT_PATH = '../Textures/Elements/Element_';
+const SHARE_BOT_KEY = 'adventurerShareBot';
+const SHARE_LOC_PATH = '../Textures/Locations/Loc_';
+const SHARE_LOCATIONS = ['Apam Woods','Chinju Forest','Dawn Winery','Entombed City','Falcon Coast','Gandharva Ville','Glaze Peak','Guyun Stone Forest','Inazuma City','Jueyun Karst','Kannazuka','Lingju Pass','Liyue Harbor','Mingyun Village','Mondstadt City','Mt. Aocang','Musk Reef','Nantianmen','Port Ormos','Ritou','Sal Terrae','Springvale','Starfell Lake','Starglow Cavern','Stormbearer Mountains','Stormterrors Lair','Sumeru City','Thousand Winds Temple','Tiangong Gorge','Tianqiu Valley','Wangshu Inn','Whispering Woods','Windrise','Wolvendom','Wuwang Hill','Wyrmrest Valley'];
+// Status effects (order = display order: alignment first, then Chilled, then the rest)
+const SHARE_EFFECTS = [
+  { id:'Goodwill', em:'😇', excl:'Evildoer' },
+  { id:'Evildoer', em:'😈', excl:'Goodwill' },
+  { id:'Chilled',  em:'❄️', auto:true },               // permanent while in a cold location
+  { id:'Fear',     em:'😨', timed:true },
+  { id:'Bad Omen', em:'🌑', timed:true },              // -10% max HP
+  { id:'Sluggish', em:'🐌' },
+  { id:'Poisoned', em:'☠️', timed:true },
+];
+const SHARE_CHILL_LOCS = ['Wyrmrest Valley', 'Starglow Cavern', 'Entombed City'];
+function shareActiveEffects(){
+  const sel = new Set(shareBot.effects || []);
+  if(sel.has('Goodwill')) sel.delete('Evildoer'); // can't have both; Goodwill wins
+  if(SHARE_CHILL_LOCS.includes(shareBot.location)) sel.add('Chilled'); else sel.delete('Chilled');
+  return SHARE_EFFECTS.filter(e => sel.has(e.id));
+}
+const shareLocFile = n => n.toLowerCase().replace(/[.']/g, '').replace(/\s+/g, '_');
+let shareBot = { style:'classic', element:'', exp:'', avatar:'', location:'', explored:'', effects:[], effectTimers:{}, mana:true };
+function loadShareBot(){ try{ shareBot = { ...shareBot, ...JSON.parse(localStorage.getItem(SHARE_BOT_KEY) || '{}') }; }catch(e){} }
+function saveShareBot(){ try{ localStorage.setItem(SHARE_BOT_KEY, JSON.stringify(shareBot)); }catch(e){} }
+let botFontPromise = null;
+function ensureBotFont(){
+  if(!BOT_FONT_URL) return Promise.resolve();
+  if(!botFontPromise){
+    const tryLoad = (u) => new FontFace('BotFont', `url("${u}")`).load().then(f => { document.fonts.add(f); return true; });
+    botFontPromise = tryLoad(BOT_FONT_URL).catch(() => tryLoad(BOT_FONT_FALLBACK_URL)).catch(() => {});
+  }
+  return botFontPromise;
+}
+
+async function renderBotShareImage(d, withIcons){
+  await ensureBotFont();
+  try{ await Promise.all([document.fonts.load('600 34px Fredoka'), document.fonts.load('700 46px Fredoka')]); }catch(e){}
+  const FONT = (BOT_FONT_URL ? 'BotFont, ' : '') + 'Fredoka, "Trebuchet MS", sans-serif';
+  const EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+  const K = { card:'#172033', strip:'#0f1726', ink:'#ffffff', dim:'#8d9ab1', purple:'#b9a6f7', gold:'#f7d35c',
+              green:'#7dd96b', track:'#3a3d3a', red:'#e5353c' };
+  const icons = {};
+  if(withIcons) await Promise.all(d.gear.map(async g => { icons[g.icon] = await shareLoadImg(g.icon); }));
+  const elImg = (withIcons && shareBot.element) ? await shareLoadImg(`${SHARE_ELEMENT_PATH}${shareBot.element}.webp`) : null;
+  const avImg = shareBot.avatar ? await shareLoadImg(shareBot.avatar) : null;
+  const locImg = (withIcons && shareBot.location) ? await shareLoadImg(`${SHARE_LOC_PATH}${shareLocFile(shareBot.location)}.png`) : null;
+
+  const W = 1280, SC = 2, LW = 896, RX = 928, RW = W - RX;
+  const n = d.gear.length;
+  const effs = shareActiveEffects();
+  const hasAlign = effs.some(e => e.id === 'Goodwill' || e.id === 'Evildoer');
+  const hasBadOmen = effs.some(e => e.id === 'Bad Omen');
+  const ROW_H = 50, PILL_PAD = 11, PILL_GAP = 32;
+  const PILL_H = effs.length ? effs.length * ROW_H + PILL_PAD * 2 : 0;
+  const RPH_extra = effs.length ? PILL_H + PILL_GAP : 0;
+  const showMana = hasAlign && shareBot.mana !== false;
+  const MO = showMana ? 56 : 0; // extra height for the Mana row
+  const H = Math.max(236 + MO + n * 92 + 48, (shareBot.location ? 740 : 0) + RPH_extra);
+  const RPH = H - RPH_extra; // right profile panel height
+  const cv = document.createElement('canvas');
+  cv.width = W * SC; cv.height = H * SC;
+  const ctx = cv.getContext('2d');
+  ctx.scale(SC, SC);
+  ctx.textBaseline = 'middle';
+
+  // panels
+  ctx.fillStyle = K.card;
+  shareRoundRect(ctx, 0, 0, LW, H, 28); ctx.fill();
+  shareRoundRect(ctx, RX, 0, RW, RPH, 28); ctx.fill();
+  if(effs.length){ shareRoundRect(ctx, RX, H - PILL_H, RW, PILL_H, 28); ctx.fill(); }
+  ctx.save();
+  shareRoundRect(ctx, 0, 0, LW, H, 28); ctx.clip();
+  ctx.fillStyle = K.strip; ctx.fillRect(0, 92 + MO, LW, 144);
+  ctx.restore();
+
+  const t = d.totals || { hp:0, atkLow:0, atkHigh:0, cr:0, cv:0, dodge:0 };
+  const segs = (x, y, list) => {
+    list.forEach(sg => {
+      const fs = sg.s || 34;
+      ctx.font = sg.e ? `${fs}px ${EMOJI}` : `600 ${fs}px ${FONT}`;
+      ctx.fillStyle = sg.c || K.ink;
+      ctx.fillText(sg.t, x, y + (sg.e ? 1 : 0)); // emoji glyphs sit slightly low-ish vs. text; small nudge
+      x += ctx.measureText(sg.t).width + (sg.gap || 0);
+    });
+    return x;
+  };
+  const dimC = '#B8C4D4';
+
+  // health
+  const hpMax = hasBadOmen ? Math.max(1, Math.floor(t.hp * 0.9)) : round(t.hp); // Bad Omen: -10% max HP
+  const hpTxt = String(hpMax);
+  const hpColor = effs.some(e => e.id === 'Poisoned') ? '#1F5C28' : effs.some(e => e.id === 'Chilled') ? '#5EB8E8' : K.green;
+  const hpEnd = segs(36, 46, [{ t:'Health:', c:dimC, gap:10, s:30 }, { t:`${hpTxt} / ${hpTxt}`, s:30 }]);
+  const bh = 18, by = 46 - bh / 2, sk = 9;
+  const bx = Math.min(hpEnd + 28, 760), bw = 860 - bx;
+  const para = (x, y, w, h) => { ctx.beginPath(); ctx.moveTo(x + sk, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w - sk, y + h); ctx.lineTo(x, y + h); ctx.closePath(); };
+  ctx.fillStyle = hpColor; para(bx, by, bw, bh); ctx.fill();
+  if(showMana){
+    segs(36, 102, [{ t:'Mana:', c:dimC, gap:10, s:30 }, { t:'100 / 100', s:30 }]);
+    ctx.fillStyle = '#5b9ef5'; para(bx, 102 - bh / 2, bw, bh); ctx.fill();
+  }
+
+  // stats strip
+  const atk = round(t.atkLow) === round(t.atkHigh) ? `${round(t.atkLow)}` : `${round(t.atkLow)}–${round(t.atkHigh)}`;
+  const SS = 30; // stats text/emoji size = same as the Health line
+  segs(36, 136 + MO, [{ t:'⚔️', e:true, s:SS, gap:10 }, { t:'Attack:', c:dimC, s:SS, gap:12 }, { t:atk, s:SS, gap:14 }, { t:'|', c:dimC, s:SS, gap:14 },
+                 { t:'💨', e:true, s:SS, gap:10 }, { t:'Dexterity:', c:dimC, s:SS, gap:12 }, { t:String(round(t.dodge)), s:SS }]);
+  segs(36, 192 + MO, [{ t:'🎯', e:true, s:SS, gap:10 }, { t:'Crit Rate:', c:dimC, s:SS, gap:12 }, { t:`${round(t.cr)}%`, s:SS, gap:14 }, { t:'|', c:dimC, s:SS, gap:14 },
+                 { t:'💥', e:true, s:SS, gap:10 }, { t:'Crit Value:', c:dimC, s:SS, gap:12 }, { t:String(round(t.cv)), s:SS }]);
+
+  // star badge: filled circle with a star cut out (upside-down + red when Evolved)
+  const starBadge = (cx, cy, evolved) => {
+    ctx.fillStyle = evolved ? K.red : K.ink;
+    ctx.beginPath(); ctx.arc(cx, cy, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = K.card;
+    ctx.beginPath();
+    const a0 = evolved ? Math.PI / 2 : -Math.PI / 2;
+    for(let i = 0; i < 10; i++){
+      const r = i % 2 === 0 ? 7.2 : 3.2, ang = a0 + i * Math.PI / 5;
+      const px = cx + Math.cos(ang) * r, py = cy + Math.sin(ang) * r;
+      if(i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath(); ctx.fill();
+  };
+
+  // gear rows
+  d.gear.forEach((g, i) => {
+    const ny = 279 + MO + i * 92, sy = 314 + MO + i * 92;
+    const ic = icons[g.icon];
+    if(ic){
+      const IS = 46, isc = Math.min(IS / ic.width, IS / ic.height);
+      const iw = ic.width * isc, ih = ic.height * isc;
+      ctx.drawImage(ic, 36 + (IS - iw) / 2, ny + 16 - ih / 2, iw, ih);
+    }
+    const TX = 100;
+    let x = TX;
+    if(g.favorite){
+      ctx.font = `600 26px ${FONT}`; ctx.fillStyle = K.gold; ctx.fillText('★', x, ny + 1);
+      x += ctx.measureText('★').width + 8;
+    }
+    if(g.prefix){
+      ctx.font = `600 30px ${FONT}`; ctx.fillStyle = K.purple; ctx.fillText(g.prefix, x, ny);
+      x += ctx.measureText(g.prefix + ' ').width;
+    }
+    ctx.font = `600 30px ${FONT}`; ctx.fillStyle = K.ink; ctx.fillText(g.botName, x, ny);
+    x += ctx.measureText(g.botName).width + 12;
+    for(let k = 0; k < g.starLvl; k++){ starBadge(x + 11, ny + 2, g.evolved); x += 26; }
+    if(g.bracket){
+      ctx.font = `600 30px ${FONT}`; ctx.fillStyle = K.red; ctx.fillText(g.bracket, x, ny);
+    }
+    if(g.parts && g.parts.length){
+      ctx.font = `600 21px ${FONT}`; ctx.fillStyle = K.dim; ctx.fillText(g.parts.join(', '), TX, sy);
+    }
+  });
+
+  // right panel: profile picture + EXP ring, element badge, AR
+  const cx = RX + RW / 2, cy = 180;
+  let frac = 1, expTxt = '';
+  const m = String(shareBot.exp || '').match(/(\d+)\s*\/\s*(\d+)/);
+  if(m && +m[2] > 0){ frac = Math.min(1, +m[1] / +m[2]); expTxt = `(${m[1]}/${m[2]} EXP)`; }
+  ctx.lineWidth = 18; ctx.lineCap = 'round';
+  ctx.strokeStyle = K.track; ctx.beginPath(); ctx.arc(cx, cy, 110, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = K.gold; ctx.beginPath(); ctx.arc(cx, cy, 110, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac); ctx.stroke();
+  const AV = 94; // picture radius: leaves a clear gap inside the ring
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, AV, 0, Math.PI * 2); ctx.clip();
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(cx - AV, cy - AV, AV * 2, AV * 2);
+  if(avImg){
+    const sc = Math.max(AV * 2 / avImg.width, AV * 2 / avImg.height);
+    const dw = avImg.width * sc, dh = avImg.height * sc;
+    ctx.drawImage(avImg, cx - dw / 2, cy - dh / 2, dw, dh);
+  }
+  ctx.restore();
+  if(shareBot.element){
+    ctx.fillStyle = K.strip;
+    ctx.beginPath(); ctx.arc(cx, 298, 34, 0, Math.PI * 2); ctx.fill();
+    if(elImg) ctx.drawImage(elImg, cx - 28, 298 - 28, 56, 56);
+  }
+  ctx.textAlign = 'center';
+  ctx.font = `700 46px ${FONT}`; ctx.fillStyle = K.ink; ctx.fillText(`AR ${d.ar}`, cx, 370);
+  if(expTxt){ ctx.font = `600 28px ${FONT}`; ctx.fillStyle = K.dim; ctx.fillText(expTxt, cx, 414); }
+  if(shareBot.location){
+    const lx = RX + 24, lw = RW - 48, ly = 470, lh = RPH - 24 - ly;
+    ctx.save();
+    shareRoundRect(ctx, lx, ly, lw, lh, 22); ctx.clip();
+    ctx.fillStyle = K.strip; ctx.fillRect(lx, ly, lw, lh);
+    if(locImg){
+      const sc = Math.max(lw / locImg.width, lh / locImg.height);
+      const dw = locImg.width * sc, dh = locImg.height * sc;
+      ctx.drawImage(locImg, lx + (lw - dw) / 2, ly + (lh - dh) / 2, dw, dh);
+    }
+    ctx.restore();
+    const pill = (txt, py) => {
+      ctx.font = `700 24px ${FONT}`;
+      const pw = ctx.measureText(txt).width + 36, ph = 36;
+      ctx.fillStyle = 'rgba(15,23,38,0.88)';
+      shareRoundRect(ctx, cx - pw / 2, py - ph / 2, pw, ph, ph / 2); ctx.fill();
+      ctx.fillStyle = K.ink; ctx.fillText(txt, cx, py + 1);
+    };
+    pill(shareBot.location, ly + 30);
+    const ex = String(shareBot.explored || '').replace(/[^\d.]/g, '');
+    if(ex) pill(`${ex}% Explored`, ly + lh - 30);
+  }
+  effs.forEach((e, k) => {
+    const py = H - PILL_H + PILL_PAD + k * ROW_H + ROW_H / 2;
+    ctx.textAlign = 'left';
+    ctx.font = `30px ${EMOJI}`; ctx.fillStyle = K.ink; ctx.fillText(e.em, RX + 28, py + 1);
+    const ex0 = RX + 28 + ctx.measureText(e.em).width + 10;
+    const tm = e.timed ? String((shareBot.effectTimers || {})[e.id] || '').trim() : '';
+    ctx.font = `700 26px ${FONT}`; ctx.fillStyle = K.ink;
+    ctx.fillText(e.id, ex0, py + 1);
+    if(tm){
+      const nameEnd = ex0 + ctx.measureText(e.id).width;
+      let fs = 24, tw;
+      for(;;){ // shrink a long timer until it clears the effect name
+        ctx.font = `600 ${fs}px ${FONT}`; tw = ctx.measureText(tm).width;
+        if(fs <= 16 || RX + RW - 24 - tw - fs - 14 > nameEnd + 8) break;
+        fs -= 1;
+      }
+      ctx.textAlign = 'right'; ctx.fillStyle = K.dim;
+      ctx.fillText(tm, RX + RW - 24, py + 1);
+      ctx.font = `${fs - 2}px ${EMOJI}`; ctx.fillText('⏱️', RX + RW - 24 - tw - 8, py + 2);
+    }
+  });
+  ctx.textAlign = 'left';
+  return cv;
+}
+
 // Tries with item icons first; if the browser blocks exporting (e.g. page opened from file://),
 // retries without icons so sharing still works.
+let shareIconsBlocked = false;
 async function makeShareBlob(d){
-  for(const withIcons of [true, false]){
+  for(const withIcons of (shareIconsBlocked ? [false] : [true, false])){
     try{
-      const canvas = await renderShareImage(d, withIcons);
+      const canvas = shareBot.style === 'bot' ? await renderBotShareImage(d, withIcons) : await renderShareImage(d, withIcons);
       return await new Promise((res, rej) => {
         try{ canvas.toBlob(b => b ? res(b) : rej(new Error('empty blob')), 'image/png'); }
         catch(e){ rej(e); }
       });
-    }catch(e){ console.warn('Share image render failed (icons: ' + withIcons + ')', e); }
+    }catch(e){
+      if(withIcons && e && e.name === 'SecurityError') shareIconsBlocked = true; // remembered: skip the doomed first attempt next time
+      console.warn('Share image render failed (icons: ' + withIcons + ')', e);
+    }
   }
   return null;
 }
 
-function shareFileName(){ return `build-AR${state.ar}.png`; }
+function shareFileName(){ return `${shareBot.style === 'bot' ? 'profile' : 'build'}-AR${state.ar}.png`; }
 
 async function copyTextToClipboard(text){
   try{
@@ -7023,6 +7428,98 @@ function initShareModal(){
   const dlBtn = document.getElementById('shareDownloadImageBtn');
   const nativeBtn = document.getElementById('shareNativeBtn');
   const dpsToggle = document.getElementById('shareDpsToggle');
+  loadShareBot();
+  const styleSel = document.getElementById('shareStyleSelect');
+  const elSel = document.getElementById('shareElementSelect');
+  const expIn = document.getElementById('shareExpInput');
+  const locSel = document.getElementById('shareLocationSelect');
+  const exploredIn = document.getElementById('shareExploredInput');
+  const manaChk = document.getElementById('shareManaCheck');
+  const manaRow = document.getElementById('shareManaRow');
+  const fxRows = {};
+  const fxList = document.getElementById('shareFxList');
+  SHARE_EFFECTS.forEach(e => {
+    const row = document.createElement('label'); row.className = 'share-fx-row';
+    const cb = document.createElement('input'); cb.type = 'checkbox';
+    const tx = document.createElement('span'); tx.textContent = `${e.em} ${e.id}`;
+    row.append(cb, tx);
+    let ti = null;
+    if(e.timed){
+      ti = document.createElement('input'); ti.type = 'text'; ti.className = 'share-fx-timer'; ti.placeholder = '27m'; ti.title = 'Time left (optional)';
+      ti.addEventListener('input', () => {
+        shareBot.effectTimers = shareBot.effectTimers || {}; shareBot.effectTimers[e.id] = ti.value; saveShareBot();
+        clearTimeout(ti._t); ti._t = setTimeout(refreshShareImage, 300);
+      });
+      row.append(ti);
+    }
+    if(e.auto){ const a = document.createElement('span'); a.className = 'share-fx-auto'; a.textContent = 'auto (location)'; row.append(a); }
+    cb.addEventListener('change', () => {
+      const set = new Set(shareBot.effects || []);
+      if(cb.checked){ set.add(e.id); if(e.excl) set.delete(e.excl); } else set.delete(e.id);
+      shareBot.effects = [...set]; saveShareBot(); syncFx(); refreshShareImage();
+    });
+    fxRows[e.id] = { row, cb, ti, e };
+    fxList.appendChild(row);
+  });
+  const syncFx = () => {
+    if((shareBot.effects || []).includes('Goodwill')) shareBot.effects = shareBot.effects.filter(x => x !== 'Evildoer');
+    const active = new Set(shareActiveEffects().map(e => e.id));
+    const chosen = new Set(shareBot.effects || []);
+    SHARE_EFFECTS.forEach(e => {
+      const { row, cb, ti } = fxRows[e.id];
+      if(e.auto){ row.style.display = active.has(e.id) ? 'flex' : 'none'; cb.checked = true; cb.disabled = true; row.classList.add('is-on'); return; }
+      const locked = !!e.excl && chosen.has(e.excl);
+      cb.checked = active.has(e.id); cb.disabled = locked;
+      row.classList.toggle('is-locked', locked); row.classList.toggle('is-on', cb.checked);
+      if(ti){ ti.style.display = cb.checked ? '' : 'none'; ti.value = (shareBot.effectTimers || {})[e.id] || ''; }
+    });
+    const align = active.has('Goodwill') || active.has('Evildoer');
+    manaRow.style.display = align ? 'flex' : 'none'; manaChk.checked = shareBot.mana !== false;
+  };
+  const syncManaRow = syncFx;
+  SHARE_LOCATIONS.forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = n; locSel.appendChild(o); });
+  SHARE_ELEMENTS.forEach(e => { const o = document.createElement('option'); o.value = e; o.textContent = e; elSel.appendChild(o); });
+  const styleDD = enhanceSelectEl(styleSel), elDD = enhanceSelectEl(elSel), locDD = enhanceSelectEl(locSel);
+  const updateAvatarThumb = () => {
+    const th = document.getElementById('shareAvatarThumb'), has = !!shareBot.avatar;
+    th.style.backgroundImage = has ? `url("${shareBot.avatar}")` : '';
+    th.classList.toggle('has-img', has);
+    document.getElementById('shareAvatarHint').textContent = has ? 'Custom picture set' : 'No picture yet';
+    document.getElementById('shareAvatarClear').style.display = has ? '' : 'none';
+  };
+  document.getElementById('shareAvatarPick').addEventListener('click', () => document.getElementById('shareAvatarInput').click());
+  const syncShareUI = () => {
+    styleSel.value = shareBot.style; elSel.value = shareBot.element; expIn.value = shareBot.exp || '';
+    locSel.value = shareBot.location || ''; exploredIn.value = shareBot.explored || '';
+    if(styleDD) styleDD.sync(); if(elDD) elDD.sync(); if(locDD) locDD.sync();
+    const bot = shareBot.style === 'bot';
+    document.getElementById('shareBotOptions').style.display = bot ? 'flex' : 'none';
+    updateAvatarThumb(); syncManaRow();
+    document.getElementById('shareDpsRow').style.display = bot ? 'none' : '';
+  };
+  syncShareUI();
+  styleSel.addEventListener('change', () => { shareBot.style = styleSel.value; saveShareBot(); syncShareUI(); refreshShareImage(); });
+  elSel.addEventListener('change', () => { shareBot.element = elSel.value; saveShareBot(); refreshShareImage(); });
+  locSel.addEventListener('change', () => { shareBot.location = locSel.value; saveShareBot(); syncFx(); refreshShareImage(); });
+  manaChk.addEventListener('change', () => { shareBot.mana = manaChk.checked; saveShareBot(); refreshShareImage(); });
+  exploredIn.addEventListener('input', () => { shareBot.explored = exploredIn.value; saveShareBot(); clearTimeout(exploredIn._t); exploredIn._t = setTimeout(refreshShareImage, 300); });
+  expIn.addEventListener('input', () => { shareBot.exp = expIn.value; saveShareBot(); clearTimeout(expIn._t); expIn._t = setTimeout(refreshShareImage, 300); });
+  document.getElementById('shareAvatarInput').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+    const url = URL.createObjectURL(f);
+    const im = new Image();
+    im.onload = () => {
+      const S = 256, c = document.createElement('canvas'); c.width = c.height = S;
+      const sc = Math.max(S / im.width, S / im.height);
+      c.getContext('2d').drawImage(im, (S - im.width * sc) / 2, (S - im.height * sc) / 2, im.width * sc, im.height * sc);
+      shareBot.avatar = c.toDataURL('image/png'); saveShareBot(); URL.revokeObjectURL(url); updateAvatarThumb(); refreshShareImage();
+    };
+    im.src = url;
+  });
+  document.getElementById('shareAvatarClear').addEventListener('click', () => {
+    shareBot.avatar = ''; saveShareBot(); document.getElementById('shareAvatarInput').value = ''; updateAvatarThumb(); refreshShareImage();
+  });
   dpsToggle.addEventListener('click', () => {
     state.shareShowDps = state.shareShowDps === false;
     dpsToggle.classList.toggle('is-active', state.shareShowDps !== false);
