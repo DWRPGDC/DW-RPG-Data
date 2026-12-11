@@ -250,14 +250,15 @@
     "hp": "-",
     "atkType": "minMax",
     "atkRollMin": "20 to 40",
-    "atkRollMax": "20 to 32",
+    "atkRollMax": "40 to 60",
     "critRate": "16 to 24",
     "critValue": "88 to 112",
     "defRate": "-",
     "defValue": "-",
     "type": "Catalyst",
     "icon": "Weapon_Lost_Prayer_to_the_Sacred_Winds.webp",
-    "ability": "After casting a spell, cast one more spell during the same turn. The second cast may repeat the first spell or target a different enemy. This ability does not work on Weekly Bosses."
+    "ability": "After casting a spell, cast one more spell during the same turn. The second cast may repeat the first spell or target a different enemy, and deals 50% damage. This ability does not work on Weekly Bosses.",
+    "special": true
   },
   {
     "name": "Pocket Grimoire",
@@ -426,7 +427,8 @@
     "defValue": "-",
     "type": "Polearm",
     "icon": "Weapon_Staff_of_Homa.webp",
-    "ability": "Deal more damage the lower your HP is, capped at 4x multiplier. This ability does not work on Weekly Bosses."
+    "ability": "Deal more damage the lower your HP is: 2x at 50% HP or below, 3x at 20% or below, 4x at 5% or below. This ability does not work on Weekly Bosses.",
+    "special": true
   },
   {
     "name": "The Bell",
@@ -552,7 +554,8 @@
     "defValue": "-",
     "type": "Polearm",
     "icon": "Weapon_Primordial_Jade_Winged-Spear.webp",
-    "ability": "Unlock the Slash action. Deal 100% of your attack to all enemies (1 turn cooldown). Heal for 10% of the total damage dealt. This ability does not work on Weekly Bosses."
+    "ability": "Unlock the Slash action. Deal 100% of your attack to all enemies (1 turn cooldown). Heal for 10% of the total damage dealt. This ability does not work on Weekly Bosses.",
+    "special": true
   },
   {
     "name": "Sacrificial Jade",
@@ -723,7 +726,8 @@
     "defValue": "-",
     "type": "Claymore",
     "icon": "Weapon_Song_of_Broken_Pines.webp",
-    "ability": "Every 5th attack deals 5x damage. This ability does not work on Weekly Bosses."
+    "ability": "Every 5th attack deals 5x damage. This ability does not work on Weekly Bosses.",
+    "special": true
   },
   {
     "name": "Dodoco Tales",
@@ -941,7 +945,8 @@
     "defValue": "-",
     "type": "Catalyst",
     "icon": "Weapon_Tulaytullahs_Remembrance.webp",
-    "ability": "Spend a turn to Mark one enemy. When that enemy dies, it joins your team at full HP with the same stats. On its turn, you choose who it attacks. Enemies can attack it. When it falls, it is gone. This ability does not work on Weekly Bosses."
+    "ability": "Spend a turn to Mark one enemy. When that enemy dies, it joins your team at full HP with the same stats. On its turn, you choose who it attacks. Enemies can attack it. When it falls, it is gone. This ability does not work on Weekly Bosses.",
+    "special": true
   },
   {
     "name": "Hakushin Ring",
@@ -1047,5 +1052,39 @@
     "defValue": "-",
     "type": "Sword",
     "icon": "Weapon_Lions_Roar.webp"
+  },
+  {
+    "name": "Vortex Vanquisher",
+    "worldLevel": 8,
+    "crucible": 180,
+    "weight": 3,
+    "hp": "600 to 800",
+    "atkType": "flat",
+    "atkRoll": "750 to 950",
+    "critRate": "-",
+    "critValue": "-",
+    "defRate": "-",
+    "defValue": "250 to 350",
+    "type": "Polearm",
+    "icon": "Weapon_Vortex_Vanquisher.webp",
+    "ability": "Take 50% less damage from every source. This ability does not work on Weekly Bosses.",
+    "special": true
+  },
+  {
+    "name": "Crimson Moon's Semblance",
+    "worldLevel": 8,
+    "crucible": 180,
+    "weight": 3,
+    "hp": "-100",
+    "atkType": "flat",
+    "atkRoll": "1 to 5",
+    "critRate": "-",
+    "critValue": "20",
+    "defRate": "-",
+    "defValue": "-",
+    "type": "Polearm",
+    "icon": "Weapon_Crimson_Moons_Semblance.webp",
+    "ability": "Every monster you kill with this weapon gives it 1 Soul. Souls add permanent ATK: 1 Soul per +1 ATK up to +1000, 2 up to +2000, 3 up to +4000, 4 up to +8000, and so on.",
+    "special": true
   }
 ]
