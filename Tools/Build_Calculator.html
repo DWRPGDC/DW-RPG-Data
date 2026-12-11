@@ -7326,7 +7326,7 @@ async function renderBotShareImage(d, withIcons){
   const expGrad = ctx.createLinearGradient(0, cy - 110, 0, cy + 110);
   expGrad.addColorStop(0, EXP_GRAD_TOP); expGrad.addColorStop(1, EXP_GRAD_BOTTOM);
   ctx.strokeStyle = expGrad; ctx.beginPath(); ctx.arc(cx, cy, 110, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac); ctx.stroke();
-  const AV = 98; // picture radius: gap to the ring = 110 - ring width/2 - AV
+  const AV = 96; // picture radius: gap to the ring = 110 - ring width/2 - AV
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, AV, 0, Math.PI * 2); ctx.clip();
   ctx.fillStyle = '#ffffff'; ctx.fillRect(cx - AV, cy - AV, AV * 2, AV * 2);
@@ -7338,8 +7338,8 @@ async function renderBotShareImage(d, withIcons){
   ctx.restore();
   if(shareBot.element){
     ctx.fillStyle = K.strip;
-    ctx.beginPath(); ctx.arc(cx, 298, 28, 0, Math.PI * 2); ctx.fill();
-    if(elImg) ctx.drawImage(elImg, cx - 23, 298 - 23, 46, 46);
+    ctx.beginPath(); ctx.arc(cx, 298, 25, 0, Math.PI * 2); ctx.fill();
+    if(elImg) ctx.drawImage(elImg, cx - 20.5, 298 - 20.5, 41, 41);
   }
   ctx.textAlign = 'center';
   ctx.font = `700 46px ${FONT}`; ctx.fillStyle = K.ink; ctx.fillText(`AR ${d.ar}`, cx, 370);
