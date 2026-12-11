@@ -754,6 +754,14 @@
   .share-avatar-meta{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:3px; }
   .share-avatar-hint{ font-size:.72rem; color:var(--ink-dim); }
   .share-avatar-row button{ flex:0 0 auto; }
+  .share-avatar-edit{ display:none; gap:14px; align-items:center; padding:12px 0; border-bottom:1px dashed var(--line); }
+  .share-avatar-edit canvas{ width:160px; height:160px; flex:0 0 auto; border-radius:12px; background:var(--bg-alt); cursor:grab; touch-action:none; }
+  .share-avatar-edit canvas:active{ cursor:grabbing; }
+  .share-avatar-ctrls{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:8px; }
+  .share-avatar-ctrls label{ display:flex; justify-content:space-between; font-family:'JetBrains Mono', monospace; font-size:.66rem; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.04em; }
+  .share-avatar-ctrls input[type=range]{ width:100%; margin:0; accent-color:var(--gold); }
+  .share-avatar-btns{ display:flex; gap:6px; flex-wrap:wrap; }
+  @media (max-width:520px){ .share-avatar-edit{ flex-direction:column; align-items:stretch; } .share-avatar-edit canvas{ align-self:center; } }
   .share-fx-list{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
   .share-fx-row{ display:flex; align-items:center; gap:8px; min-height:38px; padding:5px 10px; box-sizing:border-box; border:1.5px solid var(--line); border-radius:8px; background:var(--bg-alt); font-family:'Inter', sans-serif; font-size:.82rem; color:var(--ink); text-transform:none; letter-spacing:0; cursor:pointer; }
   .share-fx-row input[type=checkbox]{ width:16px; height:16px; margin:0; accent-color:var(--gold); flex:0 0 auto; }
@@ -1298,6 +1306,21 @@
           <button type="button" id="shareAvatarClear">Remove</button>
           <input type="file" id="shareAvatarInput" accept="image/*" hidden>
         </div>
+        <div class="share-avatar-edit" id="shareAvatarEdit">
+          <canvas id="shareAvatarCanvas" width="320" height="320" title="Drag to move · scroll or pinch to zoom"></canvas>
+          <div class="share-avatar-ctrls">
+            <label for="shareAvZoom">Zoom <span id="shareAvZoomVal">100%</span></label>
+            <input type="range" id="shareAvZoom" min="0.3" max="6" step="0.01" value="1">
+            <label for="shareAvRot">Rotate <span id="shareAvRotVal">0°</span></label>
+            <input type="range" id="shareAvRot" min="-180" max="180" step="1" value="0">
+            <div class="share-avatar-btns">
+              <button type="button" id="shareAvRotL">⟲ 90°</button>
+              <button type="button" id="shareAvRotR">⟳ 90°</button>
+              <button type="button" id="shareAvReset">Reset</button>
+            </div>
+            <div class="share-avatar-hint" style="display:block;">Drag to move · scroll or pinch to zoom</div>
+          </div>
+        </div>
         <div class="share-field-grid">
           <div class="share-field">
             <label for="shareElementSelect">🔮 Element</label>
@@ -1314,6 +1337,14 @@
           <div class="share-field">
             <label for="shareExploredInput">🗺️ Explored %</label>
             <input type="text" id="shareExploredInput" placeholder="40">
+          </div>
+          <div class="share-field">
+            <label for="shareHpCurInput">❤️ Current HP</label>
+            <input type="text" id="shareHpCurInput" placeholder="blank = full (or 50%)">
+          </div>
+          <div class="share-field" id="shareManaCurField">
+            <label for="shareManaCurInput">💧 Current Mana</label>
+            <input type="text" id="shareManaCurInput" placeholder="blank = full (or 50%)">
           </div>
           <div class="share-field" style="grid-column:1 / -1;">
             <label>🧿 Status effects</label>
@@ -7179,7 +7210,20 @@ function shareActiveEffects(){
   return SHARE_EFFECTS.filter(e => sel.has(e.id));
 }
 const shareLocFile = n => n.toLowerCase().replace(/[.']/g, '').replace(/\s+/g, '_');
-let shareBot = { style:'classic', element:'', exp:'', avatar:'', location:'', explored:'', effects:[], effectTimers:{}, mana:true };
+let shareBot = { style:'classic', element:'', exp:'', avatar:'', avX:0, avY:0, avZoom:1, avRot:0, hpCur:'', manaCur:'', location:'', explored:'', effects:[], effectTimers:{}, mana:true };
+// Draws the profile picture into a circle of radius R centred at (cx, cy) using the saved
+// move / zoom / rotate (t.avX, t.avY in radii, t.avZoom, t.avRot in degrees). Zoom 1 = "cover".
+function drawAvatarImg(ctx, img, cx, cy, R, t){
+  const zoom = +t.avZoom || 1, rot = (+t.avRot || 0) * Math.PI / 180;
+  const ox = +t.avX || 0, oy = +t.avY || 0;
+  const base = Math.max(2 * R / img.width, 2 * R / img.height) * zoom;
+  ctx.save();
+  ctx.translate(cx + ox * R, cy + oy * R);
+  ctx.rotate(rot);
+  ctx.scale(base, base);
+  ctx.drawImage(img, -img.width / 2, -img.height / 2);
+  ctx.restore();
+}
 function loadShareBot(){ try{ shareBot = { ...shareBot, ...JSON.parse(localStorage.getItem(SHARE_BOT_KEY) || '{}') }; }catch(e){} }
 function saveShareBot(){ try{ localStorage.setItem(SHARE_BOT_KEY, JSON.stringify(shareBot)); }catch(e){} }
 let botFontPromise = null;
@@ -7262,16 +7306,34 @@ async function renderBotShareImage(d, withIcons){
 
   // health
   const hpMax = hasBadOmen ? Math.max(1, Math.floor(t.hp * 0.9)) : round(t.hp); // Bad Omen: -10% max HP
-  const hpTxt = String(hpMax);
-  const hpColor = effs.some(e => e.id === 'Poisoned') ? '#1F5C28' : effs.some(e => e.id === 'Chilled') ? '#5EB8E8' : K.green;
-  const hpEnd = segs(36, 46, [{ t:'Health:', c:dimC, gap:10, s:30 }, { t:`${hpTxt} / ${hpTxt}`, s:30 }]);
+  // Current value: blank = full, a number, or a percent ("50%"); clamped to 0..max.
+  const parseCur = (str, max) => {
+    const m = String(str || '').trim().match(/^([\d.]+)\s*(%?)$/);
+    if(!m) return max;
+    let v = parseFloat(m[1]); if(m[2]) v = max * v / 100;
+    return Math.max(0, Math.min(max, Math.round(v)));
+  };
+  const hpCur = parseCur(shareBot.hpCur, hpMax);
+  const hpFrac = hpMax > 0 ? hpCur / hpMax : 1;
+  // Colour: green normally, FFCD57 at 50% or below, FF5D5D at 25% or below. Status effects override
+  // the low-HP colours (Poisoned first, then Chilled).
+  const hpColor = effs.some(e => e.id === 'Poisoned') ? '#1F5C28'
+    : effs.some(e => e.id === 'Chilled') ? '#5EB8E8'
+    : hpFrac <= 0.25 ? '#FF5D5D' : hpFrac <= 0.5 ? '#FFCD57' : K.green;
+  const hpEnd = segs(36, 46, [{ t:'Health:', c:dimC, gap:10, s:30 }, { t:`${hpCur} / ${hpMax}`, s:30 }]);
   const bh = 18, by = 46 - bh / 2, sk = 9;
   const bx = Math.min(hpEnd + 28, 760), bw = 860 - bx;
   const para = (x, y, w, h) => { ctx.beginPath(); ctx.moveTo(x + sk, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w - sk, y + h); ctx.lineTo(x, y + h); ctx.closePath(); };
-  ctx.fillStyle = hpColor; para(bx, by, bw, bh); ctx.fill();
+  // bar = white track + coloured fill covering current/max
+  const drawBar = (y, frac, color) => {
+    if(frac < 1){ ctx.fillStyle = '#ffffff'; para(bx, y, bw, bh); ctx.fill(); }
+    if(frac > 0){ ctx.fillStyle = color; para(bx, y, Math.max(bw * Math.min(1, frac), sk + 2), bh); ctx.fill(); }
+  };
+  drawBar(by, hpFrac, hpColor);
   if(showMana){
-    segs(36, 102, [{ t:'Mana:', c:dimC, gap:10, s:30 }, { t:'100 / 100', s:30 }]);
-    ctx.fillStyle = '#5b9ef5'; para(bx, 102 - bh / 2, bw, bh); ctx.fill();
+    const manaCur = parseCur(shareBot.manaCur, 100);
+    segs(36, 102, [{ t:'Mana:', c:dimC, gap:10, s:30 }, { t:`${manaCur} / 100`, s:30 }]);
+    drawBar(102 - bh / 2, manaCur / 100, '#5b9ef5');
   }
 
   // stats strip
@@ -7352,11 +7414,7 @@ async function renderBotShareImage(d, withIcons){
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, AV, 0, Math.PI * 2); ctx.clip();
   ctx.fillStyle = '#000000'; ctx.fillRect(cx - AV, cy - AV, AV * 2, AV * 2); // black behind transparent pictures / when no picture is set
-  if(avImg){
-    const sc = Math.max(AV * 2 / avImg.width, AV * 2 / avImg.height);
-    const dw = avImg.width * sc, dh = avImg.height * sc;
-    ctx.drawImage(avImg, cx - dw / 2, cy - dh / 2, dw, dh);
-  }
+  if(avImg) drawAvatarImg(ctx, avImg, cx, cy, AV, shareBot);
   ctx.restore();
   if(shareBot.element){
     ctx.fillStyle = K.strip;
@@ -7463,6 +7521,7 @@ function initShareModal(){
   const exploredIn = document.getElementById('shareExploredInput');
   const manaChk = document.getElementById('shareManaCheck');
   const manaRow = document.getElementById('shareManaRow');
+  const hpCurIn = document.getElementById('shareHpCurInput'), manaCurIn = document.getElementById('shareManaCurInput'), manaCurField = document.getElementById('shareManaCurField');
   const fxRows = {};
   const fxList = document.getElementById('shareFxList');
   SHARE_EFFECTS.forEach(e => {
@@ -7502,22 +7561,88 @@ function initShareModal(){
     });
     const align = active.has('Goodwill') || active.has('Evildoer');
     manaRow.style.display = align ? 'flex' : 'none'; manaChk.checked = shareBot.mana !== false;
+    manaCurField.style.display = align ? '' : 'none';
   };
   const syncManaRow = syncFx;
   SHARE_LOCATIONS.forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = n; locSel.appendChild(o); });
   SHARE_ELEMENTS.forEach(e => { const o = document.createElement('option'); o.value = e; o.textContent = e; elSel.appendChild(o); });
   const styleDD = enhanceSelectEl(styleSel), elDD = enhanceSelectEl(elSel), locDD = enhanceSelectEl(locSel);
+  // ---- Profile picture editor: drag = move, wheel / pinch / slider = zoom, slider / buttons = rotate ----
+  const avEdit = document.getElementById('shareAvatarEdit'), avCv = document.getElementById('shareAvatarCanvas');
+  const avZoomIn = document.getElementById('shareAvZoom'), avRotIn = document.getElementById('shareAvRot');
+  const avZoomVal = document.getElementById('shareAvZoomVal'), avRotVal = document.getElementById('shareAvRotVal');
+  const AVE_CSS = 160, AVE_R = 72; // editor canvas size / circle radius in CSS px
+  let avEditImg = null, avEditSrc = '', avQ = null;
+  const drawAvEditor = () => {
+    const c = avCv.getContext('2d'), k = avCv.width / AVE_CSS, mid = avCv.width / 2, R = AVE_R * k;
+    c.clearRect(0, 0, avCv.width, avCv.height);
+    if(!avEditImg) return;
+    c.save(); c.globalAlpha = 0.3; drawAvatarImg(c, avEditImg, mid, mid, R, shareBot); c.restore(); // whole picture, dimmed
+    c.save(); c.beginPath(); c.arc(mid, mid, R, 0, Math.PI * 2); c.clip();
+    c.fillStyle = '#000'; c.fillRect(0, 0, avCv.width, avCv.height);
+    drawAvatarImg(c, avEditImg, mid, mid, R, shareBot);
+    c.restore();
+    c.lineWidth = 3; c.strokeStyle = '#f7d35c'; c.beginPath(); c.arc(mid, mid, R, 0, Math.PI * 2); c.stroke();
+  };
+  const syncAvControls = () => {
+    avZoomIn.value = shareBot.avZoom; avRotIn.value = shareBot.avRot;
+    avZoomVal.textContent = Math.round(shareBot.avZoom * 100) + '%';
+    avRotVal.textContent = Math.round(shareBot.avRot) + '°';
+  };
+  const avChanged = () => {
+    shareBot.avZoom = Math.max(0.3, Math.min(6, shareBot.avZoom));
+    let r = ((shareBot.avRot + 180) % 360 + 360) % 360 - 180; shareBot.avRot = r;
+    saveShareBot(); syncAvControls(); drawAvEditor();
+    clearTimeout(avQ); avQ = setTimeout(refreshShareImage, 150);
+  };
+  const syncAvatarEditor = async () => {
+    const has = !!shareBot.avatar;
+    avEdit.style.display = has ? 'flex' : 'none';
+    if(!has){ avEditImg = null; avEditSrc = ''; return; }
+    syncAvControls();
+    if(avEditSrc !== shareBot.avatar){
+      avEditSrc = shareBot.avatar;
+      avEditImg = await shareLoadImg(shareBot.avatar);
+    }
+    drawAvEditor();
+  };
+  const avPtrs = new Map();
+  avCv.addEventListener('pointerdown', e => { avCv.setPointerCapture(e.pointerId); avPtrs.set(e.pointerId, { x:e.clientX, y:e.clientY }); });
+  avCv.addEventListener('pointermove', e => {
+    const p = avPtrs.get(e.pointerId); if(!p) return;
+    if(avPtrs.size === 1){
+      shareBot.avX += (e.clientX - p.x) / AVE_R; shareBot.avY += (e.clientY - p.y) / AVE_R;
+    } else if(avPtrs.size === 2){
+      const other = [...avPtrs.entries()].find(([id]) => id !== e.pointerId)[1];
+      const d0 = Math.hypot(p.x - other.x, p.y - other.y), d1 = Math.hypot(e.clientX - other.x, e.clientY - other.y);
+      if(d0 > 0) shareBot.avZoom *= d1 / d0;
+    }
+    p.x = e.clientX; p.y = e.clientY;
+    avChanged();
+  });
+  const avUp = e => { avPtrs.delete(e.pointerId); };
+  avCv.addEventListener('pointerup', avUp); avCv.addEventListener('pointercancel', avUp);
+  avCv.addEventListener('wheel', e => { e.preventDefault(); shareBot.avZoom *= Math.exp(-e.deltaY * 0.0015); avChanged(); }, { passive:false });
+  avZoomIn.addEventListener('input', () => { shareBot.avZoom = parseFloat(avZoomIn.value) || 1; avChanged(); });
+  avRotIn.addEventListener('input', () => { shareBot.avRot = parseFloat(avRotIn.value) || 0; avChanged(); });
+  document.getElementById('shareAvRotL').addEventListener('click', () => { shareBot.avRot -= 90; avChanged(); });
+  document.getElementById('shareAvRotR').addEventListener('click', () => { shareBot.avRot += 90; avChanged(); });
+  const avResetT = () => { shareBot.avX = 0; shareBot.avY = 0; shareBot.avZoom = 1; shareBot.avRot = 0; };
+  document.getElementById('shareAvReset').addEventListener('click', () => { avResetT(); avChanged(); });
+
   const updateAvatarThumb = () => {
     const th = document.getElementById('shareAvatarThumb'), has = !!shareBot.avatar;
     th.style.backgroundImage = has ? `url("${shareBot.avatar}")` : '';
     th.classList.toggle('has-img', has);
     document.getElementById('shareAvatarHint').textContent = has ? 'Custom picture set' : 'No picture yet';
     document.getElementById('shareAvatarClear').style.display = has ? '' : 'none';
+    syncAvatarEditor();
   };
   document.getElementById('shareAvatarPick').addEventListener('click', () => document.getElementById('shareAvatarInput').click());
   const syncShareUI = () => {
     styleSel.value = shareBot.style; elSel.value = shareBot.element; expIn.value = shareBot.exp || '';
     locSel.value = shareBot.location || ''; exploredIn.value = shareBot.explored || '';
+    hpCurIn.value = shareBot.hpCur || ''; manaCurIn.value = shareBot.manaCur || '';
     if(styleDD) styleDD.sync(); if(elDD) elDD.sync(); if(locDD) locDD.sync();
     const bot = shareBot.style === 'bot';
     document.getElementById('shareBotOptions').style.display = bot ? 'flex' : 'none';
@@ -7530,6 +7655,8 @@ function initShareModal(){
   locSel.addEventListener('change', () => { shareBot.location = locSel.value; saveShareBot(); syncFx(); refreshShareImage(); });
   manaChk.addEventListener('change', () => { shareBot.mana = manaChk.checked; saveShareBot(); refreshShareImage(); });
   exploredIn.addEventListener('input', () => { shareBot.explored = exploredIn.value; saveShareBot(); clearTimeout(exploredIn._t); exploredIn._t = setTimeout(refreshShareImage, 300); });
+  hpCurIn.addEventListener('input', () => { shareBot.hpCur = hpCurIn.value; saveShareBot(); clearTimeout(hpCurIn._t); hpCurIn._t = setTimeout(refreshShareImage, 300); });
+  manaCurIn.addEventListener('input', () => { shareBot.manaCur = manaCurIn.value; saveShareBot(); clearTimeout(manaCurIn._t); manaCurIn._t = setTimeout(refreshShareImage, 300); });
   expIn.addEventListener('input', () => { shareBot.exp = expIn.value; saveShareBot(); clearTimeout(expIn._t); expIn._t = setTimeout(refreshShareImage, 300); });
   document.getElementById('shareAvatarInput').addEventListener('change', (e) => {
     const f = e.target.files && e.target.files[0];
@@ -7537,15 +7664,16 @@ function initShareModal(){
     const url = URL.createObjectURL(f);
     const im = new Image();
     im.onload = () => {
-      const S = 256, c = document.createElement('canvas'); c.width = c.height = S;
-      const sc = Math.max(S / im.width, S / im.height);
-      c.getContext('2d').drawImage(im, (S - im.width * sc) / 2, (S - im.height * sc) / 2, im.width * sc, im.height * sc);
+      const MAXS = 768, sc = Math.min(1, MAXS / Math.max(im.width, im.height));
+      const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.width * sc)); c.height = Math.max(1, Math.round(im.height * sc));
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); // keep the whole picture (and transparency) so it can be moved / zoomed / rotated
+      avResetT();
       shareBot.avatar = c.toDataURL('image/png'); saveShareBot(); URL.revokeObjectURL(url); updateAvatarThumb(); refreshShareImage();
     };
     im.src = url;
   });
   document.getElementById('shareAvatarClear').addEventListener('click', () => {
-    shareBot.avatar = ''; saveShareBot(); document.getElementById('shareAvatarInput').value = ''; updateAvatarThumb(); refreshShareImage();
+    shareBot.avatar = ''; avResetT(); saveShareBot(); document.getElementById('shareAvatarInput').value = ''; updateAvatarThumb(); refreshShareImage();
   });
   dpsToggle.addEventListener('click', () => {
     state.shareShowDps = state.shareShowDps === false;
