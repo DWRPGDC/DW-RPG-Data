@@ -7601,7 +7601,7 @@ function initShareModal(){
     shareBot.avZoom = Math.max(0.3, Math.min(6, shareBot.avZoom));
     let r = ((shareBot.avRot + 180) % 360 + 360) % 360 - 180; shareBot.avRot = r;
     saveShareBot(); syncAvControls(); drawAvEditor();
-    clearTimeout(avQ); avQ = setTimeout(refreshShareImage, 150);
+    clearTimeout(avQ); avQ = setTimeout(refreshShareImage, 400);
   };
   const syncAvatarEditor = async () => {
     const has = !!shareBot.avatar;
@@ -7728,12 +7728,19 @@ async function refreshShareImage(){
   const preview = document.getElementById('sharePreview');
   const imgBtns = ['shareCopyImageBtn', 'shareDownloadImageBtn', 'shareNativeBtn'].map(id => document.getElementById(id));
   imgBtns.forEach(b => { b.disabled = true; });
-  document.getElementById('shareNativeBtn').style.display = 'none';
-  preview.innerHTML = '<div class="empty-hint">Generating image…</div>';
+  // Keep the previous preview on screen (and lock its height) while the new one renders,
+  // so the layout doesn't collapse and jump. Only show the placeholder if there's no image yet.
+  const hadImage = !!preview.querySelector('img');
+  if(hadImage){
+    preview.style.minHeight = preview.offsetHeight + 'px';
+  } else {
+    preview.innerHTML = '<div class="empty-hint">Generating image…</div>';
+  }
   shareImageBlob = null;
 
   const blob = await makeShareBlob(getShareData());
   if(token !== shareRenderToken) return;
+  preview.style.minHeight = '';
   if(!blob){
     preview.innerHTML = '<div class="empty-hint">Couldn\'t generate the image — Copy as Text still works.</div>';
     return;
@@ -7748,7 +7755,7 @@ async function refreshShareImage(){
   imgBtns.forEach(b => { b.disabled = false; });
   try{
     const f = new File([blob], shareFileName(), { type: 'image/png' });
-    if(navigator.canShare && navigator.canShare({ files: [f] })) document.getElementById('shareNativeBtn').style.display = '';
+    document.getElementById('shareNativeBtn').style.display = (navigator.canShare && navigator.canShare({ files: [f] })) ? '' : 'none';
   }catch(e){ /* share not supported */ }
 }
 
