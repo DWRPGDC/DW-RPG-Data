@@ -823,6 +823,21 @@
     "icon": "Weapon_Rust.webp"
   },
   {
+    "name": "Luxurious Sea-Lord",
+    "worldLevel": 6,
+    "crucible": 140,
+    "weight": 4,
+    "hp": "240 to 340",
+    "atkType": "flat",
+    "atkRoll": "340 to 440",
+    "critRate": "22 to 32",
+    "critValue": "65 to 95",
+    "defRate": "-",
+    "defValue": "-",
+    "type": "Claymore",
+    "icon": "Weapon_Luxurious_Sea-Lord.webp"
+  },
+  {
     "name": "Hamayumi",
     "worldLevel": 7,
     "crucible": 160,
@@ -1052,6 +1067,21 @@
     "defValue": "-",
     "type": "Sword",
     "icon": "Weapon_Lions_Roar.webp"
+  },
+  {
+    "name": "The Catch",
+    "worldLevel": 7,
+    "crucible": 160,
+    "weight": 3,
+    "hp": "180 to 260",
+    "atkType": "flat",
+    "atkRoll": "580 to 740",
+    "critRate": "42 to 56",
+    "critValue": "115 to 155",
+    "defRate": "-",
+    "defValue": "-",
+    "type": "Polearm",
+    "icon": "Weapon_The_Catch.webp"
   },
   {
     "name": "Vortex Vanquisher",
