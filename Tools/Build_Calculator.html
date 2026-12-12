@@ -321,7 +321,7 @@
   .special-item{ font-size:.76rem; color:var(--ink-dim); margin-top:6px; line-height:1.4; }
   .weight-total{ font-family:'JetBrains Mono', monospace; font-size:.72rem; color:var(--ink-dim); margin-top:10px; text-align:right; }
   #status{ font-family:'JetBrains Mono', monospace; font-size:.7rem; color:var(--ink-dim); margin-left:8px; }
-  .bag-btn-row{ display:flex; justify-content:flex-end; margin-top:4px; }
+  .bag-btn-row{ display:flex; justify-content:flex-end; gap:6px; margin-top:4px; }
   .bag-btn-row button{ font-size:.68rem; padding:5px 9px; }
   .bag-item{
     display:flex; align-items:flex-start; gap:8px; padding:8px 9px; margin-bottom:6px;
@@ -832,6 +832,15 @@
   .dps-body .dps-collapse-body.is-open{ padding:0 0 12px; }
   .dps-body button{ font-size:.88rem; padding:9px 12px; }
 
+  .prefix-sug-inline{ margin-top:6px; }
+  .bag-btn-row button.is-active{ background:var(--gold); color:var(--bg); border-color:var(--gold); }
+  .prefix-sug-group{ margin-top:10px; font-size:.78rem; font-weight:700; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.04em; }
+  .prefix-sug-item{ margin-top:6px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:var(--card); }
+  .prefix-sug-name{ font-size:.84rem; font-weight:700; color:var(--ink); }
+  .prefix-sug-name small{ font-weight:400; color:var(--ink-dim); }
+  .prefix-sug-best{ font-size:.8rem; color:var(--ink); margin-top:4px; }
+  .prefix-sug-btns{ display:flex; flex-direction:column; gap:4px; margin-top:6px; }
+  .prefix-sug-btns button{ width:100%; text-align:left; font-size:.78rem; padding:6px 9px; }
   #skillsPanel h2{ font-family:var(--rf); font-size:1.05rem; text-transform:none; letter-spacing:.01em; }
   #skillsContent{ display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:8px; font-family:var(--rf); }
   .skill-card{ border:1.5px solid var(--line); border-radius:10px; background:var(--card); padding:8px 10px; }
@@ -1109,6 +1118,8 @@
         </div>
         <button type="button" id="dpsOptimizeBtn" class="primary" style="width:100%;">🏆 Best Build (from Bag)</button>
         <div class="dps-hint">Tries every weapon/artifact combo currently in your Bag (plus what's equipped) against the settings above, and equips whichever scores best for the goal picked above.</div>
+        <button type="button" id="dpsPrefixBtn" style="width:100%; margin-top:8px;">🔤 Suggest Best Prefix (per item)</button>
+        <div class="dps-hint">Tries every prefix on each weapon and artifact piece (equipped + Bag) with the rest of your equipped build held fixed, scored by the goal picked above. Shows the best 3 for each; tap one to apply it.</div>
         <div id="dpsOptimizeResult"></div>
         </div>
 
@@ -1483,6 +1494,7 @@
           <li><strong>Prefix</strong> multiplies that specific weapon or artifact piece's own rolled stats — pick one from the dropdown on its detail panel. Hover/read the option text to see exactly which stats it affects and by how much.</li>
           <li><strong>Anvil Star</strong> is a separate multiplier stacked on top of the prefix, also applied to that piece's own rolls. It has 4 levels: OFF, ✪, ✪✪, and ✪✪✪ — weapons and artifacts both scale 1.5x / 2x / 2.5x per star.</li>
           <li><strong>Evolve</strong> is an on/off toggle under the Anvil Star control. When on, the stars become ⍟ and scale 3x / 4x / 5x instead. You can only evolve an item if you're at least 2 WL above it (an ascended weapon counts at its ascended WL, so a WL7 weapon needs you at WL9). An evolved item also counts as +2 WL to use, so lower-WL players can't use it. Turn on <strong>Settings → WL Unlock</strong> to skip both checks.</li>
+          <li><strong>Not sure which Prefix to use?</strong> Open the optimizer under <strong>Show Avg DPS</strong> and tap <strong>🔤 Suggest Best Prefix</strong>. It tries every prefix on each weapon and artifact piece (equipped and in your Bag) using the goal you picked there, and lists the best 3 for each. Tap one to apply it. For a single equipped weapon or artifact, tap the small <strong>🔤</strong> button next to <strong>Save to Bag</strong> on its panel.</li>
           <li><strong>Enchants</strong> (Tamaki's <code>/rpg enchant</code>) add a flat bonus to a stat the piece already has: ATK +10, DV +5, DR +1%, HP +20, CV +2, CR +1%, DEX +1 each, up to 10 per piece. Set them in the <strong>Enchants</strong> box on a weapon or artifact; the bonus is added after Prefix / Anvil / Evolve, not multiplied by them.</li>
           <li><strong>Crimson Moon's Semblance Souls:</strong> type your Souls (or the Soul ATK if that's all you know) in the <strong>Souls</strong> box. Souls buy ATK in tiers: 1 Soul per +1 ATK up to +1000, 2 up to +2000, 3 up to +4000, 4 up to +8000, and so on. It's a flat ATK bonus added after Prefix / Anvil / Evolve.</li>
           <li>Change how you set the Anvil Star level in <strong>Settings → Anvil Star Control</strong>: <strong>Tap to Cycle</strong> (tap through OFF → ✪ → ✪✪ → ✪✪✪ → back to OFF), <strong>Dropdown</strong> (pick a level directly), or <strong>+ / − Buttons</strong> (step one level at a time).</li>
@@ -3080,6 +3092,7 @@ function renderWeaponSlot(){
   saveBtn.addEventListener('click', saveWeaponToBag);
   btnRow.appendChild(saveBtn);
   slotDiv.appendChild(btnRow);
+  attachPrefixSuggest(slotDiv, btnRow, 'weapon', null);
 
   container.appendChild(slotDiv);
 }
@@ -3535,6 +3548,7 @@ function renderArtifactSlotDetail(slot, options){
     saveBtn.addEventListener('click', () => saveToBag(slot));
     btnRow.appendChild(saveBtn);
     slotDiv.appendChild(btnRow);
+    attachPrefixSuggest(slotDiv, btnRow, 'artifact', slot);
 
     detailDiv.appendChild(slotDiv);
   }
@@ -6578,6 +6592,229 @@ function applyOptimizerResult(idx, comboCount){
   });
 }
 
+// ---------- Prefix suggester ----------
+// For every weapon / artifact piece (equipped + Bag), tries each prefix with the rest of the
+// currently equipped build held fixed and ranks them with the same goal the Bag Optimizer uses.
+// opts: { weapons: 'all' | 'equipped' | 'none', slots: [slot,...] (default all), bag: bool (default true) }
+function collectPrefixEntries(opts){
+  opts = opts || {};
+  const weaponsMode = opts.weapons || 'all';
+  const slots = opts.slots || SLOTS;
+  const includeBag = opts.bag !== false;
+  const goal = state.dpsOptimizeGoal || 'dps';
+  const baseline = goal === 'upgrade' ? computeCurrentEquippedStatTerms() : null;
+  const consts = precomputeDpsSearchConstants();
+  const ctxCache = {};
+  const ctxFor = (name) => ctxCache[name] || (ctxCache[name] = precomputeWeaponDpsContext(name));
+
+  const evalLoadout = (weaponName, rolls, prefix, starred, enchants, artifactsObj) => {
+    const totals = computeLoadoutTotals(rolls, prefix, starred, enchants, artifactsObj);
+    return { dps: computeDpsFast(ctxFor(weaponName), totals, consts), surv: computeSurvivabilityScore(totals), terms: statTermsFor(totals), totals, hp: totals.hp };
+  };
+  // Scores one item's prefix variants (all share the same rest-of-build) and sorts best-first.
+  const rank = (variants) => {
+    let ranges = null;
+    if(goal === 'stats' || goal === 'upgrade'){
+      ranges = {};
+      STAT_TERM_KEYS.forEach(k => {
+        let lo = Infinity, hi = -Infinity;
+        variants.forEach(v => { const x = v.ev.terms[k]; if(x < lo) lo = x; if(x > hi) hi = x; });
+        ranges[k] = [lo, hi];
+      });
+    }
+    variants.forEach(v => {
+      v.ok = true;
+      if(goal === 'stats') v.score = statWeightScoreFromTerms(v.ev.terms, ranges);
+      else if(goal === 'upgrade'){ v.ok = passesUpgradeFilter(v.ev.terms, baseline); v.score = computeUpgradeScore(v.ev.terms, ranges, v.ev.dps); }
+      else v.score = computeOptimizerScore(goal, v.ev.dps, v.ev.surv, v.ev.totals);
+    });
+    return variants.filter(v => v.ok).sort((a, b) => b.score - a.score);
+  };
+
+  const entries = [];
+  const equippedArtifacts = state.artifacts || {};
+
+  // Weapons
+  if(weaponsMode !== 'none'){
+    gatherWeaponCandidates().forEach(wc => {
+      const isEquipped = wc.label === 'Equipped';
+      if(weaponsMode === 'equipped' && !isEquipped) return;
+      if(!isEquipped && state.weapon && wc.bagId && wc.bagId === state.weaponBagId) return; // same weapon as the equipped one
+      const variants = PREFIX_NAMES.map(pf => ({ prefix: pf, ev: evalLoadout(wc.weaponName, wc.rolls, pf, wc.starred, wc.enchants, equippedArtifacts) }));
+      const cur = variants.find(v => v.prefix === (wc.prefix || 'None'));
+      const ranked = rank(variants);
+      if(!ranked.length) return;
+      entries.push({ kind:'weapon', slot:null, id:wc.bagId, equipped:isEquipped, name:wc.weaponName, nick: isEquipped ? '' : wc.label, curPrefix: wc.prefix || 'None', cur, ranked });
+    });
+  }
+
+  // Artifacts (need an equipped weapon to score damage against)
+  let artifactNote = '';
+  if(slots.length){
+    if(state.weapon){
+      slots.forEach(slot => {
+        const eq = equippedArtifacts[slot];
+        const pieces = [];
+        if(eq) pieces.push({ a: eq, equipped: true });
+        if(includeBag) (state.bag[slot] || []).forEach(item => { if(!(eq && eq.bagId && eq.bagId === item.id)) pieces.push({ a: item, equipped: false }); });
+        pieces.forEach(({ a, equipped }) => {
+          const variants = PREFIX_NAMES.map(pf => ({
+            prefix: pf,
+            ev: evalLoadout(state.weapon, state.weaponRolls, state.weaponPrefix, state.weaponStarred, state.weaponEnchants, { ...equippedArtifacts, [slot]: { ...a, prefix: pf } })
+          }));
+          const cur = variants.find(v => v.prefix === (a.prefix || 'None'));
+          const ranked = rank(variants);
+          if(!ranked.length) return;
+          entries.push({ kind:'artifact', slot, id: a.id || null, equipped, name: `${a.setName} ${a.pieceName}`, nick: equipped ? '' : (a.nickname || ''), curPrefix: a.prefix || 'None', cur, ranked });
+        });
+      });
+    } else {
+      artifactNote = 'Equip a weapon first to get artifact prefix suggestions (they are scored against your equipped weapon).';
+    }
+  }
+  return { entries, artifactNote };
+}
+
+// One item's card: current prefix + up to 3 best prefixes as tap-to-apply buttons.
+function renderPrefixEntry(e, refresh){
+  const box = document.createElement('div');
+  box.className = 'prefix-sug-item';
+  const title = document.createElement('div');
+  title.className = 'prefix-sug-name';
+  const where = e.kind === 'weapon' ? (e.equipped ? 'equipped weapon' : 'Bag weapon') : `${SLOT_LABELS[e.slot]}${e.equipped ? ', equipped' : ', Bag'}`;
+  title.appendChild(document.createTextNode(e.nick ? `${e.nick} · ${e.name} ` : `${e.name} `));
+  const sm = document.createElement('small'); sm.textContent = `(${where}) — now: ${e.curPrefix}`; title.appendChild(sm);
+  box.appendChild(title);
+  const best = e.ranked[0];
+  if(best.prefix === e.curPrefix){
+    const ok = document.createElement('div'); ok.className = 'prefix-sug-best'; ok.textContent = `✅ Already on the best prefix (${e.curPrefix}).`; box.appendChild(ok);
+  }
+  const btns = document.createElement('div');
+  btns.className = 'prefix-sug-btns';
+  e.ranked.slice(0, 3).forEach((v, i) => {
+    if(v.prefix === e.curPrefix && i !== 0) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    const curDps = e.cur ? e.cur.ev.dps : 0;
+    const pct = curDps > 0 ? ((v.ev.dps / curDps - 1) * 100) : 0;
+    const pctTxt = v.prefix === e.curPrefix ? 'current' : `${pct >= 0 ? '+' : ''}${round(pct)}% hit`;
+    b.textContent = `${i === 0 ? '⭐ ' : ''}${v.prefix} — avg hit ${round(v.ev.dps)} (${pctTxt}) · ${Math.round(v.ev.hp)} HP`;
+    if(v.prefix === e.curPrefix){ b.disabled = true; b.style.opacity = '.6'; }
+    else b.addEventListener('click', () => applyPrefixSuggestion(e, v.prefix, refresh));
+    btns.appendChild(b);
+  });
+  box.appendChild(btns);
+  return box;
+}
+
+// Bag Optimizer panel version: everything equipped + the Bag's biggest-gain items.
+function runPrefixSuggester(){
+  const resultDiv = document.getElementById('dpsOptimizeResult');
+  if(!resultDiv) return;
+  const goal = state.dpsOptimizeGoal || 'dps';
+  const { entries, artifactNote } = collectPrefixEntries({});
+  if(!entries.length){
+    resultDiv.innerHTML = `<div class="dps-hint">${artifactNote || 'Nothing to check — equip or add a weapon/artifact first.'}</div>`;
+    return;
+  }
+  // Order: equipped first, then bag items by biggest avg-hit gain.
+  const gainOf = (e) => (e.cur && e.cur.ev.dps > 0) ? (e.ranked[0].ev.dps / e.cur.ev.dps) : 1;
+  const equippedEntries = entries.filter(e => e.equipped);
+  const bagEntries = entries.filter(e => !e.equipped).sort((a, b) => (b.ranked[0].prefix !== b.curPrefix) - (a.ranked[0].prefix !== a.curPrefix) || gainOf(b) - gainOf(a));
+  const BAG_ROW_CAP = 12;
+  const shownBag = bagEntries.slice(0, BAG_ROW_CAP);
+
+  resultDiv.innerHTML = '';
+  const goalNames = { dps:'Max DPS', balanced:'Balanced', tanky:'Survivability', custom:'Custom weighting', stats:'Custom stat weights', upgrade:'Upgrade from Current' };
+  const intro = document.createElement('div');
+  intro.className = 'dps-hint';
+  intro.textContent = `Best prefixes for goal: ${goalNames[goal] || goal}. Each item is scored with the rest of your equipped build unchanged.`;
+  resultDiv.appendChild(intro);
+  if(artifactNote){ const n = document.createElement('div'); n.className = 'dps-hint'; n.textContent = artifactNote; resultDiv.appendChild(n); }
+
+  if(equippedEntries.length){
+    const h = document.createElement('div'); h.className = 'prefix-sug-group'; h.textContent = 'Equipped'; resultDiv.appendChild(h);
+    equippedEntries.forEach(e => resultDiv.appendChild(renderPrefixEntry(e, runPrefixSuggester)));
+  }
+  if(shownBag.length){
+    const h = document.createElement('div'); h.className = 'prefix-sug-group'; h.textContent = 'In your Bag'; resultDiv.appendChild(h);
+    shownBag.forEach(e => resultDiv.appendChild(renderPrefixEntry(e, runPrefixSuggester)));
+    if(bagEntries.length > shownBag.length){
+      const more = document.createElement('div'); more.className = 'dps-hint'; more.style.marginTop = '6px';
+      more.textContent = `+ ${bagEntries.length - shownBag.length} more Bag item(s) not shown (showing the ones with the biggest gain).`;
+      resultDiv.appendChild(more);
+    }
+  }
+}
+
+function applyPrefixSuggestion(e, prefix, refresh){
+  if(e.kind === 'weapon'){
+    if(e.equipped){
+      state.weaponPrefix = prefix;
+      if(weaponPickerBtn) weaponPickerBtn.refresh();
+      renderWeaponSlot();
+    } else {
+      const it = (state.weaponBag || []).find(b => b.id === e.id);
+      if(!it) return;
+      it.prefix = prefix;
+      saveWeaponBagToStorage();
+      refreshBagUI();
+    }
+  } else {
+    if(e.equipped){
+      const cur = state.artifacts[e.slot];
+      if(!cur) return;
+      cur.prefix = prefix;
+      renderArtifactSlotDetail(e.slot, options_for(e.slot));
+    } else {
+      const it = (state.bag[e.slot] || []).find(b => b.id === e.id);
+      if(!it) return;
+      it.prefix = prefix;
+      saveBagToStorage();
+      refreshBagUI();
+    }
+  }
+  renderTotals();
+  setStatus(`Applied ${prefix} to ${e.name}.`);
+  if(refresh) refresh(); // re-score against the new build
+}
+
+// Small 🔤 button beside "Save to Bag" on the equipped weapon / artifact panels: toggles an inline
+// box with the best prefixes for just that item. Open state is remembered across re-renders.
+const prefixSugOpen = new Set();
+function attachPrefixSuggest(slotDiv, btnRow, kind, slot){
+  const key = kind === 'weapon' ? 'weapon' : slot;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = '🔤';
+  btn.title = 'Suggest best prefix';
+  btn.setAttribute('aria-label', 'Suggest best prefix');
+  let box = null;
+  const open = () => {
+    const { entries, artifactNote } = kind === 'weapon'
+      ? collectPrefixEntries({ weapons: 'equipped', slots: [] })
+      : collectPrefixEntries({ weapons: 'none', slots: [slot], bag: false });
+    box = document.createElement('div');
+    box.className = 'prefix-sug-inline';
+    if(!entries.length){
+      const n = document.createElement('div'); n.className = 'dps-hint'; n.textContent = artifactNote || 'No prefix suggestions available.'; box.appendChild(n);
+    } else {
+      entries.forEach(e => box.appendChild(renderPrefixEntry(e, null)));
+    }
+    slotDiv.appendChild(box);
+    btn.classList.add('is-active');
+    prefixSugOpen.add(key);
+  };
+  const close = () => {
+    if(box){ box.remove(); box = null; }
+    btn.classList.remove('is-active');
+    prefixSugOpen.delete(key);
+  };
+  btn.addEventListener('click', () => { box ? close() : open(); });
+  btnRow.insertBefore(btn, btnRow.firstChild);
+  if(prefixSugOpen.has(key)) open();
+}
+
 // ---------- Skills panel ----------
 // Parses a skill level's effect text for permanent Crit Rate / Crit Value bonuses.
 // Parses a skill level's effect text for a flat "X% more/increases damage" style bonus,
@@ -7811,6 +8048,7 @@ async function init(){
   document.getElementById('dpsOpenBtn').addEventListener('click', openDpsModal);
   document.getElementById('shareOpenBtn').addEventListener('click', openShareModal);
   document.getElementById('dpsOptimizeBtn').addEventListener('click', runDpsOptimizer);
+  document.getElementById('dpsPrefixBtn').addEventListener('click', runPrefixSuggester);
   (function(){
     const trigger = document.getElementById('dpsOptimizeToggle');
     const body = document.getElementById('dpsOptimizeBody');
