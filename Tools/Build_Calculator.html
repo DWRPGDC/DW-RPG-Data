@@ -5,7 +5,8 @@
 <title>Adventurer's Build Calculator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Fredoka:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap"></noscript>
 <style>
   :root{
     --bg:            #ffffff;
@@ -2164,12 +2165,11 @@ function normalizeDexKeys(){
 
 async function loadData(){
   try{
-    const [wRes, aRes, sRes] = await Promise.all([
-      fetch('../JSON/Weapons.json'), fetch('../JSON/Artifacts.json'), fetch('../JSON/Skills.json')
-    ]);
-    weapons = await wRes.json();
-    artifactSets = await aRes.json();
-    const skillsJson = await sRes.json();
+    const [wJson, aJson, skillsJson] = await Promise.all(
+      ['Weapons', 'Artifacts', 'Skills'].map(n => fetch(`../JSON/${n}.json`).then(r => r.json()))
+    );
+    weapons = wJson;
+    artifactSets = aJson;
     skillsData = (skillsJson && skillsJson.skills) ? skillsJson.skills : {};
     normalizeDexKeys();
     setStatus('Data loaded.');
@@ -2258,6 +2258,12 @@ function enhanceSelect(selectId){
   return enhanceSelectEl(select);
 }
 
+// One shared pair of document listeners serves every custom dropdown. (Before, each dropdown added its own
+// two listeners and never removed them, so they piled up every time a slot re-rendered.)
+const openSelectMenus = new Set();
+document.addEventListener('click', e => { openSelectMenus.forEach(m => { if(!m.wrap.contains(e.target)) m.close(); }); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') openSelectMenus.forEach(m => m.close()); });
+
 function enhanceSelectEl(select){
   if(!select) return null;
 
@@ -2300,36 +2306,34 @@ function enhanceSelectEl(select){
     });
   }
 
+  // The option list is only built when the menu is opened; sync() just refreshes the label.
   function sync(){
-    buildMenu();
     const opt = select.options[select.selectedIndex];
     labelEl.textContent = opt ? opt.textContent : '';
   }
 
   function openMenu(){
+    openSelectMenus.forEach(m => m.close());
     buildMenu();
     menu.classList.add('is-open');
     trigger.classList.add('is-open');
+    openSelectMenus.add(api);
   }
   function closeMenu(){
     menu.classList.remove('is-open');
     trigger.classList.remove('is-open');
+    openSelectMenus.delete(api);
   }
+  const api = { sync, wrap, close: closeMenu };
 
   trigger.addEventListener('click', e => {
     e.stopPropagation();
     if(select.disabled) return;
     if(menu.classList.contains('is-open')) closeMenu(); else openMenu();
   });
-  document.addEventListener('click', e => {
-    if(!wrap.contains(e.target)) closeMenu();
-  });
-  document.addEventListener('keydown', e => {
-    if(e.key === 'Escape') closeMenu();
-  });
 
   sync();
-  return { sync, wrap };
+  return api;
 }
 
 function initPickerModal(){
@@ -2599,19 +2603,17 @@ function initBuildsModal(){
 function openBuildsModal(){ renderBuildsList(); buildsModal.open(); }
 function closeBuildsModal(){ buildsModal.close(); }
 
-function loadBuildsFromStorage(){
-  try{
-    const raw = localStorage.getItem('buildCalculator.builds');
-    builds = raw ? JSON.parse(raw) : [];
-  }catch(e){
-    builds = [];
-  }
+function loadJson(key, fallback){
+  try{ const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+  catch(e){ return fallback; }
+}
+function saveJson(key, value, errorMsg){
+  try{ localStorage.setItem(key, JSON.stringify(value)); }
+  catch(e){ setStatus(errorMsg); }
 }
 
-function saveBuildsToStorage(){
-  try{ localStorage.setItem('buildCalculator.builds', JSON.stringify(builds)); }
-  catch(e){ setStatus('Could not save build slots.'); }
-}
+function loadBuildsFromStorage(){ builds = loadJson('buildCalculator.builds', []); }
+function saveBuildsToStorage(){ saveJson('buildCalculator.builds', builds, 'Could not save build slots.'); }
 
 function snapshotCurrentBuildData(){
   return {
@@ -3159,31 +3161,12 @@ function deleteWeaponFromBag(id){
   });
 }
 
-function duplicateWeaponBagItem(id){
-  const item = (state.weaponBag || []).find(b => b.id === id);
-  if(!item) return;
-  const copy = {...item, id: 'w' + Date.now() + Math.random().toString(36).slice(2, 7), rolls: {...item.rolls}, enchants: {...(item.enchants || {})},
-    nickname: item.nickname ? item.nickname + ' (copy)' : '', favorite: false};
-  state.weaponBag.push(copy);
-  saveWeaponBagToStorage();
-  refreshBagUI();
-  setStatus('Duplicated.');
-}
+function saveWeaponBagToStorage(){ saveJson('buildCalculator.weaponBag', state.weaponBag, 'Could not save weapon bag.'); }
 
-function saveWeaponBagToStorage(){
-  try{ localStorage.setItem('buildCalculator.weaponBag', JSON.stringify(state.weaponBag)); }
-  catch(e){ setStatus('Could not save weapon bag.'); }
-}
+function loadWeaponBagFromStorage(){ state.weaponBag = loadJson('buildCalculator.weaponBag', []); }
 
-function loadWeaponBagFromStorage(){
-  try{
-    const raw = localStorage.getItem('buildCalculator.weaponBag');
-    state.weaponBag = raw ? JSON.parse(raw) : [];
-  }catch(e){
-    state.weaponBag = [];
-  }
-}
-
+const confirmingRemoveBtns = new Set();
+document.addEventListener('click', e => { confirmingRemoveBtns.forEach(r => { if(e.target !== r.btn) r.reset(); }); });
 function makeRemoveButton(label, onConfirm){
   const btn = document.createElement('button');
   btn.type = 'button';
@@ -3193,9 +3176,11 @@ function makeRemoveButton(label, onConfirm){
   btn.textContent = '✕';
   let confirming = false;
   let timer = null;
+  const entry = { btn, reset };
   function reset(){
     confirming = false;
     clearTimeout(timer);
+    confirmingRemoveBtns.delete(entry);
     btn.classList.remove('is-confirming');
     btn.textContent = '✕';
     btn.title = `Remove ${label}`;
@@ -3204,6 +3189,7 @@ function makeRemoveButton(label, onConfirm){
     e.stopPropagation();
     if(!confirming){
       confirming = true;
+      confirmingRemoveBtns.add(entry);
       btn.classList.add('is-confirming');
       btn.textContent = 'Remove?';
       btn.title = `Click again to remove ${label}`;
@@ -3212,9 +3198,6 @@ function makeRemoveButton(label, onConfirm){
       reset();
       onConfirm();
     }
-  });
-  document.addEventListener('click', (e)=>{
-    if(confirming && e.target !== btn) reset();
   });
   return btn;
 }
@@ -3664,13 +3647,16 @@ function clearBag(){
   });
 }
 
-function duplicateArtifactBagItem(slot, id){
-  const item = (state.bag[slot] || []).find(b => b.id === id);
+// Shared by the weapon bag (slot = null) and the per-slot artifact bags.
+const bagListFor = slot => slot ? (state.bag[slot] || []) : (state.weaponBag || []);
+const saveBagFor = slot => slot ? saveBagToStorage() : saveWeaponBagToStorage();
+function duplicateBagItem(slot, id){
+  const list = bagListFor(slot);
+  const item = list.find(b => b.id === id);
   if(!item) return;
-  const copy = {...item, id: 'b' + Date.now() + Math.random().toString(36).slice(2, 7), rolls: {...item.rolls}, enchants: {...(item.enchants || {})},
-    nickname: item.nickname ? item.nickname + ' (copy)' : '', favorite: false};
-  state.bag[slot].push(copy);
-  saveBagToStorage();
+  list.push({...item, id: (slot ? 'b' : 'w') + Date.now() + Math.random().toString(36).slice(2, 7), rolls: {...item.rolls}, enchants: {...(item.enchants || {})},
+    nickname: item.nickname ? item.nickname + ' (copy)' : '', favorite: false});
+  saveBagFor(slot);
   refreshBagUI();
   setStatus('Duplicated.');
 }
@@ -3679,18 +3665,10 @@ function options_for(slot){
   return findPieceOptions(slot);
 }
 
-function saveBagToStorage(){
-  try{ localStorage.setItem('buildCalculator.bag', JSON.stringify(state.bag)); }
-  catch(e){ setStatus('Could not save bag.'); }
-}
+function saveBagToStorage(){ saveJson('buildCalculator.bag', state.bag, 'Could not save bag.'); }
 
 function loadBagFromStorage(){
-  try{
-    const raw = localStorage.getItem('buildCalculator.bag');
-    state.bag = raw ? JSON.parse(raw) : {flower:[], plume:[], sands:[], goblet:[], circlet:[]};
-  }catch(e){
-    state.bag = {flower:[], plume:[], sands:[], goblet:[], circlet:[]};
-  }
+  state.bag = loadJson('buildCalculator.bag', null) || {flower:[], plume:[], sands:[], goblet:[], circlet:[]};
   SLOTS.forEach(slot => { if(!state.bag[slot]) state.bag[slot] = []; });
 }
 
@@ -3908,84 +3886,9 @@ function renderTotals(){
 
 let currentTotals = null;
 function computeAndRenderTotals(){
-  const totals = { hp: BASE_STATS.hp, atkLow: BASE_STATS.atkLow, atkHigh: BASE_STATS.atkHigh,
-                    cr: BASE_STATS.cr, cv: BASE_STATS.cv, dr: BASE_STATS.dr, dv: BASE_STATS.dv, dodge: BASE_STATS.dodge };
-
-  // AR contributions — every AR above 1 grants +5 HP and +1 ATK (both ends of the roll).
-  const arLevels = Math.max(0, (state.ar || 1) - 1);
-  totals.hp += arLevels * 5;
-  totals.hp += wlMaxHpBonus(worldLevelForAR(state.ar));
-  totals.atkLow += arLevels;
-  totals.atkHigh += arLevels;
-
-  // Frostbearing Tree — unlocked at WL4, milestone levels grant permanent Max HP.
-  if(frostTreeUnlocked()){
-    totals.hp += frostTreeBonusHP(state.frostTreeLevel || 0);
-  }
-  // Sacred Sakura — unlocked at WL7, milestone levels grant permanent ATK.
-  if(sakuraTreeUnlocked()){
-    const sk = sakuraTreeBonusATK(state.sakuraTreeLevel || 0);
-    totals.atkLow += sk;
-    totals.atkHigh += sk;
-  }
-
-  // Weapon contributions (prefix multiplies the weapon's own rolls)
-  const wr = state.weaponRolls;
-  const wPfx = state.weaponPrefix || 'None';
-  const wStar = starMult(state.weaponStarred);
-  if(wr.atk !== undefined){ const v = wr.atk * prefixFactor(wPfx,'atk') * wStar; totals.atkLow += v; totals.atkHigh += v; }
-  if(wr.atkMin !== undefined) totals.atkLow += wr.atkMin * prefixFactor(wPfx,'atkMin') * wStar;
-  if(wr.atkMax !== undefined) totals.atkHigh += wr.atkMax * prefixFactor(wPfx,'atkMax') * wStar;
-  if(wr.hp !== undefined) totals.hp += wr.hp * prefixFactor(wPfx,'hp') * wStar;
-  if(wr.critRate !== undefined) totals.cr += wr.critRate * prefixFactor(wPfx,'critRate') * wStar;
-  if(wr.critValue !== undefined) totals.cv += wr.critValue * prefixFactor(wPfx,'critValue') * wStar;
-  if(wr.defRate !== undefined) totals.dr += wr.defRate * prefixFactor(wPfx,'defRate') * wStar;
-  if(wr.defValue !== undefined) totals.dv += wr.defValue * prefixFactor(wPfx,'defValue') * wStar;
-  if(wr.dodge !== undefined) totals.dodge += wr.dodge * prefixFactor(wPfx,'dodge') * wStar;
-  applyEnchants(totals, state.weaponEnchants);
-  addSoulAtk(totals, wr);
-
-  // Artifact piece contributions (prefix multiplies that piece's own rolls)
-  const specials = [];
-  SLOTS.forEach(slot => {
-    const a = state.artifacts[slot];
-    if(!a) return;
-    const aPfx = a.prefix || 'None';
-    const aStar = starMult(a.starred);
-    Object.entries(a.rolls).forEach(([statKey, val]) => {
-      if(val === undefined) return;
-      addStatToTotals(totals, statKey, artifactStat(val, aStar, prefixFactor(aPfx, statKey)));
-    });
-    applyEnchants(totals, a.enchants);
-    if(a.special && a.specialRoll !== undefined){
-      specials.push(`${a.setName} (${a.pieceName}): ${a.special.label} — ${a.specialRoll}${a.special.suffix || ''}`);
-    }
-  });
-
-  // Set bonuses
-  const setCounts = {};
-  SLOTS.forEach(slot => {
-    const a = state.artifacts[slot];
-    if(a) setCounts[a.setName] = (setCounts[a.setName] || 0) + 1;
-  });
-
-  const activeBonuses = [];
-  Object.entries(setCounts).forEach(([setName, count]) => {
-    const setDef = artifactSets.find(s => s.setName === setName);
-    if(!setDef) return;
-    if(count >= 4 && setDef.setBonus4pcStats){
-      setDef.setBonus4pcStats.forEach(b => addStatToTotals(totals, b.stat, b.value));
-      activeBonuses.push({setName, count, label: `4pc: ${setDef.setBonus4pc}`});
-    } else if(count >= 2 && setDef.setBonus2pcStats){
-      setDef.setBonus2pcStats.forEach(b => addStatToTotals(totals, b.stat, b.value));
-      activeBonuses.push({setName, count, label: `2pc: ${setDef.setBonus2pc}`});
-    }
-  });
-
-  // Active skill bonuses (e.g. Critical Focus / Hyperfocus / Critical Mastery)
-  const skillBonuses = activeSkillCritBonuses();
-  // Skills written as "N% Dodge" are treated as flat DEX (skills data hasn't been updated yet).
-  skillBonuses.forEach(b => { totals.cr += b.cr; totals.cv += b.cv; totals.dodge += b.dodge || 0; });
+  const info = { specials: [], activeBonuses: [] };
+  const totals = computeLoadoutTotals(state.weaponRolls, state.weaponPrefix, state.weaponStarred, state.weaponEnchants, state.artifacts, info);
+  const { specials, activeBonuses, skillBonuses } = info;
 
   // Def Rate is capped at 80%.
   const rawDr = totals.dr;
@@ -4033,7 +3936,8 @@ function computeAndRenderTotals(){
     : '<div class="empty-hint">None</div>';
 
   currentTotals = totals;
-  renderDpsPanel();
+  // The DPS window re-renders itself when it is opened, so don't rebuild it on every slider tick while it's closed.
+  if(dpsModal && dpsModal.overlay.classList.contains('is-open')) renderDpsPanel();
 }
 
 function addStatToTotals(totals, statKey, value){
@@ -4282,10 +4186,10 @@ function buildWeaponBagRow(item, showSlotTag){
     metaHtml: `${slotTag}${weaponBagMeta(item)}`,
     chips: weaponBagChips(item),
     favorite: !!item.favorite,
-    onToggleFavorite: () => toggleWeaponBagFavorite(item.id),
+    onToggleFavorite: () => toggleBagFavorite(null, item.id),
     onEquip: () => equipWeaponFromBag(item.id),
-    onDuplicate: () => duplicateWeaponBagItem(item.id),
-    onRename: () => renameBagItem(item, 'weapon'),
+    onDuplicate: () => duplicateBagItem(null, item.id),
+    onRename: () => renameWeaponBagItem(item),
     onDelete: () => openConfirmModal('Remove weapon?', 'Remove this weapon from your bag?', 'Remove', () => deleteWeaponFromBag(item.id))
   });
 }
@@ -4299,36 +4203,29 @@ function buildArtifactBagRow(slot, item, showSlotTag){
     metaHtml: `${slotTag}${artifactBagMeta(item)}`,
     chips: artifactBagChips(item),
     favorite: !!item.favorite,
-    onToggleFavorite: () => toggleArtifactBagFavorite(slot, item.id),
+    onToggleFavorite: () => toggleBagFavorite(slot, item.id),
     onEquip: () => equipFromBag(slot, item.id),
-    onDuplicate: () => duplicateArtifactBagItem(slot, item.id),
+    onDuplicate: () => duplicateBagItem(slot, item.id),
     onDelete: () => openConfirmModal('Remove piece?', 'Remove this piece from your bag?', 'Remove', () => deleteFromBag(slot, item.id))
   });
 }
 
 // ---------- Rename (change a bag item's nickname any time) ----------
-function renameBagItem(item, what){
-  openNicknameModal(`Rename this ${what}`, (nickname) => {
+function renameWeaponBagItem(item){
+  openNicknameModal('Rename this weapon', (nickname) => {
     item.nickname = nickname;
-    if(what === 'weapon') saveWeaponBagToStorage(); else saveBagToStorage();
+    saveWeaponBagToStorage();
     refreshBagUI();
     setStatus(nickname ? 'Renamed.' : 'Nickname cleared.');
   }, item.nickname || '');
 }
 
 // ---------- Favorites ----------
-function toggleWeaponBagFavorite(id){
-  const item = (state.weaponBag || []).find(b => b.id === id);
+function toggleBagFavorite(slot, id){
+  const item = bagListFor(slot).find(b => b.id === id);
   if(!item) return;
   item.favorite = !item.favorite;
-  saveWeaponBagToStorage();
-  refreshBagUI();
-}
-function toggleArtifactBagFavorite(slot, id){
-  const item = (state.bag[slot] || []).find(b => b.id === id);
-  if(!item) return;
-  item.favorite = !item.favorite;
-  saveBagToStorage();
+  saveBagFor(slot);
   refreshBagUI();
 }
 // Stable sort — favorited items float to the top, original order preserved otherwise.
@@ -4944,7 +4841,7 @@ let hasUnsavedChanges = false;
 
 function saveBuild(silent){
   try{
-    localStorage.setItem('buildCalculator.state', JSON.stringify(state));
+    localStorage.setItem('buildCalculator.state', JSON.stringify(state, function(k, v){ return (this === state && (k === 'bag' || k === 'weaponBag')) ? undefined : v; }));
     hasUnsavedChanges = false;
     setStatus(silent ? 'Autosaved.' : 'Build saved.');
   }catch(e){ setStatus('Could not save build.'); }
@@ -5045,30 +4942,24 @@ function resetBuild(){
 }
 
 // ---------- Dark mode ----------
+function setToggleBtn(id, on, onText, offText){
+  const btn = document.getElementById(id);
+  if(!btn) return;
+  btn.textContent = on ? onText : offText;
+  btn.classList.toggle('is-active', !!on);
+}
 function applyDarkMode(){
   document.documentElement.setAttribute('data-theme', state.darkMode ? 'dark' : 'light');
-  const btn = document.getElementById('darkToggle');
-  if(btn){
-    btn.textContent = state.darkMode ? '☀️ Light' : '🌙 Dark';
-    btn.classList.toggle('is-active', !!state.darkMode);
-  }
+  setToggleBtn('darkToggle', state.darkMode, '☀️ Light', '🌙 Dark');
 }
 
 function applyRollQualityUI(){
   document.body.setAttribute('data-roll-quality', state.showRollQuality ? 'on' : 'off');
-  const btn = document.getElementById('rollQualityToggle');
-  if(btn){
-    btn.textContent = state.showRollQuality ? 'Roll Quality: On' : 'Roll Quality: Off';
-    btn.classList.toggle('is-active', !!state.showRollQuality);
-  }
+  setToggleBtn('rollQualityToggle', state.showRollQuality, 'Roll Quality: On', 'Roll Quality: Off');
 }
 
 function applyAutosaveUI(){
-  const btn = document.getElementById('autosaveToggle');
-  if(btn){
-    btn.textContent = state.autosave ? 'Autosave: On' : 'Autosave: Off';
-    btn.classList.toggle('is-active', !!state.autosave);
-  }
+  setToggleBtn('autosaveToggle', state.autosave, 'Autosave: On', 'Autosave: Off');
   const desc = document.getElementById('saveBuildDesc');
   if(desc){
     desc.textContent = state.autosave
@@ -5837,50 +5728,12 @@ function renderDpsPanel(){
     notes.push(`Paladin swap: ATK is now flat ${round(dv)} (from old DV), DV is now ${round(newDv)} (from old lowest ATK).`);
   }
 
-  const curseStacks = state.dpsCurseStacks || 0;
-  const curseMult = Math.pow(1.5, curseStacks);
-  const sageBonus = state.dpsSageBonus || 0;
-
-  // Weapon Mastery: flat % while the matching weapon type is equipped and the skill is learned.
-  const masterySkillIdCalc = isBow ? 'bow_mastery' : isClaymore ? 'claymore_mastery' : isCatalyst ? 'catalyst_mastery'
-    : (equippedWeaponType === 'polearm') ? 'polearm_mastery' : (equippedWeaponType === 'sword') ? 'sword_mastery' : null;
-  const masterySkillCalc = masterySkillIdCalc ? skillsData[masterySkillIdCalc] : null;
-  const masteryLevelCalc = masterySkillCalc ? (masterySkillCalc.levels || []).find(l => l.level === (state.dpsMasteryLevel || 0)) : null;
-  const masteryPctCalc = masteryLevelCalc ? parseDamagePctFromEffect(masteryLevelCalc.effect) : 0;
-
-  // Favonius Bladework: +3%/turn cumulative, Sword only.
-  const favoniusPct = (equippedWeaponType === 'sword') ? (state.dpsFavonius || 0) * 3 : 0;
-
-  // Unique alignment ultimates.
-  const uniqueMult = state.dpsUniqueUltimate === 'pride' ? 3
-    : state.dpsUniqueUltimate === 'wrath' ? 2
-    : state.dpsUniqueUltimate === 'kindness' ? Math.pow(2, Math.max(1, state.dpsKindnessEnemies || 1))
-    : 1;
-
-  // Computes one basic-attack hit, applying Curse stacks, Sage, Homa, and the Bow
-  // elemental penalty — the modifiers that only apply to real basic attacks (per how
-  // the bot actually rolls damage).
-  function basicHit(){
-    let dmg = expectedHitDamage(atkLow, atkHigh, cr, cv);
-    if(curseStacks > 0) dmg *= curseMult;
-    if(sageBonus > 0) dmg *= (1 + sageBonus / 100);
-    if(isHoma){
-      const hpPct = state.dpsHomaHpPct != null ? state.dpsHomaHpPct : 100;
-      dmg *= homaMultiplier(hpPct, 100);
-    }
-    if(isBow && state.dpsBowElement) dmg *= 0.8;
-    if(masteryPctCalc > 0) dmg *= (1 + masteryPctCalc / 100);
-    if(state.dpsGuashua && equippedWeaponType === 'sword'){
-      // +5% damage on non-crit hits only — apply that 5% to just the non-crit share of the expected value.
-      const critChance = Math.max(0, Math.min(1, (cr || 0) / 100));
-      dmg *= (1 + 0.05 * (1 - critChance));
-    }
-    if(favoniusPct > 0) dmg *= (1 + favoniusPct / 100);
-    if(state.dpsKatzlein && equippedWeaponType === 'sword') dmg *= 1.5;
-    if(state.dpsSobp && isSobp) dmg *= 5;
-    if(uniqueMult !== 1) dmg *= uniqueMult;
-    return dmg;
-  }
+  const dpsConst = precomputeDpsSearchConstants();
+  const wctx = precomputeWeaponDpsContext(state.weapon);
+  const { curseStacks, curseMult, sageBonus, uniqueMult } = dpsConst;
+  const { masterySkill: masterySkillCalc, masteryPct: masteryPctCalc, favoniusPct } = wctx;
+  // One basic-attack hit (the modifiers that only apply to real basic attacks, per how the bot rolls damage).
+  const basicHit = () => basicHitDamage(wctx, dpsConst, atkLow, atkHigh, cr, cv);
 
   if(masteryPctCalc > 0){
     notes.push(`${masterySkillCalc.name}: +${masteryPctCalc}% damage while this weapon type is equipped.`);
@@ -6014,130 +5867,8 @@ function renderDpsPanel(){
 // ---------- Best-DPS-from-Bag optimizer ----------
 // Pure version of the stat-totals half of computeAndRenderTotals — takes a candidate
 // weapon+artifact loadout instead of reading it off `state`, and does no DOM work.
-function computeTotalsForLoadout(weaponRolls, weaponPrefix, weaponStarred, artifactsObj, weaponEnchants){
-  const totals = { hp: BASE_STATS.hp, atkLow: BASE_STATS.atkLow, atkHigh: BASE_STATS.atkHigh,
-                    cr: BASE_STATS.cr, cv: BASE_STATS.cv, dr: BASE_STATS.dr, dv: BASE_STATS.dv };
-
-  const arLevels = Math.max(0, (state.ar || 1) - 1);
-  totals.hp += arLevels * 5;
-  totals.hp += wlMaxHpBonus(worldLevelForAR(state.ar));
-  totals.atkLow += arLevels;
-  totals.atkHigh += arLevels;
-  if(frostTreeUnlocked()) totals.hp += frostTreeBonusHP(state.frostTreeLevel || 0);
-  if(sakuraTreeUnlocked()){ const sk = sakuraTreeBonusATK(state.sakuraTreeLevel || 0); totals.atkLow += sk; totals.atkHigh += sk; }
-
-  const wr = weaponRolls || {};
-  const wPfx = weaponPrefix || 'None';
-  const wStar = starMult(weaponStarred);
-  if(wr.atk !== undefined){ const v = wr.atk * prefixFactor(wPfx,'atk') * wStar; totals.atkLow += v; totals.atkHigh += v; }
-  if(wr.atkMin !== undefined) totals.atkLow += wr.atkMin * prefixFactor(wPfx,'atkMin') * wStar;
-  if(wr.atkMax !== undefined) totals.atkHigh += wr.atkMax * prefixFactor(wPfx,'atkMax') * wStar;
-  if(wr.hp !== undefined) totals.hp += wr.hp * prefixFactor(wPfx,'hp') * wStar;
-  if(wr.critRate !== undefined) totals.cr += wr.critRate * prefixFactor(wPfx,'critRate') * wStar;
-  if(wr.critValue !== undefined) totals.cv += wr.critValue * prefixFactor(wPfx,'critValue') * wStar;
-  if(wr.defRate !== undefined) totals.dr += wr.defRate * prefixFactor(wPfx,'defRate') * wStar;
-  if(wr.defValue !== undefined) totals.dv += wr.defValue * prefixFactor(wPfx,'defValue') * wStar;
-  applyEnchants(totals, weaponEnchants);
-  addSoulAtk(totals, wr);
-
-  SLOTS.forEach(slot => {
-    const a = artifactsObj[slot];
-    if(!a) return;
-    const aPfx = a.prefix || 'None';
-    const aStar = starMult(a.starred);
-    Object.entries(a.rolls || {}).forEach(([statKey, val]) => {
-      if(val === undefined) return;
-      addStatToTotals(totals, statKey, artifactStat(val, aStar, prefixFactor(aPfx, statKey)));
-    });
-    applyEnchants(totals, a.enchants);
-  });
-
-  const setCounts = {};
-  SLOTS.forEach(slot => { const a = artifactsObj[slot]; if(a) setCounts[a.setName] = (setCounts[a.setName]||0)+1; });
-  Object.entries(setCounts).forEach(([setName, count]) => {
-    const setDef = artifactSets.find(s => s.setName === setName);
-    if(!setDef) return;
-    if(count >= 4 && setDef.setBonus4pcStats) setDef.setBonus4pcStats.forEach(b => addStatToTotals(totals, b.stat, b.value));
-    else if(count >= 2 && setDef.setBonus2pcStats) setDef.setBonus2pcStats.forEach(b => addStatToTotals(totals, b.stat, b.value));
-  });
-
-  activeSkillCritBonuses().forEach(b => { totals.cr += b.cr; totals.cv += b.cv; });
-  return totals;
-}
-
-// Pure version of the "basic attack (+follow-up)" damage math from renderDpsPanel's tail —
-// used to score candidate loadouts without touching the DOM. Deliberately scores the
-// basic-attack / follow-up case (what "Show Avg DPS" defaults to and what most of the
-// panel's toggles apply to) rather than re-deriving every action type per candidate weapon.
 function computeDpsForLoadout(weaponName, totals){
-  const equippedWeapon = weapons.find(w => w.name === weaponName);
-  const equippedWeaponType = (equippedWeapon && equippedWeapon.type || '').toLowerCase();
-  const isCatalyst = equippedWeaponType === 'catalyst';
-  const isClaymore = equippedWeaponType === 'claymore';
-  const isBow = equippedWeaponType === 'bow';
-  const isSword = equippedWeaponType === 'sword';
-  const isHoma = weaponName === 'Staff of Homa';
-  const isSobp = weaponName === 'Song of Broken Pines';
-
-  let { atkLow, atkHigh, cr, cv, dv } = totals;
-  if(state.dpsPaladin){
-    const newDv = atkLow;
-    atkLow = dv; atkHigh = dv;
-    dv = newDv;
-  }
-
-  const curseStacks = state.dpsCurseStacks || 0;
-  const curseMult = Math.pow(1.5, curseStacks);
-  const sageBonus = state.dpsSageBonus || 0;
-
-  const masterySkillId = isBow ? 'bow_mastery' : isClaymore ? 'claymore_mastery' : isCatalyst ? 'catalyst_mastery'
-    : (equippedWeaponType === 'polearm') ? 'polearm_mastery' : isSword ? 'sword_mastery' : null;
-  const masterySkill = masterySkillId ? skillsData[masterySkillId] : null;
-  const masteryLevel = masterySkill ? (masterySkill.levels || []).find(l => l.level === (state.dpsMasteryLevel || 0)) : null;
-  const masteryPct = masteryLevel ? parseDamagePctFromEffect(masteryLevel.effect) : 0;
-
-  const favoniusPct = isSword ? (state.dpsFavonius || 0) * 3 : 0;
-  const uniqueMult = state.dpsUniqueUltimate === 'pride' ? 3
-    : state.dpsUniqueUltimate === 'wrath' ? 2
-    : state.dpsUniqueUltimate === 'kindness' ? Math.pow(2, Math.max(1, state.dpsKindnessEnemies || 1))
-    : 1;
-
-  function basicHit(){
-    let dmg = expectedHitDamage(atkLow, atkHigh, cr, cv);
-    if(curseStacks > 0) dmg *= curseMult;
-    if(sageBonus > 0) dmg *= (1 + sageBonus / 100);
-    if(isHoma){
-      const hpPct = state.dpsHomaHpPct != null ? state.dpsHomaHpPct : 100;
-      dmg *= homaMultiplier(hpPct, 100);
-    }
-    if(isBow && state.dpsBowElement) dmg *= 0.8;
-    if(masteryPct > 0) dmg *= (1 + masteryPct / 100);
-    if(state.dpsGuashua && isSword){
-      const critChance = Math.max(0, Math.min(1, (cr||0)/100));
-      dmg *= (1 + 0.05 * (1 - critChance));
-    }
-    if(favoniusPct > 0) dmg *= (1 + favoniusPct / 100);
-    if(state.dpsKatzlein && isSword) dmg *= 1.5;
-    if(state.dpsSobp && isSobp) dmg *= 5;
-    if(uniqueMult !== 1) dmg *= uniqueMult;
-    return dmg;
-  }
-
-  let hit1 = basicHit(), hit2 = 0;
-  if(state.dpsFollowUp){
-    const [skillId, levelStr] = state.dpsFollowUp.split('|');
-    const sk = skillsData[skillId];
-    const lvl = sk && (sk.levels || []).find(l => l.level === parseInt(levelStr, 10));
-    if(lvl){
-      const pct = parseFollowUpPct(lvl.effect);
-      if(isFlatAtkFollowUp(lvl.effect)){
-        hit2 = avgRoll(atkLow, atkHigh) * (pct / 100);
-      } else {
-        hit2 = hit1 * (pct / 100);
-      }
-    }
-  }
-  return (hit1 + hit2) * dpsFinalDamageMult();
+  return computeDpsFast(precomputeWeaponDpsContext(weaponName), totals, precomputeDpsSearchConstants());
 }
 
 function gatherWeaponCandidates(){
@@ -6186,103 +5917,144 @@ function getDpsComboInfo(){
 
 // Brute-forces every weapon x artifact-per-slot combination available (Bag + currently
 // equipped), scores each with computeDpsForLoadout, and returns the best one found.
-// ---- Fast-path helpers for the search loop below. --------------------------------
-// computeTotalsForLoadout / computeDpsForLoadout (above) recompute everything —
-// every weapon-roll multiply, every artifact-roll multiply, every skill/weapon-type
-// lookup — from scratch on every call. That's fine for a single lookup (e.g. the DPS
-// panel), but the optimizer calls it once per combo, and the overwhelming majority of
-// that work is identical across combos (same weapon roll math whenever the weapon
-// candidate repeats, same artifact roll math whenever that artifact candidate repeats,
-// same weapon-type/skill lookups for the whole search). Hoisting that invariant work
-// out of the loop and reusing it produces the exact same numbers — same floors, same
-// multiplies, same summation order for every integer stat involved — just without
-// redoing it millions of times. Nothing about which build is chosen, how ties are
-// broken, or what score is reported changes.
+// ---- Shared stat math -------------------------------------------------------------
+// One implementation of each piece of stat math, used by the totals panel, the share image, the DPS
+// panel and the Bag Optimizer (which feeds the same helpers a zeroed "delta" object instead of real
+// totals, so a weapon/artifact candidate's contribution is computed once instead of once per combo).
 
-// The portion of computeTotalsForLoadout that doesn't depend on the weapon/artifact
-// candidates at all (base stats, AR, Frost tree, skill crit bonuses) — identical for
-// every combo in a given search, so it only needs to run once.
-function computeStaticBaseTotals(){
+// Base stats + AR + the two permanent trees. Everything that doesn't depend on gear.
+function baseTotals(){
   const totals = { hp: BASE_STATS.hp, atkLow: BASE_STATS.atkLow, atkHigh: BASE_STATS.atkHigh,
-                    cr: BASE_STATS.cr, cv: BASE_STATS.cv, dr: BASE_STATS.dr, dv: BASE_STATS.dv };
+                    cr: BASE_STATS.cr, cv: BASE_STATS.cv, dr: BASE_STATS.dr, dv: BASE_STATS.dv, dodge: BASE_STATS.dodge };
+  // AR contributions — every AR above 1 grants +5 HP and +1 ATK (both ends of the roll).
   const arLevels = Math.max(0, (state.ar || 1) - 1);
   totals.hp += arLevels * 5;
   totals.hp += wlMaxHpBonus(worldLevelForAR(state.ar));
   totals.atkLow += arLevels;
   totals.atkHigh += arLevels;
+  // Frostbearing Tree — unlocked at WL4, milestone levels grant permanent Max HP.
   if(frostTreeUnlocked()) totals.hp += frostTreeBonusHP(state.frostTreeLevel || 0);
+  // Sacred Sakura — unlocked at WL7, milestone levels grant permanent ATK.
   if(sakuraTreeUnlocked()){ const sk = sakuraTreeBonusATK(state.sakuraTreeLevel || 0); totals.atkLow += sk; totals.atkHigh += sk; }
-  activeSkillCritBonuses().forEach(b => { totals.cr += b.cr; totals.cv += b.cv; });
   return totals;
 }
 
-// Same weapon-roll math as computeTotalsForLoadout, but as a standalone additive
-// delta — computed once per weapon candidate instead of once per combo.
-function precomputeWeaponDelta(wc){
-  const delta = { hp:0, atkLow:0, atkHigh:0, cr:0, cv:0, dr:0, dv:0 };
-  const wr = wc.rolls || {};
-  const wPfx = wc.prefix || 'None';
-  const wStar = starMult(wc.starred);
-  if(wr.atk !== undefined){ const v = wr.atk * prefixFactor(wPfx,'atk') * wStar; delta.atkLow += v; delta.atkHigh += v; }
-  if(wr.atkMin !== undefined) delta.atkLow += wr.atkMin * prefixFactor(wPfx,'atkMin') * wStar;
-  if(wr.atkMax !== undefined) delta.atkHigh += wr.atkMax * prefixFactor(wPfx,'atkMax') * wStar;
-  if(wr.hp !== undefined) delta.hp += wr.hp * prefixFactor(wPfx,'hp') * wStar;
-  if(wr.critRate !== undefined) delta.cr += wr.critRate * prefixFactor(wPfx,'critRate') * wStar;
-  if(wr.critValue !== undefined) delta.cv += wr.critValue * prefixFactor(wPfx,'critValue') * wStar;
-  if(wr.defRate !== undefined) delta.dr += wr.defRate * prefixFactor(wPfx,'defRate') * wStar;
-  if(wr.defValue !== undefined) delta.dv += wr.defValue * prefixFactor(wPfx,'defValue') * wStar;
-  applyEnchants(delta, wc.enchants);
-  addSoulAtk(delta, wr);
-  return delta;
+// Weapon contribution (prefix multiplies the weapon's own rolls, then Star level, then enchants + soul ATK).
+function addWeaponStats(t, wr, wPfx, starred, enchants){
+  wr = wr || {};
+  wPfx = wPfx || 'None';
+  const wStar = starMult(starred);
+  if(wr.atk !== undefined){ const v = wr.atk * prefixFactor(wPfx,'atk') * wStar; t.atkLow += v; t.atkHigh += v; }
+  if(wr.atkMin !== undefined) t.atkLow += wr.atkMin * prefixFactor(wPfx,'atkMin') * wStar;
+  if(wr.atkMax !== undefined) t.atkHigh += wr.atkMax * prefixFactor(wPfx,'atkMax') * wStar;
+  if(wr.hp !== undefined) t.hp += wr.hp * prefixFactor(wPfx,'hp') * wStar;
+  if(wr.critRate !== undefined) t.cr += wr.critRate * prefixFactor(wPfx,'critRate') * wStar;
+  if(wr.critValue !== undefined) t.cv += wr.critValue * prefixFactor(wPfx,'critValue') * wStar;
+  if(wr.defRate !== undefined) t.dr += wr.defRate * prefixFactor(wPfx,'defRate') * wStar;
+  if(wr.defValue !== undefined) t.dv += wr.defValue * prefixFactor(wPfx,'defValue') * wStar;
+  if(wr.dodge !== undefined) t.dodge += wr.dodge * prefixFactor(wPfx,'dodge') * wStar;
+  applyEnchants(t, enchants);
+  addSoulAtk(t, wr);
 }
 
-// Same artifact-roll math as computeTotalsForLoadout's per-slot loop, but as a
-// standalone additive delta — computed once per distinct artifact candidate object
-// (shared across every combo that includes it) instead of once per combo.
-function precomputeArtifactDelta(a){
-  if(!a) return null;
-  const delta = { hp:0, atkLow:0, atkHigh:0, cr:0, cv:0, dr:0, dv:0 };
+// One artifact piece's contribution (prefix multiplies that piece's own rolls).
+function addArtifactStats(t, a){
   const aPfx = a.prefix || 'None';
   const aStar = starMult(a.starred);
   Object.entries(a.rolls || {}).forEach(([statKey, val]) => {
     if(val === undefined) return;
-    addStatToTotals(delta, statKey, artifactStat(val, aStar, prefixFactor(aPfx, statKey)));
+    addStatToTotals(t, statKey, artifactStat(val, aStar, prefixFactor(aPfx, statKey)));
   });
-  applyEnchants(delta, a.enchants);
+  applyEnchants(t, a.enchants);
+}
+
+// 2pc / 4pc set bonuses. Pushes a label per active bonus onto `activeBonuses` when given one.
+function applySetBonuses(totals, artifactsObj, activeBonuses){
+  const setCounts = {};
+  SLOTS.forEach(slot => { const a = artifactsObj[slot]; if(a) setCounts[a.setName] = (setCounts[a.setName] || 0) + 1; });
+  Object.entries(setCounts).forEach(([setName, count]) => {
+    const setDef = artifactSets.find(s => s.setName === setName);
+    if(!setDef) return;
+    if(count >= 4 && setDef.setBonus4pcStats){
+      setDef.setBonus4pcStats.forEach(b => addStatToTotals(totals, b.stat, b.value));
+      if(activeBonuses) activeBonuses.push({setName, count, label: `4pc: ${setDef.setBonus4pc}`});
+    } else if(count >= 2 && setDef.setBonus2pcStats){
+      setDef.setBonus2pcStats.forEach(b => addStatToTotals(totals, b.stat, b.value));
+      if(activeBonuses) activeBonuses.push({setName, count, label: `2pc: ${setDef.setBonus2pc}`});
+    }
+  });
+}
+
+// Active skill bonuses (Critical Focus / Hyperfocus / Critical Mastery ...). Skills written as
+// "N% Dodge" are treated as flat DEX (skills data hasn't been updated yet).
+function applySkillBonuses(totals){
+  const skillBonuses = activeSkillCritBonuses();
+  skillBonuses.forEach(b => { totals.cr += b.cr; totals.cv += b.cv; totals.dodge += b.dodge || 0; });
+  return skillBonuses;
+}
+
+// Full totals for a loadout. `info` (optional) collects what the totals panel also displays:
+// info.specials (artifact special rolls), info.activeBonuses and info.skillBonuses.
+function computeLoadoutTotals(weaponRolls, weaponPrefix, weaponStarred, weaponEnchants, artifactsObj, info){
+  const totals = baseTotals();
+  addWeaponStats(totals, weaponRolls, weaponPrefix, weaponStarred, weaponEnchants);
+  SLOTS.forEach(slot => {
+    const a = artifactsObj[slot];
+    if(!a) return;
+    addArtifactStats(totals, a);
+    if(info && a.special && a.specialRoll !== undefined){
+      info.specials.push(`${a.setName} (${a.pieceName}): ${a.special.label} — ${a.specialRoll}${a.special.suffix || ''}`);
+    }
+  });
+  applySetBonuses(totals, artifactsObj, info && info.activeBonuses);
+  const skillBonuses = applySkillBonuses(totals);
+  if(info) info.skillBonuses = skillBonuses;
+  return totals;
+}
+
+// The part of the totals that doesn't depend on the weapon/artifact candidates — identical for every
+// combo in a search, so the optimizer computes it once.
+function computeStaticBaseTotals(){
+  const totals = baseTotals();
+  applySkillBonuses(totals);
+  return totals;
+}
+
+// A candidate's contribution as a standalone additive delta (same math as above, on a zeroed object).
+const zeroDelta = () => ({ hp:0, atkLow:0, atkHigh:0, cr:0, cv:0, dr:0, dv:0, dodge:0 });
+function precomputeWeaponDelta(wc){
+  const delta = zeroDelta();
+  addWeaponStats(delta, wc.rolls, wc.prefix, wc.starred, wc.enchants);
+  return delta;
+}
+function precomputeArtifactDelta(a){
+  if(!a) return null;
+  const delta = zeroDelta();
+  addArtifactStats(delta, a);
   return delta;
 }
 
-function addDeltaInPlace(totals, delta){
-  if(!delta) return;
-  totals.hp += delta.hp; totals.atkLow += delta.atkLow; totals.atkHigh += delta.atkHigh;
-  totals.cr += delta.cr; totals.cv += delta.cv; totals.dr += delta.dr; totals.dv += delta.dv;
-}
-
-// Everything computeDpsForLoadout works out from the weapon *name* alone (type flags,
-// mastery skill/level, Favonius%) — constant for a given weapon candidate across the
-// whole search, so it's computed once per weapon instead of once per combo.
+// ---- Shared damage math -----------------------------------------------------------
+// Everything about the damage formula that comes from the weapon *name* alone (type flags, mastery
+// skill/level, Favonius%). Pass `weaponsByName` (a Map) when calling it in a loop.
 function precomputeWeaponDpsContext(weaponName, weaponsByName){
-  const equippedWeapon = weaponsByName.get(weaponName);
-  const equippedWeaponType = (equippedWeapon && equippedWeapon.type || '').toLowerCase();
-  const isCatalyst = equippedWeaponType === 'catalyst';
-  const isClaymore = equippedWeaponType === 'claymore';
-  const isBow = equippedWeaponType === 'bow';
-  const isSword = equippedWeaponType === 'sword';
+  const w = weaponsByName ? weaponsByName.get(weaponName) : weapons.find(x => x.name === weaponName);
+  const type = ((w && w.type) || '').toLowerCase();
+  const isCatalyst = type === 'catalyst', isClaymore = type === 'claymore', isBow = type === 'bow', isSword = type === 'sword';
   const isHoma = weaponName === 'Staff of Homa';
   const isSobp = weaponName === 'Song of Broken Pines';
 
   const masterySkillId = isBow ? 'bow_mastery' : isClaymore ? 'claymore_mastery' : isCatalyst ? 'catalyst_mastery'
-    : (equippedWeaponType === 'polearm') ? 'polearm_mastery' : isSword ? 'sword_mastery' : null;
+    : (type === 'polearm') ? 'polearm_mastery' : isSword ? 'sword_mastery' : null;
   const masterySkill = masterySkillId ? skillsData[masterySkillId] : null;
   const masteryLevel = masterySkill ? (masterySkill.levels || []).find(l => l.level === (state.dpsMasteryLevel || 0)) : null;
   const masteryPct = masteryLevel ? parseDamagePctFromEffect(masteryLevel.effect) : 0;
   const favoniusPct = isSword ? (state.dpsFavonius || 0) * 3 : 0;
 
-  return { isCatalyst, isClaymore, isBow, isSword, isHoma, isSobp, masteryPct, favoniusPct };
+  return { isCatalyst, isClaymore, isBow, isSword, isHoma, isSobp, masterySkill, masteryPct, favoniusPct };
 }
 
-// Everything computeDpsForLoadout works out from `state` alone, independent of both
-// weapon and artifacts — constant for the whole search, so it's computed once total.
+// Everything the damage formula reads from `state` alone (independent of weapon and artifacts).
 function precomputeDpsSearchConstants(){
   const curseStacks = state.dpsCurseStacks || 0;
   const curseMult = Math.pow(1.5, curseStacks);
@@ -6297,46 +6069,49 @@ function precomputeDpsSearchConstants(){
     const [skillId, levelStr] = state.dpsFollowUp.split('|');
     const sk = skillsData[skillId];
     const lvl = sk && (sk.levels || []).find(l => l.level === parseInt(levelStr, 10));
-    if(lvl){
-      followUp = { pct: parseFollowUpPct(lvl.effect), flatAtk: isFlatAtkFollowUp(lvl.effect) };
-    }
+    if(lvl) followUp = { pct: parseFollowUpPct(lvl.effect), flatAtk: isFlatAtkFollowUp(lvl.effect) };
   }
   return { curseStacks, curseMult, sageBonus, uniqueMult, followUp };
 }
 
-// Same per-combo math as computeDpsForLoadout's basicHit()+follow-up tail, just fed
-// from the precomputed weapon context / search constants instead of re-deriving them.
-function computeDpsFast(weaponCtx, totals, dpsConst){
+// One basic-attack hit with every modifier that applies to real basic attacks (Curse, Sage, Homa,
+// Bow element, Mastery, Guashua, Favonius, Katzlein, Song of Broken Pines, unique ultimates).
+function basicHitDamage(ctx, c, atkLow, atkHigh, cr, cv){
+  let dmg = expectedHitDamage(atkLow, atkHigh, cr, cv);
+  if(c.curseStacks > 0) dmg *= c.curseMult;
+  if(c.sageBonus > 0) dmg *= (1 + c.sageBonus / 100);
+  if(ctx.isHoma){
+    const hpPct = state.dpsHomaHpPct != null ? state.dpsHomaHpPct : 100;
+    dmg *= homaMultiplier(hpPct, 100);
+  }
+  if(ctx.isBow && state.dpsBowElement) dmg *= 0.8;
+  if(ctx.masteryPct > 0) dmg *= (1 + ctx.masteryPct / 100);
+  if(state.dpsGuashua && ctx.isSword){
+    // +5% damage on non-crit hits only — apply that 5% to just the non-crit share of the expected value.
+    const critChance = Math.max(0, Math.min(1, (cr || 0) / 100));
+    dmg *= (1 + 0.05 * (1 - critChance));
+  }
+  if(ctx.favoniusPct > 0) dmg *= (1 + ctx.favoniusPct / 100);
+  if(state.dpsKatzlein && ctx.isSword) dmg *= 1.5;
+  if(state.dpsSobp && ctx.isSobp) dmg *= 5;
+  if(c.uniqueMult !== 1) dmg *= c.uniqueMult;
+  return dmg;
+}
+
+// Basic attack + follow-up (Vigilance / Bash), with Sluggish / Fear applied. `totals` is a loadout's totals.
+function computeDpsFast(ctx, totals, c){
   let { atkLow, atkHigh, cr, cv, dv } = totals;
   if(state.dpsPaladin){
     const newDv = atkLow;
     atkLow = dv; atkHigh = dv;
     dv = newDv;
   }
-
-  let dmg = expectedHitDamage(atkLow, atkHigh, cr, cv);
-  if(dpsConst.curseStacks > 0) dmg *= dpsConst.curseMult;
-  if(dpsConst.sageBonus > 0) dmg *= (1 + dpsConst.sageBonus / 100);
-  if(weaponCtx.isHoma){
-    const hpPct = state.dpsHomaHpPct != null ? state.dpsHomaHpPct : 100;
-    dmg *= homaMultiplier(hpPct, 100);
-  }
-  if(weaponCtx.isBow && state.dpsBowElement) dmg *= 0.8;
-  if(weaponCtx.masteryPct > 0) dmg *= (1 + weaponCtx.masteryPct / 100);
-  if(state.dpsGuashua && weaponCtx.isSword){
-    const critChance = Math.max(0, Math.min(1, (cr||0)/100));
-    dmg *= (1 + 0.05 * (1 - critChance));
-  }
-  if(weaponCtx.favoniusPct > 0) dmg *= (1 + weaponCtx.favoniusPct / 100);
-  if(state.dpsKatzlein && weaponCtx.isSword) dmg *= 1.5;
-  if(state.dpsSobp && weaponCtx.isSobp) dmg *= 5;
-  if(dpsConst.uniqueMult !== 1) dmg *= dpsConst.uniqueMult;
-
-  let hit1 = dmg, hit2 = 0;
-  if(dpsConst.followUp){
-    hit2 = dpsConst.followUp.flatAtk
-      ? avgRoll(atkLow, atkHigh) * (dpsConst.followUp.pct / 100)
-      : hit1 * (dpsConst.followUp.pct / 100);
+  const hit1 = basicHitDamage(ctx, c, atkLow, atkHigh, cr, cv);
+  let hit2 = 0;
+  if(c.followUp){
+    hit2 = c.followUp.flatAtk
+      ? avgRoll(atkLow, atkHigh) * (c.followUp.pct / 100)
+      : hit1 * (c.followUp.pct / 100);
   }
   return (hit1 + hit2) * dpsFinalDamageMult();
 }
@@ -6363,25 +6138,25 @@ function computeSurvivabilityScore(totals){
 // Stat terms for whatever is currently equipped (not a search candidate) — the
 // baseline the 'upgrade' goal compares every combo against.
 function computeCurrentEquippedStatTerms(){
-  const totals = computeTotalsForLoadout(state.weaponRolls, state.weaponPrefix, state.weaponStarred, state.artifacts || {}, state.weaponEnchants);
+  const totals = computeLoadoutTotals(state.weaponRolls, state.weaponPrefix, state.weaponStarred, state.weaponEnchants, state.artifacts || {});
   return statTermsFor(totals);
 }
 
 // Extracts the six raw stat terms the 'stats' goal scores on, applying the same
 // Paladin ATK<->DV swap as computeSurvivabilityScore so "ATK" and "DV" always mean
 // whatever's actually being used in combat.
-function statTermsFor(totals){
+function statTermsFor(totals, out){
   const paladin = !!state.dpsPaladin;
   const effectiveAtk = paladin ? Math.max(0, totals.dv || 0) : avgRoll(Math.max(0, totals.atkLow || 0), Math.max(0, totals.atkHigh || 0));
   const effectiveDv = paladin ? Math.max(0, totals.atkLow || 0) : Math.max(0, totals.dv || 0);
-  return {
-    hp: Math.max(0, totals.hp || 0),
-    atk: effectiveAtk,
-    cr: Math.max(0, totals.cr || 0),
-    cv: Math.max(0, totals.cv || 0),
-    dr: capDef(Math.max(0, totals.dr || 0)),
-    dv: effectiveDv
-  };
+  const t = out || {};
+  t.hp = Math.max(0, totals.hp || 0);
+  t.atk = effectiveAtk;
+  t.cr = Math.max(0, totals.cr || 0);
+  t.cv = Math.max(0, totals.cv || 0);
+  t.dr = capDef(Math.max(0, totals.dr || 0));
+  t.dv = effectiveDv;
+  return t;
 }
 
 // Per-stat weighted score for the 'stats' goal — lets HP/ATK/CR/CV/DR/DV each be
@@ -6392,19 +6167,21 @@ function statTermsFor(totals){
 // on wildly different scales (HP in the thousands vs. Crit Rate under 100) without
 // hardcoding what "high" looks like for each one. Weight can be negative to actively
 // penalize a stat instead of just ignoring it.
-function computeStatWeightScoreNormalized(totals, ranges){
+const STAT_TERM_KEYS = ['hp','atk','cr','cv','dr','dv'];
+function statWeightScoreFromTerms(terms, ranges){
   const w = state.dpsOptimizeStatWeights || {};
-  const terms = statTermsFor(totals);
   let score = 0;
-  Object.keys(terms).forEach(key => {
+  for(let i = 0; i < STAT_TERM_KEYS.length; i++){
+    const key = STAT_TERM_KEYS[i];
     const weight = Math.max(-100, Math.min(100, w[key] || 0));
-    if(!weight) return;
+    if(!weight) continue;
     const range = ranges && ranges[key];
     const norm = (range && range[1] > range[0]) ? (terms[key] - range[0]) / (range[1] - range[0]) : 0;
     score += (weight / 100) * norm;
-  });
+  }
   return score;
 }
+function computeStatWeightScoreNormalized(totals, ranges){ return statWeightScoreFromTerms(statTermsFor(totals), ranges); }
 
 // 'upgrade' goal: a combo only qualifies if every stat marked "improve" or "lock"
 // clears its floor — that floor is the stat's custom "target" if the person set one,
@@ -6466,151 +6243,202 @@ function computeOptimizerScore(goal, dps, survivability, totals){
 // 'stats' goal's normalization scan), onDone(outcome) fires once at the end.
 // `info` is the result of getDpsComboInfo() (already validated, no error).
 // outcome.top holds up to the 3 best-scoring combos (desc), outcome.best is top[0].
+// Yields to the browser without setTimeout's 4ms clamp, so big searches finish faster but the page stays responsive.
+const yieldChannel = (typeof MessageChannel !== 'undefined') ? new MessageChannel() : null;
+let yieldCallback = null;
+if(yieldChannel) yieldChannel.port1.onmessage = () => { const f = yieldCallback; yieldCallback = null; if(f) f(); };
+function yieldToBrowser(f){ if(yieldChannel){ yieldCallback = f; yieldChannel.port2.postMessage(0); } else setTimeout(f, 0); }
+
+// Numeric code per stat for set-bonus application inside the hot loop (-1 = not tracked there, e.g. DEX).
+const BONUS_STAT_CODE = { HP:0, ATK:1, CR:2, CV:3, DR:4, DV:5 };
+function bonusOps(list){
+  const ops = [];
+  (list || []).forEach(b => {
+    const code = BONUS_STAT_CODE[String(b.stat).toUpperCase()];
+    if(code !== undefined) ops.push(code, b.value);
+  });
+  return ops;
+}
+
+// outcome.top holds up to the 3 best-scoring combos (desc), outcome.best is top[0].
+// `info` is the result of getDpsComboInfo() (already validated, no error).
+// The loop below walks every weapon x artifact combination with no per-combo allocations: candidate stat
+// deltas are precomputed into flat typed arrays, and one scratch totals object is reused for every combo.
+// The arithmetic (and its order) is identical to the old object-based version, so results are identical.
 function findBestDpsBuild(info, onProgress, onDone){
   const { weaponCandidates, slotCandidates, comboCount } = info;
-
-  // Mixed-radix counter over [weapon, flower, plume, sands, goblet, circlet] indices,
-  // so the whole search can be walked in fixed-size batches instead of one big
-  // recursive pass — the rightmost (last) slot advances fastest, like an odometer.
   const dims = [weaponCandidates.length, ...SLOTS.map(s => slotCandidates[s].length)];
   const total = comboCount;
+  const nDims = dims.length;
   const optimizeGoal = state.dpsOptimizeGoal || 'dps';
-  // 'upgrade' goal: what's currently equipped is the floor every locked/improve stat
-  // must clear, and improveKeys is what actually drives ranking among survivors.
+  // 'upgrade' goal: what's currently equipped is the floor every locked/improve stat must clear,
+  // and improveKeys is what actually drives ranking among survivors.
   const upgradeBaseline = optimizeGoal === 'upgrade' ? computeCurrentEquippedStatTerms() : null;
   const upgradeCfg = state.dpsOptimizeUpgradeStats || {};
   const upgradeImproveKeys = optimizeGoal === 'upgrade' ? Object.keys(upgradeCfg).filter(k => upgradeCfg[k] && upgradeCfg[k].improve) : [];
   const needsScanPass = optimizeGoal === 'stats' || (optimizeGoal === 'upgrade' && upgradeImproveKeys.length > 0);
 
-  // Hoist every piece of per-combo work that doesn't actually vary between combos.
-  const staticBaseTotals = computeStaticBaseTotals();
+  // ---- precompute everything that doesn't vary per combo
+  const base = computeStaticBaseTotals();
   const weaponsByName = new Map(weapons.map(w => [w.name, w]));
   const weaponDeltas = weaponCandidates.map(precomputeWeaponDelta);
   const weaponDpsContexts = weaponCandidates.map(wc => precomputeWeaponDpsContext(wc.weaponName, weaponsByName));
-  const artifactSetMap = new Map(artifactSets.map(s => [s.setName, s]));
   const dpsConst = precomputeDpsSearchConstants();
-  // Every distinct artifact candidate object (across all 5 slots) gets its stat delta
-  // computed exactly once, however many combos reuse it.
-  const artifactDeltaCache = new Map();
-  SLOTS.forEach(slot => {
-    slotCandidates[slot].forEach(cand => {
-      if(!artifactDeltaCache.has(cand)) artifactDeltaCache.set(cand, precomputeArtifactDelta(cand));
+  const nW = weaponCandidates.length;
+  const wHp = new Float64Array(nW), wAL = new Float64Array(nW), wAH = new Float64Array(nW), wCr = new Float64Array(nW),
+        wCv = new Float64Array(nW), wDr = new Float64Array(nW), wDv = new Float64Array(nW);
+  weaponDeltas.forEach((d, i) => { wHp[i] = d.hp; wAL[i] = d.atkLow; wAH[i] = d.atkHigh; wCr[i] = d.cr; wCv[i] = d.cv; wDr[i] = d.dr; wDv[i] = d.dv; });
+
+  // per-set bonus ops, keyed by a small integer set id
+  const setId = new Map(), setOps2 = [], setOps4 = [];
+  const getSetId = (name) => {
+    let id = setId.get(name);
+    if(id === undefined){
+      id = setOps2.length; setId.set(name, id);
+      const def = artifactSets.find(s => s.setName === name);
+      setOps2.push(def && def.setBonus2pcStats ? bonusOps(def.setBonus2pcStats) : null);
+      setOps4.push(def && def.setBonus4pcStats ? bonusOps(def.setBonus4pcStats) : null);
+    }
+    return id;
+  };
+  const deltaCache = new Map();
+  const art = SLOTS.map(slot => {
+    const list = slotCandidates[slot], n = list.length;
+    const a = { valid:new Uint8Array(n), set:new Int32Array(n), hp:new Float64Array(n), al:new Float64Array(n), ah:new Float64Array(n),
+                cr:new Float64Array(n), cv:new Float64Array(n), dr:new Float64Array(n), dv:new Float64Array(n) };
+    list.forEach((cand, i) => {
+      if(!cand) return;
+      let d = deltaCache.get(cand);
+      if(!d){ d = precomputeArtifactDelta(cand); deltaCache.set(cand, d); }
+      a.valid[i] = 1; a.set[i] = getSetId(cand.setName);
+      a.hp[i] = d.hp; a.al[i] = d.atkLow; a.ah[i] = d.atkHigh; a.cr[i] = d.cr; a.cv[i] = d.cv; a.dr[i] = d.dr; a.dv[i] = d.dv;
     });
+    return a;
   });
 
-  function buildTotals(wIdx, idx){
-    const totals = { ...staticBaseTotals };
-    addDeltaInPlace(totals, weaponDeltas[wIdx]);
-    const artifactsObj = {};
-    const setCounts = {};
-    SLOTS.forEach((slot, i) => {
-      const cand = slotCandidates[slot][idx[i + 1]];
-      if(cand){
-        artifactsObj[slot] = cand;
-        addDeltaInPlace(totals, artifactDeltaCache.get(cand));
-        setCounts[cand.setName] = (setCounts[cand.setName] || 0) + 1;
+  const T = { hp:0, atkLow:0, atkHigh:0, cr:0, cv:0, dr:0, dv:0 }; // scratch totals, reused every combo
+  const terms = { hp:0, atk:0, cr:0, cv:0, dr:0, dv:0 };         // scratch stat terms, reused every combo
+  const applyOps = (ops) => {
+    for(let i = 0; i < ops.length; i += 2){
+      const v = ops[i + 1];
+      switch(ops[i]){
+        case 0: T.hp += v; break;
+        case 1: T.atkLow += v; T.atkHigh += v; break;
+        case 2: T.cr += v; break;
+        case 3: T.cv += v; break;
+        case 4: T.dr += v; break;
+        case 5: T.dv += v; break;
       }
-    });
-    Object.entries(setCounts).forEach(([setName, count]) => {
-      const setDef = artifactSetMap.get(setName);
-      if(!setDef) return;
-      if(count >= 4 && setDef.setBonus4pcStats) setDef.setBonus4pcStats.forEach(b => addStatToTotals(totals, b.stat, b.value));
-      else if(count >= 2 && setDef.setBonus2pcStats) setDef.setBonus2pcStats.forEach(b => addStatToTotals(totals, b.stat, b.value));
-    });
-    return { totals, artifactsObj };
-  }
+    }
+  };
+  const cs = new Int32Array(SLOTS.length); // candidate index chosen per slot for the current combo
 
-  function advanceIdx(idx){
-    for(let d = dims.length - 1; d >= 0; d--){
-      idx[d]++;
-      if(idx[d] < dims[d]) return;
-      idx[d] = 0;
+  function fillTotals(idx){
+    const w = idx[0];
+    T.hp = base.hp + wHp[w]; T.atkLow = base.atkLow + wAL[w]; T.atkHigh = base.atkHigh + wAH[w];
+    T.cr = base.cr + wCr[w]; T.cv = base.cv + wCv[w]; T.dr = base.dr + wDr[w]; T.dv = base.dv + wDv[w];
+    for(let s = 0; s < 5; s++){
+      const c = idx[s + 1]; cs[s] = c;
+      const a = art[s];
+      if(!a.valid[c]) continue;
+      T.hp += a.hp[c]; T.atkLow += a.al[c]; T.atkHigh += a.ah[c];
+      T.cr += a.cr[c]; T.cv += a.cv[c]; T.dr += a.dr[c]; T.dv += a.dv[c];
+    }
+    // set bonuses, in first-appearance order of each set (same as before)
+    for(let s = 0; s < 5; s++){
+      const a = art[s], c = cs[s];
+      if(!a.valid[c]) continue;
+      const sid = a.set[c];
+      let first = true;
+      for(let p = 0; p < s; p++){ const ap = art[p]; if(ap.valid[cs[p]] && ap.set[cs[p]] === sid){ first = false; break; } }
+      if(!first) continue;
+      let count = 1;
+      for(let q = s + 1; q < 5; q++){ const aq = art[q]; if(aq.valid[cs[q]] && aq.set[cs[q]] === sid) count++; }
+      if(count >= 4 && setOps4[sid]) applyOps(setOps4[sid]);
+      else if(count >= 2 && setOps2[sid]) applyOps(setOps2[sid]);
     }
   }
 
-  // Pass 1 ('stats' goal, and 'upgrade' goal when a stat is marked "improve"): find
-  // the min/max of each raw stat term across the whole search space, so the sliders
-  // (or the 'upgrade' goal's improvement ranking) compare on a fair, this-Bag-relative
-  // 0-1 scale instead of guessing what "high" means for each stat ahead of time.
+  function artifactsFor(idx){
+    const obj = {};
+    SLOTS.forEach((slot, i) => { const cand = slotCandidates[slot][idx[i + 1]]; if(cand) obj[slot] = cand; });
+    return obj;
+  }
+
+  // Time-sliced odometer walk over every combo: the rightmost slot advances fastest.
+  function runChunked(step, pass, done){
+    const idx = new Int32Array(nDims);
+    let processed = 0;
+    function tick(){
+      const deadline = performance.now() + 14;
+      while(processed < total){
+        const end = Math.min(processed + 2048, total);
+        for(; processed < end; processed++){
+          step(idx);
+          for(let d = nDims - 1; d >= 0; d--){ if(++idx[d] < dims[d]) break; idx[d] = 0; }
+        }
+        if(performance.now() > deadline) break;
+      }
+      if(onProgress) onProgress(processed, total, pass);
+      if(processed < total) yieldToBrowser(tick); else done();
+    }
+    tick();
+  }
+
+  // Pass 1 ('stats' goal, and 'upgrade' goal when a stat is marked "improve"): find the min/max of each
+  // raw stat term across the whole search space, so scores compare on a fair, this-Bag-relative 0-1 scale.
   function runScanPass(onScanDone){
-    const idx = new Array(dims.length).fill(0);
-    let processed = 0;
     const ranges = { hp:[Infinity,-Infinity], atk:[Infinity,-Infinity], cr:[Infinity,-Infinity], cv:[Infinity,-Infinity], dr:[Infinity,-Infinity], dv:[Infinity,-Infinity] };
-    function step(){
-      const batchEnd = Math.min(processed + DPS_OPTIMIZE_BATCH_SIZE, total);
-      for(; processed < batchEnd; processed++){
-        const { totals } = buildTotals(idx[0], idx);
-        const terms = statTermsFor(totals);
-        Object.keys(ranges).forEach(k => {
-          if(terms[k] < ranges[k][0]) ranges[k][0] = terms[k];
-          if(terms[k] > ranges[k][1]) ranges[k][1] = terms[k];
-        });
-        advanceIdx(idx);
+    runChunked(idx => {
+      fillTotals(idx);
+      statTermsFor(T, terms);
+      for(let i = 0; i < 6; i++){
+        const k = STAT_TERM_KEYS[i], r = ranges[k], v = terms[k];
+        if(v < r[0]) r[0] = v;
+        if(v > r[1]) r[1] = v;
       }
-      if(onProgress) onProgress(processed, total, 1);
-      if(processed < total) setTimeout(step, 0);
-      else onScanDone(ranges);
-    }
-    step();
+    }, 1, () => onScanDone(ranges));
   }
 
-  // Pass 2 (or the only pass for goals that don't need a scan pass): scores every
-  // combo and keeps the top 3 by score. For 'upgrade', combos that fail the lock/
-  // improve floor against the current-equipped baseline are skipped entirely.
+  // Pass 2 (or the only pass for goals that don't need a scan pass): scores every combo and keeps the top 3.
+  // For 'upgrade', combos that fail the lock/improve floor against the current-equipped baseline are skipped.
   function runScorePass(ranges){
-    const idx = new Array(dims.length).fill(0);
-    let processed = 0;
     const top = []; // kept sorted desc by score, length capped at 3
-    function step(){
-      const batchEnd = Math.min(processed + DPS_OPTIMIZE_BATCH_SIZE, total);
-      for(; processed < batchEnd; processed++){
-        const wIdx = idx[0];
-        const wc = weaponCandidates[wIdx];
-        const { totals, artifactsObj } = buildTotals(wIdx, idx);
-        const terms = statTermsFor(totals);
-        if(optimizeGoal === 'upgrade' && !passesUpgradeFilter(terms, upgradeBaseline)){
-          advanceIdx(idx);
-          continue;
+    const noSurv = optimizeGoal === 'dps' || optimizeGoal === 'stats' || optimizeGoal === 'upgrade';
+    runChunked(idx => {
+      fillTotals(idx);
+      statTermsFor(T, terms);
+      if(optimizeGoal === 'upgrade' && !passesUpgradeFilter(terms, upgradeBaseline)) return;
+      const wIdx = idx[0];
+      const dps = computeDpsFast(weaponDpsContexts[wIdx], T, dpsConst);
+      const survivability = noSurv ? 0 : computeSurvivabilityScore(T);
+      const score = optimizeGoal === 'stats' ? statWeightScoreFromTerms(terms, ranges)
+        : optimizeGoal === 'upgrade' ? computeUpgradeScore(terms, ranges, dps)
+        : computeOptimizerScore(optimizeGoal, dps, survivability, T);
+      if(top.length < 3 || score > top[top.length - 1].score){
+        const entry = {
+          score, dps, hp: T.hp, cr: T.cr, cv: T.cv, dr: capDef(T.dr),
+          atk: terms.atk, dv: terms.dv, survivability,
+          weapon: weaponCandidates[wIdx], artifacts: artifactsFor(idx)
+        };
+        if(top.length < 3){
+          top.push(entry);
+          top.sort((a, b) => b.score - a.score);
+        } else if(score > top[2].score){
+          top[2] = entry;
+          top.sort((a, b) => b.score - a.score);
         }
-        const dps = computeDpsFast(weaponDpsContexts[wIdx], totals, dpsConst);
-        const survivability = (optimizeGoal === 'dps' || optimizeGoal === 'stats' || optimizeGoal === 'upgrade') ? 0 : computeSurvivabilityScore(totals);
-        const score = optimizeGoal === 'stats' ? computeStatWeightScoreNormalized(totals, ranges)
-          : optimizeGoal === 'upgrade' ? computeUpgradeScore(terms, ranges, dps)
-          : computeOptimizerScore(optimizeGoal, dps, survivability, totals);
-        if(top.length < 3 || score > top[top.length - 1].score){
-          const entry = {
-            score, dps, hp: totals.hp, cr: totals.cr, cv: totals.cv, dr: capDef(totals.dr),
-            atk: terms.atk, dv: terms.dv, survivability,
-            weapon: wc, artifacts: artifactsObj
-          };
-          if(top.length < 3){
-            top.push(entry);
-            top.sort((a, b) => b.score - a.score);
-          } else if(score > top[2].score){
-            top[2] = entry;
-            top.sort((a, b) => b.score - a.score);
-          }
-        }
-        advanceIdx(idx);
       }
-      if(onProgress) onProgress(processed, total, needsScanPass ? 2 : 1);
-      if(processed < total){
-        setTimeout(step, 0);
-      } else {
-        const errorMsg = optimizeGoal === 'upgrade'
-          ? 'No combo in your Bag clears your currently-equipped gear on every locked/improve stat you picked — try unchecking a lock, or add more gear to your Bag.'
-          : 'Nothing to compare — add some weapons/artifacts to your Bag first.';
-        onDone(top.length ? { top, best: top[0], comboCount: total } : { error: errorMsg });
-      }
-    }
-    step();
+    }, needsScanPass ? 2 : 1, () => {
+      const errorMsg = optimizeGoal === 'upgrade'
+        ? 'No combo in your Bag clears your currently-equipped gear on every locked/improve stat you picked — try unchecking a lock, or add more gear to your Bag.'
+        : 'Nothing to compare — add some weapons/artifacts to your Bag first.';
+      onDone(top.length ? { top, best: top[0], comboCount: total } : { error: errorMsg });
+    });
   }
 
-  if(needsScanPass){
-    runScanPass(ranges => runScorePass(ranges));
-  } else {
-    runScorePass(null);
-  }
+  if(needsScanPass) runScanPass(ranges => runScorePass(ranges));
+  else runScorePass(null);
 }
 
 function applyBestDpsBuild(result){
@@ -7080,6 +6908,7 @@ function shareLoadImg(src){
   return p;
 }
 
+let shareScratch = null;
 // Draws the build onto a canvas using the current light/dark theme colors.
 // Layout: left column = Stats (with tree tiles), right column = Weapon, artifacts, set bonuses.
 async function renderShareImage(d, withIcons){
@@ -7100,9 +6929,17 @@ async function renderShareImage(d, withIcons){
   const RX = PAD + LW + GAP, RW = W - PAD - RX;
   const SANS = 'Inter, sans-serif', MONO = '"JetBrains Mono", monospace', SERIF = 'Cinzel, serif';
   const EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-  const big = document.createElement('canvas');
-  big.width = W * SC; big.height = MAXH * SC;
-  const ctx = big.getContext('2d');
+  // One tall scratch canvas is reused between renders (allocating a fresh ~44 MB one each time was most of the cost).
+  // ctx.save()/restore() brings its drawing state back to pristine; only the rows used last time need clearing.
+  if(!shareScratch){
+    const cv = document.createElement('canvas');
+    cv.width = W * SC; cv.height = MAXH * SC;
+    shareScratch = { cv, ctx: cv.getContext('2d'), usedRows: cv.height };
+    shareScratch.ctx.save();
+  }
+  const big = shareScratch.cv, ctx = shareScratch.ctx;
+  ctx.restore(); ctx.save();
+  ctx.clearRect(0, 0, big.width, shareScratch.usedRows);
   ctx.scale(SC, SC);
   ctx.textBaseline = 'top';
   // Note: backgrounds and boxes are painted last, behind everything (destination-over),
@@ -7282,8 +7119,9 @@ async function renderShareImage(d, withIcons){
     ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; shareRoundRect(ctx, x, y, w, h, r); ctx.stroke();
     ctx.fillStyle = C.card; shareRoundRect(ctx, x, y, w, h, r); ctx.fill();
   });
-  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, MAXH);
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
   ctx.globalCompositeOperation = 'source-over';
+  shareScratch.usedRows = H >= MAXH ? big.height : Math.min(big.height, Math.ceil((H + 120) * SC));
 
   const out = document.createElement('canvas');
   out.width = W * SC; out.height = Math.ceil(H * SC);
@@ -7345,8 +7183,19 @@ function ensureBotFont(){
   return botFontPromise;
 }
 
+let fredokaPromise = null;
+function ensureFredoka(){
+  if(!fredokaPromise) fredokaPromise = new Promise(res => {
+    const l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap';
+    l.onload = l.onerror = () => res();
+    document.head.appendChild(l);
+  });
+  return fredokaPromise;
+}
 async function renderBotShareImage(d, withIcons){
-  await ensureBotFont();
+  await Promise.all([ensureBotFont(), ensureFredoka()]);
   try{ await Promise.all([document.fonts.load('600 34px Fredoka'), document.fonts.load('700 46px Fredoka')]); }catch(e){}
   const FONT = (BOT_FONT_URL ? 'BotFont, ' : '') + 'Fredoka, "Trebuchet MS", sans-serif';
   const EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
@@ -7870,6 +7719,7 @@ async function refreshShareImage(){
 
 // ---------- Init ----------
 async function init(){
+  const dataReady = loadData(); // kick off the downloads now; the setup below runs while they're in flight
   loadBuild();
   loadBagFromStorage();
   loadWeaponBagFromStorage();
@@ -7887,7 +7737,7 @@ async function init(){
   initArInput();
   initFrostTreeInput();
   initSakuraTreeInput();
-  await loadData();
+  await dataReady;
   applyDarkMode();
   applyAutosaveUI();
   applyRollQualityUI();
