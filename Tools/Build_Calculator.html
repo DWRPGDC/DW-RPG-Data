@@ -7510,7 +7510,7 @@ async function renderBotShareImage(d, withIcons){
   const FONT = (BOT_FONT_URL ? 'BotFont, ' : '') + 'Fredoka, "Trebuchet MS", sans-serif';
   const EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
   const K = { card:'#172130', strip:'#101825', ink:'#ffffff', dim:'#8d9ab1', purple:'#b9a6f7', gold:'#f7d35c',
-              green:'#7dd96b', track:'#3a3d3a', red:'#e5353c' };
+              green:'#7dd96b', track:'#40413a', red:'#e5353c' };
   await loadBotEmoji();
   const icons = {};
   if(withIcons) await Promise.all(d.gear.map(async g => { icons[g.icon] = await shareLoadImg(g.icon); }));
@@ -7689,9 +7689,11 @@ async function renderBotShareImage(d, withIcons){
   ctx.strokeStyle = K.track; ctx.beginPath(); ctx.arc(cx, cy, RING_R, 0, Math.PI * 2); ctx.stroke();
   // EXP ring fill: top-to-bottom gradient (the real bot's ring is a gradient). Set the two
   // colours below.
-  const EXP_GRAD_TOP = '#FFE27A', EXP_GRAD_BOTTOM = '#C9A832';
+  // Real ring: top half is nearly flat (#FFE27A -> #FFD966 at ~45% height), the real fade only
+  // happens in the lower half, down to #C5A42F at the bottom.
+  const EXP_GRAD_TOP = '#FFE27A', EXP_GRAD_MID = '#FFD966', EXP_GRAD_BOTTOM = '#C5A42F';
   const expGrad = ctx.createLinearGradient(0, cy - RING_R - RING_W / 2, 0, cy + RING_R + RING_W / 2);
-  expGrad.addColorStop(0, EXP_GRAD_TOP); expGrad.addColorStop(1, EXP_GRAD_BOTTOM);
+  expGrad.addColorStop(0, EXP_GRAD_TOP); expGrad.addColorStop(0.45, EXP_GRAD_MID); expGrad.addColorStop(1, EXP_GRAD_BOTTOM);
   if(frac > 0){ ctx.strokeStyle = expGrad; ctx.beginPath(); ctx.arc(cx, cy, RING_R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac); ctx.stroke(); }
   const AV = 104; // picture radius: gap to the ring = RING_R - RING_W/2 - AV (7px)
   ctx.save();
