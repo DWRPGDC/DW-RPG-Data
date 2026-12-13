@@ -7508,7 +7508,9 @@ async function renderBotShareImage(d, withIcons){
   const effs = shareActiveEffects();
   const hasAlign = effs.some(e => e.id === 'Goodwill' || e.id === 'Evildoer');
   const hasBadOmen = effs.some(e => e.id === 'Bad Omen');
-  const ROW_H = 50, PILL_PAD = 11, PILL_GAP = 32;
+  const ROW_H = 44, PILL_PAD = 14, PILL_GAP = 32;
+  // Text sizes (px) — tweak these to match the real bot card
+  const TS = { hp:32, stat:32, gear:31, parts:22, ar:44, eff:24, effEmoji:26 };
   const PILL_H = effs.length ? effs.length * ROW_H + PILL_PAD * 2 : 0;
   const RPH_extra = effs.length ? PILL_H + PILL_GAP : 0;
   const showMana = hasAlign && shareBot.mana !== false;
@@ -7574,9 +7576,9 @@ async function renderBotShareImage(d, withIcons){
   const hpColor = effs.some(e => e.id === 'Poisoned') ? '#1F5C28'
     : effs.some(e => e.id === 'Chilled') ? '#5EB8E8'
     : hpFrac <= 0.25 ? '#FF5D5D' : hpFrac <= 0.5 ? '#FFCD57' : K.green;
-  const hpEnd = segs(36, 46, [{ t:'Health:', c:dimC, gap:10, s:30 }, { t:`${hpCur} / ${hpMax}`, s:30 }]);
-  const bh = 18, by = 46 - bh / 2, sk = 9;
-  const bx = Math.min(hpEnd + 28, 760), bw = 860 - bx;
+  const hpEnd = segs(36, 46, [{ t:'Health:', c:dimC, gap:10, s:TS.hp }, { t:`${hpCur} / ${hpMax}`, s:TS.hp }]);
+  const bh = 22, by = 46 - bh / 2, sk = Math.round(bh * Math.tan(35 * Math.PI / 180) * 10) / 10; // 35° slant
+  const bx = Math.min(hpEnd + 28, 760), bw = 859 - bx;
   const para = (x, y, w, h) => { ctx.beginPath(); ctx.moveTo(x + sk, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w - sk, y + h); ctx.lineTo(x, y + h); ctx.closePath(); };
   // bar = white track + coloured fill covering current/max
   const drawBar = (y, frac, color) => {
@@ -7586,12 +7588,12 @@ async function renderBotShareImage(d, withIcons){
   drawBar(by, hpFrac, hpColor);
   if(showMana){
     const manaCur = parseCur(shareBot.manaCur, 100);
-    segs(36, 102, [{ t:'Mana:', c:dimC, gap:10, s:30 }, { t:`${manaCur} / 100`, s:30 }]);
+    segs(36, 102, [{ t:'Mana:', c:dimC, gap:10, s:TS.hp }, { t:`${manaCur} / 100`, s:TS.hp }]);
     drawBar(102 - bh / 2, manaCur / 100, '#5b9ef5');
   }
 
   // stats strip
-  const SS = 30; // stats text/emoji size = same as the Health line
+  const SS = TS.stat; // stats text/emoji size = same as the Health line
   statLines.forEach((line, li) => {
     const list = [];
     line.forEach((it, k) => {
@@ -7626,9 +7628,9 @@ async function renderBotShareImage(d, withIcons){
     const ny = 279 + MO + DO + i * 92, sy = 314 + MO + DO + i * 92;
     const ic = icons[g.icon];
     if(ic){
-      const IS = 46, isc = Math.min(IS / ic.width, IS / ic.height);
+      const IS = 48, isc = Math.min(IS / ic.width, IS / ic.height);
       const iw = ic.width * isc, ih = ic.height * isc;
-      ctx.drawImage(ic, 36 + (IS - iw) / 2, ny + 16 - ih / 2, iw, ih);
+      ctx.drawImage(ic, 36 + (IS - iw) / 2, ny + 12.5 - ih / 2, iw, ih); // centred on the text block (measured from the real card)
     }
     const TX = 100;
     let x = TX;
@@ -7645,34 +7647,35 @@ async function renderBotShareImage(d, withIcons){
       x += FR * 2 + 8;
     }
     if(g.prefix){
-      ctx.font = `600 30px ${FONT}`; ctx.fillStyle = K.purple; ctx.fillText(g.prefix, x, ny);
+      ctx.font = `600 ${TS.gear}px ${FONT}`; ctx.fillStyle = K.purple; ctx.fillText(g.prefix, x, ny);
       x += ctx.measureText(g.prefix + ' ').width;
     }
-    ctx.font = `600 30px ${FONT}`; ctx.fillStyle = K.ink; ctx.fillText(g.botName, x, ny);
+    ctx.font = `600 ${TS.gear}px ${FONT}`; ctx.fillStyle = K.ink; ctx.fillText(g.botName, x, ny);
     x += ctx.measureText(g.botName).width + 12;
     for(let k = 0; k < g.starLvl; k++){ starBadge(x + 11, ny + 2, g.evolved); x += 26; }
     if(g.bracket){
-      ctx.font = `600 30px ${FONT}`; ctx.fillStyle = K.red; ctx.fillText(g.bracket, x, ny);
+      ctx.font = `600 ${TS.gear}px ${FONT}`; ctx.fillStyle = K.red; ctx.fillText(g.bracket, x, ny);
     }
     if(g.parts && g.parts.length){
-      ctx.font = `600 21px ${FONT}`; ctx.fillStyle = K.dim; ctx.fillText(g.parts.join(', '), TX, sy);
+      ctx.font = `600 ${TS.parts}px ${FONT}`; ctx.fillStyle = K.dim; ctx.fillText(g.parts.join(', '), TX, sy);
     }
   });
 
   // right panel: profile picture + EXP ring, element badge, AR
-  const cx = RX + RW / 2, cy = 180;
+  const cx = RX + RW / 2, cy = 181;
+  const RING_R = 120, RING_W = 18; // ring centre-line radius / thickness (outer radius = 129)
   let frac = 1, expTxt = '';
   const m = String(shareBot.exp || '').match(/(\d+)\s*\/\s*(\d+)/);
   if(m && +m[2] > 0){ frac = Math.min(1, +m[1] / +m[2]); expTxt = `(${m[1]}/${m[2]} EXP)`; }
-  ctx.lineWidth = 15; ctx.lineCap = 'round'; // EXP ring thickness
-  ctx.strokeStyle = K.track; ctx.beginPath(); ctx.arc(cx, cy, 110, 0, Math.PI * 2); ctx.stroke();
+  ctx.lineWidth = RING_W; ctx.lineCap = 'round'; // EXP ring thickness
+  ctx.strokeStyle = K.track; ctx.beginPath(); ctx.arc(cx, cy, RING_R, 0, Math.PI * 2); ctx.stroke();
   // EXP ring fill: top-to-bottom gradient (the real bot's ring is a gradient). Set the two
   // colours below.
   const EXP_GRAD_TOP = '#FFE27A', EXP_GRAD_BOTTOM = '#C9A832';
-  const expGrad = ctx.createLinearGradient(0, cy - 110, 0, cy + 110);
+  const expGrad = ctx.createLinearGradient(0, cy - RING_R - RING_W / 2, 0, cy + RING_R + RING_W / 2);
   expGrad.addColorStop(0, EXP_GRAD_TOP); expGrad.addColorStop(1, EXP_GRAD_BOTTOM);
-  if(frac > 0){ ctx.strokeStyle = expGrad; ctx.beginPath(); ctx.arc(cx, cy, 110, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac); ctx.stroke(); }
-  const AV = 96; // picture radius: gap to the ring = 110 - ring width/2 - AV
+  if(frac > 0){ ctx.strokeStyle = expGrad; ctx.beginPath(); ctx.arc(cx, cy, RING_R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac); ctx.stroke(); }
+  const AV = 104; // picture radius: gap to the ring = RING_R - RING_W/2 - AV (7px)
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, AV, 0, Math.PI * 2); ctx.clip();
   ctx.fillStyle = '#000000'; ctx.fillRect(cx - AV, cy - AV, AV * 2, AV * 2); // black behind transparent pictures / when no picture is set
@@ -7680,11 +7683,12 @@ async function renderBotShareImage(d, withIcons){
   ctx.restore();
   if(shareBot.element){
     ctx.fillStyle = K.strip;
-    ctx.beginPath(); ctx.arc(cx, 298, 34, 0, Math.PI * 2); ctx.fill(); // badge circle (matches the real profile)
-    if(elImg) ctx.drawImage(elImg, cx - 24, 298 - 24, 48, 48); // element icon size
+    const BY = cy + RING_R; // centred on the ring's bottom stroke (middle of the bar)
+    ctx.beginPath(); ctx.arc(cx, BY, 34, 0, Math.PI * 2); ctx.fill(); // badge circle (matches the real profile)
+    if(elImg) ctx.drawImage(elImg, cx - 24, BY - 24, 48, 48); // element icon size
   }
   ctx.textAlign = 'center';
-  ctx.font = `700 46px ${FONT}`; ctx.fillStyle = K.ink; ctx.fillText(`AR ${d.ar}`, cx, 370);
+  ctx.font = `700 ${TS.ar}px ${FONT}`; ctx.fillStyle = K.ink; ctx.fillText(`AR ${d.ar}`, cx, 368);
   if(expTxt){ ctx.font = `600 28px ${FONT}`; ctx.fillStyle = K.dim; ctx.fillText(expTxt, cx, 414); }
   if(shareBot.location){
     const lx = RX + 24, lw = RW - 48, ly = 470, lh = RPH - 24 - ly;
@@ -7712,9 +7716,9 @@ async function renderBotShareImage(d, withIcons){
     const py = H - PILL_H + PILL_PAD + k * ROW_H + ROW_H / 2;
     ctx.textAlign = 'left';
     ctx.fillStyle = K.ink;
-    const ex0 = RX + 28 + botEmoji(ctx, e.em, RX + 28, py, 30, EMOJI) + 10;
+    const ex0 = RX + 28 + botEmoji(ctx, e.em, RX + 28, py, TS.effEmoji, EMOJI) + 7;
     const tm = e.timed ? String((shareBot.effectTimers || {})[e.id] || '').trim() : '';
-    ctx.font = `700 26px ${FONT}`; ctx.fillStyle = K.ink;
+    ctx.font = `700 ${TS.eff}px ${FONT}`; ctx.fillStyle = K.ink;
     ctx.fillText(e.id, ex0, py + 1);
     if(tm){
       const nameEnd = ex0 + ctx.measureText(e.id).width;
