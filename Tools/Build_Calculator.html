@@ -7614,7 +7614,7 @@ async function renderBotShareImage(d, withIcons){
   statLines.forEach((line, li) => {
     const list = [];
     line.forEach((it, k) => {
-      if(k > 0) list.push({ t:'|', c:dimC, s:SS, gap:10 });
+      if(k > 0) list.push({ t:'|', c:'#93A1B5', s:SS, gap:10 }); // divider is dimmer than the labels on the real card
       list.push({ t:it.emo, e:true, s:SS, gap:11 }, { t:it.label, c:dimC, s:SS, gap:15 }, { t:it.txt, s:SS, gap:k < line.length - 1 ? 10 : 0 });
     });
     segs(36, 136 + MO + li * 56, list);
