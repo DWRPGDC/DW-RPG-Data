@@ -6978,6 +6978,22 @@ function equippedArtifactFavorite(slot, a){
 // against a user with 1001+ souls. Set to 'atk' or 'count'.
 const BOT_SOUL_BRACKET = 'atk';
 
+// Bot-style profile stat order on each gear line: HP ATK CR CV DR DV DEX (anything else last).
+// The real card also puts whichever of HP / ATK has the bigger number first (flower / goblet show
+// "+644 ATK, +196 HP", sands / circlet show "+918 HP, -47 ATK"). Set BOT_STRICT_STAT_ORDER = true
+// to always list HP before ATK instead.
+const BOT_STAT_ORDER = ['HP', 'ATK', 'CR', 'CV', 'DR', 'DV', 'DODGE'];
+const BOT_STRICT_STAT_ORDER = false;
+function botOrderParts(items){
+  const idx = c => { const i = BOT_STAT_ORDER.indexOf(c); return i < 0 ? 99 : i; };
+  const out = items.map((p, i) => ({ ...p, i })).sort((a, b) => (idx(a.canon) - idx(b.canon)) || (a.i - b.i));
+  if(!BOT_STRICT_STAT_ORDER){
+    const hi = out.findIndex(p => p.canon === 'HP'), ai = out.findIndex(p => p.canon === 'ATK');
+    if(hi >= 0 && ai >= 0 && Math.abs(out[ai].val) > Math.abs(out[hi].val)){ const tmp = out[hi]; out[hi] = out[ai]; out[ai] = tmp; }
+  }
+  return out.map(p => p.text);
+}
+
 function getShareData(){
   const sgn = n => (n >= 0 ? '+' : '') + n;
   const t = currentTotals || { hp:0, atkLow:0, atkHigh:0, cr:0, cv:0, dr:0, dv:0, dodge:0 };
@@ -6996,18 +7012,18 @@ function getShareData(){
     const chips = [], parts = [];
     if(wr.atk !== undefined){
       chips.push(`ATK ${round(eff('atk', wr.atk, 'ATK'))}${soulPart}`);
-      parts.push(`${sgn(round(eff('atk', wr.atk, 'ATK')))} ATK`);
+      parts.push({ canon:'ATK', val:eff('atk', wr.atk, 'ATK'), text:`${sgn(round(eff('atk', wr.atk, 'ATK')))} ATK` });
     } else if(wr.atkMin !== undefined || wr.atkMax !== undefined){
       const lo = wr.atkMin !== undefined ? eff('atkMin', wr.atkMin, 'ATK') : null;
       const hi = wr.atkMax !== undefined ? eff('atkMax', wr.atkMax, 'ATK') : null;
       chips.push((lo !== null && hi !== null ? `ATK ${round(lo)}–${round(hi)}` : `ATK ${round(lo !== null ? lo : hi)}`) + soulPart);
-      parts.push((lo !== null && hi !== null ? `+${round(lo)}–${round(hi)} ATK` : `${sgn(round(lo !== null ? lo : hi))} ATK`));
+      parts.push({ canon:'ATK', val:(lo !== null ? lo : hi), text:(lo !== null && hi !== null ? `+${round(lo)}–${round(hi)} ATK` : `${sgn(round(lo !== null ? lo : hi))} ATK`) });
     }
     [['hp','HP','HP',''], ['critRate','CR','CR','%'], ['critValue','CV','CV',''],
      ['defRate','DR','DR','%'], ['defValue','DV','DV',''], ['dodge','DEX','DODGE','']].forEach(([key, label, canon, suf]) => {
       if(wr[key] !== undefined){
         chips.push(`${label} ${round(eff(key, wr[key], canon))}${suf}`);
-        parts.push(`${sgn(round(eff(key, wr[key], canon)))}${suf} ${label}`);
+        parts.push({ canon, val:eff(key, wr[key], canon), text:`${sgn(round(eff(key, wr[key], canon)))}${suf} ${label}` });
       }
     });
     if(wr.souls) chips.push(`Souls ${wr.souls}`);
@@ -7016,7 +7032,7 @@ function getShareData(){
       sub: [w.type, `WL${w.worldLevel}`, pfx !== 'None' ? pfx : null].filter(Boolean).join(' · '),
       chips, icon: WEAPON_ICON_PATH + w.icon,
       botName: equippedWeaponNickname() || w.name, prefix: pfx !== 'None' ? pfx : '', starLvl: starLevel(state.weaponStarred), evolved: isEvolved(state.weaponStarred),
-      favorite: equippedWeaponFavorite(), parts,
+      favorite: equippedWeaponFavorite(), parts: botOrderParts(parts),
       bracket: (w.name === SOULS_WEAPON && wr.souls)
         ? '(+' + (BOT_SOUL_BRACKET === 'count' ? Math.floor(wr.souls) : round(soulAtk(wr))) + ')'
         : ''
@@ -7034,18 +7050,18 @@ function getShareData(){
       const canon = ROLL_TO_STATKEY[k] || String(k).toUpperCase();
       const val = artifactStat(v, sm, prefixFactor(pfx, k)) + enchantBonus(a.enchants, canon);
       chips.push(`${shareStatLabelShort(k)} ${round(val)}${isPctStat(k) ? '%' : ''}`);
-      parts.push(`${sgn(round(val))}${isPctStat(k) ? '%' : ''} ${shareStatLabelShort(k)}`);
+      parts.push({ canon, val, text:`${sgn(round(val))}${isPctStat(k) ? '%' : ''} ${shareStatLabelShort(k)}` });
     });
     if(a.special && a.specialRoll !== undefined){
       chips.push(`${a.special.label} ${a.specialRoll}${a.special.suffix || ''}`);
-      parts.push(`${a.special.label} ${a.specialRoll}${a.special.suffix || ''}`);
+      parts.push({ canon:'SPECIAL', val:0, text:`${a.special.label} ${a.specialRoll}${a.special.suffix || ''}` });
     }
     data.gear.push({
       slot: SLOT_LABELS[slot], name: a.pieceName + star(a.starred),
       sub: [a.setName, pfx !== 'None' ? pfx : null].filter(Boolean).join(' · '),
       chips, icon: ARTIFACT_ICON_PATH + a.icon,
       botName: a.pieceName, prefix: pfx !== 'None' ? pfx : '', starLvl: starLevel(a.starred), evolved: isEvolved(a.starred),
-      favorite: equippedArtifactFavorite(slot, a), parts
+      favorite: equippedArtifactFavorite(slot, a), parts: botOrderParts(parts)
     });
   });
 
@@ -7493,7 +7509,7 @@ async function renderBotShareImage(d, withIcons){
   try{ await Promise.all([document.fonts.load('600 34px Fredoka'), document.fonts.load('700 46px Fredoka')]); }catch(e){}
   const FONT = (BOT_FONT_URL ? 'BotFont, ' : '') + 'Fredoka, "Trebuchet MS", sans-serif';
   const EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-  const K = { card:'#172033', strip:'#0f1726', ink:'#ffffff', dim:'#8d9ab1', purple:'#b9a6f7', gold:'#f7d35c',
+  const K = { card:'#172130', strip:'#101825', ink:'#ffffff', dim:'#8d9ab1', purple:'#b9a6f7', gold:'#f7d35c',
               green:'#7dd96b', track:'#3a3d3a', red:'#e5353c' };
   await loadBotEmoji();
   const icons = {};
@@ -7510,7 +7526,8 @@ async function renderBotShareImage(d, withIcons){
   const hasBadOmen = effs.some(e => e.id === 'Bad Omen');
   const ROW_H = 44, PILL_PAD = 14, PILL_GAP = 32;
   // Text sizes (px) — tweak these to match the real bot card
-  const TS = { hp:32, stat:32, gear:31, parts:22, ar:44, eff:24, effEmoji:26 };
+  const TS = { hp:32, stat:32, gear:30, parts:24, ar:44, eff:22, effEmoji:26, exp:26, pill:22 };
+  const BOLD = { gear:0.3, parts:0.3 }; // faint outline so the text weight matches the real card's heavier font
   const PILL_H = effs.length ? effs.length * ROW_H + PILL_PAD * 2 : 0;
   const RPH_extra = effs.length ? PILL_H + PILL_GAP : 0;
   const showMana = hasAlign && shareBot.mana !== false;
@@ -7518,7 +7535,7 @@ async function renderBotShareImage(d, withIcons){
   // Stat lines: a stat is only shown when its value is above 0 (zero / negative stats are hidden);
   // a line with nothing left is dropped and the card shrinks / grows to fit. Normal is 2 lines.
   const tt = d.totals || { hp:0, atkLow:0, atkHigh:0, cr:0, cv:0, dodge:0, dr:0, dv:0 };
-  const atkTxt = round(tt.atkLow) === round(tt.atkHigh) ? `${round(tt.atkLow)}` : `${round(tt.atkLow)}–${round(tt.atkHigh)}`;
+  const atkTxt = round(tt.atkLow) === round(tt.atkHigh) ? `${round(tt.atkLow)}` : `${round(tt.atkLow)}-${round(tt.atkHigh)}`;
   const statLines = [
     [ { emo:'⚔️', label:'Attack:',     txt:atkTxt,                  v: 1 }, // Attack is always shown, even at 0
       { emo:'💨', label:'Dexterity:',  txt:String(round(tt.dodge)), v: round(tt.dodge) } ],
@@ -7576,19 +7593,19 @@ async function renderBotShareImage(d, withIcons){
   const hpColor = effs.some(e => e.id === 'Poisoned') ? '#1F5C28'
     : effs.some(e => e.id === 'Chilled') ? '#5EB8E8'
     : hpFrac <= 0.25 ? '#FF5D5D' : hpFrac <= 0.5 ? '#FFCD57' : K.green;
-  const hpEnd = segs(36, 46, [{ t:'Health:', c:dimC, gap:10, s:TS.hp }, { t:`${hpCur} / ${hpMax}`, s:TS.hp }]);
+  const hpEnd = segs(36, 46, [{ t:'Health:', c:dimC, gap:16, s:TS.hp }, { t:`${hpCur} / ${hpMax}`, s:TS.hp }]);
   const bh = 22, by = 46 - bh / 2, sk = Math.round(bh * Math.tan(35 * Math.PI / 180) * 10) / 10; // 35° slant
-  const bx = Math.min(hpEnd + 28, 760), bw = 859 - bx;
+  const bx = Math.min(hpEnd + 24, 760), bw = 860 - bx;
   const para = (x, y, w, h) => { ctx.beginPath(); ctx.moveTo(x + sk, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w - sk, y + h); ctx.lineTo(x, y + h); ctx.closePath(); };
   // bar = white track + coloured fill covering current/max
   const drawBar = (y, frac, color) => {
     if(frac < 1){ ctx.fillStyle = '#ffffff'; para(bx, y, bw, bh); ctx.fill(); }
-    if(frac > 0){ ctx.fillStyle = color; para(bx, y, Math.max(bw * Math.min(1, frac), sk + 2), bh); ctx.fill(); }
+    if(frac > 0){ ctx.fillStyle = color; para(bx, y, sk + (bw - sk) * Math.min(1, frac), bh); ctx.fill(); } // real bar: fill = slant + fraction of the rest
   };
   drawBar(by, hpFrac, hpColor);
   if(showMana){
     const manaCur = parseCur(shareBot.manaCur, 100);
-    segs(36, 102, [{ t:'Mana:', c:dimC, gap:10, s:TS.hp }, { t:`${manaCur} / 100`, s:TS.hp }]);
+    segs(36, 102, [{ t:'Mana:', c:dimC, gap:16, s:TS.hp }, { t:`${manaCur} / 100`, s:TS.hp }]);
     drawBar(102 - bh / 2, manaCur / 100, '#5b9ef5');
   }
 
@@ -7597,8 +7614,8 @@ async function renderBotShareImage(d, withIcons){
   statLines.forEach((line, li) => {
     const list = [];
     line.forEach((it, k) => {
-      if(k > 0) list.push({ t:'|', c:dimC, s:SS, gap:14 });
-      list.push({ t:it.emo, e:true, s:SS, gap:10 }, { t:it.label, c:dimC, s:SS, gap:12 }, { t:it.txt, s:SS, gap:k < line.length - 1 ? 14 : 0 });
+      if(k > 0) list.push({ t:'|', c:dimC, s:SS, gap:10 });
+      list.push({ t:it.emo, e:true, s:SS, gap:11 }, { t:it.label, c:dimC, s:SS, gap:15 }, { t:it.txt, s:SS, gap:k < line.length - 1 ? 10 : 0 });
     });
     segs(36, 136 + MO + li * 56, list);
   });
@@ -7611,12 +7628,12 @@ async function renderBotShareImage(d, withIcons){
   // star badge: filled circle with a star cut out (upside-down + red when Evolved)
   const starBadge = (cx, cy, evolved) => {
     ctx.fillStyle = evolved ? K.red : K.ink;
-    ctx.beginPath(); ctx.arc(cx, cy, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, cy, 13, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = K.card;
     ctx.beginPath();
     const a0 = evolved ? Math.PI / 2 : -Math.PI / 2;
     for(let i = 0; i < 10; i++){
-      const r = i % 2 === 0 ? 11 : 4.9, ang = a0 + i * Math.PI / 5;
+      const r = i % 2 === 0 ? 13 : 5.8, ang = a0 + i * Math.PI / 5;
       const px = cx + Math.cos(ang) * r, py = cy + Math.sin(ang) * r;
       if(i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
     }
@@ -7632,32 +7649,33 @@ async function renderBotShareImage(d, withIcons){
       const iw = ic.width * isc, ih = ic.height * isc;
       ctx.drawImage(ic, 36 + (IS - iw) / 2, ny + 12.5 - ih / 2, iw, ih); // centred on the text block (measured from the real card)
     }
-    const TX = 100;
+    const TX = 104;
     let x = TX;
+    const bold = (str, bx2, by2, lw) => { ctx.fillText(str, bx2, by2); if(lw){ ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.strokeStyle = ctx.fillStyle; ctx.strokeText(str, bx2, by2); } };
     if(g.favorite){
-      // favourite star: drawn as a path so it can be centred exactly on the text's height
-      const FR = 12, fcx = x + FR, fcy = ny + 1; // FR = star radius (size), fcy = vertical centre
+      // favourite star: path so it can be centred exactly on the text's height; slightly wider than tall like the real one
+      const FRX = 14.4, FRY = 12.7, fcx = 119, fcy = ny + 1.5;
       ctx.fillStyle = K.gold; ctx.beginPath();
       for(let q = 0; q < 10; q++){
-        const rr = q % 2 === 0 ? FR : FR * 0.46, an = -Math.PI / 2 + q * Math.PI / 5;
-        const sx = fcx + Math.cos(an) * rr, sy2 = fcy + Math.sin(an) * rr * 1;
+        const k2 = q % 2 === 0 ? 1 : 0.46, an = -Math.PI / 2 + q * Math.PI / 5;
+        const sx = fcx + Math.cos(an) * FRX * k2, sy2 = fcy + Math.sin(an) * FRY * k2;
         if(q === 0) ctx.moveTo(sx, sy2); else ctx.lineTo(sx, sy2);
       }
       ctx.closePath(); ctx.fill();
-      x += FR * 2 + 8;
+      x = 143;
     }
     if(g.prefix){
-      ctx.font = `600 ${TS.gear}px ${FONT}`; ctx.fillStyle = K.purple; ctx.fillText(g.prefix, x, ny);
+      ctx.font = `600 ${TS.gear}px ${FONT}`; ctx.fillStyle = K.purple; bold(g.prefix, x, ny, BOLD.gear);
       x += ctx.measureText(g.prefix + ' ').width;
     }
-    ctx.font = `600 ${TS.gear}px ${FONT}`; ctx.fillStyle = K.ink; ctx.fillText(g.botName, x, ny);
+    ctx.font = `600 ${TS.gear}px ${FONT}`; ctx.fillStyle = K.ink; bold(g.botName, x, ny, BOLD.gear);
     x += ctx.measureText(g.botName).width + 12;
-    for(let k = 0; k < g.starLvl; k++){ starBadge(x + 11, ny + 2, g.evolved); x += 26; }
+    for(let k = 0; k < g.starLvl; k++){ starBadge(x + 13, ny + 0.5, g.evolved); x += 34; }
     if(g.bracket){
-      ctx.font = `600 ${TS.gear}px ${FONT}`; ctx.fillStyle = K.red; ctx.fillText(g.bracket, x, ny);
+      ctx.font = `600 ${TS.gear}px ${FONT}`; ctx.fillStyle = K.red; bold(g.bracket, x, ny, BOLD.gear);
     }
     if(g.parts && g.parts.length){
-      ctx.font = `600 ${TS.parts}px ${FONT}`; ctx.fillStyle = K.dim; ctx.fillText(g.parts.join(', '), TX, sy);
+      ctx.font = `600 ${TS.parts}px ${FONT}`; ctx.fillStyle = K.dim; bold(g.parts.join(', '), TX, sy + 1, BOLD.parts);
     }
   });
 
@@ -7689,7 +7707,7 @@ async function renderBotShareImage(d, withIcons){
   }
   ctx.textAlign = 'center';
   ctx.font = `700 ${TS.ar}px ${FONT}`; ctx.fillStyle = K.ink; ctx.fillText(`AR ${d.ar}`, cx, 368);
-  if(expTxt){ ctx.font = `600 28px ${FONT}`; ctx.fillStyle = K.dim; ctx.fillText(expTxt, cx, 414); }
+  if(expTxt){ ctx.font = `600 ${TS.exp}px ${FONT}`; ctx.fillStyle = K.dim; ctx.fillText(expTxt, cx, 414); }
   if(shareBot.location){
     const lx = RX + 24, lw = RW - 48, ly = 470, lh = RPH - 24 - ly;
     ctx.save();
@@ -7702,11 +7720,11 @@ async function renderBotShareImage(d, withIcons){
     }
     ctx.restore();
     const pill = (txt, py) => {
-      ctx.font = `700 24px ${FONT}`;
-      const pw = ctx.measureText(txt).width + 36, ph = 36;
+      ctx.font = `700 ${TS.pill}px ${FONT}`;
+      const pw = ctx.measureText(txt).width + 32, ph = 36;
       ctx.fillStyle = 'rgba(15,23,38,0.88)';
       shareRoundRect(ctx, cx - pw / 2, py - ph / 2, pw, ph, ph / 2); ctx.fill();
-      ctx.fillStyle = K.ink; ctx.fillText(txt, cx, py + 1);
+      ctx.fillStyle = K.ink; ctx.fillText(txt, cx, py);
     };
     pill(shareBot.location, ly + 30);
     const ex = String(shareBot.explored || '').replace(/[^\d.]/g, '');
@@ -7716,10 +7734,10 @@ async function renderBotShareImage(d, withIcons){
     const py = H - PILL_H + PILL_PAD + k * ROW_H + ROW_H / 2;
     ctx.textAlign = 'left';
     ctx.fillStyle = K.ink;
-    const ex0 = RX + 28 + botEmoji(ctx, e.em, RX + 28, py, TS.effEmoji, EMOJI) + 7;
+    const ex0 = RX + 28 + botEmoji(ctx, e.em, RX + 28, py, TS.effEmoji, EMOJI) + 6;
     const tm = e.timed ? String((shareBot.effectTimers || {})[e.id] || '').trim() : '';
     ctx.font = `700 ${TS.eff}px ${FONT}`; ctx.fillStyle = K.ink;
-    ctx.fillText(e.id, ex0, py + 1);
+    ctx.fillText(e.id, ex0, py - 1.5);
     if(tm){
       const nameEnd = ex0 + ctx.measureText(e.id).width;
       let fs = 24, tw;
