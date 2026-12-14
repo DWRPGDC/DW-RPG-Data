@@ -905,157 +905,157 @@
   },
   "medaka": {
     "name": "Medaka",
-    "icon": "Item Medaka.webp",
+    "icon": "../Misc/Fishes/Item_Medaka.webp",
     "category": "misc",
     "group": "fish"
   },
   "aizen_medaka": {
     "name": "Aizen Medaka",
-    "icon": "Item Aizen Medaka.webp",
+    "icon": "../Misc/Fishes/Item_Aizen_Medaka.webp",
     "category": "misc",
     "group": "fish"
   },
   "glaze_medaka": {
     "name": "Glaze Medaka",
-    "icon": "Item Glaze Medaka.webp",
+    "icon": "../Misc/Fishes/Item_Glaze_Medaka.webp",
     "category": "misc",
     "group": "fish"
   },
   "sweet_flower_medaka": {
     "name": "Sweet-Flower Medaka",
-    "icon": "Item Sweet-Flower Medaka.webp",
+    "icon": "../Misc/Fishes/Item_Sweet-Flower_Medaka.webp",
     "category": "misc",
     "group": "fish"
   },
   "crystalfish": {
     "name": "Crystalfish",
-    "icon": "Item Crystalfish.webp",
+    "icon": "../Misc/Fishes/Item_Crystalfish.webp",
     "category": "misc",
     "group": "fish"
   },
   "dawncatcher": {
     "name": "Dawncatcher",
-    "icon": "Item Dawncatcher.webp",
+    "icon": "../Misc/Fishes/Item_Dawncatcher.webp",
     "category": "misc",
     "group": "fish"
   },
   "tea_colored_shirakodai": {
     "name": "Tea-Colored Shirakodai",
-    "icon": "Item Tea-Colored Shirakodai.webp",
+    "icon": "../Misc/Fishes/Item_Tea-Colored_Shirakodai.webp",
     "category": "misc",
     "group": "fish"
   },
   "brown_shirakodai": {
     "name": "Brown Shirakodai",
-    "icon": "Item Brown Shirakodai.webp",
+    "icon": "../Misc/Fishes/Item_Brown_Shirakodai.webp",
     "category": "misc",
     "group": "fish"
   },
   "venomspine_fish": {
     "name": "Venomspine Fish",
-    "icon": "Item Venomspine Fish.webp",
+    "icon": "../Misc/Fishes/Item_Venomspine_Fish.webp",
     "category": "misc",
     "group": "fish"
   },
   "betta": {
     "name": "Betta",
-    "icon": "Item Betta.webp",
+    "icon": "../Misc/Fishes/Item_Betta.webp",
     "category": "misc",
     "group": "fish"
   },
   "pufferfish": {
     "name": "Pufferfish",
-    "icon": "Item Pufferfish.webp",
+    "icon": "../Misc/Fishes/Item_Pufferfish.webp",
     "category": "misc",
     "group": "fish"
   },
   "bitter_pufferfish": {
     "name": "Bitter Pufferfish",
-    "icon": "Item Bitter Pufferfish.webp",
+    "icon": "../Misc/Fishes/Item_Bitter_Pufferfish.webp",
     "category": "misc",
     "group": "fish"
   },
   "akai_maou": {
     "name": "Akai Maou",
-    "icon": "Item Akai Maou.webp",
+    "icon": "../Misc/Fishes/Item_Akai_Maou.webp",
     "category": "misc",
     "group": "fish"
   },
   "snowstrider": {
     "name": "Snowstrider",
-    "icon": "Item Snowstrider.webp",
+    "icon": "../Misc/Fishes/Item_Snowstrider.webp",
     "category": "misc",
     "group": "fish"
   },
   "golden_koi": {
     "name": "Golden Koi",
-    "icon": "Item Golden Koi.webp",
+    "icon": "../Misc/Fishes/Item_Golden_Koi.webp",
     "category": "misc",
     "group": "fish"
   },
   "rusty_koi": {
     "name": "Rusty Koi",
-    "icon": "Item Rusty Koi.webp",
+    "icon": "../Misc/Fishes/Item_Rusty_Koi.webp",
     "category": "misc",
     "group": "fish"
   },
   "abiding_angelfish": {
     "name": "Abiding Angelfish",
-    "icon": "Item Abiding Angelfish.webp",
+    "icon": "../Misc/Fishes/Item_Abiding_Angelfish.webp",
     "category": "misc",
     "group": "fish"
   },
   "raimei_angelfish": {
     "name": "Raimei Angelfish",
-    "icon": "Item Raimei Angelfish.webp",
+    "icon": "../Misc/Fishes/Item_Raimei_Angelfish.webp",
     "category": "misc",
     "group": "fish"
   },
   "purple_shirakodai": {
     "name": "Purple Shirakodai",
-    "icon": "Item Purple Shirakodai.webp",
+    "icon": "../Misc/Fishes/Item_Purple_Shirakodai.webp",
     "category": "misc",
     "group": "fish"
   },
   "lunged_stickleback": {
     "name": "Lunged Stickleback",
-    "icon": "Item Lunged Stickleback.webp",
+    "icon": "../Misc/Fishes/Item_Lunged_Stickleback.webp",
     "category": "misc",
     "group": "fish"
   },
   "moonfin": {
     "name": "Moonfin",
-    "icon": "Item Moonfin.webp",
+    "icon": "../Misc/Fishes/Item_Moonfin.webp",
     "category": "misc",
     "group": "fish"
   },
   "fruit_paste_bait": {
     "name": "Fruit Paste Bait",
-    "icon": "Item Fruit Paste Bait.webp",
+    "icon": "../Misc/Item_Fruit_Paste_Bait.webp",
     "category": "misc",
     "group": "bait"
   },
   "redrot_bait": {
     "name": "Redrot Bait",
-    "icon": "Item Redrot Bait.webp",
+    "icon": "../Misc/Item_Redrot_Bait.webp",
     "category": "misc",
     "group": "bait"
   },
   "sugardew_bait": {
     "name": "Sugardew Bait",
-    "icon": "Item Sugardew Bait.webp",
+    "icon": "../Misc/Item_Sugardew_Bait.webp",
     "category": "misc",
     "group": "bait"
   },
   "fake_fly_bait": {
     "name": "Fake Fly Bait",
-    "icon": "Item Fake Fly Bait.webp",
+    "icon": "../Misc/Item_Fake_Fly_Bait.webp",
     "category": "misc",
     "group": "bait"
   },
   "false_worm_bait": {
     "name": "False Worm Bait",
-    "icon": "Item False Worm Bait.webp",
+    "icon": "../Misc/Item_False_Worm_Bait.webp",
     "category": "misc",
     "group": "bait"
   },
@@ -1151,12 +1151,12 @@
   },
   "little_dried_flower": {
     "name": "Little Dried Flower",
-    "icon": "Item Little Dried Flower.webp",
+    "icon": "../Misc/Item_Little_Dried_Flower.webp",
     "category": "misc"
   },
   "letter": {
     "name": "Letter",
-    "icon": "Item Letter.webp",
+    "icon": "../Misc/Item_Letter.webp",
     "category": "misc"
   },
   "glimmering_essence": {
@@ -1166,7 +1166,7 @@
   },
   "shiny_flotsam": {
     "name": "Shiny Flotsam",
-    "icon": "Item Shiny Flotsam.webp",
+    "icon": "../Misc/Item_Shiny_Flotsam.webp",
     "category": "misc"
   }
 }
