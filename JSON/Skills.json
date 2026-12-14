@@ -1,6 +1,94 @@
 {
-  "_note": "Activating a sub-skill branch (a skill with a non-null 'parent') replaces the main skill for as long as it's active. You can switch back to the main skill at any time. A skill must reach 50% upgrade before you can learn the branch(es) beneath it.",
+  "_note": "Activating a sub-skill branch replaces the main skill for as long as it's active. You can switch back to the main skill at any time in the Cathedral. A skill must be upgraded to 50% (rounded down) of its max level before you can learn the branch(es) beneath it. Spell-based skills are only activatable with a catalyst equipped.",
   "skills": {
+    "backstab": {
+      "name": "Backstab",
+      "emoji": "🔪",
+      "parent": null,
+      "unlock": "Unlocked through the Fog on the Ridge quest.",
+      "levels": [
+        {
+          "level": 1,
+          "effect": "Deal 12% more attack damage to Human enemies. Does not affect Bosses, players, or spells.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "treasure_hoarder_insignia",
+              "qty": 30
+            },
+            {
+              "item": "hunters_sacrificial_knife",
+              "qty": 20
+            },
+            {
+              "item": "silver",
+              "qty": 1000
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 2,
+          "effect": "Deal 18% more attack damage to Human enemies. Does not affect Bosses, players, or spells.",
+          "ar": 23,
+          "materials": [
+            {
+              "item": "treasure_hoarder_insignia",
+              "qty": 50
+            },
+            {
+              "item": "hunters_sacrificial_knife",
+              "qty": 40
+            },
+            {
+              "item": "silver",
+              "qty": 2200
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 3,
+          "effect": "Deal 25% more attack damage to Human enemies. Does not affect Bosses, players, or spells.",
+          "ar": 26,
+          "materials": [
+            {
+              "item": "agents_sacrificial_knife",
+              "qty": 35
+            },
+            {
+              "item": "golden_raven_insignia",
+              "qty": 20
+            },
+            {
+              "item": "silver",
+              "qty": 4500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 4,
+          "effect": "Deal 35% more attack damage to Human enemies. Does not affect Bosses, players, or spells.",
+          "ar": 30,
+          "materials": [
+            {
+              "item": "kageuchi_handguard",
+              "qty": 50
+            },
+            {
+              "item": "famed_handguard",
+              "qty": 25
+            },
+            {
+              "item": "silver",
+              "qty": 8000
+            }
+          ],
+          "tbd": false
+        }
+      ]
+    },
     "backstep": {
       "name": "Backstep",
       "emoji": "💨",
@@ -9,7 +97,7 @@
       "levels": [
         {
           "level": 1,
-          "effect": "Dodge enemy attacks 6% of the time.",
+          "effect": "Adds 6 Dexterity permanently.",
           "ar": 5,
           "materials": [
             {
@@ -25,7 +113,7 @@
         },
         {
           "level": 2,
-          "effect": "Dodge enemy attacks 12% of the time.",
+          "effect": "Adds 12 Dexterity permanently.",
           "ar": 5,
           "materials": [
             {
@@ -41,7 +129,7 @@
         },
         {
           "level": 3,
-          "effect": "Dodge enemy attacks 18% of the time.",
+          "effect": "Adds 18 Dexterity permanently.",
           "ar": 10,
           "materials": [
             {
@@ -57,7 +145,7 @@
         },
         {
           "level": 4,
-          "effect": "Dodge enemy attacks 24% of the time.",
+          "effect": "Adds 24 Dexterity permanently.",
           "ar": 10,
           "materials": [
             {
@@ -73,7 +161,7 @@
         },
         {
           "level": 5,
-          "effect": "Dodge enemy attacks 30% of the time.",
+          "effect": "Adds 30 Dexterity permanently.",
           "ar": 15,
           "materials": [
             {
@@ -91,13 +179,13 @@
     },
     "parry": {
       "name": "Parry",
-      "emoji": "💨",
+      "emoji": "🗡️",
       "parent": "backstep",
       "unlock": null,
       "levels": [
         {
           "level": 1,
-          "effect": "Dodge enemy attacks 10% of the time. On dodge, reflect 25% of the avoided damage to the attacker.",
+          "effect": "+10 Dexterity. On dodge, reflect 25% of the avoided damage to the attacker, up to 135% of your max ATK.",
           "ar": 15,
           "materials": [
             {
@@ -117,7 +205,7 @@
         },
         {
           "level": 2,
-          "effect": "Dodge enemy attacks 12% of the time. On dodge, reflect 35% of the avoided damage to the attacker.",
+          "effect": "+12 Dexterity. On dodge, reflect 35% of the avoided damage to the attacker, up to 135% of your max ATK.",
           "ar": 15,
           "materials": [
             {
@@ -137,7 +225,7 @@
         },
         {
           "level": 3,
-          "effect": "Dodge enemy attacks 15% of the time. On dodge, reflect 45% of the avoided damage to the attacker.",
+          "effect": "+15 Dexterity. On dodge, reflect 45% of the avoided damage to the attacker, up to 135% of your max ATK.",
           "ar": 15,
           "materials": [
             {
@@ -157,7 +245,7 @@
         },
         {
           "level": 4,
-          "effect": "Dodge enemy attacks 17% of the time. On dodge, reflect 55% of the avoided damage to the attacker.",
+          "effect": "+17 Dexterity. On dodge, reflect 55% of the avoided damage to the attacker, up to 135% of your max ATK.",
           "ar": 15,
           "materials": [
             {
@@ -177,7 +265,7 @@
         },
         {
           "level": 5,
-          "effect": "Dodge enemy attacks 20% of the time. On dodge, reflect 65% of the avoided damage to the attacker.",
+          "effect": "+20 Dexterity. On dodge, reflect 65% of the avoided damage to the attacker, up to 135% of your max ATK.",
           "ar": 15,
           "materials": [
             {
@@ -205,7 +293,7 @@
       "levels": [
         {
           "level": 1,
-          "effect": "Dodge enemy attacks 10% of the time. On dodge, restore 4% of your max HP.",
+          "effect": "+10 Dexterity. On dodge, restore 6% of your max HP (once per round).",
           "ar": 20,
           "materials": [
             {
@@ -225,7 +313,7 @@
         },
         {
           "level": 2,
-          "effect": "Dodge enemy attacks 12% of the time. On dodge, restore 5% of your max HP.",
+          "effect": "+12 Dexterity. On dodge, restore 7.5% of your max HP (once per round).",
           "ar": 20,
           "materials": [
             {
@@ -245,7 +333,7 @@
         },
         {
           "level": 3,
-          "effect": "Dodge enemy attacks 15% of the time. On dodge, restore 6% of your max HP.",
+          "effect": "+15 Dexterity. On dodge, restore 9% of your max HP (once per round).",
           "ar": 20,
           "materials": [
             {
@@ -265,38 +353,40 @@
         },
         {
           "level": 4,
-          "effect": "Dodge enemy attacks 17% of the time. On dodge, restore 7% of your max HP.",
-          "ar": null,
-          "materials": null,
-          "tbd": true
-        },
-        {
-          "level": 5,
-          "effect": "Dodge enemy attacks 20% of the time. On dodge, restore 8% of your max HP.",
-          "ar": null,
-          "materials": null,
-          "tbd": true
-        }
-      ]
-    },
-    "chihayaburu": {
-      "name": "Chihayaburu",
-      "emoji": "🌀",
-      "parent": null,
-      "unlock": "Unlocked through the Anemo Statue of the Seven.",
-      "levels": [
-        {
-          "level": 1,
-          "effect": "Deal 40% of your ATK to all enemies when cast. Only activatable with a catalyst equipped.",
-          "ar": 1,
+          "effect": "+17 Dexterity. On dodge, restore 10.5% of your max HP (once per round).",
+          "ar": 20,
           "materials": [
             {
-              "item": "vayuda_turquoise_chunk",
-              "qty": 5
+              "item": "ominous_mask",
+              "qty": 70
+            },
+            {
+              "item": "windwheel_aster",
+              "qty": 350
             },
             {
               "item": "silver",
-              "qty": 250
+              "qty": 4500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 5,
+          "effect": "+20 Dexterity. On dodge, restore 12% of your max HP (once per round).",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "ominous_mask",
+              "qty": 90
+            },
+            {
+              "item": "windwheel_aster",
+              "qty": 450
+            },
+            {
+              "item": "silver",
+              "qty": 6000
             }
           ],
           "tbd": false
@@ -588,87 +678,52 @@
         }
       ]
     },
-    "curse": {
-      "name": "Curse",
-      "emoji": "🟣",
-      "parent": null,
-      "unlock": null,
+    "focus": {
+      "name": "Focus",
+      "emoji": "🍀",
+      "parent": "critical_focus",
+      "unlock": "Unlocked through the Thin Air, Steady Hand quest.",
       "levels": [
         {
           "level": 1,
-          "effect": "Unlocks the Curse action in battle. Instead of attacking, mark an enemy — the next attack on that enemy deals 1.5x damage if it hits. Misses and dodges still consume the curse.",
-          "ar": 5,
+          "effect": "Gain 3% Crit Rate in battle for every full 10% of max HP you are missing, up to the 100% Crit Rate cap.",
+          "ar": 20,
           "materials": [
             {
-              "item": "stained_mask",
+              "item": "chilled_meat",
               "qty": 20
             },
             {
-              "item": "ominous_mask",
-              "qty": 5
-            },
-            {
-              "item": "silver",
-              "qty": 200
-            }
-          ],
-          "tbd": false
-        }
-      ]
-    },
-    "hex": {
-      "name": "Hex",
-      "emoji": "🔮",
-      "parent": "curse",
-      "unlock": null,
-      "levels": [
-        {
-          "level": 1,
-          "effect": "Cast Hex on one enemy instead of attacking, making their next attack 20% weaker. One turn startup, three turn cooldown.",
-          "ar": 25,
-          "materials": [
-            {
-              "item": "dismal_prism",
-              "qty": 20
-            },
-            {
-              "item": "crystal_prism",
+              "item": "prithiva_topaz_fragment",
               "qty": 15
             },
             {
               "item": "silver",
-              "qty": 2000
+              "qty": 1500
             }
           ],
           "tbd": false
-        }
-      ]
-    },
-    "plague": {
-      "name": "Plague",
-      "emoji": "🦠",
-      "parent": "curse",
-      "unlock": null,
-      "levels": [
+        },
         {
-          "level": 1,
-          "effect": "Cast Plague to mark all enemies instead of attacking. The next attack on each marked enemy deals 1.2x damage if it hits. Attacks consume only that enemy's marks, even on a miss or dodge. Other enemies keep theirs until attacked.",
-          "ar": 25,
-          "materials": [
-            {
-              "item": "dormant_fungal_nucleus",
-              "qty": 30
-            },
-            {
-              "item": "robust_fungal_nucleus",
-              "qty": 25
-            },
-            {
-              "item": "silver",
-              "qty": 6000
-            }
-          ],
-          "tbd": false
+          "level": 2,
+          "effect": null,
+          "ar": null,
+          "materials": null,
+          "tbd": true
+        },
+        {
+          "level": 3,
+          "effect": null,
+          "ar": null,
+          "materials": null,
+          "tbd": true
+        },
+        {
+          "level": 4,
+          "effect": null,
+          "ar": null,
+          "materials": null,
+          "tbd": true
         }
       ]
     },
@@ -940,544 +995,6 @@
         }
       ]
     },
-    "fireball": {
-      "name": "Fireball",
-      "emoji": "🔥",
-      "parent": null,
-      "unlock": "Unlocked through the Saltflame Rite quest.",
-      "levels": [
-        {
-          "level": 1,
-          "effect": "Deal 10% of your max HP to one enemy when cast. Only activatable with a catalyst equipped.",
-          "ar": 15,
-          "materials": [
-            {
-              "item": "stained_mask",
-              "qty": 50
-            },
-            {
-              "item": "silver",
-              "qty": 100
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 2,
-          "effect": "Deal 20% of your max HP to one enemy when cast. Only activatable with a catalyst equipped.",
-          "ar": 15,
-          "materials": [
-            {
-              "item": "stained_mask",
-              "qty": 70
-            },
-            {
-              "item": "silver",
-              "qty": 200
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 3,
-          "effect": "Deal 30% of your max HP to one enemy when cast. Only activatable with a catalyst equipped.",
-          "ar": 15,
-          "materials": [
-            {
-              "item": "stained_mask",
-              "qty": 100
-            },
-            {
-              "item": "silver",
-              "qty": 400
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 4,
-          "effect": "Deal 40% of your max HP to one enemy when cast. Only activatable with a catalyst equipped.",
-          "ar": 15,
-          "materials": [
-            {
-              "item": "stained_mask",
-              "qty": 130
-            },
-            {
-              "item": "silver",
-              "qty": 800
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 5,
-          "effect": "Deal 50% of your max HP to one enemy when cast. Only activatable with a catalyst equipped.",
-          "ar": 15,
-          "materials": [
-            {
-              "item": "stained_mask",
-              "qty": 160
-            },
-            {
-              "item": "silver",
-              "qty": 1600
-            }
-          ],
-          "tbd": false
-        }
-      ]
-    },
-    "inferno": {
-      "name": "Inferno",
-      "emoji": "🔥",
-      "parent": "fireball",
-      "unlock": null,
-      "levels": [
-        {
-          "level": 1,
-          "effect": "Deal 60% of your max HP to one enemy when cast. Only activatable with a catalyst equipped.",
-          "ar": 20,
-          "materials": [
-            {
-              "item": "sealed_scroll",
-              "qty": 20
-            },
-            {
-              "item": "stained_mask",
-              "qty": 40
-            },
-            {
-              "item": "silver",
-              "qty": 1500
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 2,
-          "effect": "Deal 70% of your max HP to one enemy when cast. Only activatable with a catalyst equipped.",
-          "ar": 20,
-          "materials": [
-            {
-              "item": "sealed_scroll",
-              "qty": 40
-            },
-            {
-              "item": "ominous_mask",
-              "qty": 20
-            },
-            {
-              "item": "silver",
-              "qty": 2500
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 3,
-          "effect": "Deal 80% of your max HP to one enemy when cast. Only activatable with a catalyst equipped.",
-          "ar": 20,
-          "materials": [
-            {
-              "item": "chaos_device",
-              "qty": 30
-            },
-            {
-              "item": "ominous_mask",
-              "qty": 40
-            },
-            {
-              "item": "silver",
-              "qty": 3500
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 4,
-          "effect": "Deal 90% of your max HP to one enemy when cast. Only activatable with a catalyst equipped.",
-          "ar": 20,
-          "materials": [
-            {
-              "item": "chaos_circuit",
-              "qty": 25
-            },
-            {
-              "item": "ominous_mask",
-              "qty": 60
-            },
-            {
-              "item": "silver",
-              "qty": 4500
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 5,
-          "effect": "Deal 100% of your max HP to one enemy when cast. Only activatable with a catalyst equipped.",
-          "ar": 20,
-          "materials": [
-            {
-              "item": "chaos_circuit",
-              "qty": 40
-            },
-            {
-              "item": "black_bronze_horn",
-              "qty": 15
-            },
-            {
-              "item": "silver",
-              "qty": 6000
-            }
-          ],
-          "tbd": false
-        }
-      ]
-    },
-    "hellflare": {
-      "name": "Hellflare",
-      "emoji": "🔥",
-      "parent": "inferno",
-      "unlock": null,
-      "levels": [
-        {
-          "level": 1,
-          "effect": "Sacrifice 20% of your max HP to deal 120% of your max HP to one enemy when cast. Only activatable with a catalyst equipped.",
-          "ar": 25,
-          "materials": [
-            {
-              "item": "ominous_mask",
-              "qty": 150
-            },
-            {
-              "item": "forbidden_curse_scroll",
-              "qty": 30
-            },
-            {
-              "item": "silver",
-              "qty": 8000
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 2,
-          "effect": null,
-          "ar": null,
-          "materials": null,
-          "tbd": true
-        },
-        {
-          "level": 3,
-          "effect": null,
-          "ar": null,
-          "materials": null,
-          "tbd": true
-        }
-      ]
-    },
-    "meteor": {
-      "name": "Meteor",
-      "emoji": "🔥",
-      "parent": "fireball",
-      "unlock": null,
-      "levels": [
-        {
-          "level": 1,
-          "effect": "Deal 22% of your max HP to all enemies when cast. Only activatable with a catalyst equipped.",
-          "ar": 20,
-          "materials": [
-            {
-              "item": "chaos_device",
-              "qty": 25
-            },
-            {
-              "item": "sealed_scroll",
-              "qty": 20
-            },
-            {
-              "item": "silver",
-              "qty": 1500
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 2,
-          "effect": "Deal 26% of your max HP to all enemies when cast. Only activatable with a catalyst equipped.",
-          "ar": 20,
-          "materials": [
-            {
-              "item": "chaos_circuit",
-              "qty": 20
-            },
-            {
-              "item": "sealed_scroll",
-              "qty": 40
-            },
-            {
-              "item": "silver",
-              "qty": 2500
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 3,
-          "effect": "Deal 30% of your max HP to all enemies when cast. Only activatable with a catalyst equipped.",
-          "ar": 20,
-          "materials": [
-            {
-              "item": "dismal_prism",
-              "qty": 25
-            },
-            {
-              "item": "sealed_scroll",
-              "qty": 60
-            },
-            {
-              "item": "silver",
-              "qty": 1500
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 4,
-          "effect": "Deal 34% of your max HP to all enemies when cast. Only activatable with a catalyst equipped.",
-          "ar": 20,
-          "materials": [
-            {
-              "item": "dismal_prism",
-              "qty": 40
-            },
-            {
-              "item": "crystal_prism",
-              "qty": 20
-            },
-            {
-              "item": "silver",
-              "qty": 3500
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 5,
-          "effect": "Deal 38% of your max HP to all enemies when cast. Only activatable with a catalyst equipped.",
-          "ar": 20,
-          "materials": [
-            {
-              "item": "crystal_prism",
-              "qty": 40
-            },
-            {
-              "item": "black_bronze_horn",
-              "qty": 15
-            },
-            {
-              "item": "silver",
-              "qty": 6000
-            }
-          ],
-          "tbd": false
-        }
-      ]
-    },
-    "icicle": {
-      "name": "Icicle",
-      "emoji": "🧊",
-      "parent": null,
-      "unlock": null,
-      "levels": [
-        {
-          "level": 1,
-          "effect": "Deal 120% of your ATK to one enemy when cast, with a 10% chance to freeze them. Only activatable with a catalyst equipped.",
-          "ar": 25,
-          "materials": [
-            {
-              "item": "fragile_bone_shard",
-              "qty": 20
-            },
-            {
-              "item": "whopperflower_nectar",
-              "qty": 15
-            },
-            {
-              "item": "silver",
-              "qty": 2000
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 2,
-          "effect": "Deal 145% of your ATK to one enemy when cast, with a 20% chance to freeze them. Only activatable with a catalyst equipped.",
-          "ar": 25,
-          "materials": [
-            {
-              "item": "fragile_bone_shard",
-              "qty": 35
-            },
-            {
-              "item": "whopperflower_nectar",
-              "qty": 30
-            },
-            {
-              "item": "silver",
-              "qty": 3000
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 3,
-          "effect": "Deal 170% of your ATK to one enemy when cast, with a 30% chance to freeze them. Only activatable with a catalyst equipped.",
-          "ar": 25,
-          "materials": [
-            {
-              "item": "fragile_bone_shard",
-              "qty": 55
-            },
-            {
-              "item": "whopperflower_nectar",
-              "qty": 50
-            },
-            {
-              "item": "silver",
-              "qty": 4500
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 4,
-          "effect": null,
-          "ar": null,
-          "materials": null,
-          "tbd": true
-        },
-        {
-          "level": 5,
-          "effect": null,
-          "ar": null,
-          "materials": null,
-          "tbd": true
-        }
-      ]
-    },
-    "cold_snap": {
-      "name": "Cold Snap",
-      "emoji": "🧊",
-      "parent": "icicle",
-      "unlock": null,
-      "levels": [
-        {
-          "level": 1,
-          "effect": "Deal 130% of your ATK to all enemies when cast, with a 5% chance to freeze each one. Only activatable with a catalyst equipped.",
-          "ar": 25,
-          "materials": [
-            {
-              "item": "sturdy_bone_shard",
-              "qty": 30
-            },
-            {
-              "item": "shimmering_nectar",
-              "qty": 25
-            },
-            {
-              "item": "silver",
-              "qty": 6000
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 2,
-          "effect": null,
-          "ar": null,
-          "materials": null,
-          "tbd": true
-        },
-        {
-          "level": 3,
-          "effect": null,
-          "ar": null,
-          "materials": null,
-          "tbd": true
-        }
-      ]
-    },
-    "frozen_hell": {
-      "name": "Frozen Hell",
-      "emoji": "🧊",
-      "parent": "icicle",
-      "unlock": null,
-      "levels": [
-        {
-          "level": 1,
-          "effect": "Deal 55% of your ATK to all enemies when cast, with a 55% chance to freeze each one. Only activatable with a catalyst equipped.",
-          "ar": 25,
-          "materials": [
-            {
-              "item": "fragile_bone_shard",
-              "qty": 30
-            },
-            {
-              "item": "whopperflower_nectar",
-              "qty": 40
-            },
-            {
-              "item": "silver",
-              "qty": 6000
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 2,
-          "effect": "Deal 65% of your ATK to all enemies when cast, with a 65% chance to freeze each one. Only activatable with a catalyst equipped.",
-          "ar": 25,
-          "materials": [
-            {
-              "item": "sturdy_bone_shard",
-              "qty": 50
-            },
-            {
-              "item": "whopperflower_nectar",
-              "qty": 65
-            },
-            {
-              "item": "silver",
-              "qty": 8500
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 3,
-          "effect": "Deal 80% of your ATK to all enemies when cast, with a 75% chance to freeze each one. Only activatable with a catalyst equipped.",
-          "ar": 25,
-          "materials": [
-            {
-              "item": "sturdy_bone_shard",
-              "qty": 75
-            },
-            {
-              "item": "whopperflower_nectar",
-              "qty": 95
-            },
-            {
-              "item": "silver",
-              "qty": 11000
-            }
-          ],
-          "tbd": false
-        }
-      ]
-    },
     "fortress": {
       "name": "Fortress",
       "emoji": "🏰",
@@ -1734,6 +1251,177 @@
         }
       ]
     },
+    "kindle": {
+      "name": "Kindle",
+      "emoji": "🕯️",
+      "parent": null,
+      "unlock": "Unlocked through the Cold Brazier quest.",
+      "levels": [
+        {
+          "level": 1,
+          "effect": "Once per turn, after your weapon attack lands, deal 5% of your max HP as bonus damage to the surviving target. Does not affect spells.",
+          "ar": 5,
+          "materials": [
+            {
+              "item": "slime_condensate",
+              "qty": 15
+            },
+            {
+              "item": "iron_chunk",
+              "qty": 10
+            },
+            {
+              "item": "silver",
+              "qty": 150
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 2,
+          "effect": "Once per turn, after your weapon attack lands, deal 8% of your max HP as bonus damage to the surviving target. Does not affect spells.",
+          "ar": 10,
+          "materials": [
+            {
+              "item": "vayuda_turquoise_fragment",
+              "qty": 10
+            },
+            {
+              "item": "crystal_chunk",
+              "qty": 15
+            },
+            {
+              "item": "silver",
+              "qty": 450
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 3,
+          "effect": "Once per turn, after your weapon attack lands, deal 11% of your max HP as bonus damage to the surviving target. Does not affect spells.",
+          "ar": 15,
+          "materials": [
+            {
+              "item": "divining_scroll",
+              "qty": 25
+            },
+            {
+              "item": "noctilucous_jade",
+              "qty": 20
+            },
+            {
+              "item": "silver",
+              "qty": 1200
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 4,
+          "effect": "Once per turn, after your weapon attack lands, deal 14% of your max HP as bonus damage to the surviving target. Does not affect spells.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "heavy_horn",
+              "qty": 30
+            },
+            {
+              "item": "prithiva_topaz_fragment",
+              "qty": 15
+            },
+            {
+              "item": "silver",
+              "qty": 3000
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 5,
+          "effect": "Once per turn, after your weapon attack lands, deal 18% of your max HP as bonus damage to the surviving target. Does not affect spells.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "everflame_seed",
+              "qty": 4
+            },
+            {
+              "item": "shimmering_nectar",
+              "qty": 35
+            },
+            {
+              "item": "silver",
+              "qty": 6000
+            }
+          ],
+          "tbd": false
+        }
+      ]
+    },
+    "spice": {
+      "name": "Spice",
+      "emoji": "🌶️",
+      "parent": "kindle",
+      "unlock": null,
+      "levels": [
+        {
+          "level": 1,
+          "effect": "Once per turn, after your weapon attack lands, deal 10% of the surviving target's current HP as bonus damage, capped at 100% of your base max ATK (50% against Bosses and players). Does not affect spells.",
+          "ar": 30,
+          "materials": [
+            {
+              "item": "jueyun_chili",
+              "qty": 45
+            },
+            {
+              "item": "cor_lapis",
+              "qty": 30
+            },
+            {
+              "item": "sea_ganoderma",
+              "qty": 25
+            },
+            {
+              "item": "silver",
+              "qty": 4500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 2,
+          "effect": "Once per turn, after your weapon attack lands, deal 14% of the surviving target's current HP as bonus damage, capped at 100% of your base max ATK (50% against Bosses and players). Does not affect spells.",
+          "ar": 30,
+          "materials": [
+            {
+              "item": "jueyun_chili",
+              "qty": 75
+            },
+            {
+              "item": "everflame_seed",
+              "qty": 4
+            },
+            {
+              "item": "spectral_husk",
+              "qty": 45
+            },
+            {
+              "item": "silver",
+              "qty": 7500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 3,
+          "effect": null,
+          "ar": null,
+          "materials": null,
+          "tbd": true
+        }
+      ]
+    },
     "leech": {
       "name": "Leech",
       "emoji": "🩸",
@@ -1818,10 +1506,23 @@
         },
         {
           "level": 2,
-          "effect": null,
-          "ar": null,
-          "materials": null,
-          "tbd": true
+          "effect": "50% chance during your turn to steal 14% of the highest enemy's HP, up to 95 HP.",
+          "ar": 10,
+          "materials": [
+            {
+              "item": "chaos_device",
+              "qty": 50
+            },
+            {
+              "item": "chaos_circuit",
+              "qty": 20
+            },
+            {
+              "item": "silver",
+              "qty": 2500
+            }
+          ],
+          "tbd": false
         },
         {
           "level": 3,
@@ -2049,299 +1750,6 @@
         }
       ]
     },
-    "lesser_heal": {
-      "name": "Lesser Heal",
-      "emoji": "💚",
-      "parent": null,
-      "unlock": "Unlocked through the Valley Remedy quest.",
-      "levels": [
-        {
-          "level": 1,
-          "effect": "Restore 10% of your max HP when cast. Only activatable with a catalyst equipped.",
-          "ar": 15,
-          "materials": [
-            {
-              "item": "slime_secretions",
-              "qty": 50
-            },
-            {
-              "item": "silver",
-              "qty": 100
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 2,
-          "effect": "Restore 12% of your max HP when cast. Only activatable with a catalyst equipped.",
-          "ar": 15,
-          "materials": [
-            {
-              "item": "slime_secretions",
-              "qty": 70
-            },
-            {
-              "item": "silver",
-              "qty": 200
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 3,
-          "effect": "Restore 14% of your max HP when cast. Only activatable with a catalyst equipped.",
-          "ar": 15,
-          "materials": [
-            {
-              "item": "slime_secretions",
-              "qty": 100
-            },
-            {
-              "item": "silver",
-              "qty": 400
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 4,
-          "effect": "Restore 17% of your max HP when cast. Only activatable with a catalyst equipped.",
-          "ar": 15,
-          "materials": [
-            {
-              "item": "slime_secretions",
-              "qty": 130
-            },
-            {
-              "item": "silver",
-              "qty": 800
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 5,
-          "effect": "Restore 20% of your max HP when cast. Only activatable with a catalyst equipped.",
-          "ar": 15,
-          "materials": [
-            {
-              "item": "slime_secretions",
-              "qty": 160
-            },
-            {
-              "item": "silver",
-              "qty": 1600
-            }
-          ],
-          "tbd": false
-        }
-      ]
-    },
-    "prayer": {
-      "name": "Prayer",
-      "emoji": "💚",
-      "parent": "lesser_heal",
-      "unlock": null,
-      "levels": [
-        {
-          "level": 1,
-          "effect": "Restore 8% of max HP to all living party members when cast. Only activatable with a catalyst equipped.",
-          "ar": 20,
-          "materials": [
-            {
-              "item": "slime_concentrate",
-              "qty": 40
-            },
-            {
-              "item": "small_lamp_grass",
-              "qty": 20
-            },
-            {
-              "item": "silver",
-              "qty": 1500
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 2,
-          "effect": "Restore 10% of max HP to all living party members when cast. Only activatable with a catalyst equipped.",
-          "ar": 20,
-          "materials": [
-            {
-              "item": "slime_concentrate",
-              "qty": 60
-            },
-            {
-              "item": "small_lamp_grass",
-              "qty": 30
-            },
-            {
-              "item": "silver",
-              "qty": 2500
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 3,
-          "effect": "Restore 12% of max HP to all living party members when cast. Only activatable with a catalyst equipped.",
-          "ar": 20,
-          "materials": [
-            {
-              "item": "slime_concentrate",
-              "qty": 80
-            },
-            {
-              "item": "small_lamp_grass",
-              "qty": 40
-            },
-            {
-              "item": "silver",
-              "qty": 3500
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 4,
-          "effect": null,
-          "ar": null,
-          "materials": null,
-          "tbd": true
-        },
-        {
-          "level": 5,
-          "effect": null,
-          "ar": null,
-          "materials": null,
-          "tbd": true
-        }
-      ]
-    },
-    "resurrect": {
-      "name": "Resurrect",
-      "emoji": "💚",
-      "parent": "prayer",
-      "unlock": null,
-      "levels": [
-        {
-          "level": 1,
-          "effect": "Resurrect a dead party member to 50% of their max HP when cast. Only activatable with a catalyst equipped.",
-          "ar": 25,
-          "materials": [
-            {
-              "item": "polarizing_prism",
-              "qty": 50
-            },
-            {
-              "item": "small_lamp_grass",
-              "qty": 100
-            },
-            {
-              "item": "silver",
-              "qty": 6000
-            }
-          ],
-          "tbd": false
-        }
-      ]
-    },
-    "major_heal": {
-      "name": "Major Heal",
-      "emoji": "💚",
-      "parent": "lesser_heal",
-      "unlock": null,
-      "levels": [
-        {
-          "level": 1,
-          "effect": "Restore 35% of your max HP when cast. Only activatable with a catalyst equipped.",
-          "ar": 15,
-          "materials": [
-            {
-              "item": "sealed_scroll",
-              "qty": 25
-            },
-            {
-              "item": "small_lamp_grass",
-              "qty": 40
-            },
-            {
-              "item": "silver",
-              "qty": 1500
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 2,
-          "effect": "Restore 40% of your max HP when cast. Only activatable with a catalyst equipped.",
-          "ar": 15,
-          "materials": [
-            {
-              "item": "sealed_scroll",
-              "qty": 45
-            },
-            {
-              "item": "small_lamp_grass",
-              "qty": 60
-            },
-            {
-              "item": "silver",
-              "qty": 2500
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 3,
-          "effect": "Restore 45% of your max HP when cast. Only activatable with a catalyst equipped.",
-          "ar": 20,
-          "materials": [
-            {
-              "item": "sealed_scroll",
-              "qty": 70
-            },
-            {
-              "item": "small_lamp_grass",
-              "qty": 85
-            },
-            {
-              "item": "silver",
-              "qty": 3500
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 4,
-          "effect": "Restore 50% of your max HP when cast. Only activatable with a catalyst equipped.",
-          "ar": 20,
-          "materials": [
-            {
-              "item": "sealed_scroll",
-              "qty": 100
-            },
-            {
-              "item": "small_lamp_grass",
-              "qty": 110
-            },
-            {
-              "item": "silver",
-              "qty": 4500
-            }
-          ],
-          "tbd": false
-        },
-        {
-          "level": 5,
-          "effect": null,
-          "ar": null,
-          "materials": null,
-          "tbd": true
-        }
-      ]
-    },
     "master_chef": {
       "name": "Master Chef",
       "emoji": "🍳",
@@ -2478,17 +1886,83 @@
         },
         {
           "level": 2,
-          "effect": null,
-          "ar": null,
-          "materials": null,
-          "tbd": true
+          "effect": "Cooked dishes you eat are 10% more effective: more healing and stronger buffs. Master Chef instant cooking still applies.",
+          "ar": 30,
+          "materials": [
+            {
+              "item": "raw_meat",
+              "qty": 75
+            },
+            {
+              "item": "fowl",
+              "qty": 75
+            },
+            {
+              "item": "bird_egg",
+              "qty": 75
+            },
+            {
+              "item": "mushroom",
+              "qty": 75
+            },
+            {
+              "item": "carrot",
+              "qty": 75
+            },
+            {
+              "item": "radish",
+              "qty": 75
+            },
+            {
+              "item": "berry",
+              "qty": 75
+            },
+            {
+              "item": "silver",
+              "qty": 3500
+            }
+          ],
+          "tbd": false
         },
         {
           "level": 3,
-          "effect": null,
-          "ar": null,
-          "materials": null,
-          "tbd": true
+          "effect": "Cooked dishes you eat are 15% more effective: more healing and stronger buffs. Master Chef instant cooking still applies.",
+          "ar": 30,
+          "materials": [
+            {
+              "item": "raw_meat",
+              "qty": 100
+            },
+            {
+              "item": "fowl",
+              "qty": 100
+            },
+            {
+              "item": "bird_egg",
+              "qty": 100
+            },
+            {
+              "item": "mushroom",
+              "qty": 100
+            },
+            {
+              "item": "carrot",
+              "qty": 100
+            },
+            {
+              "item": "radish",
+              "qty": 100
+            },
+            {
+              "item": "berry",
+              "qty": 100
+            },
+            {
+              "item": "silver",
+              "qty": 5000
+            }
+          ],
+          "tbd": false
         },
         {
           "level": 4,
@@ -2508,7 +1982,7 @@
     },
     "paladin": {
       "name": "Paladin",
-      "emoji": "🛡",
+      "emoji": "🛡️",
       "parent": null,
       "unlock": "Unlocked through the Geo Statue of the Seven.",
       "levels": [
@@ -2532,7 +2006,7 @@
     },
     "retribution": {
       "name": "Retribution",
-      "emoji": "🛡",
+      "emoji": "🛡️",
       "parent": null,
       "unlock": "Unlocked through the Electro Statue of the Seven.",
       "levels": [
@@ -2690,6 +2164,78 @@
         }
       ]
     },
+    "sniper": {
+      "name": "Sniper",
+      "emoji": "🎯",
+      "parent": null,
+      "unlock": "Unlocked through the Windage and Rain quest.",
+      "levels": [
+        {
+          "level": 1,
+          "effect": "4% chance on a landed weapon attack to instantly defeat a normal monster, or deal 2x damage to Bosses, Abyss enemies, quest fighters, and players. Does not affect spells.",
+          "ar": 30,
+          "materials": [
+            {
+              "item": "hunters_sacrificial_knife",
+              "qty": 35
+            },
+            {
+              "item": "spectral_husk",
+              "qty": 35
+            },
+            {
+              "item": "silver",
+              "qty": 3000
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 2,
+          "effect": "6% chance on a landed weapon attack to instantly defeat a normal monster, or deal 2x damage to Bosses, Abyss enemies, quest fighters, and players. Does not affect spells.",
+          "ar": 30,
+          "materials": [
+            {
+              "item": "agents_sacrificial_knife",
+              "qty": 35
+            },
+            {
+              "item": "spectral_heart",
+              "qty": 20
+            },
+            {
+              "item": "sea_ganoderma",
+              "qty": 30
+            },
+            {
+              "item": "silver",
+              "qty": 5500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 3,
+          "effect": "8% chance on a landed weapon attack to instantly defeat a normal monster, or deal 2x damage to Bosses, Abyss enemies, quest fighters, and players. Does not affect spells.",
+          "ar": 30,
+          "materials": [
+            {
+              "item": "golden_raven_insignia",
+              "qty": 25
+            },
+            {
+              "item": "spectral_nucleus",
+              "qty": 8
+            },
+            {
+              "item": "silver",
+              "qty": 8500
+            }
+          ],
+          "tbd": false
+        }
+      ]
+    },
     "shock": {
       "name": "Shock",
       "emoji": "⚡",
@@ -2718,30 +2264,6 @@
         }
       ]
     },
-    "stormeye": {
-      "name": "Stormeye",
-      "emoji": "👁️",
-      "parent": null,
-      "unlock": "Unlocked through the Anemo Statue of the Seven.",
-      "levels": [
-        {
-          "level": 1,
-          "effect": "Cast to deal 50% of the current enemy's HP, ending your turn. Usable once every 5 turns after a 1 turn startup. Only activatable with a catalyst equipped.",
-          "ar": 1,
-          "materials": [
-            {
-              "item": "vayuda_turquoise_chunk",
-              "qty": 30
-            },
-            {
-              "item": "silver",
-              "qty": 1500
-            }
-          ],
-          "tbd": false
-        }
-      ]
-    },
     "taunt": {
       "name": "Taunt",
       "emoji": "📣",
@@ -2750,7 +2272,7 @@
       "levels": [
         {
           "level": 1,
-          "effect": "Unlocks the Taunt action in battle. Enemies focus their attacks on you until you fall.",
+          "effect": "Unlocks the Taunt action in battle. Has a 50% chance to force enemies to focus on you until you fall. A failed attempt still uses your turn.",
           "ar": 15,
           "materials": [
             {
@@ -2760,6 +2282,38 @@
             {
               "item": "silver",
               "qty": 300
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 2,
+          "effect": "Unlocks the Taunt action in battle. Has a 60% chance to force enemies to focus on you until you fall. A failed attempt still uses your turn.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "silver_raven_insignia",
+              "qty": 40
+            },
+            {
+              "item": "silver",
+              "qty": 600
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 3,
+          "effect": "Unlocks the Taunt action in battle. Has a 70% chance to force enemies to focus on you until you fall. A failed attempt still uses your turn.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "silver_raven_insignia",
+              "qty": 70
+            },
+            {
+              "item": "silver",
+              "qty": 1200
             }
           ],
           "tbd": false
@@ -2819,6 +2373,20 @@
             }
           ],
           "tbd": false
+        },
+        {
+          "level": 4,
+          "effect": null,
+          "ar": null,
+          "materials": null,
+          "tbd": true
+        },
+        {
+          "level": 5,
+          "effect": null,
+          "ar": null,
+          "materials": null,
+          "tbd": true
         }
       ]
     },
@@ -2899,7 +2467,7 @@
         {
           "level": 1,
           "effect": "You go first 60% of the time.",
-          "ar": 3,
+          "ar": 5,
           "materials": [
             {
               "item": "damaged_mask",
@@ -2919,11 +2487,11 @@
         {
           "level": 2,
           "effect": "You go first 70% of the time.",
-          "ar": 5,
+          "ar": 10,
           "materials": [
             {
               "item": "damaged_mask",
-              "qty": 20
+              "qty": 30
             },
             {
               "item": "stained_mask",
@@ -2931,7 +2499,7 @@
             },
             {
               "item": "silver",
-              "qty": 250
+              "qty": 400
             }
           ],
           "tbd": false
@@ -2939,19 +2507,59 @@
         {
           "level": 3,
           "effect": "You go first 80% of the time.",
-          "ar": 8,
+          "ar": 15,
           "materials": [
             {
-              "item": "stained_mask",
-              "qty": 25
+              "item": "damaged_mask",
+              "qty": 80
             },
             {
-              "item": "ominous_mask",
-              "qty": 5
+              "item": "stained_mask",
+              "qty": 40
             },
             {
               "item": "silver",
-              "qty": 500
+              "qty": 1500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 4,
+          "effect": "You go first 90% of the time.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "stained_mask",
+              "qty": 100
+            },
+            {
+              "item": "ominous_mask",
+              "qty": 50
+            },
+            {
+              "item": "silver",
+              "qty": 4000
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 5,
+          "effect": "You go first 100% of the time.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "stained_mask",
+              "qty": 250
+            },
+            {
+              "item": "ominous_mask",
+              "qty": 200
+            },
+            {
+              "item": "silver",
+              "qty": 10000
             }
           ],
           "tbd": false
@@ -3026,6 +2634,1226 @@
         }
       ]
     },
+    "bolster": {
+      "name": "Bolster",
+      "emoji": "🥊",
+      "parent": "vigilance",
+      "unlock": "Unlocked through the One Clean Swing quest.",
+      "levels": [
+        {
+          "level": 1,
+          "effect": "Your first landed weapon attack each battle deals 30% more damage. Does not affect spells.",
+          "ar": 10,
+          "materials": [
+            {
+              "item": "vayuda_turquoise_fragment",
+              "qty": 10
+            },
+            {
+              "item": "crystal_chunk",
+              "qty": 15
+            },
+            {
+              "item": "silver",
+              "qty": 300
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 2,
+          "effect": "Your first landed weapon attack each battle deals 50% more damage. Does not affect spells.",
+          "ar": 15,
+          "materials": [
+            {
+              "item": "divining_scroll",
+              "qty": 25
+            },
+            {
+              "item": "noctilucous_jade",
+              "qty": 20
+            },
+            {
+              "item": "hoarfrost_core",
+              "qty": 1
+            },
+            {
+              "item": "silver",
+              "qty": 900
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 3,
+          "effect": "Your first landed weapon attack each battle deals 70% more damage. Does not affect spells.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "heavy_horn",
+              "qty": 30
+            },
+            {
+              "item": "chilled_meat",
+              "qty": 20
+            },
+            {
+              "item": "silver",
+              "qty": 2200
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 4,
+          "effect": "Your first landed weapon attack each battle deals 90% more damage. Does not affect spells.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "cor_lapis",
+              "qty": 30
+            },
+            {
+              "item": "sturdy_bone_shard",
+              "qty": 25
+            },
+            {
+              "item": "silver",
+              "qty": 4500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 5,
+          "effect": "Your first landed weapon attack each battle deals 110% more damage. Does not affect spells.",
+          "ar": 30,
+          "materials": [
+            {
+              "item": "spectral_husk",
+              "qty": 40
+            },
+            {
+              "item": "famed_handguard",
+              "qty": 20
+            },
+            {
+              "item": "silver",
+              "qty": 8000
+            }
+          ],
+          "tbd": false
+        }
+      ]
+    },
+    "chihayaburu": {
+      "name": "Chihayaburu",
+      "emoji": "🌀",
+      "parent": null,
+      "unlock": "Unlocked through the Anemo Statue of the Seven.",
+      "levels": [
+        {
+          "level": 1,
+          "effect": "Deal 40% of your ATK to all enemies when cast.",
+          "ar": 1,
+          "materials": [
+            {
+              "item": "vayuda_turquoise_chunk",
+              "qty": 5
+            },
+            {
+              "item": "silver",
+              "qty": 250
+            }
+          ],
+          "tbd": false
+        }
+      ]
+    },
+    "curse": {
+      "name": "Curse",
+      "emoji": "🟣",
+      "parent": null,
+      "unlock": null,
+      "levels": [
+        {
+          "level": 1,
+          "effect": "Cast Curse to mark an enemy instead of attacking. The next attack on that enemy deals 1.5x damage if it hits. Misses and dodges still spend the curse. Stacks up to 5 times.",
+          "ar": 5,
+          "materials": [
+            {
+              "item": "ominous_mask",
+              "qty": 5
+            },
+            {
+              "item": "stained_mask",
+              "qty": 20
+            },
+            {
+              "item": "silver",
+              "qty": 200
+            }
+          ],
+          "tbd": false
+        }
+      ]
+    },
+    "hex": {
+      "name": "Hex",
+      "emoji": "🔮",
+      "parent": "curse",
+      "unlock": null,
+      "levels": [
+        {
+          "level": 1,
+          "effect": "Cast Hex on one enemy instead of attacking, making their next attack 20% weaker. Two turn cooldown.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "dismal_prism",
+              "qty": 20
+            },
+            {
+              "item": "crystal_prism",
+              "qty": 15
+            },
+            {
+              "item": "silver",
+              "qty": 2000
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 2,
+          "effect": "Cast Hex on one enemy instead of attacking, making their next attack 40% weaker. Two turn cooldown.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "dismal_prism",
+              "qty": 35
+            },
+            {
+              "item": "crystal_prism",
+              "qty": 30
+            },
+            {
+              "item": "silver",
+              "qty": 3000
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 3,
+          "effect": "Cast Hex on one enemy instead of attacking, making their next attack 60% weaker. Two turn cooldown.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "dismal_prism",
+              "qty": 55
+            },
+            {
+              "item": "crystal_prism",
+              "qty": 50
+            },
+            {
+              "item": "silver",
+              "qty": 4500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 4,
+          "effect": null,
+          "ar": null,
+          "materials": null,
+          "tbd": true
+        },
+        {
+          "level": 5,
+          "effect": null,
+          "ar": null,
+          "materials": null,
+          "tbd": true
+        }
+      ]
+    },
+    "plague": {
+      "name": "Plague",
+      "emoji": "🦠",
+      "parent": "curse",
+      "unlock": null,
+      "levels": [
+        {
+          "level": 1,
+          "effect": "Cast Plague to mark all enemies instead of attacking. The next attack on each marked enemy deals 1.2x damage if it hits. Attacks consume only that enemy's marks, even on a miss or dodge. Other enemies keep theirs until attacked. Stacks up to 5 times.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "dormant_fungal_nucleus",
+              "qty": 30
+            },
+            {
+              "item": "robust_fungal_nucleus",
+              "qty": 25
+            },
+            {
+              "item": "silver",
+              "qty": 6000
+            }
+          ],
+          "tbd": false
+        }
+      ]
+    },
+    "fireball": {
+      "name": "Fireball",
+      "emoji": "🔥",
+      "parent": null,
+      "unlock": "Unlocked through the Saltflame Rite quest.",
+      "levels": [
+        {
+          "level": 1,
+          "effect": "Deal 10% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
+          "ar": 15,
+          "materials": [
+            {
+              "item": "stained_mask",
+              "qty": 50
+            },
+            {
+              "item": "silver",
+              "qty": 100
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 2,
+          "effect": "Deal 18% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
+          "ar": 15,
+          "materials": [
+            {
+              "item": "stained_mask",
+              "qty": 70
+            },
+            {
+              "item": "silver",
+              "qty": 200
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 3,
+          "effect": "Deal 26% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
+          "ar": 15,
+          "materials": [
+            {
+              "item": "stained_mask",
+              "qty": 100
+            },
+            {
+              "item": "silver",
+              "qty": 400
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 4,
+          "effect": "Deal 34% of your max HP to one enemy when cast.",
+          "ar": 15,
+          "materials": [
+            {
+              "item": "stained_mask",
+              "qty": 130
+            },
+            {
+              "item": "silver",
+              "qty": 800
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 5,
+          "effect": "Deal 42% of your max HP to one enemy when cast.",
+          "ar": 15,
+          "materials": [
+            {
+              "item": "stained_mask",
+              "qty": 160
+            },
+            {
+              "item": "silver",
+              "qty": 1600
+            }
+          ],
+          "tbd": false
+        }
+      ]
+    },
+    "inferno": {
+      "name": "Inferno",
+      "emoji": "🔥",
+      "parent": "fireball",
+      "unlock": null,
+      "levels": [
+        {
+          "level": 1,
+          "effect": "Deal 45% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "sealed_scroll",
+              "qty": 20
+            },
+            {
+              "item": "stained_mask",
+              "qty": 40
+            },
+            {
+              "item": "silver",
+              "qty": 1500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 2,
+          "effect": "Deal 50% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "sealed_scroll",
+              "qty": 40
+            },
+            {
+              "item": "ominous_mask",
+              "qty": 20
+            },
+            {
+              "item": "silver",
+              "qty": 2500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 3,
+          "effect": "Deal 55% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "chaos_device",
+              "qty": 30
+            },
+            {
+              "item": "ominous_mask",
+              "qty": 40
+            },
+            {
+              "item": "silver",
+              "qty": 3500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 4,
+          "effect": "Deal 60% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "chaos_circuit",
+              "qty": 25
+            },
+            {
+              "item": "ominous_mask",
+              "qty": 60
+            },
+            {
+              "item": "silver",
+              "qty": 4500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 5,
+          "effect": "Deal 65% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "chaos_circuit",
+              "qty": 40
+            },
+            {
+              "item": "black_bronze_horn",
+              "qty": 15
+            },
+            {
+              "item": "silver",
+              "qty": 6000
+            }
+          ],
+          "tbd": false
+        }
+      ]
+    },
+    "hellflare": {
+      "name": "Hellflare",
+      "emoji": "🔥",
+      "parent": "inferno",
+      "unlock": null,
+      "levels": [
+        {
+          "level": 1,
+          "effect": "Sacrifice 20% of your max HP to deal 70% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "ominous_mask",
+              "qty": 150
+            },
+            {
+              "item": "forbidden_curse_scroll",
+              "qty": 30
+            },
+            {
+              "item": "silver",
+              "qty": 8000
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 2,
+          "effect": "Sacrifice 20% of your max HP to deal 140% of your max HP to one enemy when cast.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "ominous_mask",
+              "qty": 250
+            },
+            {
+              "item": "forbidden_curse_scroll",
+              "qty": 50
+            },
+            {
+              "item": "silver",
+              "qty": 12000
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 3,
+          "effect": null,
+          "ar": null,
+          "materials": null,
+          "tbd": true
+        }
+      ]
+    },
+    "meteor": {
+      "name": "Meteor",
+      "emoji": "🔥",
+      "parent": "fireball",
+      "unlock": null,
+      "levels": [
+        {
+          "level": 1,
+          "effect": "Deal 12% of your max HP to all enemies when cast. Damage to a boss is capped at 40% of its HP bar.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "chaos_device",
+              "qty": 25
+            },
+            {
+              "item": "sealed_scroll",
+              "qty": 20
+            },
+            {
+              "item": "silver",
+              "qty": 1500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 2,
+          "effect": "Deal X% of your max HP to all enemies when cast.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "chaos_circuit",
+              "qty": 20
+            },
+            {
+              "item": "sealed_scroll",
+              "qty": 40
+            },
+            {
+              "item": "silver",
+              "qty": 2500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 3,
+          "effect": "Deal X% of your max HP to all enemies when cast.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "dismal_prism",
+              "qty": 25
+            },
+            {
+              "item": "sealed_scroll",
+              "qty": 60
+            },
+            {
+              "item": "silver",
+              "qty": 1500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 4,
+          "effect": "Deal X% of your max HP to all enemies when cast.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "dismal_prism",
+              "qty": 40
+            },
+            {
+              "item": "crystal_prism",
+              "qty": 20
+            },
+            {
+              "item": "silver",
+              "qty": 3500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 5,
+          "effect": "Deal X% of your max HP to all enemies when cast.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "crystal_prism",
+              "qty": 40
+            },
+            {
+              "item": "black_bronze_horn",
+              "qty": 15
+            },
+            {
+              "item": "silver",
+              "qty": 6000
+            }
+          ],
+          "tbd": false
+        }
+      ]
+    },
+    "icicle": {
+      "name": "Icicle",
+      "emoji": "🧊",
+      "parent": null,
+      "unlock": null,
+      "levels": [
+        {
+          "level": 1,
+          "effect": "Deal 90% of your starting ATK to one enemy when cast, with a 10% chance to freeze them. Damage to a boss is capped at 40% of its HP bar.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "fragile_bone_shard",
+              "qty": 20
+            },
+            {
+              "item": "whopperflower_nectar",
+              "qty": 15
+            },
+            {
+              "item": "silver",
+              "qty": 2000
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 2,
+          "effect": "Deal 105% of your starting ATK to one enemy when cast, with a 20% chance to freeze them. Damage to a boss is capped at 40% of its HP bar.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "fragile_bone_shard",
+              "qty": 35
+            },
+            {
+              "item": "whopperflower_nectar",
+              "qty": 30
+            },
+            {
+              "item": "silver",
+              "qty": 3000
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 3,
+          "effect": "Deal 120% of your starting ATK to one enemy when cast, with a 30% chance to freeze them. Damage to a boss is capped at 40% of its HP bar.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "fragile_bone_shard",
+              "qty": 55
+            },
+            {
+              "item": "whopperflower_nectar",
+              "qty": 50
+            },
+            {
+              "item": "silver",
+              "qty": 4500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 4,
+          "effect": "Deal 135% of your ATK to one enemy when cast, with a 40% chance to freeze them.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "fragile_bone_shard",
+              "qty": 80
+            },
+            {
+              "item": "whopperflower_nectar",
+              "qty": 75
+            },
+            {
+              "item": "silver",
+              "qty": 6500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 5,
+          "effect": null,
+          "ar": null,
+          "materials": null,
+          "tbd": true
+        }
+      ]
+    },
+    "cold_snap": {
+      "name": "Cold Snap",
+      "emoji": "🧊",
+      "parent": "icicle",
+      "unlock": null,
+      "levels": [
+        {
+          "level": 1,
+          "effect": "Deal 45% of your starting ATK to all enemies when cast, with a 5% chance to freeze each one. Damage to a boss is capped at 40% of its HP bar.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "sturdy_bone_shard",
+              "qty": 30
+            },
+            {
+              "item": "shimmering_nectar",
+              "qty": 25
+            },
+            {
+              "item": "silver",
+              "qty": 6000
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 2,
+          "effect": "Deal 55% of your starting ATK to all enemies when cast, with an 8% chance to freeze each one. Damage to a boss is capped at 40% of its HP bar.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "sturdy_bone_shard",
+              "qty": 50
+            },
+            {
+              "item": "shimmering_nectar",
+              "qty": 45
+            },
+            {
+              "item": "silver",
+              "qty": 8500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 3,
+          "effect": "Deal 65% of your starting ATK to all enemies when cast, with a 10% chance to freeze each one. Damage to a boss is capped at 40% of its HP bar.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "sturdy_bone_shard",
+              "qty": 75
+            },
+            {
+              "item": "shimmering_nectar",
+              "qty": 70
+            },
+            {
+              "item": "silver",
+              "qty": 11000
+            }
+          ],
+          "tbd": false
+        }
+      ]
+    },
+    "frozen_hell": {
+      "name": "Frozen Hell",
+      "emoji": "🧊",
+      "parent": "icicle",
+      "unlock": null,
+      "levels": [
+        {
+          "level": 1,
+          "effect": "Deal 30% of your starting ATK to all enemies when cast, with a 55% chance to freeze each one. Damage to a boss is capped at 40% of its HP bar.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "sturdy_bone_shard",
+              "qty": 30
+            },
+            {
+              "item": "whopperflower_nectar",
+              "qty": 40
+            },
+            {
+              "item": "silver",
+              "qty": 6000
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 2,
+          "effect": "Deal 36% of your starting ATK to all enemies when cast, with a 65% chance to freeze each one. Damage to a boss is capped at 40% of its HP bar.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "sturdy_bone_shard",
+              "qty": 50
+            },
+            {
+              "item": "whopperflower_nectar",
+              "qty": 65
+            },
+            {
+              "item": "silver",
+              "qty": 8500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 3,
+          "effect": "Deal 42% of your starting ATK to all enemies when cast, with a 75% chance to freeze each one. Damage to a boss is capped at 40% of its HP bar.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "sturdy_bone_shard",
+              "qty": 75
+            },
+            {
+              "item": "whopperflower_nectar",
+              "qty": 95
+            },
+            {
+              "item": "silver",
+              "qty": 11000
+            }
+          ],
+          "tbd": false
+        }
+      ]
+    },
+    "lesser_heal": {
+      "name": "Lesser Heal",
+      "emoji": "💚",
+      "parent": null,
+      "unlock": "Unlocked through the Valley Remedy quest.",
+      "levels": [
+        {
+          "level": 1,
+          "effect": "Restore 10% of your max HP when cast.",
+          "ar": 15,
+          "materials": [
+            {
+              "item": "slime_secretions",
+              "qty": 50
+            },
+            {
+              "item": "silver",
+              "qty": 100
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 2,
+          "effect": "Restore 12% of your max HP when cast.",
+          "ar": 15,
+          "materials": [
+            {
+              "item": "slime_secretions",
+              "qty": 70
+            },
+            {
+              "item": "silver",
+              "qty": 200
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 3,
+          "effect": "Restore 14% of your max HP when cast.",
+          "ar": 15,
+          "materials": [
+            {
+              "item": "slime_secretions",
+              "qty": 100
+            },
+            {
+              "item": "silver",
+              "qty": 400
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 4,
+          "effect": "Restore 17% of your max HP when cast.",
+          "ar": 15,
+          "materials": [
+            {
+              "item": "slime_secretions",
+              "qty": 130
+            },
+            {
+              "item": "silver",
+              "qty": 800
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 5,
+          "effect": "Restore 20% of your max HP when cast.",
+          "ar": 15,
+          "materials": [
+            {
+              "item": "slime_secretions",
+              "qty": 160
+            },
+            {
+              "item": "silver",
+              "qty": 1600
+            }
+          ],
+          "tbd": false
+        }
+      ]
+    },
+    "prayer": {
+      "name": "Prayer",
+      "emoji": "💚",
+      "parent": "lesser_heal",
+      "unlock": null,
+      "levels": [
+        {
+          "level": 1,
+          "effect": "Restore 8% of max HP to all living party members when cast.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "slime_concentrate",
+              "qty": 40
+            },
+            {
+              "item": "small_lamp_grass",
+              "qty": 20
+            },
+            {
+              "item": "silver",
+              "qty": 1500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 2,
+          "effect": "Restore 10% of max HP to all living party members when cast.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "slime_concentrate",
+              "qty": 60
+            },
+            {
+              "item": "small_lamp_grass",
+              "qty": 30
+            },
+            {
+              "item": "silver",
+              "qty": 2500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 3,
+          "effect": "Restore 12% of max HP to all living party members when cast.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "slime_concentrate",
+              "qty": 80
+            },
+            {
+              "item": "small_lamp_grass",
+              "qty": 40
+            },
+            {
+              "item": "silver",
+              "qty": 3500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 4,
+          "effect": "Restore 14% of max HP to all living party members when cast.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "slime_concentrate",
+              "qty": 100
+            },
+            {
+              "item": "small_lamp_grass",
+              "qty": 55
+            },
+            {
+              "item": "silver",
+              "qty": 4500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 5,
+          "effect": "Restore 16% of max HP to all living party members when cast.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "slime_concentrate",
+              "qty": 130
+            },
+            {
+              "item": "small_lamp_grass",
+              "qty": 70
+            },
+            {
+              "item": "silver",
+              "qty": 6000
+            }
+          ],
+          "tbd": false
+        }
+      ]
+    },
+    "resurrect": {
+      "name": "Resurrect",
+      "emoji": "💚",
+      "parent": "prayer",
+      "unlock": null,
+      "levels": [
+        {
+          "level": 1,
+          "effect": "Resurrect a dead party member to 50% of their max HP when cast.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "polarizing_prism",
+              "qty": 50
+            },
+            {
+              "item": "small_lamp_grass",
+              "qty": 100
+            },
+            {
+              "item": "silver",
+              "qty": 6000
+            }
+          ],
+          "tbd": false
+        }
+      ]
+    },
+    "major_heal": {
+      "name": "Major Heal",
+      "emoji": "💚",
+      "parent": "lesser_heal",
+      "unlock": null,
+      "levels": [
+        {
+          "level": 1,
+          "effect": "Restore 35% of your max HP when cast.",
+          "ar": 15,
+          "materials": [
+            {
+              "item": "sealed_scroll",
+              "qty": 25
+            },
+            {
+              "item": "small_lamp_grass",
+              "qty": 40
+            },
+            {
+              "item": "silver",
+              "qty": 1500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 2,
+          "effect": "Restore 40% of your max HP when cast.",
+          "ar": 15,
+          "materials": [
+            {
+              "item": "sealed_scroll",
+              "qty": 45
+            },
+            {
+              "item": "small_lamp_grass",
+              "qty": 60
+            },
+            {
+              "item": "silver",
+              "qty": 2500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 3,
+          "effect": "Restore 45% of your max HP when cast.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "sealed_scroll",
+              "qty": 70
+            },
+            {
+              "item": "small_lamp_grass",
+              "qty": 85
+            },
+            {
+              "item": "silver",
+              "qty": 3500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 4,
+          "effect": "Restore 50% of your max HP when cast.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "sealed_scroll",
+              "qty": 100
+            },
+            {
+              "item": "small_lamp_grass",
+              "qty": 110
+            },
+            {
+              "item": "silver",
+              "qty": 4500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 5,
+          "effect": "Restore 55% of your max HP when cast.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "sealed_scroll",
+              "qty": 140
+            },
+            {
+              "item": "small_lamp_grass",
+              "qty": 140
+            },
+            {
+              "item": "silver",
+              "qty": 6000
+            }
+          ],
+          "tbd": false
+        }
+      ]
+    },
+    "stormeye": {
+      "name": "Stormeye",
+      "emoji": "👁️",
+      "parent": null,
+      "unlock": "Unlocked through the Anemo Statue of the Seven.",
+      "levels": [
+        {
+          "level": 1,
+          "effect": "Unlocks the Stormeye action in battle while a Catalyst is equipped. Cast to deal 50% of the current enemy's HP, ending your turn. Usable once every 4 turns. Damage to a boss is capped at 22% of its HP bar.",
+          "ar": 1,
+          "materials": [
+            {
+              "item": "vayuda_turquoise_chunk",
+              "qty": 30
+            },
+            {
+              "item": "silver",
+              "qty": 1500
+            }
+          ],
+          "tbd": false
+        }
+      ]
+    },
     "bow_mastery": {
       "name": "Bow Mastery",
       "emoji": "🏹",
@@ -3074,6 +3902,26 @@
         },
         {
           "level": 3,
+          "effect": "Deal 6% more damage while a Bow is equipped.",
+          "ar": 9,
+          "materials": [
+            {
+              "item": "treasure_hoarder_insignia",
+              "qty": 120
+            },
+            {
+              "item": "valberry",
+              "qty": 210
+            },
+            {
+              "item": "silver",
+              "qty": 600
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 4,
           "effect": null,
           "ar": null,
           "materials": null,
@@ -3089,7 +3937,7 @@
       "levels": [
         {
           "level": 1,
-          "effect": "Deal 2% more damage while a Catalyst is equipped.",
+          "effect": "Deal 2% more damage while a Catalyst is equipped. Does not affect spells.",
           "ar": 5,
           "materials": [
             {
@@ -3109,7 +3957,7 @@
         },
         {
           "level": 2,
-          "effect": "Deal 4% more damage while a Catalyst is equipped.",
+          "effect": "Deal 4% more damage while a Catalyst is equipped. Does not affect spells.",
           "ar": 7,
           "materials": [
             {
@@ -3129,7 +3977,7 @@
         },
         {
           "level": 3,
-          "effect": "Deal 6% more damage while a Catalyst is equipped.",
+          "effect": "Deal 6% more damage while a Catalyst is equipped. Does not affect spells.",
           "ar": 9,
           "materials": [
             {
@@ -3146,6 +3994,13 @@
             }
           ],
           "tbd": false
+        },
+        {
+          "level": 4,
+          "effect": null,
+          "ar": null,
+          "materials": null,
+          "tbd": true
         }
       ]
     },
@@ -3214,6 +4069,13 @@
             }
           ],
           "tbd": false
+        },
+        {
+          "level": 4,
+          "effect": null,
+          "ar": 9,
+          "materials": null,
+          "tbd": true
         }
       ]
     },
@@ -3265,6 +4127,26 @@
         },
         {
           "level": 3,
+          "effect": "Deal 6% more damage while a Polearm is equipped.",
+          "ar": 9,
+          "materials": [
+            {
+              "item": "agents_sacrificial_knife",
+              "qty": 120
+            },
+            {
+              "item": "windwheel_aster",
+              "qty": 210
+            },
+            {
+              "item": "silver",
+              "qty": 600
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 4,
           "effect": null,
           "ar": null,
           "materials": null,
@@ -3317,6 +4199,33 @@
             }
           ],
           "tbd": false
+        },
+        {
+          "level": 3,
+          "effect": "Deal 6% more damage while a Sword is equipped.",
+          "ar": 9,
+          "materials": [
+            {
+              "item": "hunters_sacrificial_knife",
+              "qty": 120
+            },
+            {
+              "item": "calla_lily",
+              "qty": 210
+            },
+            {
+              "item": "silver",
+              "qty": 600
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 4,
+          "effect": null,
+          "ar": null,
+          "materials": null,
+          "tbd": true
         }
       ]
     },
@@ -3450,7 +4359,7 @@
       "levels": [
         {
           "level": 1,
-          "effect": "At battle start, each ally gains 25% of your ATK and max HP for the battle. HP is scaled based on percentage. Costs 10 Mana per ally.",
+          "effect": "At battle start, each ally gains 25% of your ATK and max HP for the battle. HP is scaled based on percentage. Costs 10 Mana per ally. The ATK bonus does not affect spells.",
           "ar": null,
           "materials": [
             {
@@ -3475,7 +4384,7 @@
       "levels": [
         {
           "level": 1,
-          "effect": "While active, each attack deals 2x damage per living enemy and costs 5 Mana per enemy. Damage scales linearly: 2x, 4x, 6x, 8x, 10x.",
+          "effect": "While active, each attack deals 2x damage per living enemy and costs 5 Mana per enemy. Damage scales linearly: 2x, 4x, 6x, 8x, 10x. Does not boost or charge for spells.",
           "ar": null,
           "materials": [
             {
@@ -3493,7 +4402,7 @@
     },
     "humility": {
       "name": "Humility",
-      "emoji": "🕊",
+      "emoji": "🕊️",
       "parent": null,
       "unlock": "Unlocked at World Level 6 by choosing the Good alignment. Once an alignment is chosen, it cannot be changed.",
       "alignment": "good",
@@ -3525,7 +4434,7 @@
       "levels": [
         {
           "level": 1,
-          "effect": "Each voluntary Skip Turn costs 5 Mana and increases your ATK multiplier for the battle: 2x, 4x, 6x, 8x, 10x, and so on. Attacking does not reset the bonus. Forced skips and timeouts grant no bonus.",
+          "effect": "Each voluntary Skip Turn costs 5 Mana and increases your ATK multiplier for the battle: 2x, 4x, 6x, 8x, 10x, and so on. Attacking does not reset the bonus. Forced skips and timeouts grant no bonus. Does not boost spells.",
           "ar": null,
           "materials": [
             {
@@ -3600,7 +4509,7 @@
       "levels": [
         {
           "level": 1,
-          "effect": "At battle start, spend 25 Mana once for 50% ATK on your first turn, then gain 20% of your current ATK on each later regular turn, compounding. Skipped turns count; bonus attacks do not.",
+          "effect": "At battle start, spend 25 Mana once to increase your battle max HP by 50% and scale your current HP proportionally for the entire battle. Saved HP scales back to your normal max HP.",
           "ar": null,
           "materials": [
             {
@@ -3625,7 +4534,7 @@
       "levels": [
         {
           "level": 1,
-          "effect": "While active, double item drops for 1 Mana per extra item, Silver rewards for 10 Mana, Mora rewards for half the base Mora amount in Mana (rounded up), and EXP rewards for 5 Mana. Weapons and artifacts are excluded. Items must fit in your pack.",
+          "effect": "While active, double item drops for 1 Mana per extra item, Silver rewards for 10 Mana, and EXP rewards for 5 Mana. Weapons, artifacts and Mora are excluded. Items must fit in your pack.",
           "ar": null,
           "materials": [
             {
@@ -3650,7 +4559,7 @@
       "levels": [
         {
           "level": 1,
-          "effect": "At battle start, add the strongest living enemy's ATK range to your own for the whole battle. The enemy with the highest average ATK is chosen. Costs 20 Mana once per battle.",
+          "effect": "At battle start, add the ATK ranges of all living enemies to your own for the whole battle. Costs 20 Mana once per battle. The ATK bonus does not affect spells.",
           "ar": null,
           "materials": [
             {
@@ -3675,7 +4584,7 @@
       "levels": [
         {
           "level": 1,
-          "effect": "Never go first, but deal 3x damage for a flat 10 Mana per attack. Attacks that hit multiple enemies only charge once.",
+          "effect": "Never go first, but deal 3x damage for a flat 10 Mana per attack. Attacks that hit multiple enemies only charge once. Does not boost or charge for spells.",
           "ar": null,
           "materials": [
             {
@@ -3700,7 +4609,7 @@
       "levels": [
         {
           "level": 1,
-          "effect": "At battle start, spend 25 Mana once to halve your current HP, never below 1, and deal 2x attack damage for the whole battle. Max HP stays unchanged.",
+          "effect": "At battle start, spend 25 Mana once to halve your current HP, never below 1, and deal 2x attack damage for the whole battle. Max HP stays unchanged. Does not boost spells.",
           "ar": null,
           "materials": [
             {
@@ -3725,7 +4634,7 @@
       "levels": [
         {
           "level": 1,
-          "effect": "At battle start, spend 20 Mana once to act before enemies and gain 10% enemy miss chance for every full 20% of max HP you are missing. Use the higher of this chance and Dodge. An ally's Pride cancels both turn-order effects.",
+          "effect": "At battle start, spend 20 Mana once to act before enemies and gain 10 Dexterity for every full 20% of max HP you are missing. An ally's Pride cancels both turn-order effects.",
           "ar": null,
           "materials": [
             {
@@ -3743,7 +4652,7 @@
     },
     "gluttony": {
       "name": "Gluttony",
-      "emoji": "🍽",
+      "emoji": "🍽️",
       "parent": null,
       "unlock": "Unlocked at World Level 6 by choosing the Evil alignment. Once an alignment is chosen, it cannot be changed.",
       "alignment": "evil",

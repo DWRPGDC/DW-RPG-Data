@@ -766,5 +766,407 @@
     "icon": "Foods/Item Forest Essential Oil.webp",
     "category": "consumables",
     "group": "potions"
+  },
+  "fossilized_bone_shard": {
+    "name": "Fossilized Bone Shard",
+    "icon": "Item Fossilized Bone Shard.webp",
+    "category": "drops",
+    "group": "vishap",
+    "tier": 3
+  },
+  "spectral_husk": {
+    "name": "Spectral Husk",
+    "icon": "Item Spectral Husk.webp",
+    "category": "drops",
+    "group": "specter",
+    "tier": 1
+  },
+  "spectral_heart": {
+    "name": "Spectral Heart",
+    "icon": "Item Spectral Heart.webp",
+    "category": "drops",
+    "group": "specter",
+    "tier": 2
+  },
+  "spectral_nucleus": {
+    "name": "Spectral Nucleus",
+    "icon": "Item Spectral Nucleus.webp",
+    "category": "drops",
+    "group": "specter",
+    "tier": 3
+  },
+  "vayuda_turquoise_gemstone": {
+    "name": "Vayuda Turquoise Gemstone",
+    "icon": "Item Vayuda Turquoise Gemstone.webp",
+    "category": "drops",
+    "group": "boss",
+    "tier": 4
+  },
+  "prithiva_topaz_gemstone": {
+    "name": "Prithiva Topaz Gemstone",
+    "icon": "Item Prithiva Topaz Gemstone.webp",
+    "category": "drops",
+    "group": "boss",
+    "tier": 4
+  },
+  "ring_of_boreas": {
+    "name": "Ring of Boreas",
+    "icon": "Item Ring of Boreas.webp",
+    "category": "drops",
+    "group": "boss"
+  },
+  "spirit_locket_of_boreas": {
+    "name": "Spirit Locket of Boreas",
+    "icon": "Item Spirit Locket of Boreas.webp",
+    "category": "drops",
+    "group": "boss"
+  },
+  "gilded_scale": {
+    "name": "Gilded Scale",
+    "icon": "Item Gilded Scale.webp",
+    "category": "drops",
+    "group": "boss"
+  },
+  "dragon_lords_crown": {
+    "name": "Dragon Lord's Crown",
+    "icon": "Item Dragon Lords Crown.webp",
+    "category": "drops",
+    "group": "boss"
+  },
+  "hoarfrost_core": {
+    "name": "Hoarfrost Core",
+    "icon": "Item Hoarfrost Core.webp",
+    "category": "drops",
+    "group": "boss"
+  },
+  "everflame_seed": {
+    "name": "Everflame Seed",
+    "icon": "Item Everflame Seed.webp",
+    "category": "drops",
+    "group": "boss"
+  },
+  "dvalins_claw": {
+    "name": "Dvalin's Claw",
+    "icon": "Item Dvalins Claw.webp",
+    "category": "drops",
+    "group": "boss"
+  },
+  "shadow_of_the_warrior": {
+    "name": "Shadow of the Warrior",
+    "icon": "Item Shadow of the Warrior.webp",
+    "category": "drops",
+    "group": "boss"
+  },
+  "tusk_of_monoceros_caeli": {
+    "name": "Tusk of Monoceros Caeli",
+    "icon": "Item Tusk of Monoceros Caeli.webp",
+    "category": "drops",
+    "group": "boss"
+  },
+  "shard_of_a_foul_legacy": {
+    "name": "Shard of a Foul Legacy",
+    "icon": "Item Shard of a Foul Legacy.webp",
+    "category": "drops",
+    "group": "boss"
+  },
+  "ashen_heart": {
+    "name": "Ashen Heart",
+    "icon": "Item Ashen Heart.webp",
+    "category": "drops",
+    "group": "boss"
+  },
+  "hellfire_butterfly": {
+    "name": "Hellfire Butterfly",
+    "icon": "Item Hellfire Butterfly.webp",
+    "category": "drops",
+    "group": "boss"
+  },
+  "molten_moment": {
+    "name": "Molten Moment",
+    "icon": "Item Molten Moment.webp",
+    "category": "drops",
+    "group": "boss"
+  },
+  "sea_ganoderma": {
+    "name": "Sea Ganoderma",
+    "icon": "Item Sea Ganoderma.webp",
+    "category": "misc"
+  },
+  "rukkhashava_mushrooms": {
+    "name": "Rukkhashava Mushrooms",
+    "icon": "Item Rukkhashava Mushrooms.webp",
+    "category": "misc"
+  },
+  "goulash": {
+    "name": "Goulash",
+    "icon": "Foods/Item Goulash.webp",
+    "category": "consumables",
+    "group": "cookable"
+  },
+  "medaka": {
+    "name": "Medaka",
+    "icon": "Item Medaka.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "aizen_medaka": {
+    "name": "Aizen Medaka",
+    "icon": "Item Aizen Medaka.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "glaze_medaka": {
+    "name": "Glaze Medaka",
+    "icon": "Item Glaze Medaka.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "sweet_flower_medaka": {
+    "name": "Sweet-Flower Medaka",
+    "icon": "Item Sweet-Flower Medaka.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "crystalfish": {
+    "name": "Crystalfish",
+    "icon": "Item Crystalfish.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "dawncatcher": {
+    "name": "Dawncatcher",
+    "icon": "Item Dawncatcher.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "tea_colored_shirakodai": {
+    "name": "Tea-Colored Shirakodai",
+    "icon": "Item Tea-Colored Shirakodai.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "brown_shirakodai": {
+    "name": "Brown Shirakodai",
+    "icon": "Item Brown Shirakodai.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "venomspine_fish": {
+    "name": "Venomspine Fish",
+    "icon": "Item Venomspine Fish.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "betta": {
+    "name": "Betta",
+    "icon": "Item Betta.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "pufferfish": {
+    "name": "Pufferfish",
+    "icon": "Item Pufferfish.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "bitter_pufferfish": {
+    "name": "Bitter Pufferfish",
+    "icon": "Item Bitter Pufferfish.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "akai_maou": {
+    "name": "Akai Maou",
+    "icon": "Item Akai Maou.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "snowstrider": {
+    "name": "Snowstrider",
+    "icon": "Item Snowstrider.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "golden_koi": {
+    "name": "Golden Koi",
+    "icon": "Item Golden Koi.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "rusty_koi": {
+    "name": "Rusty Koi",
+    "icon": "Item Rusty Koi.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "abiding_angelfish": {
+    "name": "Abiding Angelfish",
+    "icon": "Item Abiding Angelfish.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "raimei_angelfish": {
+    "name": "Raimei Angelfish",
+    "icon": "Item Raimei Angelfish.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "purple_shirakodai": {
+    "name": "Purple Shirakodai",
+    "icon": "Item Purple Shirakodai.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "lunged_stickleback": {
+    "name": "Lunged Stickleback",
+    "icon": "Item Lunged Stickleback.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "moonfin": {
+    "name": "Moonfin",
+    "icon": "Item Moonfin.webp",
+    "category": "misc",
+    "group": "fish"
+  },
+  "fruit_paste_bait": {
+    "name": "Fruit Paste Bait",
+    "icon": "Item Fruit Paste Bait.webp",
+    "category": "misc",
+    "group": "bait"
+  },
+  "redrot_bait": {
+    "name": "Redrot Bait",
+    "icon": "Item Redrot Bait.webp",
+    "category": "misc",
+    "group": "bait"
+  },
+  "sugardew_bait": {
+    "name": "Sugardew Bait",
+    "icon": "Item Sugardew Bait.webp",
+    "category": "misc",
+    "group": "bait"
+  },
+  "fake_fly_bait": {
+    "name": "Fake Fly Bait",
+    "icon": "Item Fake Fly Bait.webp",
+    "category": "misc",
+    "group": "bait"
+  },
+  "false_worm_bait": {
+    "name": "False Worm Bait",
+    "icon": "Item False Worm Bait.webp",
+    "category": "misc",
+    "group": "bait"
+  },
+  "northlander_sword_billet": {
+    "name": "Northlander Sword Billet",
+    "icon": "Item Northlander Sword Billet.webp",
+    "category": "misc",
+    "group": "billet"
+  },
+  "northlander_claymore_billet": {
+    "name": "Northlander Claymore Billet",
+    "icon": "Item Northlander Claymore Billet.webp",
+    "category": "misc",
+    "group": "billet"
+  },
+  "northlander_polearm_billet": {
+    "name": "Northlander Polearm Billet",
+    "icon": "Item Northlander Polearm Billet.webp",
+    "category": "misc",
+    "group": "billet"
+  },
+  "northlander_catalyst_billet": {
+    "name": "Northlander Catalyst Billet",
+    "icon": "Item Northlander Catalyst Billet.webp",
+    "category": "misc",
+    "group": "billet"
+  },
+  "northlander_bow_billet": {
+    "name": "Northlander Bow Billet",
+    "icon": "Item Northlander Bow Billet.webp",
+    "category": "misc",
+    "group": "billet"
+  },
+  "midlander_sword_billet": {
+    "name": "Midlander Sword Billet",
+    "icon": "Item Midlander Sword Billet.webp",
+    "category": "misc",
+    "group": "billet"
+  },
+  "midlander_claymore_billet": {
+    "name": "Midlander Claymore Billet",
+    "icon": "Item Midlander Claymore Billet.webp",
+    "category": "misc",
+    "group": "billet"
+  },
+  "midlander_polearm_billet": {
+    "name": "Midlander Polearm Billet",
+    "icon": "Item Midlander Polearm Billet.webp",
+    "category": "misc",
+    "group": "billet"
+  },
+  "midlander_catalyst_billet": {
+    "name": "Midlander Catalyst Billet",
+    "icon": "Item Midlander Catalyst Billet.webp",
+    "category": "misc",
+    "group": "billet"
+  },
+  "midlander_bow_billet": {
+    "name": "Midlander Bow Billet",
+    "icon": "Item Midlander Bow Billet.webp",
+    "category": "misc",
+    "group": "billet"
+  },
+  "borderland_sword_billet": {
+    "name": "Borderland Sword Billet",
+    "icon": "Item Borderland Sword Billet.webp",
+    "category": "misc",
+    "group": "billet"
+  },
+  "borderland_claymore_billet": {
+    "name": "Borderland Claymore Billet",
+    "icon": "Item Borderland Claymore Billet.webp",
+    "category": "misc",
+    "group": "billet"
+  },
+  "borderland_polearm_billet": {
+    "name": "Borderland Polearm Billet",
+    "icon": "Item Borderland Polearm Billet.webp",
+    "category": "misc",
+    "group": "billet"
+  },
+  "borderland_catalyst_billet": {
+    "name": "Borderland Catalyst Billet",
+    "icon": "Item Borderland Catalyst Billet.webp",
+    "category": "misc",
+    "group": "billet"
+  },
+  "borderland_bow_billet": {
+    "name": "Borderland Bow Billet",
+    "icon": "Item Borderland Bow Billet.webp",
+    "category": "misc",
+    "group": "billet"
+  },
+  "little_dried_flower": {
+    "name": "Little Dried Flower",
+    "icon": "Item Little Dried Flower.webp",
+    "category": "misc"
+  },
+  "letter": {
+    "name": "Letter",
+    "icon": "Item Letter.webp",
+    "category": "misc"
+  },
+  "glimmering_essence": {
+    "name": "Glimmering Essence",
+    "icon": "Item Glimmering Essence.webp",
+    "category": "misc"
+  },
+  "shiny_flotsam": {
+    "name": "Shiny Flotsam",
+    "icon": "Item Shiny Flotsam.webp",
+    "category": "misc"
   }
 }
