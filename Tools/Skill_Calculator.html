@@ -1580,7 +1580,7 @@
   }
 
   function iconPath(filename){
-    return ICON_BASE + encodeURIComponent(filename);
+    return ICON_BASE + filename.split("/").map(function(p){ return p === ".." ? p : encodeURIComponent(p); }).join("/");
   }
 
   function fallbackLetter(name){
