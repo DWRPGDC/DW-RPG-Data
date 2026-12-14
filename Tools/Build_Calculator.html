@@ -988,8 +988,8 @@
         <details class="dps-sec" open>
         <summary>Follow-up</summary>
         <div class="dps-toggle-row" style="display:block;">
-          <label for="dpsVigilanceSelect" style="display:block; margin-bottom:4px;">Your unlocked tier (for the follow-up hit)</label>
-          <span class="dps-term-def">This is the bonus follow-up attack you get from your Vigilance / Bash skill. Pick the tier you've unlocked so the follow-up hit is included in the total.</span>
+          <label for="dpsVigilanceSelect" style="display:block; margin-bottom:4px;">Vigilance skill (Vigilance / Bash / Bolster — only one can be active)</label>
+          <span class="dps-term-def">Vigilance and Bash give a follow-up hit (a new turn, good vs several enemies). Bolster replaces them and instead boosts your first landed weapon attack (good vs Bosses). Pick the one you have active.</span>
           <select id="dpsVigilanceSelect"></select>
         </div>
 
@@ -1112,6 +1112,39 @@
           <input type="number" id="dpsKindnessInput" min="1" max="10" step="1" value="1" style="width:56px; margin-bottom:0;">
         </div>
 
+        </details>
+        <details class="dps-sec" open>
+        <summary>Target &amp; extra skills</summary>
+        <div class="dps-toggle-row" style="display:block;">
+          <label for="dpsTargetSelect" style="display:block; margin-bottom:4px;">🎯 Target type</label>
+          <span class="dps-term-def">Backstab only works on Human enemies. Sniper's 2x damage only works on Bosses, players, Abyss enemies and quest fighters. Spice has a lower cap against Bosses and players.</span>
+          <select id="dpsTargetSelect">
+            <option value="normal">Normal monster</option>
+            <option value="human">Human enemy</option>
+            <option value="boss">Boss</option>
+            <option value="player">Player</option>
+            <option value="special">Abyss enemy / quest fighter</option>
+          </select>
+        </div>
+        <div class="dps-toggle-row" style="display:block;">
+          <label for="dpsBackstabSelect" style="display:block; margin-bottom:4px;">🔪 Backstab (vs Human enemies)</label>
+          <span class="dps-term-def">More attack damage against Human enemies. Doesn't affect Bosses, players, or spells.</span>
+          <select id="dpsBackstabSelect"></select>
+        </div>
+        <div class="dps-toggle-row" style="display:block;">
+          <label for="dpsSniperSelect" style="display:block; margin-bottom:4px;">🎯 Sniper</label>
+          <span class="dps-term-def">Chance on a landed weapon attack to instantly defeat a normal monster, or deal 2x damage to Bosses, Abyss enemies, quest fighters and players. Counted as expected damage on those targets.</span>
+          <select id="dpsSniperSelect"></select>
+        </div>
+        <div class="dps-toggle-row" style="display:block;">
+          <label for="dpsKindleSelect" style="display:block; margin-bottom:4px;">🔥 Kindle / Spice (bonus damage after a hit)</label>
+          <span class="dps-term-def">Once per turn, after your weapon attack lands, deals bonus damage. Kindle is a % of your max HP. Spice is a % of the target's current HP (enter it below), capped by your max ATK. Doesn't affect spells.</span>
+          <select id="dpsKindleSelect"></select>
+        </div>
+        <div class="dps-toggle-row" id="dpsTargetHpRow" style="display:none;">
+          <label for="dpsTargetHpInput">Target's current HP (for Spice)</label>
+          <input type="number" id="dpsTargetHpInput" min="0" step="1" value="0" style="width:90px; margin-bottom:0;">
+        </div>
         </details>
         <details class="dps-sec" open>
         <summary>Breakdown</summary>
@@ -2125,6 +2158,11 @@ let state = {
   dpsSobp: false,       // DPS panel: Song of Broken Pines — this is the 5th attack (Basic/Heavy), 5x damage
   dpsUniqueUltimate: '', // DPS panel: '' / 'kindness' / 'pride' / 'wrath' — Unique alignment skill damage multiplier
   dpsKindnessEnemies: 1, // DPS panel: enemies still alive, used by Kindness (2x damage per enemy alive)
+  dpsTargetType: 'normal', // DPS panel: 'normal' / 'human' / 'boss' / 'player' / 'special' (Abyss enemy or quest fighter) — decides Backstab / Sniper / Spice
+  dpsBackstabLevel: 0,  // DPS panel: Backstab level learned (0 = none) — +% damage vs Human enemies
+  dpsSniperLevel: 0,    // DPS panel: Sniper level learned (0 = none) — chance for instant defeat / 2x damage
+  dpsKindleSel: '',     // DPS panel: '' / 'kindle|3' / 'spice|2' — bonus damage after a weapon attack lands
+  dpsTargetHp: 0,       // DPS panel: target's current HP (only used by Spice)
   dpsOptimizeGoal: 'dps', // Bag Optimizer: 'dps' / 'balanced' / 'tanky' / 'custom' / 'stats' / 'upgrade' — what the optimizer scores builds on
   dpsOptimizeWeight: 50,  // Bag Optimizer: 0-100 damage-vs-survivability slider, used when goal is 'balanced'/'tanky'/'custom'
   dpsOptimizeStatWeights: { hp:50, atk:50, cr:50, cv:50, dr:0, dv:0 }, // Bag Optimizer: per-stat 0-100 weights, used when goal is 'stats'
@@ -5091,6 +5129,11 @@ function getFollowUpOptions(){
       if(pct > 0){
         opts.push({ skillId:id, skillName:sk.name, emoji: sk.emoji || '', level:lvl.level, pct, effect:lvl.effect,
           allEnemies: /all enemies/i.test(lvl.effect || ''), flatAtk: isFlatAtkFollowUp(lvl.effect) });
+      } else if(id === 'bolster'){
+        // Bolster is a Vigilance sub-skill: activating it replaces Vigilance / Bash, so there is no follow-up hit,
+        // just +% damage on the first landed weapon attack.
+        const bPct = parsePctMoreDamage(lvl.effect);
+        if(bPct > 0) opts.push({ skillId:id, skillName:sk.name, emoji: sk.emoji || '', level:lvl.level, pct:bPct, effect:lvl.effect, bolster:true });
       }
     });
   });
@@ -5127,7 +5170,7 @@ function getSpellOptions(){
     const sk = skillsData[id];
     if(!sk) return;
     (sk.levels || []).forEach(lvl => {
-      if(lvl.effect) opts.push({ skillId:id, skillName:sk.name, emoji: sk.emoji || '', level:lvl.level, effect:lvl.effect });
+      if(lvl.effect && !/\bX%/.test(lvl.effect)) opts.push({ skillId:id, skillName:sk.name, emoji: sk.emoji || '', level:lvl.level, effect:lvl.effect }); // skips levels whose number is still a placeholder ("X%")
     });
   });
   return opts;
@@ -5136,17 +5179,29 @@ function getSpellOptions(){
 // Computes a spell's damage from its effect text. Returns {dmg, aoe, note}. dmg is null
 // when the formula depends on enemy stats we don't track here (e.g. Stormeye).
 function computeSpellDamage(effect, maxHp, atkAvg){
+  const r = computeSpellDamageCore(effect, maxHp, atkAvg);
+  const cap = (effect || '').match(/capped at ([\d.]+)% of its HP bar/i);
+  if(cap){
+    const capNote = `Damage to a boss is capped at ${cap[1]}% of its HP bar.`;
+    r.note = r.note ? `${r.note} ${capNote}` : capNote;
+  }
+  return r;
+}
+function computeSpellDamageCore(effect, maxHp, atkAvg){
   let m;
+  if(/Cast to deal ([\d.]+)% of the current enemy's HP/i.test(effect)){
+    return { dmg: null, aoe:false, note:'Depends on the enemy\'s current HP — not computed here (raw output only). Usable once every 4 turns.' };
+  }
   if((m = effect.match(/Sacrifice ([\d.]+)% of your max HP to deal ([\d.]+)% of your max HP/i))){
     return { dmg: maxHp * parseFloat(m[2]) / 100, aoe:false, note:`Costs ${m[1]}% of your max HP to cast.` };
   }
   const freezeAll = effect.match(/with an? ([\d.]+)% chance to freeze each one/i);
   const freezeOne = effect.match(/with an? ([\d.]+)% chance to freeze them/i);
   const freezeNote = freezeAll ? `${freezeAll[1]}% chance to freeze each enemy hit.` : (freezeOne ? `${freezeOne[1]}% chance to freeze the target.` : undefined);
-  if((m = effect.match(/Deal ([\d.]+)% of your ATK to all enemies/i))){
+  if((m = effect.match(/Deal ([\d.]+)% of your (?:starting )?ATK to all enemies/i))){
     return { dmg: atkAvg * parseFloat(m[1]) / 100, aoe:true, note: freezeNote };
   }
-  if((m = effect.match(/Deal ([\d.]+)% of your ATK to one enemy/i))){
+  if((m = effect.match(/Deal ([\d.]+)% of your (?:starting )?ATK to one enemy/i))){
     return { dmg: atkAvg * parseFloat(m[1]) / 100, aoe:false, note: freezeNote };
   }
   if((m = effect.match(/Deal ([\d.]+)% of your max HP to all enemies/i))){
@@ -5161,10 +5216,142 @@ function computeSpellDamage(effect, maxHp, atkAvg){
   return { dmg:0, aoe:false };
 }
 
+// ---- Extra combat skills (Backstab / Bolster / Sniper / Kindle+Spice) ----
+// All numbers are read from skillsData text, so the dropdowns follow Skills.json.
+function parsePctMoreDamage(effect){
+  const m = effect && effect.match(/([\d.]+)%\s*more\s+(?:attack\s+)?damage/i);
+  return m ? parseFloat(m[1]) : 0;
+}
+function parseChancePct(effect){
+  const m = effect && effect.match(/([\d.]+)%\s*chance/i);
+  return m ? parseFloat(m[1]) : 0;
+}
+function parseKindlePct(effect){ // Kindle: "deal 5% of your max HP as bonus damage"
+  const m = effect && effect.match(/deal\s+([\d.]+)%\s+of your max HP as bonus damage/i);
+  return m ? parseFloat(m[1]) : 0;
+}
+function parseSpicePct(effect){ // Spice: "deal 10% of the surviving target's current HP as bonus damage"
+  const m = effect && effect.match(/deal\s+([\d.]+)%\s+of the surviving target's current HP/i);
+  return m ? parseFloat(m[1]) : 0;
+}
+function skillLevelValue(skillId, level, parseFn){
+  const sk = skillsData[skillId];
+  const lvl = sk && (sk.levels || []).find(l => l.level === level);
+  return lvl ? parseFn(lvl.effect) : 0;
+}
+// 'kindle|3' / 'spice|2' -> { kind:'kindle'|'spice', name, level, pct } or null
+function dpsKindleChoice(){
+  if(!state.dpsKindleSel) return null;
+  const [id, lv] = state.dpsKindleSel.split('|');
+  const level = parseInt(lv, 10);
+  const parseFn = id === 'spice' ? parseSpicePct : parseKindlePct;
+  const pct = skillLevelValue(id, level, parseFn);
+  if(!pct || !skillsData[id]) return null;
+  return { kind:id, name:skillsData[id].name, level, pct };
+}
+const DPS_BOSSLIKE_TARGETS = ['boss', 'player', 'special'];
+// One multiplier for every weapon hit from Backstab (Human targets only) and Sniper (expected value vs Bosses etc.).
+function dpsSkillHitMult(){
+  const target = state.dpsTargetType || 'normal';
+  const backstab = target === 'human' ? skillLevelValue('backstab', state.dpsBackstabLevel || 0, parsePctMoreDamage) : 0;
+  const sniper = DPS_BOSSLIKE_TARGETS.includes(target) ? skillLevelValue('sniper', state.dpsSniperLevel || 0, parseChancePct) : 0;
+  return (1 + backstab / 100) * (1 + sniper / 100);
+}
+const dpsExtraDefs = [
+  { sel:'dpsBackstabSelect', key:'dpsBackstabLevel', skill:'backstab', parse:parsePctMoreDamage, fmt:v => `+${v}% vs Humans` },
+  { sel:'dpsSniperSelect',   key:'dpsSniperLevel',   skill:'sniper',   parse:parseChancePct,     fmt:v => `${v}% chance` },
+];
+function setupDpsExtraSkills(){
+  if(!skillsData || !Object.keys(skillsData).length) return;
+  dpsExtraDefs.forEach(d => {
+    const el = document.getElementById(d.sel);
+    if(!el) return;
+    if(!el.dataset.built){
+      el.dataset.built = '1';
+      el.innerHTML = '<option value="0">— None —</option>';
+      ((skillsData[d.skill] && skillsData[d.skill].levels) || []).forEach(l => {
+        const v = d.parse(l.effect);
+        if(v > 0){
+          const o = document.createElement('option');
+          o.value = String(l.level);
+          o.textContent = `Lv${l.level} (${d.fmt(v)})`;
+          el.appendChild(o);
+        }
+      });
+      el.value = String(state[d.key] || 0);
+      if(el.selectedIndex === -1){ state[d.key] = 0; el.value = '0'; }
+      el.addEventListener('change', () => {
+        state[d.key] = parseInt(el.value, 10) || 0;
+        scheduleAutosave();
+        renderDpsPanel();
+      });
+      dpsSelectEnhanced[d.key] = enhanceSelectEl(el);
+    } else if(dpsSelectEnhanced[d.key]){
+      el.value = String(state[d.key] || 0);
+      dpsSelectEnhanced[d.key].sync();
+    }
+  });
+  const kEl = document.getElementById('dpsKindleSelect');
+  if(kEl && !kEl.dataset.built){
+    kEl.dataset.built = '1';
+    kEl.innerHTML = '<option value="">— None —</option>';
+    [['kindle', parseKindlePct, v => `${v}% of max HP`], ['spice', parseSpicePct, v => `${v}% of target's current HP`]].forEach(([id, parseFn, fmt]) => {
+      ((skillsData[id] && skillsData[id].levels) || []).forEach(l => {
+        const v = parseFn(l.effect);
+        if(v > 0){
+          const o = document.createElement('option');
+          o.value = `${id}|${l.level}`;
+          o.textContent = `${skillsData[id].emoji ? skillsData[id].emoji + ' ' : ''}${skillsData[id].name} Lv${l.level} (${fmt(v)})`;
+          kEl.appendChild(o);
+        }
+      });
+    });
+    kEl.value = state.dpsKindleSel || '';
+    if(kEl.selectedIndex === -1){ state.dpsKindleSel = ''; kEl.value = ''; }
+    kEl.addEventListener('change', () => {
+      state.dpsKindleSel = kEl.value;
+      scheduleAutosave();
+      renderDpsPanel();
+    });
+    dpsSelectEnhanced.kindle = enhanceSelectEl(kEl);
+  } else if(kEl && dpsSelectEnhanced.kindle){
+    kEl.value = state.dpsKindleSel || '';
+    dpsSelectEnhanced.kindle.sync();
+  }
+  const tEl = document.getElementById('dpsTargetSelect');
+  if(tEl && !tEl.dataset.built){
+    tEl.dataset.built = '1';
+    tEl.value = state.dpsTargetType || 'normal';
+    tEl.addEventListener('change', () => {
+      state.dpsTargetType = tEl.value;
+      scheduleAutosave();
+      renderDpsPanel();
+    });
+    dpsSelectEnhanced.target = enhanceSelectEl(tEl);
+  } else if(tEl && dpsSelectEnhanced.target){
+    tEl.value = state.dpsTargetType || 'normal';
+    dpsSelectEnhanced.target.sync();
+  }
+  const hpRow = document.getElementById('dpsTargetHpRow');
+  const hpIn = document.getElementById('dpsTargetHpInput');
+  const ch = dpsKindleChoice();
+  if(hpRow) hpRow.style.display = (ch && ch.kind === 'spice') ? 'flex' : 'none';
+  if(hpIn && !hpIn.dataset.wired){
+    hpIn.dataset.wired = '1';
+    hpIn.addEventListener('input', () => {
+      state.dpsTargetHp = Math.max(0, parseFloat(hpIn.value) || 0);
+      scheduleAutosave();
+      renderDpsPanel();
+    });
+  }
+  if(hpIn && document.activeElement !== hpIn) hpIn.value = state.dpsTargetHp || 0;
+}
+
 let dpsSelectEnhanced = {};
 function renderDpsPanel(){
   const resultsDiv = document.getElementById('dpsResults');
   if(!resultsDiv || !currentTotals) return;
+  setupDpsExtraSkills();
 
   // Populate the follow-up select once.
   const followSelect = document.getElementById('dpsVigilanceSelect');
@@ -5176,7 +5363,9 @@ function renderDpsPanel(){
     getFollowUpOptions().forEach(opt => {
       const o = document.createElement('option');
       o.value = `${opt.skillId}|${opt.level}`;
-      o.textContent = `${opt.emoji ? opt.emoji + ' ' : ''}${opt.skillName} (Lv${opt.level}) — ${opt.pct}%${opt.allEnemies ? ' AoE' : ''}${opt.flatAtk ? ' of flat ATK, no crit' : ''}`;
+      o.textContent = opt.bolster
+        ? `${opt.emoji ? opt.emoji + ' ' : ''}${opt.skillName} (Lv${opt.level}) — +${opt.pct}% first hit, no follow-up`
+        : `${opt.emoji ? opt.emoji + ' ' : ''}${opt.skillName} (Lv${opt.level}) — ${opt.pct}%${opt.allEnemies ? ' AoE' : ''}${opt.flatAtk ? ' of flat ATK, no crit' : ''}`;
       followSelect.appendChild(o);
     });
     followSelect.value = state.dpsFollowUp || '';
@@ -5201,7 +5390,7 @@ function renderDpsPanel(){
   const isBow = equippedWeaponType === 'bow';
   // Slash can't be used turn 1 — unless the Vigilance/Bash bonus procs that turn,
   // since the bonus action counts as an extra turn.
-  const hasFollowUp = !!(state.dpsFollowUp);
+  const hasFollowUp = !!(state.dpsFollowUp) && !state.dpsFollowUp.startsWith('bolster|'); // Bolster gives no extra turn
   const slashAvailable = isPjws && (!state.dpsSlashTurnOne || hasFollowUp);
   const actionBuiltKey = `${state.weapon}|${isCatalyst}|${isClaymore}|${slashAvailable}`;
   if(actionSelect && actionSelect.dataset.builtFor !== actionBuiltKey){
@@ -5845,6 +6034,7 @@ function renderDpsPanel(){
     notes.push(`Bow: -20% damage vs this elemental enemy (applies no matter what).`);
   }
 
+  let kindleDmg = 0, kindleLabel = null;
   let hit1 = 0, hit2 = 0, followLabel = null, slashDmg = 0, slashHeal = 0, heavyDmg = 0, spellDmg = null, spellLabel = null, spellDmg2 = null, spellLabel2 = null;
   const action = state.dpsAction || 'basic';
 
@@ -5856,7 +6046,9 @@ function renderDpsPanel(){
       const lvl = sk && (sk.levels || []).find(l => l.level === parseInt(levelStr, 10));
       if(lvl){
         const pct = parseFollowUpPct(lvl.effect);
-        if(isFlatAtkFollowUp(lvl.effect)){
+        if(skillId === 'bolster'){
+          // No follow-up hit — Bolster replaces Vigilance/Bash. Its +% is applied to the first hit below.
+        } else if(isFlatAtkFollowUp(lvl.effect)){
           // Bash (post-nerf): flat % of ATK, no crit, no other modifiers/effects apply.
           hit2 = avgRoll(atkLow, atkHigh) * (pct / 100);
           followLabel = `${sk.name} (Lv${lvl.level}, ${pct}% of flat ATK, no crit)`;
@@ -5910,6 +6102,43 @@ function renderDpsPanel(){
     }
   }
 
+  // Extra combat skills (Backstab / Sniper are already inside basicHit via skillMult; Bolster and Kindle/Spice are added here).
+  const weaponAttackLanded = action === 'basic' || (action === 'slash' && isPjws) || (action === 'heavyAttack' && isClaymore);
+  const targetType = state.dpsTargetType || 'normal';
+  const bosslike = DPS_BOSSLIKE_TARGETS.includes(targetType);
+  const backstabLv = state.dpsBackstabLevel || 0, sniperLv = state.dpsSniperLevel || 0;
+  const bolsterSel = (state.dpsFollowUp || '').startsWith('bolster|') ? parseInt(state.dpsFollowUp.split('|')[1], 10) : 0;
+  if(weaponAttackLanded){
+    const backstabPct = skillLevelValue('backstab', backstabLv, parsePctMoreDamage);
+    if(backstabPct > 0) notes.push(targetType === 'human' ? `Backstab: +${backstabPct}% damage vs Human enemies.` : `Backstab: not applied — it only works on Human enemies.`);
+    const sniperPct = skillLevelValue('sniper', sniperLv, parseChancePct);
+    if(sniperPct > 0) notes.push(bosslike ? `Sniper: ${sniperPct}% chance of 2x damage, counted as +${sniperPct}% expected damage on this target.` : `Sniper: ${sniperPct}% chance to instantly defeat a normal monster (not counted in the damage). The 2x damage only works on Bosses, Abyss enemies, quest fighters and players.`);
+    const bolsterPct = skillLevelValue('bolster', bolsterSel, parsePctMoreDamage);
+    if(bolsterPct > 0){
+      const bMult = 1 + bolsterPct / 100;
+            hit1 *= bMult; slashDmg *= bMult; heavyDmg *= bMult;
+      slashHeal = slashDmg * 0.10;
+      notes.push(`Bolster: +${bolsterPct}% on your first landed weapon attack of the battle. It replaces Vigilance/Bash, so there's no follow-up hit.`);
+    }
+    const kc = dpsKindleChoice();
+    if(kc){
+      if(kc.kind === 'kindle'){
+        kindleDmg = maxHp * kc.pct / 100;
+        kindleLabel = `${kc.name} Lv${kc.level} (${kc.pct}% of max HP)`;
+      } else {
+        const tHp = state.dpsTargetHp || 0;
+        const capPct = (targetType === 'boss' || targetType === 'player') ? 50 : 100;
+        const capVal = (currentTotals.atkHigh || 0) * capPct / 100;
+        kindleDmg = Math.min(tHp * kc.pct / 100, capVal);
+        kindleLabel = `${kc.name} Lv${kc.level} (${kc.pct}% of target's HP, cap ${round(capVal)})`;
+        if(!tHp) notes.push('Spice: enter the target\'s current HP to see its bonus damage.');
+      }
+      notes.push(`${kc.name}: bonus damage once per turn after a weapon attack lands, only if the target survives. Not reduced by Sluggish / Fear here.`);
+    }
+  } else if(state.dpsKindleSel || bolsterSel > 0 || backstabLv > 0 || sniperLv > 0){
+    notes.push('Backstab / Bolster / Sniper / Kindle / Spice only apply to weapon attacks, not to spells or Curse.');
+  }
+
   // Sluggish / Fear: reduce the FINAL damage of every hit (applied last).
   if(finalMult !== 1){
     hit1 *= finalMult; hit2 *= finalMult; slashDmg *= finalMult; heavyDmg *= finalMult;
@@ -5918,7 +6147,7 @@ function renderDpsPanel(){
     if(spellDmg2 != null) spellDmg2 *= finalMult;
   }
 
-  const total = hit1 + hit2 + slashDmg + heavyDmg + (spellDmg || 0) + (spellDmg2 || 0);
+  const total = hit1 + hit2 + slashDmg + heavyDmg + kindleDmg + (spellDmg || 0) + (spellDmg2 || 0);
   const showBasicHit = action === 'basic';
 
   resultsDiv.innerHTML = `
@@ -5927,6 +6156,7 @@ function renderDpsPanel(){
     ${slashDmg ? `<div class="dps-row"><span>Slash (AoE, per enemy)</span><span class="dps-val">${round(slashDmg)}</span></div>` : ''}
     ${slashDmg ? `<div class="dps-row"><span>Slash heal (10%, single-target basis)</span><span class="dps-val">${round(slashHeal)}</span></div>` : ''}
     ${heavyDmg ? `<div class="dps-row"><span>Heavy Attack (1.5x)</span><span class="dps-val">${round(heavyDmg)}</span></div>` : ''}
+    ${kindleLabel ? `<div class="dps-row"><span>${kindleLabel}</span><span class="dps-val">${round(kindleDmg)}</span></div>` : ''}
     ${spellLabel ? `<div class="dps-row"><span>${spellLabel}</span><span class="dps-val">${spellDmg == null ? '—' : round(spellDmg)}</span></div>` : ''}
     ${spellLabel2 ? `<div class="dps-row"><span>${spellLabel2}</span><span class="dps-val">${spellDmg2 == null ? '—' : round(spellDmg2)}</span></div>` : ''}
     <div class="dps-row dps-total"><span>Total expected (this turn)</span><span class="dps-val">${total ? round(total) : (spellDmg == null ? '—' : 0)}</span></div>
@@ -6061,7 +6291,7 @@ function applySetBonuses(totals, artifactsObj, activeBonuses){
 }
 
 // Active skill bonuses (Critical Focus / Hyperfocus / Critical Mastery ...). Skills written as
-// "N% Dodge" are treated as flat DEX (skills data hasn't been updated yet).
+// "N% Dodge" (old wording) and flat "Adds N Dexterity" / "+N Dexterity" (Backstep, Parry, Evasion) are treated as flat DEX.
 function applySkillBonuses(totals){
   const skillBonuses = activeSkillCritBonuses();
   skillBonuses.forEach(b => { totals.cr += b.cr; totals.cv += b.cv; totals.dodge += b.dodge || 0; });
@@ -6144,9 +6374,9 @@ function precomputeDpsSearchConstants(){
     const [skillId, levelStr] = state.dpsFollowUp.split('|');
     const sk = skillsData[skillId];
     const lvl = sk && (sk.levels || []).find(l => l.level === parseInt(levelStr, 10));
-    if(lvl) followUp = { pct: parseFollowUpPct(lvl.effect), flatAtk: isFlatAtkFollowUp(lvl.effect) };
+    if(lvl && skillId !== 'bolster') followUp = { pct: parseFollowUpPct(lvl.effect), flatAtk: isFlatAtkFollowUp(lvl.effect) };
   }
-  return { curseStacks, curseMult, sageBonus, uniqueMult, followUp };
+  return { curseStacks, curseMult, sageBonus, uniqueMult, followUp, skillMult: dpsSkillHitMult() };
 }
 
 // One basic-attack hit with every modifier that applies to real basic attacks (Curse, Sage, Homa,
@@ -6169,6 +6399,7 @@ function basicHitDamage(ctx, c, atkLow, atkHigh, cr, cv){
   if(ctx.favoniusPct > 0) dmg *= (1 + ctx.favoniusPct / 100);
   if(state.dpsKatzlein && ctx.isSword) dmg *= 1.5;
   if(state.dpsSobp && ctx.isSobp) dmg *= 5;
+  if(c.skillMult && c.skillMult !== 1) dmg *= c.skillMult; // Backstab (Human targets) / Sniper (expected value vs Bosses etc.)
   if(c.uniqueMult !== 1) dmg *= c.uniqueMult;
   return dmg;
 }
@@ -6872,9 +7103,13 @@ function parseDamagePctFromEffect(effect){
 
 function parseCritFromEffect(effect){
   if(!effect) return {cr:0, cv:0, dodge:0};
+  // Conditional / in-battle effects (e.g. Focus: "Gain 3% Crit Rate in battle for every full 10% of max HP you are
+  // missing", Lust: "gain 10 Dexterity for every full 20% ...") are not permanent stat bonuses, so they're skipped.
+  if(/\bin battle\b|\bfor every\b/i.test(effect)) return {cr:0, cv:0, dodge:0};
   const crMatch = effect.match(/([\d.]+)%\s*Crit Rate/i);
   const cvMatch = effect.match(/([\d.]+)%\s*Crit Value/i);
-  const dodgeMatch = effect.match(/(?:Dodge|DEX|Dexterity) enemy attacks\s+([\d.]+)%/i) || effect.match(/([\d.]+)%\s*(?:Dodge|DEX|Dexterity)/i) || effect.match(/(?:Dodge|DEX|Dexterity)(?:\s*(?:Rate|Chance))?\s*(?:by\s*)?\+?([\d.]+)%/i);
+  // Flat Dexterity at the start of the text: "Adds 6 Dexterity permanently." (Backstep) / "+10 Dexterity. On dodge, ..." (Parry, Evasion).
+  const dodgeMatch = effect.match(/^\s*(?:Adds\s+|\+)\s*([\d.]+)\s*(?:Dexterity|DEX)\b/i) || effect.match(/(?:Dodge|DEX|Dexterity) enemy attacks\s+([\d.]+)%/i) || effect.match(/([\d.]+)%\s*(?:Dodge|DEX|Dexterity)/i) || effect.match(/(?:Dodge|DEX|Dexterity)(?:\s*(?:Rate|Chance))?\s*(?:by\s*)?\+?([\d.]+)%/i);
   return {
     cr: crMatch ? parseFloat(crMatch[1]) : 0,
     cv: cvMatch ? parseFloat(cvMatch[1]) : 0,
