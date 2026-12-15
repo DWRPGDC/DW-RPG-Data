@@ -8067,7 +8067,7 @@ async function renderBotShareImage(d, withIcons){
       ctx.font = `600 24px ${FONT}`;
       const tw0 = ctx.measureText(tm).width;
       ctx.font = `700 ${TS.eff}px ${FONT}`;
-      const maxW = RX + RW - 24 - tw0 - 24 - 14 - 8 - ex0;
+      const maxW = RX + RW - 24 - tw0 - 8 - 22 - 6 - ex0; // timer text + gap + clock icon + small breathing room
       if(ctx.measureText(nm).width > maxW){
         while(nm.length > 1 && ctx.measureText(nm + '…').width > maxW) nm = nm.slice(0, -1);
         nm = nm.replace(/\s+$/, '') + '…';
