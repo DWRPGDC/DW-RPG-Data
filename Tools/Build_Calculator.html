@@ -7749,6 +7749,7 @@ const SHARE_EFFECTS = [
   { id:'Dexterity Up', em:'💨', timed:true },
   { id:'Haste',        em:'⚡', timed:true },
   { id:'Damage Up',    em:'💥', timed:true },
+  { id:'Attack Up (Percentage)', short:'Attack Up %', em:'⚔️', timed:true },
   { id:'Anemo DMG',    em:'🌀', timed:true },
   { id:'Geo DMG',      em:'🔶', timed:true },
   { id:'Cryo DMG',     em:'💠', timed:true },
@@ -7773,7 +7774,12 @@ function shareActiveEffects(){
   { const h = shareHpRaw(); if(h.max > 0 && h.cur > h.max) sel.add('Overhealed'); else sel.delete('Overhealed'); }
   if(sel.has('Goodwill')) sel.delete('Evildoer'); // can't have both; Goodwill wins
   if(SHARE_CHILL_LOCS.includes(shareBot.location)) sel.add('Chilled'); else sel.delete('Chilled');
-  return SHARE_EFFECTS.filter(e => sel.has(e.id));
+  // Order on the card = order you got them (order you ticked them). Goodwill/Evildoer can never be
+  // removed so they sit at the very top, then the lasting ones (Chilled/Overhealed/Sluggish), then the rest.
+  const order = shareBot.effects || [];
+  const tier = id => (id === 'Goodwill' || id === 'Evildoer') ? 0 : (id === 'Chilled' || id === 'Overhealed' || id === 'Sluggish') ? 1 : 2;
+  const pos = id => { const i = order.indexOf(id); return i < 0 ? -1 : i; }; // auto effects (not ticked) keep list order
+  return SHARE_EFFECTS.filter(e => sel.has(e.id)).sort((x, y) => tier(x.id) - tier(y.id) || pos(x.id) - pos(y.id));
 }
 const shareLocFile = n => n.toLowerCase().replace(/[.']/g, '').replace(/\s+/g, '_');
 let shareBot = { style:'classic', element:'', exp:'', avatar:'', avX:0, avY:0, avZoom:1, avRot:0, hpCur:'', manaCur:'', location:'', explored:'', effects:[], effectTimers:{}, mana:true };
@@ -8056,9 +8062,20 @@ async function renderBotShareImage(d, withIcons){
     const ex0 = RX + 28 + botEmoji(ctx, e.em, RX + 28, py, TS.effEmoji, EMOJI) + 6;
     const tm = e.timed ? String((shareBot.effectTimers || {})[e.id] || '').trim() : '';
     ctx.font = `700 ${TS.eff}px ${FONT}`; ctx.fillStyle = K.ink;
-    ctx.fillText(e.id, ex0, py - 1.5);
+    let nm = e.id;
+    if(tm){ // long names get cut with "…" so they never run into the timer (like the real card)
+      ctx.font = `600 24px ${FONT}`;
+      const tw0 = ctx.measureText(tm).width;
+      ctx.font = `700 ${TS.eff}px ${FONT}`;
+      const maxW = RX + RW - 24 - tw0 - 24 - 14 - 8 - ex0;
+      if(ctx.measureText(nm).width > maxW){
+        while(nm.length > 1 && ctx.measureText(nm + '…').width > maxW) nm = nm.slice(0, -1);
+        nm = nm.replace(/\s+$/, '') + '…';
+      }
+    }
+    ctx.fillText(nm, ex0, py - 1.5);
     if(tm){
-      const nameEnd = ex0 + ctx.measureText(e.id).width;
+      const nameEnd = ex0 + ctx.measureText(nm).width;
       let fs = 24, tw;
       for(;;){ // shrink a long timer until it clears the effect name
         ctx.font = `600 ${fs}px ${FONT}`; tw = ctx.measureText(tm).width;
@@ -8140,7 +8157,7 @@ function initShareModal(){
   SHARE_EFFECTS.forEach(e => {
     const row = document.createElement('label'); row.className = 'share-fx-row';
     const cb = document.createElement('input'); cb.type = 'checkbox';
-    const tx = document.createElement('span'); tx.textContent = e.id;
+    const tx = document.createElement('span'); tx.textContent = e.short || e.id;
     row.append(cb, fxIcon(e), tx);
     let ti = null, tw = null;
     if(e.timed){
@@ -8150,7 +8167,7 @@ function initShareModal(){
         clearTimeout(ti._t); ti._t = setTimeout(refreshShareImage, 300);
       });
       tw = document.createElement('label'); tw.className = 'share-fx-tm';
-      const tn = document.createElement('span'); tn.className = 'share-fx-name'; tn.textContent = e.id;
+      const tn = document.createElement('span'); tn.className = 'share-fx-name'; tn.textContent = e.short || e.id;
       tw.append(fxIcon(e), tn, ti); fxTimers.appendChild(tw); // timers live below so the tiles never change size
     }
     if(e.auto){ const a = document.createElement('span'); a.className = 'share-fx-auto'; a.textContent = e.autoLabel || 'auto'; a.title = e.id === 'Chilled' ? 'Automatic while in a cold location' : 'Automatic when HP is above max'; row.append(a); }
