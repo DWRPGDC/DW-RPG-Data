@@ -807,10 +807,13 @@
   .dps-hero{
     position:sticky; top:0; z-index:6; margin:0 -16px 14px; padding:12px 16px;
     background:var(--panel); border-bottom:1px solid var(--line);
-    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    display:flex; flex-direction:column; align-items:stretch; gap:4px;
   }
+  .dps-hero-row{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
   .dps-hero-label{ font-size:.9rem; font-weight:600; color:var(--ink-dim); }
+  .dps-hero-label small{ font-weight:400; font-size:.74rem; }
   .dps-hero-val{ font-size:1.9rem; font-weight:700; line-height:1.1; color:var(--ink); }
+  .dps-hero-val.is-sub{ font-size:1.2rem; color:var(--ink-dim); }
 
   .dps-sec{ border:1px solid var(--line); border-radius:12px; background:var(--card); margin-bottom:12px; }
   .dps-sec > summary{
@@ -964,14 +967,13 @@
         </div>
       </div>
       <div class="dps-body">
-        <div class="dps-hero" id="dpsHero"><span class="dps-hero-label">Avg damage</span><span class="dps-hero-val" id="dpsHeroVal">—</span></div>
+        <div class="dps-hero" id="dpsHero"><div class="dps-hero-row"><span class="dps-hero-label">Avg basic hit <small>(no one-turn effects)</small></span><span class="dps-hero-val" id="dpsHeroBasicVal">—</span></div><div class="dps-hero-row"><span class="dps-hero-label">This turn <small>(with the action below)</small></span><span class="dps-hero-val is-sub" id="dpsHeroVal">—</span></div></div>
         <details class="dps-sec" open>
         <summary>Action</summary>
         <div class="dps-toggle-row" style="display:block;">
           <label for="dpsActionSelect" style="display:block; margin-bottom:4px;">Action this turn</label>
           <select id="dpsActionSelect">
             <option value="basic">Basic Attack</option>
-            <option value="curseNormal">Cast Curse (a spell — uses your whole turn)</option>
           </select>
           <div class="dps-hint" id="dpsActionHint"></div>
         </div>
@@ -1112,6 +1114,83 @@
           <input type="number" id="dpsKindnessInput" min="1" max="10" step="1" value="1" style="width:56px; margin-bottom:0;">
         </div>
 
+        </details>
+        <details class="dps-sec" open>
+        <summary>Battle effects</summary>
+        <div class="dps-toggle-row">
+          <label for="dpsAtkUpFlatInput">⚔️ Attack Up (flat)
+            <span class="dps-term-def">Adds this amount to both ends of your attack range, before any % bonus. Add up every flat food or potion you have active (different foods stack, the same food only refreshes): Sticky Honey Roast +12 / +22 / +35, Barbatos Ratatouille +5, Sunset Berry Tea +100, Perfect Mondstadt Grilled Fish +20.</span>
+          </label>
+          <input type="number" id="dpsAtkUpFlatInput" min="0" step="1" value="0" style="width:84px; margin-bottom:0;">
+        </div>
+        <div class="dps-toggle-row" style="display:block;">
+          <label for="dpsAtkUpPctSelect" style="display:block; margin-bottom:4px;">⚔️ Attack Up (%)</label>
+          <span class="dps-term-def">Raises your ATK by this percentage (Adeptus' Temptation). Only the strongest percentage ATK bonus applies, so it doesn't stack with Tipsy.</span>
+          <select id="dpsAtkUpPctSelect">
+            <option value="0">— None —</option>
+            <option value="8">Suspicious Adeptus' Temptation (+8% ATK)</option>
+            <option value="17">Adeptus' Temptation (+17% ATK)</option>
+            <option value="25">Perfect Adeptus' Temptation (+25% ATK)</option>
+          </select>
+        </div>
+        <div class="dps-toggle-row">
+          <label for="dpsTipsyToggle">🍷 Tipsy (A Jug of Wine)
+            <span class="dps-term-def">+5% ATK. Only the strongest percentage ATK bonus applies, so it doesn't stack with Attack Up (%). The travel slowdown doesn't matter for damage.</span>
+          </label>
+          <div class="dps-toggle" id="dpsTipsyToggle"></div>
+        </div>
+        <div class="dps-toggle-row">
+          <label for="dpsCritUpInput">🎯 Critical Rate Up (percentage points)
+            <span class="dps-term-def">Added to your Crit Rate. Moon Pie is +10. Can be negative.</span>
+          </label>
+          <input type="number" id="dpsCritUpInput" min="-100" max="100" step="1" value="0" style="width:72px; margin-bottom:0;">
+        </div>
+        <div class="dps-toggle-row" style="display:block;">
+          <label for="dpsDamageUpSelect" style="display:block; margin-bottom:4px;">💥 Damage Up (Butter Chicken)</label>
+          <span class="dps-term-def">Raises all damage you deal by this percentage. Treated as its own multiplier on top of everything else.</span>
+          <select id="dpsDamageUpSelect">
+            <option value="0">— None —</option>
+            <option value="3">Suspicious Butter Chicken (+3%)</option>
+            <option value="5">Butter Chicken (+5%)</option>
+            <option value="8">Perfect Butter Chicken (+8%)</option>
+          </select>
+        </div>
+        <div class="dps-toggle-row">
+          <label for="dpsOilToggle">🛢️ Essential Oil matches the enemy's element
+            <span class="dps-term-def">Frosting, Flaming, Streaming, Shocking, Unmoving or Gushing Essential Oil gives +20% damage to enemies of that element. Turn this on only if the enemy has the element of your oil.</span>
+          </label>
+          <div class="dps-toggle" id="dpsOilToggle"></div>
+        </div>
+        <div class="dps-toggle-row">
+          <label for="dpsMaxHpUpInput">❤️ Max HP Up (flat)
+            <span class="dps-term-def">Added to your Max HP (Almond Tofu +50 / +100 / +150, Cream Stew +50). Matters for damage that scales with Max HP: Kindle, HP-based spells, and Staff of Homa's HP value.</span>
+          </label>
+          <input type="number" id="dpsMaxHpUpInput" min="0" step="1" value="0" style="width:84px; margin-bottom:0;">
+        </div>
+        <div class="dps-toggle-row">
+          <label for="dpsPlagueStacks">🧪 Plague stacks on enemy
+            <span class="dps-term-def">Each stack makes your next basic attack hit harder (1.2x per stack, up to 5), same idea as Curse.</span>
+          </label>
+          <input type="number" id="dpsPlagueStacks" min="0" max="5" step="1" value="0" style="width:56px; margin-bottom:0;">
+        </div>
+        <div class="dps-toggle-row">
+          <label for="dpsEmpoweredToggle">✨ Empowered
+            <span class="dps-term-def">Your next outgoing attack deals 1.5x damage. Only the first hit is changed, not the follow-up.</span>
+          </label>
+          <div class="dps-toggle" id="dpsEmpoweredToggle"></div>
+        </div>
+        <div class="dps-toggle-row" style="display:block;">
+          <label for="dpsHexedSelect" style="display:block; margin-bottom:4px;">🔮 Hexed</label>
+          <span class="dps-term-def">Your next outgoing attack deals this much less damage (Hex level 1-5). Only the first hit is changed, not the follow-up.</span>
+          <select id="dpsHexedSelect">
+            <option value="0">— None —</option>
+            <option value="20">Hex Lv1 (-20%)</option>
+            <option value="40">Hex Lv2 (-40%)</option>
+            <option value="60">Hex Lv3 (-60%)</option>
+            <option value="80">Hex Lv4 (-80%)</option>
+            <option value="90">Hex Lv5 (-90%)</option>
+          </select>
+        </div>
         </details>
         <details class="dps-sec" open>
         <summary>Target &amp; extra skills</summary>
@@ -1594,11 +1673,13 @@
         <h3>Expected Damage</h3>
         <ul>
           <li>Click <strong>📊 Show Avg DPS</strong> under Final Stats to open the damage calculator.</li>
-          <li><strong>What are you doing this turn?</strong> picks your action: a Basic Attack, casting Curse (a spell — costs your whole turn), Slash (Primordial Jade Winged-Spear only — locked on turn 1 unless Vigilance/Bash also procs that turn, and has a 1-turn cooldown; toggle "This is turn 1" to match), Heavy Attack (any Claymore — 1.5x damage, 4-turn cooldown), or a catalyst spell (Chihayaburu, Fireball line, Meteor, Stormeye, Curse) — spells only show up here if you have a Catalyst-type weapon equipped, except Curse which is always available. Lost Prayer to the Sacred Winds gives you an extra turn after casting a spell to cast one more spell (same or different) — that bonus cast can't trigger Lost Prayer again.</li>
+          <li><strong>What are you doing this turn?</strong> picks your action: a Basic Attack, Slash (Primordial Jade Winged-Spear only — locked on turn 1 unless Vigilance/Bash also procs that turn, and has a 1-turn cooldown; toggle "This is turn 1" to match), Heavy Attack (any Claymore — 1.5x damage, 4-turn cooldown), or a catalyst spell (Chihayaburu, Fireball line, Meteor, Stormeye) — spells only show up here if you have a Catalyst-type weapon equipped. Lost Prayer to the Sacred Winds gives you an extra turn after casting a spell to cast one more spell (same or different) — that bonus cast can't trigger Lost Prayer again.</li>
           <li><strong>Enemy has an element</strong> (Bows only): Bows deal 20% less damage to enemies with an element, so toggle this on when your target has one — it applies to every damage source below.</li>
-          <li>Spells and Slash replace your basic attack for the turn and never trigger the Vigilance/Bash follow-up. Curse is a spell too, so it can't be cast as a "free" Vigilance/Bash bonus action — only Basic Attack triggers the follow-up.</li>
+          <li>Spells and Slash replace your basic attack for the turn and never trigger the Vigilance/Bash follow-up. Only Basic Attack triggers the follow-up.</li>
           <li><strong>Vigilance/Bash</strong> — pick your unlocked tier to add its follow-up hit onto a Basic Attack.</li>
           <li><strong>Modifiers:</strong> toggle <strong>Paladin</strong> to swap ATK and DV, set <strong>Current HP %</strong> if Staff of Homa is equipped (its low-HP multiplier applies automatically), pick a <strong>Sage</strong> tier for bonus damage vs elemental enemies (basic attacks only), and enter existing <strong>Curse stacks</strong> on the enemy (each stack multiplies the hit by 1.5x).</li>
+          <li><strong>Battle effects:</strong> enter the food, potion and wine effects you have active — Attack Up (flat and %), Tipsy, Critical Rate Up, Damage Up, an Essential Oil that matches the enemy's element, Max HP Up, Plague stacks on the enemy, and the one-hit Empowered (x1.5) and Hexed (-% damage) effects. Only the strongest percentage ATK bonus applies (Attack Up (%) and Tipsy don't stack). Empowered and Hexed change your first attack only, not the Vigilance/Bash follow-up.</li>
+          <li><strong>Avg basic hit</strong> (top of the window) is your plain basic attack with everything that only lasts one turn left out: the Vigilance/Bash follow-up, Bolster, Kindle/Spice, Empowered/Hexed, Curse/Plague stacks, the 5th-attack bonuses and unique ultimates. <strong>This turn</strong> below it includes those.</li>
           <li>This ignores enemy DR/DV — it's your raw expected output, not damage after enemy defense.</li>
         </ul>
       </div>
@@ -2151,6 +2232,16 @@ let state = {
   dpsHomaHpPct: 100,    // DPS panel: current HP % used for Staff of Homa's low-HP multiplier
   dpsSageBonus: 0,      // DPS panel: Sage elemental damage bonus % (0/2/4/6), basic attack only
   dpsCurseStacks: 0,    // DPS panel: existing Curse stacks on the enemy (each = x1.5, multiplicative)
+  dpsAtkUpFlat: 0,      // Battle effects: Attack Up (flat) - added to both ends of the ATK range
+  dpsAtkUpPct: 0,       // Battle effects: Attack Up (%) from Adeptus' Temptation (0 / 8 / 17 / 25)
+  dpsTipsy: false,      // Battle effects: Tipsy (wine) +5% ATK - only the strongest % ATK bonus applies
+  dpsCritUp: 0,         // Battle effects: Critical Rate Up (percentage points, can be negative)
+  dpsDamageUp: 0,       // Battle effects: Damage Up (0 / 3 / 5 / 8 %)
+  dpsOilActive: false,  // Battle effects: an Essential Oil that matches the enemy's element (+20% damage)
+  dpsEmpowered: false,  // Battle effects: Empowered - next outgoing attack x1.5
+  dpsHexed: 0,          // Battle effects: Hexed - next outgoing attack deals this % less
+  dpsPlagueStacks: 0,   // Battle effects: Plague stacks on the enemy (each = x1.2, up to 5)
+  dpsMaxHpUp: 0,        // Battle effects: Max HP Up (flat)
   dpsMasteryLevel: 0,   // DPS panel: level of the matching Weapon Mastery skill learned (0 = not learned), pct pulled from skillsData
   dpsGuashua: false,    // DPS panel: Guashua Arts active (Sword) — +5% dmg on non-crit hits
   dpsFavonius: 0,       // DPS panel: Favonius Bladework (Sword) — turns elapsed this battle, +3% dmg each, cumulative
@@ -2171,7 +2262,7 @@ let state = {
     cv:{improve:false, lock:false, target:null}, dr:{improve:false, lock:false, target:null}, dv:{improve:false, lock:false, target:null}
   },
   dpsOptimizePresets: [], // Bag Optimizer: saved {id, name, goal, weight, statWeights, upgradeStats} presets
-  dpsAction: 'basic',   // DPS panel: 'basic' / 'curseNormal' / 'slash' / 'spell:<id>|<level>'
+  dpsAction: 'basic',   // DPS panel: 'basic' / 'slash' / 'heavyAttack' / 'spell:<id>|<level>'
   darkMode: false,
   showRollQuality: false,
   ignoreWlLocks: false, // Settings > WL Unlock: skip the World Level checks for Evolve and weapon use
@@ -5149,6 +5240,30 @@ function dpsMaxHpMult(){
   return state.dpsBadOmen ? 0.9 : 1;
 }
 
+// ---- Battle effects (food / potion / wine buffs, plus Empowered / Hexed) ----
+// Only the strongest percentage ATK bonus applies: Attack Up (%) and Tipsy (+5%) never stack.
+function dpsAtkPctBonus(){
+  return Math.max(state.dpsAtkUpPct || 0, state.dpsTipsy ? 5 : 0);
+}
+// Damage Up and a matching Essential Oil (+20% vs that element) raise the final damage of every hit.
+function dpsBuffDamageMult(){
+  return (1 + (state.dpsDamageUp || 0) / 100) * (state.dpsOilActive ? 1.2 : 1);
+}
+// Empowered (x1.5) and Hexed (-X%) only change the NEXT outgoing attack.
+function dpsNextAttackMult(){
+  return (state.dpsEmpowered ? 1.5 : 1) * (1 - Math.min(100, Math.max(0, state.dpsHexed || 0)) / 100);
+}
+function battleBuffConstants(){
+  return {
+    atkFlat: state.dpsAtkUpFlat || 0,
+    atkPctMult: 1 + dpsAtkPctBonus() / 100,
+    crUp: state.dpsCritUp || 0,
+    hpUp: state.dpsMaxHpUp || 0,
+    buffMult: dpsBuffDamageMult(),
+    nextMult: dpsNextAttackMult()
+  };
+}
+
 // Staff of Homa: tiered low-HP multiplier (wiki): 2x at 50% HP or below,
 // 3x at 20% or below, 4x at 5% or below. Not active vs Weekly Bosses.
 function homaMultiplier(currentHp, maxHp){
@@ -5348,10 +5463,77 @@ function setupDpsExtraSkills(){
 }
 
 let dpsSelectEnhanced = {};
+
+// Battle effects inputs (wired once, kept in sync with state on every render).
+const dpsBuffSelects = [
+  { id:'dpsAtkUpPctSelect', key:'dpsAtkUpPct' },
+  { id:'dpsDamageUpSelect', key:'dpsDamageUp' },
+  { id:'dpsHexedSelect', key:'dpsHexed' }
+];
+const dpsBuffToggles = [
+  { id:'dpsTipsyToggle', key:'dpsTipsy' },
+  { id:'dpsOilToggle', key:'dpsOilActive' },
+  { id:'dpsEmpoweredToggle', key:'dpsEmpowered' }
+];
+const dpsBuffNumbers = [
+  { id:'dpsAtkUpFlatInput', key:'dpsAtkUpFlat', min:0, max:1000000 },
+  { id:'dpsCritUpInput', key:'dpsCritUp', min:-100, max:100 },
+  { id:'dpsMaxHpUpInput', key:'dpsMaxHpUp', min:0, max:1000000 },
+  { id:'dpsPlagueStacks', key:'dpsPlagueStacks', min:0, max:5, int:true }
+];
+function setupDpsBattleEffects(){
+  dpsBuffSelects.forEach(d => {
+    const el = document.getElementById(d.id);
+    if(!el) return;
+    if(!el.dataset.wired){
+      el.dataset.wired = '1';
+      el.addEventListener('change', () => {
+        state[d.key] = parseFloat(el.value) || 0;
+        scheduleAutosave();
+        renderDpsPanel();
+      });
+      dpsSelectEnhanced[d.key] = enhanceSelectEl(el);
+    }
+    el.value = String(state[d.key] || 0);
+    if(el.selectedIndex < 0){ state[d.key] = 0; el.value = '0'; }
+    if(dpsSelectEnhanced[d.key] && dpsSelectEnhanced[d.key].sync) dpsSelectEnhanced[d.key].sync();
+  });
+  dpsBuffToggles.forEach(d => {
+    const el = document.getElementById(d.id);
+    if(!el) return;
+    if(!el.dataset.wired){
+      el.dataset.wired = '1';
+      el.addEventListener('click', () => {
+        state[d.key] = !state[d.key];
+        scheduleAutosave();
+        renderDpsPanel();
+      });
+    }
+    el.classList.toggle('is-active', !!state[d.key]);
+  });
+  dpsBuffNumbers.forEach(d => {
+    const el = document.getElementById(d.id);
+    if(!el) return;
+    if(!el.dataset.wired){
+      el.dataset.wired = '1';
+      el.addEventListener('input', () => {
+        let v = parseFloat(el.value);
+        if(isNaN(v)) v = 0;
+        if(d.int) v = Math.round(v);
+        state[d.key] = Math.min(d.max, Math.max(d.min, v));
+        scheduleAutosave();
+        renderDpsPanel();
+      });
+    }
+    if(document.activeElement !== el) el.value = state[d.key] || 0;
+  });
+}
+
 function renderDpsPanel(){
   const resultsDiv = document.getElementById('dpsResults');
   if(!resultsDiv || !currentTotals) return;
   setupDpsExtraSkills();
+  setupDpsBattleEffects();
 
   // Populate the follow-up select once.
   const followSelect = document.getElementById('dpsVigilanceSelect');
@@ -5397,7 +5579,6 @@ function renderDpsPanel(){
     actionSelect.dataset.builtFor = actionBuiltKey;
     actionSelect.innerHTML = `
       <option value="basic">Basic Attack</option>
-      <option value="curseNormal">Cast Curse (a spell — uses your whole turn)</option>
     `;
     if(slashAvailable){
       const o = document.createElement('option');
@@ -5421,6 +5602,7 @@ function renderDpsPanel(){
       if(spellGroup.childElementCount) actionSelect.appendChild(spellGroup);
     }
     actionSelect.value = state.dpsAction || 'basic';
+    if(actionSelect.selectedIndex < 0) actionSelect.value = 'basic'; // e.g. an old saved action that no longer exists
     if(actionSelect.value !== state.dpsAction) { state.dpsAction = actionSelect.value; }
     if(dpsSelectEnhanced.action) dpsSelectEnhanced.action.sync();
   }
@@ -5438,7 +5620,6 @@ function renderDpsPanel(){
   if(actionHint){
     const hints = {
       basic: 'Rolls your ATK range and applies crit. Adds the Vigilance/Bash follow-up below if you have one selected.',
-      curseNormal: 'A spell — no damage this turn, just marks the enemy. The mark boosts your next basic attack (1.5x per stack). Like other spells, it can\'t be cast as a Vigilance/Bash bonus action.',
       slash: 'Hits every enemy for 100% of your ATK and heals 10% of the damage dealt. Doesn\'t trigger the follow-up. Locked on turn 1 unless Vigilance/Bash also procs that turn, and has a 1-turn cooldown after use.',
       heavyAttack: 'Deals 1.5x your normal hit to one enemy. Doesn\'t trigger the follow-up. Has a 4-turn cooldown after use.',
     };
@@ -5934,7 +6115,7 @@ function renderDpsPanel(){
   const homaAbsRow = document.getElementById('dpsHomaAbsRow');
   const homaAbsInput = document.getElementById('dpsHomaHpAbs');
   const homaMaxHpLabel = document.getElementById('dpsHomaMaxHpLabel');
-  const homaMaxHp = ((currentTotals && currentTotals.hp) || 0) * dpsMaxHpMult();
+  const homaMaxHp = (((currentTotals && currentTotals.hp) || 0) + (state.dpsMaxHpUp || 0)) * dpsMaxHpMult();
   if(homaRow) homaRow.style.display = isHoma ? 'flex' : 'none';
   if(homaAbsRow) homaAbsRow.style.display = isHoma ? 'flex' : 'none';
   function setHomaHp(v){
@@ -5970,19 +6151,43 @@ function renderDpsPanel(){
   if(homaMaxHpLabel) homaMaxHpLabel.textContent = round(homaMaxHp);
 
   // Work off a copy so toggling Paladin doesn't mutate the real totals used elsewhere.
+  const bc = battleBuffConstants(); // Battle effects (Attack Up, Crit Rate Up, Max HP Up, Damage Up, Empowered / Hexed)
   let { atkLow, atkHigh, cr, cv, dv, hp: maxHp } = currentTotals;
-  maxHp = maxHp * dpsMaxHpMult(); // Bad Omen: -10% Max HP
-  const finalMult = dpsFinalDamageMult(); // Sluggish / Fear
+  const hpBeforeOmen = maxHp + bc.hpUp;
+  maxHp = hpBeforeOmen * dpsMaxHpMult(); // Bad Omen: -10% Max HP
+  cr += bc.crUp;
+  const debuffMult = dpsFinalDamageMult(); // Sluggish / Fear / Overhealed
+  const finalMult = debuffMult * bc.buffMult; // ...and Damage Up / Essential Oil
+  const nextAttackMult = bc.nextMult; // Empowered / Hexed - first hit only
   const notes = [];
   if(state.dpsBadOmen){
-    notes.push(`Bad Omen: Max HP -10% (${round(currentTotals.hp)} → ${round(maxHp)}).`);
+    notes.push(`Bad Omen: Max HP -10% (${round(hpBeforeOmen)} → ${round(maxHp)}).`);
   }
-  if(finalMult !== 1){
+  if(debuffMult !== 1){
     const parts = [];
     if(state.dpsSluggish) parts.push('Sluggish -10%');
     if(state.dpsFear) parts.push('Fear -20%');
     if(state.dpsOverhealed) parts.push('Overhealed -50%');
-    notes.push(`${parts.join(' & ')}: final damage x${round(finalMult)}.`);
+    notes.push(`${parts.join(' & ')}: final damage x${round(debuffMult)}.`);
+  }
+  if(bc.atkFlat) notes.push(`Attack Up (flat): +${bc.atkFlat} added to both ends of your ATK range (before the % bonus).`);
+  if(dpsAtkPctBonus()){
+    const both = state.dpsTipsy && state.dpsAtkUpPct;
+    notes.push(`Attack Up (%): +${dpsAtkPctBonus()}% ATK${both ? ' — only the strongest percentage bonus applies, so Tipsy and Attack Up (%) do not stack' : ''}.`);
+  }
+  if(bc.crUp) notes.push(`Critical Rate Up: ${bc.crUp > 0 ? '+' : ''}${bc.crUp}% Crit Rate (${round(currentTotals.cr)}% → ${round(cr)}%).`);
+  if(bc.hpUp) notes.push(`Max HP Up: +${bc.hpUp} Max HP.`);
+  if(bc.buffMult !== 1){
+    const parts = [];
+    if(state.dpsDamageUp) parts.push(`Damage Up +${state.dpsDamageUp}%`);
+    if(state.dpsOilActive) parts.push('Essential Oil +20%');
+    notes.push(`${parts.join(' & ')}: final damage x${round(bc.buffMult)}.`);
+  }
+  if(nextAttackMult !== 1){
+    const parts = [];
+    if(state.dpsEmpowered) parts.push('Empowered x1.5');
+    if(state.dpsHexed) parts.push(`Hexed -${state.dpsHexed}%`);
+    notes.push(`${parts.join(' & ')}: x${round(nextAttackMult)} on your first attack only (not the follow-up or bonus damage).`);
   }
   if(state.dpsPaladin){
     // Paladin: DV becomes ATK (flat, both ends of the range), current (lowest) ATK becomes the new DV.
@@ -5991,6 +6196,10 @@ function renderDpsPanel(){
     dv = newDv;
     notes.push(`Paladin swap: ATK is now flat ${round(dv)} (from old DV), DV is now ${round(newDv)} (from old lowest ATK).`);
   }
+  if(bc.atkFlat || bc.atkPctMult !== 1){
+    atkLow = (atkLow + bc.atkFlat) * bc.atkPctMult;
+    atkHigh = (atkHigh + bc.atkFlat) * bc.atkPctMult;
+  }
 
   const dpsConst = precomputeDpsSearchConstants();
   const wctx = precomputeWeaponDpsContext(state.weapon);
@@ -5998,6 +6207,8 @@ function renderDpsPanel(){
   const { masterySkill: masterySkillCalc, masteryPct: masteryPctCalc, favoniusPct } = wctx;
   // One basic-attack hit (the modifiers that only apply to real basic attacks, per how the bot rolls damage).
   const basicHit = () => basicHitDamage(wctx, dpsConst, atkLow, atkHigh, cr, cv);
+  // Plain average basic hit: no follow-up, Bolster, Kindle/Spice, Empowered/Hexed, Curse/Plague stacks, 5th-attack bonuses or unique ultimates.
+  const steadyHit = basicHitDamage(wctx, steadyDpsConstants(dpsConst), atkLow, atkHigh, cr, cv) * finalMult;
 
   if(masteryPctCalc > 0){
     notes.push(`${masterySkillCalc.name}: +${masteryPctCalc}% damage while this weapon type is equipped.`);
@@ -6026,6 +6237,9 @@ function renderDpsPanel(){
   }
   if(curseStacks > 0){
     notes.push(`Curse: ${curseStacks} stack${curseStacks > 1 ? 's' : ''} = ${round(curseMult)}x on the next basic attack.`);
+  }
+  if(dpsConst.plagueStacks > 0){
+    notes.push(`Plague: ${dpsConst.plagueStacks} stack${dpsConst.plagueStacks > 1 ? 's' : ''} = ${round(dpsConst.plagueMult)}x on the next basic attack.`);
   }
   if(sageBonus > 0){
     notes.push(`Sage: +${sageBonus}% vs elemental enemies (basic attack only).`);
@@ -6059,8 +6273,6 @@ function renderDpsPanel(){
         }
       }
     }
-  } else if(action === 'curseNormal'){
-    notes.push(`This turn is spent casting Curse — no damage dealt, and no follow-up (it isn't a basic attack). The mark boosts your NEXT basic attack.`);
   } else if(action === 'slash' && isPjws){
     // Slash: 100% of attack, hits all enemies, 1-turn cooldown, heals 10% of total damage dealt.
     // Weapon-based (not the ATK-roll auto-attack), so it still benefits from Homa/Curse/Sage on the underlying attack value.
@@ -6128,7 +6340,7 @@ function renderDpsPanel(){
       } else {
         const tHp = state.dpsTargetHp || 0;
         const capPct = (targetType === 'boss' || targetType === 'player') ? 50 : 100;
-        const capVal = (currentTotals.atkHigh || 0) * capPct / 100;
+        const capVal = ((currentTotals.atkHigh || 0) + bc.atkFlat) * bc.atkPctMult * capPct / 100;
         kindleDmg = Math.min(tHp * kc.pct / 100, capVal);
         kindleLabel = `${kc.name} Lv${kc.level} (${kc.pct}% of target's HP, cap ${round(capVal)})`;
         if(!tHp) notes.push('Spice: enter the target\'s current HP to see its bonus damage.');
@@ -6139,7 +6351,14 @@ function renderDpsPanel(){
     notes.push('Backstab / Bolster / Sniper / Kindle / Spice only apply to weapon attacks, not to spells or Curse.');
   }
 
-  // Sluggish / Fear: reduce the FINAL damage of every hit (applied last).
+  // Empowered / Hexed: only the next outgoing attack (the first hit) is changed; the follow-up and bonus damage are not.
+  if(nextAttackMult !== 1){
+    hit1 *= nextAttackMult; slashDmg *= nextAttackMult; heavyDmg *= nextAttackMult;
+    slashHeal = slashDmg * 0.10;
+    if(spellDmg != null) spellDmg *= nextAttackMult;
+  }
+
+  // Sluggish / Fear / Overhealed reduce - and Damage Up / Essential Oil raise - the FINAL damage of every hit (applied last).
   if(finalMult !== 1){
     hit1 *= finalMult; hit2 *= finalMult; slashDmg *= finalMult; heavyDmg *= finalMult;
     slashHeal = slashDmg * 0.10;
@@ -6161,6 +6380,8 @@ function renderDpsPanel(){
     ${spellLabel2 ? `<div class="dps-row"><span>${spellLabel2}</span><span class="dps-val">${spellDmg2 == null ? '—' : round(spellDmg2)}</span></div>` : ''}
     <div class="dps-row dps-total"><span>Total expected (this turn)</span><span class="dps-val">${total ? round(total) : (spellDmg == null ? '—' : 0)}</span></div>
   `;
+  const heroBasicVal = document.getElementById('dpsHeroBasicVal');
+  if(heroBasicVal) heroBasicVal.textContent = steadyHit ? Number(round(steadyHit)).toLocaleString() : '0';
   const heroVal = document.getElementById('dpsHeroVal');
   if(heroVal) heroVal.textContent = total ? Number(round(total)).toLocaleString() : (spellDmg == null ? '—' : '0');
   if(notes.length){
@@ -6173,7 +6394,8 @@ function renderDpsPanel(){
 // Pure version of the stat-totals half of computeAndRenderTotals — takes a candidate
 // weapon+artifact loadout instead of reading it off `state`, and does no DOM work.
 function computeDpsForLoadout(weaponName, totals){
-  return computeDpsFast(precomputeWeaponDpsContext(weaponName), totals, precomputeDpsSearchConstants());
+  // Plain average basic hit (no one-turn effects), used by the share card.
+  return computeDpsFast(precomputeWeaponDpsContext(weaponName), totals, steadyDpsConstants(precomputeDpsSearchConstants()));
 }
 
 function gatherWeaponCandidates(){
@@ -6376,7 +6598,19 @@ function precomputeDpsSearchConstants(){
     const lvl = sk && (sk.levels || []).find(l => l.level === parseInt(levelStr, 10));
     if(lvl && skillId !== 'bolster') followUp = { pct: parseFollowUpPct(lvl.effect), flatAtk: isFlatAtkFollowUp(lvl.effect) };
   }
-  return { curseStacks, curseMult, sageBonus, uniqueMult, followUp, skillMult: dpsSkillHitMult() };
+  const plagueStacks = Math.min(5, Math.max(0, state.dpsPlagueStacks || 0));
+  return { curseStacks, curseMult, sageBonus, uniqueMult, followUp, skillMult: dpsSkillHitMult(),
+           plagueStacks, plagueMult: Math.pow(1.2, plagueStacks),
+           katzlein: !!state.dpsKatzlein, sobp: !!state.dpsSobp,
+           ...battleBuffConstants() };
+}
+
+// The same constants with everything that only lasts one turn switched off: Curse / Plague stacks (used up by the
+// next hit), Empowered / Hexed, the Vigilance / Bash follow-up, the 5th-attack bonuses and unique ultimates.
+// What is left is the plain average basic hit.
+function steadyDpsConstants(c){
+  return { ...c, curseStacks:0, curseMult:1, plagueStacks:0, plagueMult:1, uniqueMult:1,
+           katzlein:false, sobp:false, followUp:null, nextMult:1 };
 }
 
 // One basic-attack hit with every modifier that applies to real basic attacks (Curse, Sage, Homa,
@@ -6384,6 +6618,7 @@ function precomputeDpsSearchConstants(){
 function basicHitDamage(ctx, c, atkLow, atkHigh, cr, cv){
   let dmg = expectedHitDamage(atkLow, atkHigh, cr, cv);
   if(c.curseStacks > 0) dmg *= c.curseMult;
+  if(c.plagueStacks > 0) dmg *= c.plagueMult;
   if(c.sageBonus > 0) dmg *= (1 + c.sageBonus / 100);
   if(ctx.isHoma){
     const hpPct = state.dpsHomaHpPct != null ? state.dpsHomaHpPct : 100;
@@ -6397,8 +6632,8 @@ function basicHitDamage(ctx, c, atkLow, atkHigh, cr, cv){
     dmg *= (1 + 0.05 * (1 - critChance));
   }
   if(ctx.favoniusPct > 0) dmg *= (1 + ctx.favoniusPct / 100);
-  if(state.dpsKatzlein && ctx.isSword) dmg *= 1.5;
-  if(state.dpsSobp && ctx.isSobp) dmg *= 5;
+  if(c.katzlein && ctx.isSword) dmg *= 1.5;
+  if(c.sobp && ctx.isSobp) dmg *= 5;
   if(c.skillMult && c.skillMult !== 1) dmg *= c.skillMult; // Backstab (Human targets) / Sniper (expected value vs Bosses etc.)
   if(c.uniqueMult !== 1) dmg *= c.uniqueMult;
   return dmg;
@@ -6412,6 +6647,12 @@ function computeDpsFast(ctx, totals, c){
     atkLow = dv; atkHigh = dv;
     dv = newDv;
   }
+  // Battle effects: flat ATK first, then the % bonus; Crit Rate Up adds percentage points.
+  if(c.atkFlat || c.atkPctMult !== 1){
+    atkLow = (atkLow + c.atkFlat) * c.atkPctMult;
+    atkHigh = (atkHigh + c.atkFlat) * c.atkPctMult;
+  }
+  cr += c.crUp;
   const hit1 = basicHitDamage(ctx, c, atkLow, atkHigh, cr, cv);
   let hit2 = 0;
   if(c.followUp){
@@ -6419,7 +6660,8 @@ function computeDpsFast(ctx, totals, c){
       ? avgRoll(atkLow, atkHigh) * (c.followUp.pct / 100)
       : hit1 * (c.followUp.pct / 100);
   }
-  return (hit1 + hit2) * dpsFinalDamageMult();
+  // Empowered / Hexed change the first hit only (the follow-up was worked out from the unchanged hit).
+  return (hit1 * c.nextMult + hit2) * dpsFinalDamageMult() * c.buffMult;
 }
 
 // Rough "how hard is this build is to kill" figure, used only by the Bag Optimizer's
@@ -7748,6 +7990,9 @@ const SHARE_EFFECTS = [
   { id:'Poisoned', em:'☠️', timed:true },
   { id:'Dexterity Up', em:'💨', timed:true },
   { id:'Haste',        em:'⚡', timed:true },
+  { id:'Defence Rate Up', short:'DEF Up', em:'🛡️', timed:true },
+  { id:'Tipsy',        em:'🍷', timed:true },
+  { id:'Warmth',       em:'🔥', timed:true },
   { id:'Damage Up',    em:'💥', timed:true },
   { id:'Attack Up (Percentage)', short:'Attack Up %', em:'⚔️', timed:true },
   { id:'Anemo DMG',    em:'🌀', timed:true },
