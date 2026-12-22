@@ -764,6 +764,10 @@
   .share-fx-row .share-fx-auto{ display:none; } /* dashed border marks automatic effects */
   .share-fx-timers{ display:none; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; margin-top:6px; }
   .share-fx-tm{ display:flex; align-items:center; gap:6px; min-width:0; font-size:.72rem; color:var(--ink); text-transform:none; letter-spacing:0; font-family:'Inter', sans-serif; }
+  .share-fx-tm .custom-select{ flex:0 0 64px; }
+  .share-fx-tm .custom-select-trigger{ display:flex; align-items:center; justify-content:space-between; gap:4px; width:64px; height:24px; margin:0; padding:0 7px; font-size:.74rem; box-sizing:border-box; }
+  .share-fx-tm .custom-select-menu{ width:100%; min-width:64px; }
+  .share-fx-tm .custom-select-option{ padding:6px 8px; font-size:.74rem; }
   .share-fx-tm .share-fx-ico{ width:16px; height:16px; flex:0 0 auto; }
   .share-fx-tm span.share-fx-name{ flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .share-fx-tm input.share-fx-timer{ flex:0 0 52px; width:52px; height:24px; margin:0; padding:0 8px; font-size:.74rem; box-sizing:border-box; }
@@ -8109,7 +8113,10 @@ async function renderBotShareImage(d, withIcons){
   // Stat lines: a stat is only shown when its value is above 0 (zero / negative stats are hidden);
   // a line with nothing left is dropped and the card shrinks / grows to fit. Normal is 2 lines.
   const tt = d.totals || { hp:0, atkLow:0, atkHigh:0, cr:0, cv:0, dodge:0, dr:0, dv:0 };
-  const atkTxt = round(tt.atkLow) === round(tt.atkHigh) ? `${round(tt.atkLow)}` : `${round(tt.atkLow)}-${round(tt.atkHigh)}`;
+  // Attack Up % / Tipsy (+5%) raise the shown ATK; only the strongest applies, same as the DPS panel.
+  const atkPct = Math.max(effs.some(e => e.id === 'Attack Up (Percentage)') ? (+shareBot.atkUpPct || 8) : 0, effs.some(e => e.id === 'Tipsy') ? 5 : 0);
+  const atkLo = round(tt.atkLow * (1 + atkPct / 100)), atkHi = round(tt.atkHigh * (1 + atkPct / 100));
+  const atkTxt = atkLo === atkHi ? `${atkLo}` : `${atkLo}-${atkHi}`;
   const statLines = [
     [ { emo:'⚔️', label:'Attack:',     txt:atkTxt,                  v: 1 }, // Attack is always shown, even at 0
       { emo:'💨', label:'Dexterity:',  txt:String(round(tt.dodge)), v: round(tt.dodge) } ],
@@ -8426,7 +8433,17 @@ function initShareModal(){
       });
       tw = document.createElement('label'); tw.className = 'share-fx-tm';
       const tn = document.createElement('span'); tn.className = 'share-fx-name'; tn.textContent = e.short || e.id;
-      tw.append(fxIcon(e), tn, ti); fxTimers.appendChild(tw); // timers live below so the tiles never change size
+      tw.append(fxIcon(e), tn);
+      if(e.id === 'Attack Up (Percentage)'){
+        const sel = document.createElement('select'); sel.title = 'Attack Up strength';
+        [8, 17, 25].forEach(v => sel.add(new Option(`+${v}%`, v)));
+        sel.value = String(shareBot.atkUpPct || 8);
+        sel.addEventListener('change', () => { shareBot.atkUpPct = +sel.value; saveShareBot(); refreshShareImage(); });
+        tw.appendChild(sel);
+        const { wrap } = enhanceSelectEl(sel);
+        wrap.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); }); // stops the row's <label> re-clicking the trigger
+      }
+      tw.appendChild(ti); fxTimers.appendChild(tw); // timers live below so the tiles never change size
     }
     if(e.auto){ const a = document.createElement('span'); a.className = 'share-fx-auto'; a.textContent = e.autoLabel || 'auto'; a.title = e.id === 'Chilled' ? 'Automatic while in a cold location' : 'Automatic when HP is above max'; row.append(a); }
     cb.addEventListener('change', () => {
