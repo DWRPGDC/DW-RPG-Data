@@ -8025,7 +8025,8 @@ const SHARE_CHILL_LOCS = ['Wyrmrest Valley', 'Starglow Cavern', 'Entombed City']
 function shareHpRaw(){
   const t = (typeof currentTotals !== 'undefined' && currentTotals) || { hp:0 };
   const badOmen = (shareBot.effects || []).includes('Bad Omen');
-  const max = badOmen ? Math.max(1, Math.floor(t.hp * 0.9)) : round(t.hp);
+  const hp = t.hp + (state.dpsMaxHpUp || 0);
+  const max = (badOmen || state.dpsBadOmen) ? Math.max(1, Math.floor(hp * 0.9)) : round(hp);
   const m = String(shareBot.hpCur || '').trim().match(/^([\d.]+)\s*(%?)$/);
   let cur = max;
   if(m){ let v = parseFloat(m[1]); if(m[2]) v = max * v / 100; cur = Math.max(0, Math.round(v)); }
@@ -8112,10 +8113,12 @@ async function renderBotShareImage(d, withIcons){
   const MO = showMana ? 56 : 0; // extra height for the Mana row
   // Stat lines: a stat is only shown when its value is above 0 (zero / negative stats are hidden);
   // a line with nothing left is dropped and the card shrinks / grows to fit. Normal is 2 lines.
-  const tt = d.totals || { hp:0, atkLow:0, atkHigh:0, cr:0, cv:0, dodge:0, dr:0, dv:0 };
+  const tt = { ...(d.totals || { hp:0, atkLow:0, atkHigh:0, cr:0, cv:0, dodge:0, dr:0, dv:0 }) };
+  tt.cr += state.dpsCritUp || 0; // Crit Rate Up: changes the number, never listed as an effect
   // Attack Up % / Tipsy (+5%) raise the shown ATK; only the strongest applies, same as the DPS panel.
-  const atkPct = Math.max(effs.some(e => e.id === 'Attack Up (Percentage)') ? (+shareBot.atkUpPct || 8) : 0, effs.some(e => e.id === 'Tipsy') ? 5 : 0);
-  const atkLo = round(tt.atkLow * (1 + atkPct / 100)), atkHi = round(tt.atkHigh * (1 + atkPct / 100));
+  const atkFlat = state.dpsAtkUpFlat || 0;
+  const atkPct = Math.max(dpsAtkPctBonus(), effs.some(e => e.id === 'Attack Up (Percentage)') ? (+shareBot.atkUpPct || 8) : 0, effs.some(e => e.id === 'Tipsy') ? 5 : 0);
+  const atkLo = round((tt.atkLow + atkFlat) * (1 + atkPct / 100)), atkHi = round((tt.atkHigh + atkFlat) * (1 + atkPct / 100));
   const atkTxt = atkLo === atkHi ? `${atkLo}` : `${atkLo}-${atkHi}`;
   const statLines = [
     [ { emo:'⚔️', label:'Attack:',     txt:atkTxt,                  v: 1 }, // Attack is always shown, even at 0
@@ -8159,7 +8162,7 @@ async function renderBotShareImage(d, withIcons){
   const dimC = '#B8C4D4';
 
   // health
-  const hpMax = hasBadOmen ? Math.max(1, Math.floor(t.hp * 0.9)) : round(t.hp); // Bad Omen: -10% max HP
+  const hpMax = shareHpRaw().max; // includes Max HP Up and Bad Omen
   // Current value: blank = full, a number, or a percent ("50%"); clamped to 0..max.
   const parseCur = (str, max, allowOver) => {
     const m = String(str || '').trim().match(/^([\d.]+)\s*(%?)$/);
@@ -8454,7 +8457,23 @@ function initShareModal(){
     fxRows[e.id] = { row, cb, ti, tw, e };
     if(!e.auto) fxList.appendChild(row); // automatic effects (Chilled, Overhealed) only show on the card
   });
+  const buffBox = document.createElement('div');
+  buffBox.style.cssText = 'display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; margin-top:8px;';
+  const buffInputs = [['dpsAtkUpFlat','ATK up (flat)',0],['dpsCritUp','Crit rate up %',-100],['dpsMaxHpUp','Max HP up',0]].map(([key, text, min]) => {
+    const lab = document.createElement('label'); lab.className = 'share-fx-tm'; lab.style.cssText = 'flex-direction:column; align-items:stretch; gap:2px;';
+    const inp = document.createElement('input'); inp.type = 'number'; inp.min = min; inp.placeholder = '0'; inp.style.cssText = 'width:100%; margin:0; height:28px; padding:0 8px; box-sizing:border-box;';
+    inp.addEventListener('input', () => {
+      state[key] = Math.max(min, parseFloat(inp.value) || 0);
+      scheduleAutosave(); renderDpsPanel();
+      clearTimeout(inp._t); inp._t = setTimeout(refreshShareImage, 300);
+    });
+    lab.append(text, inp); buffBox.appendChild(lab);
+    return { key, inp };
+  });
+  fxTimers.after(buffBox);
+  syncShareBuffInputs = () => buffInputs.forEach(b => { b.inp.value = state[b.key] || ''; }); // damage panel may have changed them
   const syncFx = () => {
+    buffInputs.forEach(b => { if(document.activeElement !== b.inp) b.inp.value = state[b.key] || ''; });
     if((shareBot.effects || []).includes('Goodwill')) shareBot.effects = shareBot.effects.filter(x => x !== 'Evildoer');
     const active = new Set(shareActiveEffects().map(e => e.id));
     const chosen = new Set(shareBot.effects || []);
@@ -8633,8 +8652,10 @@ function initShareModal(){
   });
 }
 
+let syncShareBuffInputs = () => {};
 function openShareModal(){
   shareModal.open();
+  syncShareBuffInputs();
   document.getElementById('shareDpsToggle').classList.toggle('is-active', state.shareShowDps !== false);
   return refreshShareImage();
 }
