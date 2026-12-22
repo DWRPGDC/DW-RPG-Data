@@ -2031,15 +2031,17 @@ function weaponWorldLevel(name){
 }
 
 // ---------- Ascension (special weapons) ----------
-// Ascending raises the weapon's WL by 1 per step (e.g. Staff of Homa WL4 -> WL5) and re-rolls
-// its stats. The real roll rule is unknown, so ascended weapons get every range's max scaled
-// (x2 at 1 step, x3 at 2 ...) as a rough guide, and the typed box accepts any value: put in what the bot shows.
-// Stored as rolls.asc (number of steps). Staff of Homa also gains a negative DR stat.
+// Real per-ascension stats come from Weapons.json (w.ascensions). Special weapons with no data yet
+// keep the rough guess (max scaled x2, x3 ...). Stored as rolls.asc (number of steps).
 const MAX_WL = 8;
-const ASC_DR_RANGE = { 'Staff of Homa': { min:-22, max:0 } }; // only known example: -11% DR
-function canAscend(w){ return !!(w && w.special); }
+function ascData(w){ return (w && w.ascensions) || []; }
+function canAscend(w){ return !!(w && (w.special || ascData(w).length)); }
+function ascTier(w, rolls){ const a = ascData(w); return a[Math.min(ascSteps(rolls), a.length) - 1] || null; }
 function ascSteps(rolls){ return Math.max(0, (rolls && rolls.asc) | 0); }
-function weaponEffWL(w, rolls){ return w ? w.worldLevel + (canAscend(w) ? ascSteps(rolls) : 0) : null; }
+function weaponEffWL(w, rolls){ if(!w) return null;
+  const t = ascTier(w, rolls);
+  return t ? t.worldLevel : w.worldLevel + (canAscend(w) ? ascSteps(rolls) : 0);
+}
 // WL a player needs to use the weapon: its (ascended) WL, +2 if Evolved.
 function weaponUseWL(w, rolls, starred){ const wl = weaponEffWL(w, rolls); return wl == null ? null : wl + (isEvolved(starred) ? EVOLVE_WL_GAP : 0); }
 function weaponUsable(w, rolls, starred){ if(state.ignoreWlLocks) return true; const need = weaponUseWL(w, rolls, starred); return need == null || worldLevelForAR(state.ar) >= need; }
@@ -2055,10 +2057,12 @@ function ascRange(range, rolls){
 }
 // Stat ranges for a weapon, ascension included. key: atk / atkMin / atkMax / hp / critRate / ...
 function weaponStatRange(w, key, rolls){
-  const src = key === 'atk' ? w.atkRoll : key === 'atkMin' ? w.atkRollMin : key === 'atkMax' ? w.atkRollMax : w[key];
-  let range = parseRange(src);
-  if(!range && key === 'defRate' && ascSteps(rolls) && ASC_DR_RANGE[w.name]) return { min: -50 * ascSteps(rolls), max: 0, free: true };
-  return ascRange(range, rolls);
+  const tier = ascTier(w, rolls);
+  const from = tier || w;
+  const field = key === 'atk' ? 'atkRoll' : key === 'atkMin' ? 'atkRollMin' : key === 'atkMax' ? 'atkRollMax' : key;
+  const src = key === 'dodge' ? (from.dodge ?? from.dex) : from[field];
+  const range = parseRange(src);
+  return tier ? range : ascRange(range, rolls);
 }
 // Pulls rolls back into range and drops ascension-only stats when ascension is lowered.
 function clampWeaponRolls(w, rolls){
@@ -2073,7 +2077,8 @@ function makeAscendControl(w, rolls, onChange){
   const box = document.createElement('div');
   box.className = 'enchant-box';
   const steps = ascSteps(rolls);
-  const maxSteps = Math.max(0, MAX_WL - w.worldLevel);
+  const data = ascData(w);
+  const maxSteps = data.length || Math.max(0, MAX_WL - w.worldLevel);
   const head = document.createElement('div');
   head.className = 'enchant-head';
   head.innerHTML = `<span>🔺 Ascension</span><span>${steps ? `WL${w.worldLevel} → WL${w.worldLevel + steps}` : 'None'}</span>`;
@@ -2085,13 +2090,21 @@ function makeAscendControl(w, rolls, onChange){
   const val = document.createElement('span'); val.textContent = `WL${w.worldLevel + steps}`;
   const plus = document.createElement('button'); plus.type = 'button'; plus.textContent = '+'; plus.disabled = steps >= maxSteps;
   minus.addEventListener('click', () => { if(steps > 1) rolls.asc = steps - 1; else delete rolls.asc; clampWeaponRolls(w, rolls); onChange(); });
-  plus.addEventListener('click', () => { rolls.asc = steps + 1; onChange(); });
+  plus.addEventListener('click', () => { rolls.asc = steps + 1; clampWeaponRolls(w, rolls); onChange(); });
   ctr.appendChild(minus); ctr.appendChild(val); ctr.appendChild(plus);
   row.appendChild(lab); row.appendChild(ctr); box.appendChild(row);
   const hint = document.createElement('div'); hint.className = 'enchant-hint';
-  hint.textContent = steps
-    ? 'Ascension rolls are random and the real rule is unknown: type the stats the bot shows after ascending (the boxes accept any value; slider max grows with each ascension: x2, x3, x4 ... as a rough guide).' + (ASC_DR_RANGE[w.name] ? ' Staff of Homa also gets a negative Def Rate.' : '')
-    : 'Special weapons can be ascended: +1 WL per ascension, with new stat rolls.';
+  if(data.length){
+    const costText = t => t.cost ? t.cost.map(c => `${c.qty.toLocaleString('en-US')} ${c.item.split('_').map(x => x[0].toUpperCase() + x.slice(1)).join(' ')}`).join(', ') : 'unknown';
+    const lines = data.slice(0, steps).map((t, n) => `Ascension ${n+1} cost: ${costText(t)}`);
+    if(data[steps]) lines.push(`Next (WL${data[steps].worldLevel}) cost: ${costText(data[steps])}`);
+    hint.style.whiteSpace = 'pre-line';
+    hint.textContent = lines.join('\n');
+  } else {
+    hint.textContent = steps
+      ? 'No ascension data for this weapon yet: type the stats the bot shows (slider max is only a rough guide).'
+      : 'Special weapons can be ascended: +1 WL per ascension, with new stat rolls.';
+  }
   box.appendChild(hint);
   collapsify(box, head, ascOpenSet, rolls);
   return box;
