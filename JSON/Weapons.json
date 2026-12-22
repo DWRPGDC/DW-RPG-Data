@@ -583,7 +583,20 @@
         "critValue": "90 to 120",
         "defRate": "-20 to -15",
         "defValue": "-",
-        "cost": null
+        "cost": [
+          {
+            "item": "silver",
+            "qty": 5000
+          },
+          {
+            "item": "everflame_seed",
+            "qty": 20
+          },
+          {
+            "item": "shard_of_a_foul_legacy",
+            "qty": 4
+          }
+        ]
       },
       {
         "level": 3,
@@ -595,7 +608,20 @@
         "critValue": "130 to 170",
         "defRate": "-25 to -20",
         "defValue": "-",
-        "cost": null
+        "cost": [
+          {
+            "item": "silver",
+            "qty": 5000
+          },
+          {
+            "item": "hellfire_butterfly",
+            "qty": 6
+          },
+          {
+            "item": "molten_moment",
+            "qty": 6
+          }
+        ]
       },
       {
         "level": 4,
@@ -607,7 +633,20 @@
         "critValue": "220 to 280",
         "defRate": "-30 to -25",
         "defValue": "-",
-        "cost": null
+        "cost": [
+          {
+            "item": "silver",
+            "qty": 5000
+          },
+          {
+            "item": "ashen_heart",
+            "qty": 3
+          },
+          {
+            "item": "rich_red_brocade",
+            "qty": 30
+          }
+        ]
       }
     ]
   },
