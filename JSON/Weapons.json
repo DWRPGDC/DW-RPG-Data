@@ -258,7 +258,109 @@
     "type": "Catalyst",
     "icon": "Weapon_Lost_Prayer_to_the_Sacred_Winds.webp",
     "ability": "After casting a spell, cast one more spell during the same turn. The second cast may repeat the first spell or target a different enemy, and deals 50% damage. This ability does not work on Weekly Bosses.",
-    "special": true
+    "special": true,
+    "ascensions": [
+      {
+        "level": 1,
+        "worldLevel": 5,
+        "hp": "-",
+        "atkType": "minMax",
+        "atkRollMin": "70 to 95",
+        "atkRollMax": "110 to 140",
+        "critRate": "24 to 32",
+        "critValue": "125 to 155",
+        "defRate": "-",
+        "defValue": "-",
+        "cost": [
+          {
+            "item": "silver",
+            "qty": 5000
+          },
+          {
+            "item": "tail_of_boreas",
+            "qty": 8
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "worldLevel": 6,
+        "hp": "-",
+        "atkType": "minMax",
+        "atkRollMin": "130 to 170",
+        "atkRollMax": "200 to 250",
+        "critRate": "28 to 36",
+        "critValue": "155 to 195",
+        "defRate": "-",
+        "defValue": "-",
+        "cost": [
+          {
+            "item": "silver",
+            "qty": 5000
+          },
+          {
+            "item": "ring_of_boreas",
+            "qty": 6
+          },
+          {
+            "item": "tail_of_boreas",
+            "qty": 8
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "worldLevel": 7,
+        "hp": "-",
+        "atkType": "minMax",
+        "atkRollMin": "290 to 350",
+        "atkRollMax": "410 to 470",
+        "critRate": "32 to 40",
+        "critValue": "180 to 230",
+        "defRate": "-",
+        "defValue": "-",
+        "cost": [
+          {
+            "item": "silver",
+            "qty": 5000
+          },
+          {
+            "item": "dvalins_claw",
+            "qty": 4
+          },
+          {
+            "item": "dvalins_plume",
+            "qty": 6
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "worldLevel": 8,
+        "hp": "-",
+        "atkType": "minMax",
+        "atkRollMin": "500 to 600",
+        "atkRollMax": "700 to 800",
+        "critRate": "40 to 50",
+        "critValue": "300 to 380",
+        "defRate": "-",
+        "defValue": "-",
+        "cost": [
+          {
+            "item": "silver",
+            "qty": 5000
+          },
+          {
+            "item": "dvalins_sigh",
+            "qty": 6
+          },
+          {
+            "item": "vayuda_turquoise_gemstone",
+            "qty": 4
+          }
+        ]
+      }
+    ]
   },
   {
     "name": "Pocket Grimoire",
@@ -305,7 +407,23 @@
     "defValue": "-",
     "type": "Polearm",
     "icon": "Item_Wilderness_Rod.webp",
-    "ability": "Equipping the Wilderness Rod allows players to go fishing at Falcon Coast."
+    "ability": "Equipping the Rod allows players to go fishing."
+  },
+  {
+    "name": "Windtangler",
+    "worldLevel": 3,
+    "crucible": 75,
+    "weight": 1,
+    "hp": "-5 to -1",
+    "atkType": "flat",
+    "atkRoll": "0 to 1",
+    "critRate": "-",
+    "critValue": "-",
+    "defRate": "-",
+    "defValue": "-",
+    "type": "Polearm",
+    "icon": "Item_Windtangler.webp",
+    "ability": "Equipping the Rod allows players to go fishing. Mondstadt guild rod. Unlocks Tier 2 species and grants +15% catch Angler Tokens and +10% size bias in Mondstadt and Dragonspine."
   },
   {
     "name": "Akuoumaru",
@@ -428,7 +546,70 @@
     "type": "Polearm",
     "icon": "Weapon_Staff_of_Homa.webp",
     "ability": "Deal more damage the lower your HP is: 2x at 50% HP or below, 3x at 20% or below, 4x at 5% or below. This ability does not work on Weekly Bosses.",
-    "special": true
+    "special": true,
+    "ascensions": [
+      {
+        "level": 1,
+        "worldLevel": 5,
+        "hp": "100 to 140",
+        "atkType": "flat",
+        "atkRoll": "170 to 220",
+        "critRate": "-",
+        "critValue": "60 to 80",
+        "defRate": "-15 to -10",
+        "defValue": "-",
+        "cost": [
+          {
+            "item": "silver",
+            "qty": 5000
+          },
+          {
+            "item": "agents_sacrificial_knife",
+            "qty": 20
+          },
+          {
+            "item": "hunters_sacrificial_knife",
+            "qty": 40
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "worldLevel": 6,
+        "hp": "180 to 250",
+        "atkType": "flat",
+        "atkRoll": "360 to 460",
+        "critRate": "-",
+        "critValue": "90 to 120",
+        "defRate": "-20 to -15",
+        "defValue": "-",
+        "cost": null
+      },
+      {
+        "level": 3,
+        "worldLevel": 7,
+        "hp": "250 to 350",
+        "atkType": "flat",
+        "atkRoll": "650 to 800",
+        "critRate": "-",
+        "critValue": "130 to 170",
+        "defRate": "-25 to -20",
+        "defValue": "-",
+        "cost": null
+      },
+      {
+        "level": 4,
+        "worldLevel": 8,
+        "hp": "420 to 580",
+        "atkType": "flat",
+        "atkRoll": "1100 to 1350",
+        "critRate": "-",
+        "critValue": "220 to 280",
+        "defRate": "-30 to -25",
+        "defValue": "-",
+        "cost": null
+      }
+    ]
   },
   {
     "name": "The Bell",
@@ -554,8 +735,85 @@
     "defValue": "-",
     "type": "Polearm",
     "icon": "Weapon_Primordial_Jade_Winged-Spear.webp",
-    "ability": "Unlock the Slash action. Deal 100% of your attack to all enemies (1 turn cooldown). Heal for 10% of the total damage dealt. This ability does not work on Weekly Bosses.",
-    "special": true
+    "ability": "Unlock the Slash action. Deal 100% of your attack to all enemies. Heal for 10% of the total damage dealt. This ability does not work on Weekly Bosses.",
+    "special": true,
+    "ascensions": [
+      {
+        "level": 1,
+        "worldLevel": 6,
+        "hp": "350 to 450",
+        "atkType": "flat",
+        "atkRoll": "250 to 420",
+        "critRate": "-",
+        "critValue": "-",
+        "defRate": "-",
+        "defValue": "80 to 140",
+        "cost": [
+          {
+            "item": "silver",
+            "qty": 5000
+          },
+          {
+            "item": "bloodjade_branch",
+            "qty": 6
+          },
+          {
+            "item": "tusk_of_monoceros_caeli",
+            "qty": 4
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "worldLevel": 7,
+        "hp": "550 to 700",
+        "atkType": "flat",
+        "atkRoll": "550 to 780",
+        "critRate": "-",
+        "critValue": "-",
+        "defRate": "-",
+        "defValue": "200 to 300",
+        "cost": [
+          {
+            "item": "silver",
+            "qty": 5000
+          },
+          {
+            "item": "fossilized_bone_shard",
+            "qty": 8
+          },
+          {
+            "item": "tusk_of_monoceros_caeli",
+            "qty": 6
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "worldLevel": 8,
+        "hp": "950 to 1200",
+        "atkType": "flat",
+        "atkRoll": "950 to 1300",
+        "critRate": "-",
+        "critValue": "-",
+        "defRate": "-",
+        "defValue": "350 to 500",
+        "cost": [
+          {
+            "item": "silver",
+            "qty": 5000
+          },
+          {
+            "item": "prithiva_topaz_gemstone",
+            "qty": 4
+          },
+          {
+            "item": "robust_fungal_nucleus",
+            "qty": 30
+          }
+        ]
+      }
+    ]
   },
   {
     "name": "Sacrificial Jade",
@@ -727,7 +985,48 @@
     "type": "Claymore",
     "icon": "Weapon_Song_of_Broken_Pines.webp",
     "ability": "Every 5th attack deals 5x damage. This ability does not work on Weekly Bosses.",
-    "special": true
+    "special": true,
+    "ascensions": [
+      {
+        "level": 1,
+        "worldLevel": 7,
+        "hp": "-",
+        "atkType": "minMax",
+        "atkRollMin": "850 to 950",
+        "atkRollMax": "1000 to 1100",
+        "critRate": "-",
+        "critValue": "-",
+        "defRate": "-",
+        "defValue": "-",
+        "cost": [
+          {
+            "item": "silver",
+            "qty": 5000
+          },
+          {
+            "item": "hoarfrost_core",
+            "qty": 24
+          },
+          {
+            "item": "shadow_of_the_warrior",
+            "qty": 4
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "worldLevel": 8,
+        "hp": "-",
+        "atkType": "minMax",
+        "atkRollMin": "1450 to 1600",
+        "atkRollMax": "1700 to 1850",
+        "critRate": "-",
+        "critValue": "-",
+        "defRate": "-",
+        "defValue": "-",
+        "cost": null
+      }
+    ]
   },
   {
     "name": "Dodoco Tales",
@@ -960,8 +1259,36 @@
     "defValue": "-",
     "type": "Catalyst",
     "icon": "Weapon_Tulaytullahs_Remembrance.webp",
-    "ability": "Spend a turn to Mark one enemy. When that enemy dies, it joins your team at full HP with the same stats. On its turn, you choose who it attacks. Enemies can attack it. When it falls, it is gone. This ability does not work on Weekly Bosses.",
-    "special": true
+    "ability": "Spend a turn to Mark one enemy. When that enemy dies, it joins your team at full HP with the same stats. On its turn, you choose who it attacks. Enemies can attack it. When it falls, it is gone. This ability does not work on Bosses.",
+    "special": true,
+    "ascensions": [
+      {
+        "level": 1,
+        "worldLevel": 8,
+        "hp": "170 to 340",
+        "atkType": "minMax",
+        "atkRollMin": "580 to 720",
+        "atkRollMax": "750 to 870",
+        "critRate": "24 to 37",
+        "critValue": "80 to 120",
+        "defRate": "-",
+        "defValue": "-",
+        "cost": [
+          {
+            "item": "silver",
+            "qty": 5000
+          },
+          {
+            "item": "spectral_nucleus",
+            "qty": 16
+          },
+          {
+            "item": "rich_red_brocade",
+            "qty": 30
+          }
+        ]
+      }
+    ]
   },
   {
     "name": "Hakushin Ring",

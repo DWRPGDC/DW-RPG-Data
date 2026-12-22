@@ -694,7 +694,7 @@
               "qty": 20
             },
             {
-              "item": "prithiva_topaz_fragment",
+              "item": "prithiva_topaz_sliver",
               "qty": 15
             },
             {
@@ -1283,7 +1283,7 @@
           "ar": 10,
           "materials": [
             {
-              "item": "vayuda_turquoise_fragment",
+              "item": "vayuda_turquoise_sliver",
               "qty": 10
             },
             {
@@ -1327,7 +1327,7 @@
               "qty": 30
             },
             {
-              "item": "prithiva_topaz_fragment",
+              "item": "prithiva_topaz_sliver",
               "qty": 15
             },
             {
@@ -2233,6 +2233,26 @@
             }
           ],
           "tbd": false
+        },
+        {
+          "level": 4,
+          "effect": "10% chance on a landed weapon attack to instantly defeat a normal monster, or deal 2x damage to Bosses, Abyss enemies, quest fighters, and players. Does not affect spells.",
+          "ar": 30,
+          "materials": [
+            {
+              "item": "spectral_nucleus",
+              "qty": 16
+            },
+            {
+              "item": "famed_handguard",
+              "qty": 35
+            },
+            {
+              "item": "silver",
+              "qty": 12000
+            }
+          ],
+          "tbd": false
         }
       ]
     },
@@ -2241,10 +2261,11 @@
       "emoji": "⚡",
       "parent": null,
       "unlock": "Unlocked through the Electro Statue of the Seven.",
+      "cooldown": 2,
       "levels": [
         {
           "level": 1,
-          "effect": "Uses your turn to deal your Defence Value as damage to all enemies and stun them for 1 turn. 2-turn cooldown. Works with any weapon.",
+          "effect": "Uses your turn to deal 50% of your Defence Value as damage to all enemies and stun them for 1 turn. 2-turn cooldown. Works with any weapon. Damage to a boss is capped at 40% of its HP bar.",
           "ar": 1,
           "materials": [
             {
@@ -2376,10 +2397,19 @@
         },
         {
           "level": 4,
-          "effect": null,
-          "ar": null,
-          "materials": null,
-          "tbd": true
+          "effect": "Adds 12 extra Teleports each day.",
+          "ar": 30,
+          "materials": [
+            {
+              "item": "bloodjade_branch",
+              "qty": 100
+            },
+            {
+              "item": "silver",
+              "qty": 2000
+            }
+          ],
+          "tbd": false
         },
         {
           "level": 5,
@@ -2646,7 +2676,7 @@
           "ar": 10,
           "materials": [
             {
-              "item": "vayuda_turquoise_fragment",
+              "item": "vayuda_turquoise_sliver",
               "qty": 10
             },
             {
@@ -2912,7 +2942,7 @@
       "name": "Fireball",
       "emoji": "🔥",
       "parent": null,
-      "unlock": "Unlocked through the Saltflame Rite quest.",
+      "unlock": "Unlocked through the Saltflame Rite (or the Embers on the Salt) quest.",
       "levels": [
         {
           "level": 1,
@@ -3004,7 +3034,7 @@
       "levels": [
         {
           "level": 1,
-          "effect": "Deal 45% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
+          "effect": "Deal 60% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
           "ar": 20,
           "materials": [
             {
@@ -3024,7 +3054,7 @@
         },
         {
           "level": 2,
-          "effect": "Deal 50% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
+          "effect": "Deal 70% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
           "ar": 20,
           "materials": [
             {
@@ -3044,7 +3074,7 @@
         },
         {
           "level": 3,
-          "effect": "Deal 55% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
+          "effect": "Deal 80% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
           "ar": 20,
           "materials": [
             {
@@ -3064,7 +3094,7 @@
         },
         {
           "level": 4,
-          "effect": "Deal 60% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
+          "effect": "Deal 90% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
           "ar": 20,
           "materials": [
             {
@@ -3084,7 +3114,7 @@
         },
         {
           "level": 5,
-          "effect": "Deal 65% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
+          "effect": "Deal 100% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
           "ar": 20,
           "materials": [
             {
@@ -3112,7 +3142,7 @@
       "levels": [
         {
           "level": 1,
-          "effect": "Sacrifice 20% of your max HP to deal 70% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
+          "effect": "Sacrifice 10% of your max HP to deal 115% of your max HP to one enemy when cast. Damage to a boss is capped at 40% of its HP bar.",
           "ar": 25,
           "materials": [
             {
@@ -3132,7 +3162,7 @@
         },
         {
           "level": 2,
-          "effect": "Sacrifice 20% of your max HP to deal 140% of your max HP to one enemy when cast.",
+          "effect": "Sacrifice 10% of your max HP to deal 130% of your max HP to one enemy when cast.",
           "ar": 25,
           "materials": [
             {
@@ -3152,7 +3182,7 @@
         },
         {
           "level": 3,
-          "effect": null,
+          "effect": "Sacrifice 10% of your max HP to deal 150% of your max HP to one enemy when cast.",
           "ar": null,
           "materials": null,
           "tbd": true
@@ -3187,7 +3217,7 @@
         },
         {
           "level": 2,
-          "effect": "Deal X% of your max HP to all enemies when cast.",
+          "effect": "Deal 14% of your max HP to all enemies when cast.",
           "ar": 20,
           "materials": [
             {
@@ -3207,7 +3237,7 @@
         },
         {
           "level": 3,
-          "effect": "Deal X% of your max HP to all enemies when cast.",
+          "effect": "Deal 16% of your max HP to all enemies when cast.",
           "ar": 20,
           "materials": [
             {
@@ -3227,7 +3257,7 @@
         },
         {
           "level": 4,
-          "effect": "Deal X% of your max HP to all enemies when cast.",
+          "effect": "Deal 18% of your max HP to all enemies when cast.",
           "ar": 20,
           "materials": [
             {
@@ -3247,7 +3277,7 @@
         },
         {
           "level": 5,
-          "effect": "Deal X% of your max HP to all enemies when cast.",
+          "effect": "Deal 20% of your max HP to all enemies when cast.",
           "ar": 20,
           "materials": [
             {
@@ -3272,6 +3302,7 @@
       "emoji": "🧊",
       "parent": null,
       "unlock": null,
+      "cooldown": 2,
       "levels": [
         {
           "level": 1,
@@ -3503,6 +3534,7 @@
       "emoji": "💚",
       "parent": null,
       "unlock": "Unlocked through the Valley Remedy quest.",
+      "cooldown": 2,
       "levels": [
         {
           "level": 1,
@@ -3591,6 +3623,7 @@
       "emoji": "💚",
       "parent": "lesser_heal",
       "unlock": null,
+      "cooldown": 2,
       "levels": [
         {
           "level": 1,
@@ -3835,6 +3868,7 @@
       "emoji": "👁️",
       "parent": null,
       "unlock": "Unlocked through the Anemo Statue of the Seven.",
+      "cooldown": 4,
       "levels": [
         {
           "level": 1,
