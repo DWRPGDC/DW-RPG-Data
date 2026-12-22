@@ -1332,6 +1332,7 @@
         </div>
       </div>
 
+      <div class="star-prefix-bar" id="finderAscBar"></div>
       <div class="result-count" id="resultCount"></div>
       <div class="grid" id="weaponGrid"></div>
     </section>
@@ -1585,8 +1586,8 @@
   };
   // Evolve: same packing as Build Calculator. A "star" value holds the star level in
   // bits 0-1 (0-3) and the Evolve flag in bit 2 (value 4). Evolved stars use their own
-  // multiplier table (2x / 4x / 6x).
-  var EVOLVED_STAR_MULTS = [1, 2, 4, 6];
+  // multiplier table (3x / 4x / 5x).
+  var EVOLVED_STAR_MULTS = [1, 3, 4, 5];
   var EVOLVE_FLAG = 4;
   function starMultOf(kind, v){
     v = v | 0;
@@ -1622,7 +1623,17 @@
     'Revered':  { HP:2, CR:-1.5 },
     'Salty':    { ATK:2, HP:-1.5 },
     'Strange':  { CR:2, CV:-1.5 },
-    'Ancient':  { ATK:2.5, HP:2.5, CR:2.5, CV:2.5, DR:2.5, DV:2.5, DEX:2.5 }
+    'Ancient':  { ATK:2.5, HP:2.5, CR:2.5, CV:2.5, DR:2.5, DV:2.5, DEX:2.5 },
+    'Breezy':      { ATK:1.5, DEX:1.5 },
+    'Haunted':     { HP:0, CR:0, CV:0, DR:0, DV:0, DEX:0, ATK:-1 },
+    'Nimble':      { CR:1.5, DEX:2 },
+    'Tempestuous': { ATK:2, CR:1.5, DEX:1.5 },
+    'Windswept':   { CV:2, DEX:2.5, HP:-1 },
+    'Stalwart':    { DR:2, DV:1.5 },
+    'Sturdy':      { HP:1.5, DR:1.5 },
+    'Unyielding':  { HP:2, DR:1.5, DV:1.5 },
+    'Petrified':   { DR:2.5, DV:2.5, ATK:-1 },
+    'Holy':        { ATK:0, CR:0, CV:0, DR:0, DEX:0, HP:5, DV:5 }
   };
   var PREFIX_NAMES = Object.keys(PREFIXES);
   // Maps a weapon's raw field name to the canonical stat key PREFIXES is keyed by.
@@ -1632,7 +1643,8 @@
   };
   function prefixFactor(prefixName, statKey){
     var p = PREFIXES[prefixName || "None"] || {};
-    return p[statKey] !== undefined ? p[statKey] : 1;
+    var key = /^(dodge|dex|dexterity)$/i.test(statKey) ? "DEX" : statKey;
+    return p[key] !== undefined ? p[key] : 1;
   }
 
   // Builds the <option> list for a Prefix <select>, matching Build Calculator's
@@ -1739,7 +1751,15 @@
   function renderStarPrefixBar(containerId, idPrefix, state, onChange){
     var container = document.getElementById(containerId);
     if(!container) return;
-    container.innerHTML = starToggleHtml(state.star, idPrefix) + prefixRowHtml(state.prefix, idPrefix);
+    var ascTop = state.asc === undefined ? 0 : topAscensionOfAll();
+    container.innerHTML = ascToggleHtml(state.asc, idPrefix, ascTop) + starToggleHtml(state.star, idPrefix) + prefixRowHtml(state.prefix, idPrefix);
+    container.querySelectorAll("#" + idPrefix + "AscToggle [data-asc]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        state.asc = parseInt(btn.dataset.asc, 10);
+        renderStarPrefixBar(containerId, idPrefix, state, onChange);
+        onChange();
+      });
+    });
     container.querySelectorAll("#" + idPrefix + "StarToggle .star-toggle-btn").forEach(function(btn){
       btn.addEventListener("click", function(){
         state.star = starValueAfterClick(state.star, btn);
@@ -1757,8 +1777,8 @@
 
   // One independent {star, prefix} state per view — Compare and Diff (and weapon
   // vs artifact) can each preview a different level at the same time.
-  var compareWeaponStarPrefix   = { star: 0, prefix: "None" };
-  var diffWeaponStarPrefix      = { star: 0, prefix: "None" };
+  var compareWeaponStarPrefix   = { star: 0, prefix: "None", asc: 0 };
+  var diffWeaponStarPrefix      = { star: 0, prefix: "None", asc: 0 };
   var compareArtifactStarPrefix = { star: 0, prefix: "None" };
   var diffArtifactStarPrefix    = { star: 0, prefix: "None" };
 
@@ -1778,7 +1798,7 @@
     if(rangeMatch){
       var lo = roundStat(parseFloat(rangeMatch[1]) * mult);
       var hi = roundStat(parseFloat(rangeMatch[2]) * mult);
-      return lo + " to " + hi;
+      return Math.min(lo, hi) + " to " + Math.max(lo, hi);
     }
     // Allow an optional leading "+" (e.g. "+5") as well as plain "5" / "-5" —
     // some weapon roll fields are stored with an explicit sign.
@@ -1787,10 +1807,17 @@
     if(isNaN(n)) return val;
     return roundStat(n * mult);
   }
-  // Matches how the game itself applies Anvil star multipliers — floored, not
-  // rounded, so a modal preview never shows a value the game couldn't actually produce.
+  // Same rules as Build Calculator. Weapons are not rounded in-game; this only
+  // trims float noise (e.g. 17.999999999) to 2 decimals.
   function roundStat(n){
-    return Math.floor(n);
+    return Math.round(n * 100) / 100;
+  }
+  // Artifacts: apply the Anvil/Evolve star and floor, then the Prefix and floor again.
+  function floorStat(n){
+    return Math.floor(n + 1e-9);
+  }
+  function artifactStat(val, starM, pfxM){
+    return floorStat(floorStat(val * starM) * pfxM);
   }
 
   // Returns a shallow-scaled copy of a weapon for MODAL DISPLAY ONLY — every rolled
@@ -1810,6 +1837,67 @@
       }
     });
     return out;
+  }
+
+  /* ---------- Ascension (from each weapon's "ascensions" list in Weapons.json) ---------- */
+  var ASC_MAX = 99; // "Max": every weapon uses its own highest ascension
+
+  function topAscension(w){
+    return (w.ascensions || []).reduce(function(m, a){ return Math.max(m, a.level); }, 0);
+  }
+
+  // Copy of the weapon with the stats of the highest ascension at or below `level`.
+  // Weapons without ascensions (and level 0) are returned unchanged. Each ascension
+  // replaces the stats it lists; anything it doesn't list (e.g. DEX) stays as base.
+  function ascendWeapon(w, level){
+    var best = null;
+    (w.ascensions || []).forEach(function(a){
+      if(a.level <= level && (!best || a.level > best.level)) best = a;
+    });
+    if(!best) return w;
+    var out = Object.assign({}, w, best);
+    out.ascLevel = best.level;
+    delete out.level;
+    delete out.cost;
+    return out;
+  }
+
+  function wlText(w){
+    return w.worldLevel + (w.ascLevel ? " (Ascension " + w.ascLevel + ")" : "");
+  }
+
+  function ascToggleHtml(active, idPrefix, top){
+    if(!top) return "";
+    var levels = [0];
+    for(var i = 1; i < top; i++) levels.push(i);
+    levels.push(ASC_MAX);
+    var buttons = levels.map(function(l){
+      var on = l === active || (l === ASC_MAX && active >= top);
+      return '<button type="button" class="star-toggle-btn' + (on ? ' is-active' : '') +
+        '" data-asc="' + l + '">' + (l === 0 ? "Base" : l === ASC_MAX ? "Max" : l) + '</button>';
+    }).join("");
+    return '<div class="star-toggle-row" id="' + idPrefix + 'AscToggle">' +
+      '<span class="star-toggle-label">Ascension:</span>' +
+      '<div class="star-toggle-group">' + buttons + '</div>' +
+    '</div>';
+  }
+
+  function topAscensionOfAll(){
+    return weapons.reduce(function(m, w){ return Math.max(m, topAscension(w)); }, 0);
+  }
+
+  var finderAsc = 0;
+
+  function renderFinderAscBar(){
+    var bar = document.getElementById("finderAscBar");
+    bar.innerHTML = ascToggleHtml(finderAsc, "finder", topAscensionOfAll());
+    bar.querySelectorAll("[data-asc]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        finderAsc = parseInt(btn.dataset.asc, 10);
+        renderFinderAscBar();
+        render();
+      });
+    });
   }
 
   function buildIconPath(base, filename){
@@ -2013,6 +2101,10 @@
         if(w.dex === undefined) w.dex = "-";
       });
       populateFilters();
+      renderFinderAscBar();
+      // The bars were first drawn before the data arrived; redraw so Ascension shows.
+      renderStarPrefixBar("compareStarPrefixBar", "compareWeapon", compareWeaponStarPrefix, renderCompare);
+      renderStarPrefixBar("diffStarPrefixBar", "diffWeapon", diffWeaponStarPrefix, renderDiff);
       restoreSelections();
       updateCompareBadge();
       renderCompare();
@@ -2035,7 +2127,9 @@
       typeSelect.appendChild(opt);
     });
 
-    var wls = Array.from(new Set(weapons.map(function(w){ return w.worldLevel; }))).sort(function(a,b){ return a-b; });
+    var wls = Array.from(new Set(weapons.reduce(function(all, w){
+      return all.concat(w.worldLevel, (w.ascensions || []).map(function(a){ return a.worldLevel; }));
+    }, []))).sort(function(a,b){ return a-b; });
     var wlSelect = document.getElementById("wlFilter");
     wls.forEach(function(wl){
       var opt = document.createElement("option");
@@ -2187,7 +2281,7 @@
     }
 
     scrollWrap.innerHTML = compareList.map(function(idx){
-      var w = scaleWeapon(weapons[idx], starMultOf("weapon", compareWeaponStarPrefix.star), compareWeaponStarPrefix.prefix);
+      var w = scaleWeapon(ascendWeapon(weapons[idx], compareWeaponStarPrefix.asc), starMultOf("weapon", compareWeaponStarPrefix.star), compareWeaponStarPrefix.prefix);
       return (
         '<div class="compare-card" data-idx="' + idx + '">' +
           '<div class="compare-card-top">' +
@@ -2199,7 +2293,7 @@
           '</div>' +
           '<button class="compare-remove" data-idx="' + idx + '">Remove</button>' +
           statRow("Type", w.type) +
-          statRow("World Level", w.worldLevel) +
+          statRow("World Level", wlText(w)) +
           statRow("Crucible", w.crucible) +
           statRow("Weight", w.weight + " kg") +
           statRow("HP", w.hp) +
@@ -2447,8 +2541,8 @@
     if(compareSortKey === "manual") return;
     var key = compareSortKey;
     compareList.sort(function(idxA, idxB){
-      var a = compareSortValue(weapons[idxA], key);
-      var b = compareSortValue(weapons[idxB], key);
+      var a = compareSortValue(ascendWeapon(weapons[idxA], compareWeaponStarPrefix.asc), key);
+      var b = compareSortValue(ascendWeapon(weapons[idxB], compareWeaponStarPrefix.asc), key);
       var cmp = (typeof a === "string" || typeof b === "string")
         ? String(a).localeCompare(String(b))
         : (a - b);
@@ -2721,7 +2815,8 @@
     var sortKey = elSortSelect.value;
     var statSortKey = elStatSortSelect.value;
 
-    var filtered = weapons.filter(function(w){ return matchesFilters(w, query, type, wl); });
+    var filtered = weapons.map(function(w){ return ascendWeapon(w, finderAsc); })
+      .filter(function(w){ return matchesFilters(w, query, type, wl); });
     filtered = sortWeapons(filtered, sortKey, statSortKey);
 
     var countEl = elResultCount;
@@ -2734,13 +2829,14 @@
     }
 
     grid.innerHTML = filtered.map(function(w, idx){
+      var baseIdx = weapons.findIndex(function(x){ return x.name === w.name; });
       return (
-        '<div class="card" data-idx="' + weapons.indexOf(w) + '">' +
+        '<div class="card" data-idx="' + baseIdx + '">' +
           '<div class="card-top">' +
             '<div class="card-icon"><img src="' + iconPath(w.icon) + '" alt="" onerror="this.style.display=\'none\'"></div>' +
             '<div class="card-top-text">' +
               '<div class="card-name">' + w.name + '</div>' +
-              '<div class="card-meta">WL ' + w.worldLevel + '</div>' +
+              '<div class="card-meta">WL ' + wlText(w) + '</div>' +
             '</div>' +
           '</div>' +
           '<span class="type-badge">' + w.type + '</span>' +
@@ -2749,8 +2845,8 @@
             '<div class="stat"><span>Weight</span><strong>' + w.weight + ' kg</strong></div>' +
           '</div>' +
           '<div class="card-actions">' +
-            '<button class="card-compare-btn" data-idx="' + weapons.indexOf(w) + '">+ Compare</button>' +
-            '<button class="card-diff-btn" data-idx="' + weapons.indexOf(w) + '">+ Diff</button>' +
+            '<button class="card-compare-btn" data-idx="' + baseIdx + '">+ Compare</button>' +
+            '<button class="card-diff-btn" data-idx="' + baseIdx + '">+ Diff</button>' +
           '</div>' +
         '</div>'
       );
@@ -2802,18 +2898,20 @@
         '" data-star-level="' + lvl + '">' + label + '</button>';
     }).join("");
     buttons += '<button type="button" class="star-toggle-btn star-evolve-btn' + (evolved ? ' is-active' : '') +
-      '" data-evolve="1" title="Evolve: stars scale 2x / 4x / 6x instead of 1.5x / 2x / 2.5x">Evolve</button>';
+      '" data-evolve="1" title="Evolve: stars scale 3x / 4x / 5x instead of 1.5x / 2x / 2.5x">Evolve</button>';
     return '<div class="star-toggle-row" id="' + idPrefix + 'StarToggle">' +
       '<span class="star-toggle-label">Anvil Star preview:</span>' +
       '<div class="star-toggle-group">' + buttons + '</div>' +
     '</div>';
   }
 
-  function renderWeaponModal(w, starLevel, prefixName){
+  function renderWeaponModal(w, starLevel, prefixName, asc){
+    asc = asc || 0;
+    var up = ascendWeapon(w, asc);
     starLevel = Math.max(0, Math.min(7, starLevel || 0));
     prefixName = prefixName || "None";
     var starMult = starMultOf("weapon", starLevel);
-    var d = scaleWeapon(w, starMult, prefixName); // display copy — original `w` (and the `weapons` array) never mutated
+    var d = scaleWeapon(up, starMult, prefixName); // display copy — original `w` (and the `weapons` array) never mutated
 
     var modal = document.getElementById("modalContent");
     modal.innerHTML =
@@ -2825,14 +2923,15 @@
           '<span class="type-badge">' + w.type + '</span>' +
         '</div>' +
       '</div>' +
+      ascToggleHtml(asc, "weaponModal", topAscension(w)) +
       starToggleHtml(starLevel, "weaponModal") +
       prefixRowHtml(prefixName, "weaponModal") +
       '<table class="modal-table">' +
-        '<tr><td>World Level</td><td>' + w.worldLevel + '</td></tr>' +
+        '<tr><td>World Level</td><td>' + wlText(up) + '</td></tr>' +
         '<tr><td>Crucible</td><td>' + w.crucible + '</td></tr>' +
         '<tr><td>Weight</td><td>' + w.weight + ' kg</td></tr>' +
         '<tr><td>HP</td><td>' + d.hp + '</td></tr>' +
-        (w.atkType === "flat"
+        (d.atkType === "flat"
           ? '<tr><td>ATK (roll)</td><td>' + d.atkRoll + '</td></tr>'
           : '<tr><td>ATK (min roll)</td><td>' + d.atkRollMin + '</td></tr>' +
             '<tr><td>ATK (max roll)</td><td>' + d.atkRollMax + '</td></tr>') +
@@ -2842,7 +2941,7 @@
         '<tr><td>DEF Value</td><td>' + d.defValue + '</td></tr>' +
         '<tr><td>DEX</td><td>' + d.dex + '</td></tr>' +
       '</table>' +
-      (w.atkType === "minMax"
+      (d.atkType === "minMax"
         ? '<div class="modal-note">This weapon rolls two separate values: one added to your minimum ATK, another added to your maximum ATK.</div>'
         : '<div class="modal-note">This weapon rolls one value, added equally to both your minimum and maximum ATK.</div>') +
       (w.ability
@@ -2853,18 +2952,23 @@
     document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
     modal.querySelectorAll("#weaponModalStarToggle .star-toggle-btn").forEach(function(btn){
       btn.addEventListener("click", function(){
-        renderWeaponModal(w, starValueAfterClick(starLevel, btn), prefixName);
+        renderWeaponModal(w, starValueAfterClick(starLevel, btn), prefixName, asc);
+      });
+    });
+    modal.querySelectorAll("#weaponModalAscToggle [data-asc]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        renderWeaponModal(w, starLevel, prefixName, parseInt(btn.dataset.asc, 10));
       });
     });
     var prefixSelect = document.getElementById("weaponModalPrefixSelect");
     enhanceSelectEl(prefixSelect);
     prefixSelect.addEventListener("change", function(){
-      renderWeaponModal(w, starLevel, prefixSelect.value);
+      renderWeaponModal(w, starLevel, prefixSelect.value, asc);
     });
   }
 
   function openModal(w){
-    renderWeaponModal(w, 0, "None");
+    renderWeaponModal(w, 0, "None", finderAsc);
   }
 
   function closeModal(){
@@ -3145,8 +3249,8 @@
     }
     emptyEl.style.display = "none";
 
-    var a = scaleWeapon(weapons[idxA], starMultOf("weapon", diffWeaponStarPrefix.star), diffWeaponStarPrefix.prefix);
-    var b = scaleWeapon(weapons[idxB], starMultOf("weapon", diffWeaponStarPrefix.star), diffWeaponStarPrefix.prefix);
+    var a = scaleWeapon(ascendWeapon(weapons[idxA], diffWeaponStarPrefix.asc), starMultOf("weapon", diffWeaponStarPrefix.star), diffWeaponStarPrefix.prefix);
+    var b = scaleWeapon(ascendWeapon(weapons[idxB], diffWeaponStarPrefix.asc), starMultOf("weapon", diffWeaponStarPrefix.star), diffWeaponStarPrefix.prefix);
 
     var rows = [
       buildDiffRow("World Level", a.worldLevel, b.worldLevel, { neutral:true }),
@@ -3210,8 +3314,8 @@
   // Returns a deep-scaled copy of an artifact set for MODAL DISPLAY ONLY — every
   // piece's main/sub stat range multiplied by the given Anvil star level AND the
   // given Prefix's multiplier for that specific stat (HP/ATK/CR/CV/DR/DV). A piece's
-  // "special" roll (if any) isn't one of Prefix's six canonical stats, so it only
-  // scales with the star level, same as before. The underlying `artifactSets` array
+  // "special" roll (if any) is left as is: Build Calculator multiplies it by
+  // neither the star nor the Prefix. The underlying `artifactSets` array
   // (grid/compare/diff) is never touched by this — only the modal's own preview uses it.
   function scaleArtifactSet(s, starMult, prefixName){
     if(starMult === 1 && (!prefixName || prefixName === "None")) return s;
@@ -3226,19 +3330,14 @@
           Object.keys(p.stats).forEach(function(statKey){
             var range = p.stats[statKey];
             if(range && typeof range.min === "number" && typeof range.max === "number"){
-              var mult = starMult * prefixFactor(prefixName, statKey);
-              stats[statKey] = { min: roundStat(range.min * mult), max: roundStat(range.max * mult) };
+              var pm = prefixFactor(prefixName, statKey);
+              var x = artifactStat(range.min, starMult, pm), y = artifactStat(range.max, starMult, pm);
+              stats[statKey] = { min: Math.min(x, y), max: Math.max(x, y) };
             } else {
               stats[statKey] = range;
             }
           });
           newP.stats = stats;
-        }
-        if(p.special && typeof p.special.min === "number" && typeof p.special.max === "number"){
-          newP.special = Object.assign({}, p.special, {
-            min: roundStat(p.special.min * starMult),
-            max: roundStat(p.special.max * starMult)
-          });
         }
         pieces[slot] = newP;
       });
