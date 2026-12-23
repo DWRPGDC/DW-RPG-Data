@@ -774,7 +774,7 @@
     "defValue": "-",
     "type": "Polearm",
     "icon": "Weapon_Primordial_Jade_Winged-Spear.webp",
-    "ability": "Unlock the Slash action. Deal 100% of your attack to all enemies. Heal for 10% of the total damage dealt. This ability does not work on Weekly Bosses.",
+    "ability": "Unlock the Slash action. Deal 100% of your attack to all enemies (1 turn cooldown). Heal for 10% of the total damage dealt. This ability does not work on Weekly Bosses.",
     "special": true,
     "ascensions": [
       {
