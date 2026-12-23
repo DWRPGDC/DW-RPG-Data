@@ -4958,12 +4958,33 @@ function parseBulkPasteBagText(text){
       }
     }
 
+    if(hit.kind === 'weapon'){
+      const asc = inferAscension(hit.data, rolls);
+      if(asc) rolls.asc = asc;
+    }
+
     const meta = { qty, rolls, nickname, prefixName: prefixName || 'None', starred, favorite };
     if(hit.kind === 'weapon') matchedWeapons.push({ weapon: hit.data, ...meta });
     else matchedPieces.push({ piece: hit.data, ...meta });
   });
 
   return { matchedWeapons, matchedPieces, unmatched, ambiguous };
+}
+
+// Discord shows ascended weapons the same as normal ones, so the level is read off the ATK:
+// pick the range (base or an ascension) closest to the pasted number. Ties go to the lower level.
+function inferAscension(w, rolls){
+  const atk = rolls.atk ?? rolls.atkMin;
+  if(atk === undefined) return 0;
+  const key = rolls.atk !== undefined ? 'atk' : 'atkMin';
+  let best = 0, bestGap = Infinity;
+  for(let n = 0; n <= ascData(w).length; n++){
+    const r = weaponStatRange(w, key, { asc: n });
+    if(!r) continue;
+    const gap = Math.max(r.min - atk, atk - r.max, 0);
+    if(gap < bestGap){ best = n; bestGap = gap; }
+  }
+  return best;
 }
 
 function applyBulkPasteBag(parsed){
