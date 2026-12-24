@@ -817,7 +817,8 @@
   .upg-picks button[aria-pressed="true"]{ outline:2px solid currentColor; font-weight:700; }
   .ui-emo{ width:1.15em; height:1.15em; vertical-align:-.2em; }
   .cmp-picks{ display:flex; gap:6px; margin:8px 0; }
-  .cmp-picks select{ flex:1; min-width:0; padding:6px; font:inherit; font-size:.8rem; }
+  .cmp-picks .custom-select{ flex:1; min-width:0; }
+  .cmp-picks .custom-select-trigger{ width:100%; }
   .cmp-table{ width:100%; table-layout:fixed; border-collapse:collapse; font-size:.78rem; color:var(--ink); margin-bottom:12px; }
   .cmp-table th, .cmp-table td{ padding:5px 3px; text-align:right; overflow-wrap:anywhere; border-bottom:1px solid rgba(128,128,128,.3); }
   .cmp-table tbody th{ text-align:left; color:var(--ink-dim); }
@@ -901,6 +902,14 @@
   .dps-body #dpsResults .dps-total{ display:none; }
   .dps-body .dps-note{ font-size:.88rem; line-height:1.55; color:var(--ink-dim); margin-top:10px; }
   .dps-body > .dps-note{ margin:8px 4px 0; }
+
+  .dps-delta{ margin-left:auto; margin-right:8px; font-size:.85rem; font-weight:700; white-space:nowrap; }
+  .dps-delta.is-up{ color:#2e9e5b; }
+  .dps-delta.is-down{ color:#d9534f; }
+  .dps-fx{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+  .dps-fx:empty{ display:none; }
+  .dps-fx button{ width:auto; margin:0; padding:6px 10px; font-size:.82rem; line-height:1.2; border:1px solid var(--divider); border-radius:999px; background:transparent; color:inherit; cursor:pointer; }
+  .dps-fx button.dps-fx-clear{ border-style:dashed; color:var(--ink-dim); }
 
   .dps-body .dps-subhead.dps-collapse-trigger{
     border:1px solid var(--line); border-radius:12px; background:var(--bg-alt);
@@ -1007,7 +1016,7 @@
         </div>
       </div>
       <div class="dps-body">
-        <div class="dps-hero" id="dpsHero"><div class="dps-hero-row"><span class="dps-hero-label">Avg basic hit <small>(no one-turn effects)</small></span><span class="dps-hero-val" id="dpsHeroBasicVal">—</span></div><div class="dps-hero-row"><span class="dps-hero-label">This turn <small>(with the action below)</small></span><span class="dps-hero-val is-sub" id="dpsHeroVal">—</span></div></div>
+        <div class="dps-hero" id="dpsHero"><div class="dps-fx" id="dpsFx" aria-label="Active effects"></div><div class="dps-hero-row"><span class="dps-hero-label">Avg basic hit <small>(no one-turn effects)</small></span><span class="dps-delta" id="dpsHeroBasicValDelta"></span><span class="dps-hero-val" id="dpsHeroBasicVal">—</span></div><div class="dps-hero-row"><span class="dps-hero-label">This turn <small>(with the action below)</small></span><span class="dps-delta" id="dpsHeroValDelta"></span><span class="dps-hero-val is-sub" id="dpsHeroVal">—</span></div></div>
         <details class="dps-sec" open>
         <summary>Action</summary>
         <div class="dps-toggle-row" style="display:block;">
@@ -1627,6 +1636,7 @@
       <button type="button" class="settings-full-btn" id="saveNewBuildBtn">💾 Save Current as New Build</button>
       <button type="button" class="settings-full-btn" id="compareBuildsBtn">⚖️ Compare Builds</button>
       <div id="compareBox" hidden>
+        <!-- RULE: every <select> must be passed to enhanceSelectEl() (see the note above that function). -->
         <div class="cmp-picks"><select id="cmpA" aria-label="First build"></select><select id="cmpB" aria-label="Second build"></select></div>
         <div id="cmpResult"></div>
       </div>
@@ -2683,6 +2693,11 @@ function rememberSkillLevel(info){
   try{ localStorage.setItem(SKILL_LEVELS_KEY, JSON.stringify(skillLevelMemory)); }catch(e){}
 }
 
+// RULE: every dropdown must use the custom style, never the system <select>.
+// For each new <select> (in the HTML or made with createElement):
+//   1. Put it in the page, then call enhanceSelectEl(select) once.
+//   2. After changing its options or value from code, call .sync() on the returned object.
+// Listen for 'change' on the <select> as usual. A select that is always hidden needs neither.
 function enhanceSelectEl(select){
   if(!select) return null;
 
@@ -3318,6 +3333,7 @@ function renderCompare(){
   document.getElementById('cmpResult').innerHTML = `<table class="cmp-table"><thead><tr><th></th><th>A</th><th>B</th><th>B vs A</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
+const cmpDropdowns = {};
 function fillComparePickers(){
   ['cmpA','cmpB'].forEach((id, i) => {
     const sel = document.getElementById(id);
@@ -3328,6 +3344,8 @@ function fillComparePickers(){
     sel.value = old || (i && builds.length ? sortByFavorite(builds)[0].id : '');
     if(sel.selectedIndex < 0) sel.value = '';
     sel.onchange = renderCompare;
+    if(!cmpDropdowns[id]) cmpDropdowns[id] = enhanceSelectEl(sel);
+    cmpDropdowns[id].sync();
   });
   renderCompare();
 }
@@ -6003,6 +6021,54 @@ const dpsBuffNumbers = [
   ...['dpsPatienceSkips','dpsEnvyLow','dpsEnvyHigh','dpsCharityLow','dpsCharityHigh','dpsCharityHp','dpsLeechHp']
     .map(k => ({ id:k, key:k, min:0, max:100000000, int:true }))
 ];
+// ---- Active effect tags and damage change indicator ----
+// [state key, tag label]. Tapping a tag, or Clear, sets the key back to off.
+const DPS_FX = [
+  ['dpsAtkUpFlat', v => 'ATK +' + v], ['dpsAtkUpPct', v => 'ATK +' + v + '%'],
+  ['dpsTipsy', () => 'Tipsy'], ['dpsCritUp', v => 'Crit rate ' + (v > 0 ? '+' : '') + v],
+  ['dpsDamageUp', v => 'Damage +' + v + '%'], ['dpsOilActive', () => 'Essential Oil'],
+  ['dpsMaxHpUp', v => 'Max HP +' + v], ['dpsPlagueStacks', v => 'Plague x' + v],
+  ['dpsEmpowered', () => 'Empowered'], ['dpsHexed', v => 'Hexed -' + v + '%'],
+  ['dpsSluggish', () => 'Sluggish'], ['dpsFear', () => 'Fear'],
+  ['dpsOverhealed', () => 'Overhealed'], ['dpsBadOmen', () => 'Bad Omen']
+];
+function clearDpsFx(keys, message){
+  const old = keys.map(k => [k, state[k]]);
+  const apply = list => { list.forEach(([k, v]) => { state[k] = v; }); scheduleAutosave(); renderDpsPanel(); };
+  apply(old.map(([k, v]) => [k, typeof v === 'boolean' ? false : 0]));
+  offerUndo(message, () => apply(old));
+}
+function renderDpsFx(){
+  const box = document.getElementById('dpsFx');
+  if(!box) return;
+  box.textContent = '';
+  const add = (text, label, onClick, cls) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = text; b.className = cls || '';
+    b.setAttribute('aria-label', label);
+    b.addEventListener('click', onClick);
+    box.appendChild(b);
+  };
+  const active = DPS_FX.filter(([k]) => !!state[k]);
+  active.forEach(([k, text]) => {
+    const t = text(state[k]);
+    add(t + ' ✕', 'Remove ' + t, () => clearDpsFx([k], t + ' removed'));
+  });
+  if(active.length) add('Clear battle effects', 'Clear battle effects', () => clearDpsFx(active.map(a => a[0]), 'Battle effects cleared'), 'dps-fx-clear');
+}
+// Shows the change from the previous value; stays until the value changes again.
+const dpsLastVals = {};
+function updateDpsDelta(id, value){
+  const el = document.getElementById(id + 'Delta');
+  const prev = dpsLastVals[id];
+  if(!el || value === prev) return;
+  dpsLastVals[id] = value;
+  const pct = prev > 0 && value != null ? (value - prev) / prev * 100 : 0;
+  const shown = Math.round(pct * 10) / 10;
+  el.textContent = shown ? (shown > 0 ? '▲ +' : '▼ ') + shown + '%' : '';
+  el.className = 'dps-delta' + (shown > 0 ? ' is-up' : shown < 0 ? ' is-down' : '');
+}
+
 function setupDpsBattleEffects(){
   dpsBuffSelects.forEach(d => {
     const el = document.getElementById(d.id);
@@ -6056,6 +6122,7 @@ function renderDpsPanel(){
   if(!resultsDiv || !currentTotals) return;
   setupDpsExtraSkills();
   setupDpsBattleEffects();
+  renderDpsFx();
   setupDpsLeech();
   const showRow = (id, on) => { const el = document.getElementById(id + 'Row'); if(el) el.style.display = on ? 'flex' : 'none'; };
   showRow('dpsPatienceSkips', state.dpsUniqueUltimate === 'patience');
@@ -6948,6 +7015,8 @@ function renderDpsPanel(){
   if(heroBasicVal) heroBasicVal.textContent = steadyHit ? Number(round(steadyHit)).toLocaleString() : '0';
   const heroVal = document.getElementById('dpsHeroVal');
   if(heroVal) heroVal.textContent = total ? Number(round(total)).toLocaleString() : (spellDmg == null ? '—' : '0');
+  updateDpsDelta('dpsHeroBasicVal', Number(round(steadyHit || 0)));
+  updateDpsDelta('dpsHeroVal', total ? Number(round(total)) : (spellDmg == null ? null : 0));
   if(notes.length){
     resultsDiv.innerHTML += `<div class="dps-note">${notes.join('<br>')}</div>`;
   }
