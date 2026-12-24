@@ -903,6 +903,19 @@
   .dps-body .dps-note{ font-size:.88rem; line-height:1.55; color:var(--ink-dim); margin-top:10px; }
   .dps-body > .dps-note{ margin:8px 4px 0; }
 
+  .dmg-bar{ position:fixed; left:0; right:0; bottom:0; z-index:9; display:flex; align-items:center; gap:10px; padding:8px 14px calc(8px + env(safe-area-inset-bottom, 0px)); background:var(--panel); color:var(--ink); border-top:1.5px solid var(--line); font-family:'Inter', sans-serif; font-size:.85rem; }
+  .dmg-bar[hidden]{ display:none; }
+  .dmg-bar strong{ font-size:1.15rem; }
+  .dmg-bar .dps-delta{ margin:0; }
+  .dmg-bar button{ width:auto; margin:0 0 0 auto; }
+  body.has-dmg-bar{ padding-bottom:92px; }
+  body.has-dmg-bar .undo-toast, body.has-dmg-bar .simple-toast{ bottom:96px; }
+  .settings-row.is-child{ padding-left:28px; }
+  .settings-row.is-child[hidden]{ display:none; }
+  .dmg-range{ font-size:.82rem; margin-top:6px; color:var(--ink-dim); }
+  .dmg-bar{ flex-wrap:wrap; }
+  .dmg-bar small{ order:1; width:100%; }
+  .bonus-icon{ width:22px; height:22px; object-fit:contain; vertical-align:middle; margin-right:6px; }
   .dps-delta{ margin-left:auto; margin-right:8px; font-size:.85rem; font-weight:700; white-space:nowrap; }
   .dps-delta.is-up{ color:#2e9e5b; }
   .dps-delta.is-down{ color:#d9534f; }
@@ -1016,7 +1029,7 @@
         </div>
       </div>
       <div class="dps-body">
-        <div class="dps-hero" id="dpsHero"><div class="dps-fx" id="dpsFx" aria-label="Active effects"></div><div class="dps-hero-row"><span class="dps-hero-label">Avg basic hit <small>(no one-turn effects)</small></span><span class="dps-delta" id="dpsHeroBasicValDelta"></span><span class="dps-hero-val" id="dpsHeroBasicVal">—</span></div><div class="dps-hero-row"><span class="dps-hero-label">This turn <small>(with the action below)</small></span><span class="dps-delta" id="dpsHeroValDelta"></span><span class="dps-hero-val is-sub" id="dpsHeroVal">—</span></div></div>
+        <div class="dps-hero" id="dpsHero"><div class="dps-fx" id="dpsFx" aria-label="Active effects"></div><div class="dps-hero-row"><span class="dps-hero-label">Avg basic hit <small>(no one-turn effects)</small></span><span class="dps-delta" id="dpsHeroBasicValDelta"></span><span class="dps-hero-val" id="dpsHeroBasicVal">—</span></div><div class="dps-hero-row"><span class="dps-hero-label">This turn <small>(with the action below)</small></span><span class="dps-delta" id="dpsHeroValDelta"></span><span class="dps-hero-val is-sub" id="dpsHeroVal">—</span></div><div class="dmg-range" id="dpsRange" hidden></div></div>
         <details class="dps-sec" open>
         <summary>Action</summary>
         <div class="dps-toggle-row" style="display:block;">
@@ -1402,6 +1415,12 @@
   </section>
 </main>
 
+<div id="dmgBar" class="dmg-bar" hidden>
+  <span>Avg basic hit</span><strong id="mainDmg">0</strong><span class="dps-delta" id="mainDmgDelta"></span>
+  <small id="mainDmgRange" hidden></small>
+  <button type="button" id="dmgBarDetails">Details ›</button>
+</div>
+
 <div id="undoToast" class="undo-toast">
   <span id="undoToastMsg"></span>
   <button type="button" id="undoToastBtn">Undo</button>
@@ -1575,6 +1594,20 @@
           <option value="stepper">+ / − Buttons</option>
         </select>
       </div>
+      <div class="settings-row">
+        <div class="settings-row-text">
+          <div class="settings-row-title">Damage bar</div>
+          <div class="settings-row-desc">Show your average basic hit at the bottom of the screen.</div>
+        </div>
+        <button type="button" id="dmgBarToggle" class="settings-switch" role="switch" aria-label="Damage bar">Damage bar: Off</button>
+      </div>
+      <div class="settings-row is-child" id="dmgRangeRow" hidden>
+        <div class="settings-row-text">
+          <div class="settings-row-title">Damage range</div>
+          <div class="settings-row-desc">Show normal and crit hits in the bar and the damage panel.</div>
+        </div>
+        <button type="button" id="dmgRangeToggle" class="settings-switch" role="switch" aria-label="Damage range" aria-checked="false">Damage range: Off</button>
+      </div>
       </div>
       <h3 class="settings-group-title">Saving</h3>
       <div class="settings-group">
@@ -1644,6 +1677,7 @@
       <div class="code-row">
         <input type="text" id="codeInput" placeholder="Build code" aria-label="Build code" autocomplete="off" spellcheck="false">
         <button type="button" id="copyCodeBtn">Copy code</button>
+        <button type="button" id="copyLinkBtn">🔗 Copy share link</button>
         <button type="button" id="loadCodeBtn">Load code</button>
         <button type="button" id="codeInfoBtn" aria-label="How share codes work">ⓘ</button>
       </div>
@@ -3015,6 +3049,10 @@ let settingsModal = null;
 let starModeDropdown = null;
 function initSettingsModal(){
   settingsModal = bindSimpleOverlay('settingsOverlay', 'settingsCloseBtn');
+  document.getElementById('dmgBarDetails').addEventListener('click', openDpsModal);
+  document.getElementById('dmgBarToggle').addEventListener('click', dmgBarSwitch.flip);
+  document.getElementById('dmgRangeToggle').addEventListener('click', dmgRangeSwitch.flip);
+  renderDmgBar();
   const select = document.getElementById('starModeSelect');
   if(select){
     const enhanced = enhanceSelectEl(select);
@@ -3064,7 +3102,6 @@ function initHowToUseModal(){
 }
 
 function openHowToUseModal(){ howToUseModal.open(); }
-function closeHowToUseModal(){ howToUseModal.close(); }
 
 /* ---------- Build Slots modal (multiple named full-build saves) ---------- */
 let buildsModal = null;
@@ -3089,6 +3126,13 @@ function initBuildsModal(){
     codeInput.select();
     try{ await navigator.clipboard.writeText(codeInput.value); showToast('Code copied'); }
     catch(e){ showToast('Copy the selected code'); }
+  });
+  document.getElementById('copyLinkBtn').addEventListener('click', async ()=>{
+    let link;
+    try{ link = location.href.split('#')[0] + '#build=' + encodeBuild(snapshotCurrentBuildData()); }
+    catch(e){ showToast('Could not make a link for this build'); return; }
+    try{ await navigator.clipboard.writeText(link); showToast('Link copied'); }
+    catch(e){ codeInput.value = link; codeInput.select(); showToast('Copy the selected link'); }
   });
   document.getElementById('loadCodeBtn').addEventListener('click', ()=>{
     let data;
@@ -4567,6 +4611,14 @@ function computeAndRenderTotals(){
     bonusDiv.innerHTML = activeBonuses.map(b =>
       `<div class="bonus-item"><span class="set-name">${b.setName}</span> (${b.count} pc) — ${b.label}</div>`
     ).join('');
+    const flowers = findPieceOptions('flower');
+    activeBonuses.forEach((b, i) => {
+      const piece = flowers.find(o => o.setName === b.setName);
+      if(!piece || !piece.icon) return;
+      const img = iconImg(piece.icon, ARTIFACT_ICON_PATH, '');
+      img.className = 'bonus-icon';
+      bonusDiv.children[i].prepend(img);
+    });
   }
 
   skillBonuses.forEach(b => {
@@ -4587,6 +4639,7 @@ function computeAndRenderTotals(){
   Object.values(upgradeRefresh).forEach(f => f());
   // The DPS window re-renders itself when it is opened, so don't rebuild it on every slider tick while it's closed.
   if(dpsModal && dpsModal.overlay.classList.contains('is-open')) renderDpsPanel();
+  else renderDmgBar(); // renderDpsPanel() draws the bar itself
 }
 
 function addStatToTotals(totals, statKey, value){
@@ -6069,6 +6122,57 @@ function updateDpsDelta(id, value){
   el.className = 'dps-delta' + (shown > 0 ? ' is-up' : shown < 0 ? ' is-down' : '');
 }
 
+// ---- Main screen damage bar (can be turned off in Settings) ----
+// An off-by-default on/off setting remembered in this browser.
+function storedSwitch(name, label){
+  const key = 'buildCalculator.' + name;
+  const sw = {
+    on: false,
+    paint(){
+      const btn = document.getElementById(name + 'Toggle');
+      btn.textContent = label + (sw.on ? ': On' : ': Off');
+      btn.setAttribute('aria-checked', sw.on);
+      btn.classList.toggle('is-active', sw.on);
+    },
+    flip(){
+      sw.on = !sw.on;
+      try{ localStorage.setItem(key, sw.on ? '1' : '0'); }catch(e){}
+      renderDmgBar();
+    }
+  };
+  try{ sw.on = localStorage.getItem(key) === '1'; }catch(e){}
+  return sw;
+}
+const dmgBarSwitch = storedSwitch('dmgBar', 'Damage bar');
+const dmgRangeSwitch = storedSwitch('dmgRange', 'Damage range');
+
+// Bar, plus the normal / crit line. Skips all damage math while the bar is off.
+function renderDmgBar(){
+  const on = dmgBarSwitch.on;
+  dmgBarSwitch.paint();
+  dmgRangeSwitch.paint();
+  document.getElementById('dmgRangeRow').hidden = !on;
+  document.getElementById('dmgBar').hidden = !on;
+  document.body.classList.toggle('has-dmg-bar', on);
+  const panel = document.getElementById('dpsRange'), bar = document.getElementById('mainDmgRange');
+  const showRange = on && dmgRangeSwitch.on && !!currentTotals;
+  panel.hidden = bar.hidden = !showRange;
+  if(!on || !currentTotals) return;
+
+  const ctx = precomputeWeaponDpsContext(state.weapon);
+  const c = steadyDpsConstants(precomputeDpsSearchConstants());
+  const damage = constants => Number(round(computeDpsFast(ctx, currentTotals, constants) || 0));
+  const average = damage(c);
+  document.getElementById('mainDmg').textContent = average.toLocaleString();
+  updateDpsDelta('mainDmg', average);
+  if(!showRange) return;
+
+  // Forcing crit rate far below 0% or above 100% gives the normal and crit hits.
+  const hit = crUp => damage({ ...c, crUp, focusCr: 0 }).toLocaleString();
+  const crit = Math.round(Math.max(0, Math.min(100, battleCritRate(currentTotals.cr + c.crUp, c.focusCr))) * 10) / 10;
+  panel.textContent = bar.textContent = `Normal ${hit(-1e6)} (${Math.round((100 - crit) * 10) / 10}%) · Crit ${hit(1e6)} (${crit}%)`;
+}
+
 function setupDpsBattleEffects(){
   dpsBuffSelects.forEach(d => {
     const el = document.getElementById(d.id);
@@ -6123,6 +6227,7 @@ function renderDpsPanel(){
   setupDpsExtraSkills();
   setupDpsBattleEffects();
   renderDpsFx();
+  renderDmgBar();
   setupDpsLeech();
   const showRow = (id, on) => { const el = document.getElementById(id + 'Row'); if(el) el.style.display = on ? 'flex' : 'none'; };
   showRow('dpsPatienceSkips', state.dpsUniqueUltimate === 'patience');
@@ -9402,6 +9507,20 @@ async function refreshShareImage(){
   }catch(e){ /* share not supported */ }
 }
 
+// Opening a share link saves the build to the list, then asks before replacing the current one.
+function openSharedBuild(){
+  if(!location.hash.startsWith('#build=')) return;
+  const code = location.hash.slice(7);
+  history.replaceState(null, '', location.pathname + location.search);
+  let data;
+  try{ data = decodeBuild(code); }
+  catch(e){ showToast('That share link did not work'); return; }
+  const id = 's' + Date.now() + Math.random().toString(36).slice(2, 7);
+  builds.push({ id, name: 'Shared build', favorite: false, data });
+  saveBuildsToStorage();
+  openConfirmModal('Load shared build?', 'This replaces what you have equipped now. The shared build is also in your saved builds.', 'Load', () => loadBuildSlot(id));
+}
+
 // ---------- Init ----------
 async function init(){
   const dataReady = loadData(); // kick off the downloads now; the setup below runs while they're in flight
@@ -9435,6 +9554,8 @@ async function init(){
   renderArInput();
   renderFrostTree(); renderSakuraTree();
   renderTotals();
+  openSharedBuild();
+  window.addEventListener('hashchange', openSharedBuild);
 
   document.getElementById('saveBtn').addEventListener('click', saveBuild);
   document.getElementById('resetBtn').addEventListener('click', ()=>{
