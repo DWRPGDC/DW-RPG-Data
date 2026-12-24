@@ -1001,6 +1001,20 @@
         <div class="frost-track-fill" id="sakuraTrackFill"></div>
       </div>
     </div>
+    <div class="frost-block" id="dreamBlock">
+      <div class="frost-head">
+        <span class="frost-title">🌳 Tree of Dreams</span>
+        <span class="frost-total-badge" id="dreamBonusBadge">+0 DV</span>
+      </div>
+      <div class="frost-lv-row">
+        <label for="dreamInput">Level</label>
+        <input type="number" id="dreamInput" min="0" max="100" step="1">
+        <span class="frost-lv-max">/ 100</span>
+      </div>
+      <div class="frost-track" id="dreamTrack">
+        <div class="frost-track-fill" id="dreamTrackFill"></div>
+      </div>
+    </div>
     <ul class="totals-list" id="totalsList"></ul>
     <div class="bonus-block">
       <h2 style="margin-top:0;">Active Set Bonuses</h2>
@@ -1787,7 +1801,7 @@
       <div id="howtoBasic">
       <ol class="howto-steps">
         <li><strong>Pick gear.</strong> Tap a weapon or artifact slot.</li>
-        <li><strong>Enter rolls</strong> and your AR, Tree and Sakura levels.</li>
+        <li><strong>Enter rolls</strong> and your AR and tree levels.</li>
         <li><strong>Check Final Stats.</strong> They update as you go.</li>
       </ol>
       <p class="howto-hint">Tap a topic for more.</p>
@@ -1842,7 +1856,7 @@
           <summary>Building your character</summary>
           <ul>
           <li>Pick a weapon and artifact pieces from the panels on the page — click a slot to open the picker.</li>
-          <li>Enter rolled stats for each piece, and set your AR, Frostbearing Tree and Sacred Sakura levels to shape your final totals.</li>
+          <li>Enter rolled stats for each piece, and set your AR, Frostbearing Tree, Sacred Sakura and Tree of Dreams levels to shape your final totals.</li>
           <li><strong>Final Stats</strong> updates live as you change anything.</li>
         </ul>
         </details>
@@ -1860,7 +1874,7 @@
         <details name="howto-adv">
           <summary>Build Slots</summary>
           <ul>
-          <li>Open <strong>📋 Builds</strong> in the top bar to save your entire current build — weapon, artifacts, skills, AR, Frostbearing Tree, and Sacred Sakura — under a name.</li>
+          <li>Open <strong>📋 Builds</strong> in the top bar to save your entire current build — weapon, artifacts, skills, AR, Frostbearing Tree, Sacred Sakura, and Tree of Dreams — under a name.</li>
           <li><strong>Load</strong> switches to that build, <strong>Rename</strong> renames it, and ✕ deletes it.</li>
           <li>Build Slots capture everything, including your skill picks and AR/tree levels — not just gear.</li>
         </ul>
@@ -2149,6 +2163,10 @@ function collapsify(box, head, openSet, key){
   head.style.cursor = 'pointer';
   head.style.userSelect = 'none';
   head.style.marginBottom = isOpen ? '4px' : '0';
+  head.tabIndex = 0;
+  head.addEventListener('keydown', e => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); head.click(); }
+  });
   head.setAttribute('role', 'button');
   head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
   head.addEventListener('click', () => {
@@ -2460,6 +2478,7 @@ let state = {
   artifacts: {},        // slot -> { setName, pieceName, rolls: {statKey:value}, specialRoll:value }
   ar: 1,                // Adventure Rank (1-39). Every AR above 1 grants +5 HP / +1 ATK.
   sakuraTreeLevel: 0,   // Sacred Sakura level (0-100). Unlocks at WL7 (AR30). Milestones grant permanent ATK.
+  dreamTreeLevel: 0,    // Tree of Dreams level (0-100). Unlocks at WL8. Milestones grant permanent Def Value.
   frostTreeLevel: 0,    // Frostbearing Tree level (0-100). Unlocks at WL4. Milestones grant permanent Max HP.
   dpsPaladin: false,    // DPS panel: is the Paladin skill (ATK<->DV swap) toggled on
   dpsSlashTurnOne: false, // DPS panel: is this turn 1? (Slash is locked turn 1 unless Vigilance/Bash also procs)
@@ -3107,6 +3126,11 @@ function openHowToUseModal(){ howToUseModal.open(); }
 let buildsModal = null;
 let builds = [];
 
+// Link that opens the calculator with the current gear. Throws if the build can't be encoded.
+function buildShareLink(){
+  return location.href.split('#')[0] + '#build=' + encodeBuild(snapshotCurrentBuildData());
+}
+
 function initBuildsModal(){
   const codeInput = document.getElementById('codeInput');
   document.getElementById('codeInfoBtn').addEventListener('click', ()=>{
@@ -3129,7 +3153,7 @@ function initBuildsModal(){
   });
   document.getElementById('copyLinkBtn').addEventListener('click', async ()=>{
     let link;
-    try{ link = location.href.split('#')[0] + '#build=' + encodeBuild(snapshotCurrentBuildData()); }
+    try{ link = buildShareLink(); }
     catch(e){ showToast('Could not make a link for this build'); return; }
     try{ await navigator.clipboard.writeText(link); showToast('Link copied'); }
     catch(e){ codeInput.value = link; codeInput.select(); showToast('Copy the selected link'); }
@@ -3179,7 +3203,8 @@ function snapshotCurrentBuildData(){
     artifacts: JSON.parse(JSON.stringify(state.artifacts || {})),
     ar: state.ar,
     frostTreeLevel: state.frostTreeLevel,
-    sakuraTreeLevel: state.sakuraTreeLevel
+    sakuraTreeLevel: state.sakuraTreeLevel,
+    dreamTreeLevel: state.dreamTreeLevel
   };
 }
 
@@ -3214,12 +3239,13 @@ function loadBuildSlot(id){
   Object.values(state.artifacts).forEach(a => { if(a){ a.starred = stripIneligibleEvolve(a.starred, setWorldLevel(a.setName)); a.enchants = cleanEnchants(a.enchants); } });
   state.frostTreeLevel = d.frostTreeLevel || 0;
   state.sakuraTreeLevel = d.sakuraTreeLevel || 0;
+  state.dreamTreeLevel = d.dreamTreeLevel || 0;
   if(weaponPickerBtn) weaponPickerBtn.refresh();
   renderWeaponSlot();
   buildArtifactSlots();
   renderSkillsPanel();
   renderArInput();
-  renderFrostTree(); renderSakuraTree();
+  renderFrostTree(); renderMilestoneTrees();
   renderTotals();
   closeBuildsModal();
   setStatus(`Loaded "${b.name}".`);
@@ -3289,6 +3315,7 @@ function encodeBuild(d){
     const sp = typeof a.specialRoll === 'number';
     num(sp ? 1 : 0); if(sp) signed(a.specialRoll);
   });
+  if(d.dreamTreeLevel) num(d.dreamTreeLevel); // optional, last: older codes do not have it
   out.push(out.reduce((x, b) => (x + b) & 255, 0)); // checksum
   return 'BC2-' + btoa(String.fromCharCode(...out)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
@@ -3325,11 +3352,12 @@ function decodeBuild(code){
     if(num()) a.specialRoll = signed();
     d.artifacts[slot] = a;
   });
+  d.dreamTreeLevel = i < bytes.length ? num() : 0;
   return d;
 }
 
 // ---------- Compare two builds ----------
-const CMP_KEYS = ['weapon','weaponRolls','weaponPrefix','weaponStarred','weaponEnchants','skillChoices','artifacts','ar','frostTreeLevel','sakuraTreeLevel'];
+const CMP_KEYS = ['weapon','weaponRolls','weaponPrefix','weaponStarred','weaponEnchants','skillChoices','artifacts','ar','frostTreeLevel','sakuraTreeLevel','dreamTreeLevel'];
 
 // Borrows the live state to total a saved build, then always puts the current gear back.
 function statsForBuildData(d){
@@ -3345,6 +3373,7 @@ function statsForBuildData(d){
     state.ar = d.ar || 1;
     state.frostTreeLevel = d.frostTreeLevel || 0;
     state.sakuraTreeLevel = d.sakuraTreeLevel || 0;
+  state.dreamTreeLevel = d.dreamTreeLevel || 0;
     Object.values(state.artifacts).forEach(a => { if(a) a.enchants = cleanEnchants(a.enchants); });
     const t = computeLoadoutTotals(state.weaponRolls || {}, state.weaponPrefix, state.weaponStarred, state.weaponEnchants, state.artifacts);
     t.dr = capDef(t.dr);
@@ -4412,7 +4441,7 @@ function initArInput(){
     state.ar = v;
     onWorldLevelMaybeChanged();
     renderArInput();
-    renderFrostTree(); renderSakuraTree();
+    renderFrostTree(); renderMilestoneTrees();
     renderTotals();
   };
   input.addEventListener('input', ()=>{
@@ -4421,7 +4450,7 @@ function initArInput(){
       state.ar = Math.min(AR_MAX, Math.max(AR_MIN, v));
       onWorldLevelMaybeChanged();
       document.getElementById('arWlBadge').textContent = `WL ${worldLevelForAR(state.ar)}`;
-      renderFrostTree(); renderSakuraTree();
+      renderFrostTree(); renderMilestoneTrees();
       renderTotals();
     }
   });
@@ -4468,7 +4497,7 @@ function renderFrostTree(){
 
 function setFrostTreeLevel(level){
   state.frostTreeLevel = Math.min(FROST_TREE_MAX, Math.max(FROST_TREE_MIN, level));
-  renderFrostTree(); renderSakuraTree();
+  renderFrostTree(); renderMilestoneTrees();
   renderTotals();
 }
 
@@ -4480,14 +4509,14 @@ function initFrostTreeInput(){
     if(isNaN(v)) v = state.frostTreeLevel || 0;
     v = Math.min(FROST_TREE_MAX, Math.max(FROST_TREE_MIN, v));
     state.frostTreeLevel = v;
-    renderFrostTree(); renderSakuraTree();
+    renderFrostTree(); renderMilestoneTrees();
     renderTotals();
   };
   input.addEventListener('input', ()=>{
     const v = parseInt(input.value, 10);
     if(!isNaN(v)){
       state.frostTreeLevel = Math.min(FROST_TREE_MAX, Math.max(FROST_TREE_MIN, v));
-      renderFrostTree(); renderSakuraTree();
+      renderFrostTree(); renderMilestoneTrees();
       renderTotals();
     }
   });
@@ -4495,70 +4524,81 @@ function initFrostTreeInput(){
   input.addEventListener('keydown', e => { if(e.key === 'Enter') input.blur(); });
 }
 
-function renderSakuraTree(){
-  const block = document.getElementById('sakuraBlock');
-  const input = document.getElementById('sakuraInput');
-  const badge = document.getElementById('sakuraBonusBadge');
-  const fill = document.getElementById('sakuraTrackFill');
-  const track = document.getElementById('sakuraTrack');
-  if(!block) return;
+// Sacred Sakura and Tree of Dreams work the same way, so they share this code.
+const DREAM_TREE_UNLOCK_WL = 8;
+const DREAM_TREE_MILESTONES = [20, 40, 60, 80, 100].map(level => ({ level, bonus: level }));
+function dreamTreeUnlocked(){ return worldLevelForAR(state.ar) >= DREAM_TREE_UNLOCK_WL; }
+function dreamTreeBonusDV(level){
+  return DREAM_TREE_MILESTONES.reduce((sum, m) => sum + (level >= m.level ? m.bonus : 0), 0);
+}
+const MILESTONE_TREES = [
+  { id:'sakura', key:'sakuraTreeLevel', stat:'ATK', unlocked:sakuraTreeUnlocked, total:sakuraTreeBonusATK,
+    milestones:SAKURA_TREE_MILESTONES.map(m => ({ level:m.level, bonus:m.atk })) },
+  { id:'dream', key:'dreamTreeLevel', stat:'DV', unlocked:dreamTreeUnlocked, total:dreamTreeBonusDV,
+    milestones:DREAM_TREE_MILESTONES }
+];
+function renderMilestoneTrees(){
+  MILESTONE_TREES.forEach(tree => {
+    const block = document.getElementById(tree.id + 'Block');
+    const unlocked = tree.unlocked();
+    block.classList.toggle('is-visible', unlocked);
+    if(!unlocked) return;
 
-  const unlocked = sakuraTreeUnlocked();
-  block.classList.toggle('is-visible', unlocked);
-  if(!unlocked) return;
+    const level = state[tree.key] || 0;
+    document.getElementById(tree.id + 'Input').value = level;
+    document.getElementById(tree.id + 'BonusBadge').textContent = `+${tree.total(level)} ${tree.stat}`;
+    document.getElementById(tree.id + 'TrackFill').style.width = `${Math.min(100, level)}%`;
 
-  const level = state.sakuraTreeLevel || 0;
-  input.value = level;
-  badge.textContent = `+${sakuraTreeBonusATK(level)} ATK`;
-  fill.style.width = `${Math.min(100, (level / SAKURA_TREE_MAX) * 100)}%`;
-
-  track.querySelectorAll('.frost-node, .frost-node-label').forEach(el => el.remove());
-  SAKURA_TREE_MILESTONES.forEach(m => {
-    const pct = (m.level / SAKURA_TREE_MAX) * 100;
-    const reached = level >= m.level;
-
-    const node = document.createElement('div');
-    node.className = 'frost-node' + (reached ? ' is-reached' : '');
-    node.style.left = `${pct}%`;
-    node.addEventListener('click', () => setSakuraTreeLevel(m.level));
-    track.appendChild(node);
-
-    const label = document.createElement('div');
-    label.className = 'frost-node-label' + (reached ? ' is-reached' : '');
-    label.style.left = `${pct}%`;
-    label.innerHTML = `<span class="lv">Lv${m.level}</span><span class="hp">+${m.atk}</span>`;
-    label.addEventListener('click', () => setSakuraTreeLevel(m.level));
-    track.appendChild(label);
+    const track = document.getElementById(tree.id + 'Track');
+    track.querySelectorAll('.frost-node, .frost-node-label').forEach(el => el.remove());
+    tree.milestones.forEach(m => {
+      const add = (cls, html) => {
+        const el = document.createElement('div');
+        el.className = cls + (level >= m.level ? ' is-reached' : '');
+        el.style.left = `${m.level}%`;
+        el.innerHTML = html;
+        el.addEventListener('click', () => setTreeLevel(tree, m.level));
+        track.appendChild(el);
+      };
+      add('frost-node', '');
+      add('frost-node-label', `<span class="lv">Lv${m.level}</span><span class="hp">+${m.bonus}</span>`);
+    });
   });
 }
-
-function setSakuraTreeLevel(level){
-  state.sakuraTreeLevel = Math.min(SAKURA_TREE_MAX, Math.max(SAKURA_TREE_MIN, level));
-  renderSakuraTree();
+function setTreeLevel(tree, level){
+  state[tree.key] = Math.min(100, Math.max(0, level));
+  renderMilestoneTrees();
   renderTotals();
 }
-
-function initSakuraTreeInput(){
-  const input = document.getElementById('sakuraInput');
-  if(!input) return;
-  const commit = () => {
-    let v = parseInt(input.value, 10);
-    if(isNaN(v)) v = state.sakuraTreeLevel || 0;
-    v = Math.min(SAKURA_TREE_MAX, Math.max(SAKURA_TREE_MIN, v));
-    state.sakuraTreeLevel = v;
-    renderSakuraTree();
-    renderTotals();
+// Trees start collapsed to save space; the ones you open are remembered in this browser.
+function initTreeCollapse(){
+  const KEY = 'buildCalculator.openTrees';
+  let saved = [];
+  try{ saved = JSON.parse(localStorage.getItem(KEY)) || []; }catch(e){}
+  const open = new Set(saved);
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify([...open])); }catch(e){} };
+  const store = {
+    has: id => open.has(id),
+    add: id => { open.add(id); save(); },
+    delete: id => { open.delete(id); save(); }
   };
-  input.addEventListener('input', ()=>{
-    const v = parseInt(input.value, 10);
-    if(!isNaN(v)){
-      state.sakuraTreeLevel = Math.min(SAKURA_TREE_MAX, Math.max(SAKURA_TREE_MIN, v));
-      renderSakuraTree();
-      renderTotals();
-    }
+  ['frost', 'sakura', 'dream'].forEach(id => {
+    const block = document.getElementById(id + 'Block');
+    collapsify(block, block.querySelector('.frost-head'), store, id);
   });
-  input.addEventListener('blur', commit);
-  input.addEventListener('keydown', e => { if(e.key === 'Enter') input.blur(); });
+}
+
+function initMilestoneTreeInputs(){
+  MILESTONE_TREES.forEach(tree => {
+    const input = document.getElementById(tree.id + 'Input');
+    const commit = () => {
+      const v = parseInt(input.value, 10);
+      setTreeLevel(tree, isNaN(v) ? state[tree.key] || 0 : v);
+    };
+    input.addEventListener('input', () => { if(!isNaN(parseInt(input.value, 10))) commit(); });
+    input.addEventListener('blur', commit);
+    input.addEventListener('keydown', e => { if(e.key === 'Enter') input.blur(); });
+  });
 }
 
 // ---------- Totals & set bonuses ----------
@@ -5597,6 +5637,7 @@ function loadBuild(){
   if(!state.ar || state.ar < AR_MIN || state.ar > AR_MAX) state.ar = 1;
   if(state.frostTreeLevel === undefined || state.frostTreeLevel < FROST_TREE_MIN || state.frostTreeLevel > FROST_TREE_MAX) state.frostTreeLevel = 0;
   if(state.sakuraTreeLevel === undefined || state.sakuraTreeLevel < SAKURA_TREE_MIN || state.sakuraTreeLevel > SAKURA_TREE_MAX) state.sakuraTreeLevel = 0;
+  state.dreamTreeLevel = Math.min(100, Math.max(0, state.dreamTreeLevel | 0));
   if(!state.skillChoices) state.skillChoices = {};
   state.weaponEnchants = cleanEnchants(state.weaponEnchants);
   if(state.weaponPrefix === undefined) state.weaponPrefix = 'None';
@@ -5633,15 +5674,15 @@ function resetBuild(){
   const prevGear = {
     weapon: state.weapon, weaponRolls: {...state.weaponRolls}, weaponPrefix: state.weaponPrefix,
     weaponStarred: state.weaponStarred, weaponEnchants: {...(state.weaponEnchants || {})}, skillChoices: JSON.parse(JSON.stringify(state.skillChoices || {})),
-    artifacts: JSON.parse(JSON.stringify(state.artifacts || {})), ar: state.ar, frostTreeLevel: state.frostTreeLevel, sakuraTreeLevel: state.sakuraTreeLevel
+    artifacts: JSON.parse(JSON.stringify(state.artifacts || {})), ar: state.ar, frostTreeLevel: state.frostTreeLevel, sakuraTreeLevel: state.sakuraTreeLevel, dreamTreeLevel: state.dreamTreeLevel
   };
-  state = { weapon:null, weaponRolls:{}, weaponPrefix:'None', weaponStarred:0, weaponEnchants:{}, skillChoices:{}, artifacts:{}, ar:1, frostTreeLevel:0, sakuraTreeLevel:0, darkMode: state.darkMode, autosave: state.autosave, showRollQuality: state.showRollQuality, ignoreWlLocks: state.ignoreWlLocks, starInputMode: state.starInputMode, bag: state.bag, weaponBag: state.weaponBag };
+  state = { weapon:null, weaponRolls:{}, weaponPrefix:'None', weaponStarred:0, weaponEnchants:{}, skillChoices:{}, artifacts:{}, ar:1, frostTreeLevel:0, sakuraTreeLevel:0, dreamTreeLevel:0, darkMode: state.darkMode, autosave: state.autosave, showRollQuality: state.showRollQuality, ignoreWlLocks: state.ignoreWlLocks, starInputMode: state.starInputMode, bag: state.bag, weaponBag: state.weaponBag };
   if(weaponPickerBtn) weaponPickerBtn.refresh();
   renderWeaponSlot();
   buildArtifactSlots();
   renderSkillsPanel();
   renderArInput();
-  renderFrostTree(); renderSakuraTree();
+  renderFrostTree(); renderMilestoneTrees();
   renderTotals();
   offerUndo('Build reset.', () => {
     state.weapon = prevGear.weapon;
@@ -5654,12 +5695,13 @@ function resetBuild(){
     state.ar = prevGear.ar;
     state.frostTreeLevel = prevGear.frostTreeLevel;
     state.sakuraTreeLevel = prevGear.sakuraTreeLevel;
+    state.dreamTreeLevel = prevGear.dreamTreeLevel;
     if(weaponPickerBtn) weaponPickerBtn.refresh();
     renderWeaponSlot();
     buildArtifactSlots();
     renderSkillsPanel();
     renderArInput();
-    renderFrostTree(); renderSakuraTree();
+    renderFrostTree(); renderMilestoneTrees();
     renderTotals();
     setStatus('Reset undone.');
   });
@@ -7201,6 +7243,8 @@ function baseTotals(){
   if(frostTreeUnlocked()) totals.hp += frostTreeBonusHP(state.frostTreeLevel || 0);
   // Sacred Sakura — unlocked at WL7, milestone levels grant permanent ATK.
   if(sakuraTreeUnlocked()){ const sk = sakuraTreeBonusATK(state.sakuraTreeLevel || 0); totals.atkLow += sk; totals.atkHigh += sk; }
+  // Tree of Dreams: unlocked at WL8, permanent Def Value.
+  if(dreamTreeUnlocked()) totals.dv += dreamTreeBonusDV(state.dreamTreeLevel || 0);
   return totals;
 }
 
@@ -8467,6 +8511,11 @@ function getShareData(){
     data.trees.push(`Sacred Sakura Lv${state.sakuraTreeLevel} (+${sakuraTreeBonusATK(state.sakuraTreeLevel)} ATK)`);
     data.treeCards.push({ emoji: '🌸', lv: state.sakuraTreeLevel, bonus: `+${sakuraTreeBonusATK(state.sakuraTreeLevel)} ATK` });
   }
+  if(dreamTreeUnlocked() && (state.dreamTreeLevel || 0) > 0){
+    const bonus = `+${dreamTreeBonusDV(state.dreamTreeLevel)} DV`;
+    data.trees.push(`Tree of Dreams Lv${state.dreamTreeLevel} (${bonus})`);
+    data.treeCards.push({ emoji: '🌳', lv: state.dreamTreeLevel, bonus });
+  }
   return data;
 }
 
@@ -9458,7 +9507,12 @@ function initShareModal(){
     if(!shareImageBlob) return;
     try{
       const file = new File([shareImageBlob], shareFileName(), { type: 'image/png' });
-      await navigator.share({ files: [file], text: buildShareText(getShareData()) });
+      let text = buildShareText(getShareData());
+      // Only a hosted page gives a link other people can open.
+      if(location.protocol.startsWith('http')){
+        try{ text += '\n\nOpen this build: ' + buildShareLink(); }catch(e){}
+      }
+      await navigator.share({ files: [file], text });
     }catch(e){ /* user cancelled */ }
   });
 }
@@ -9540,7 +9594,8 @@ async function init(){
   initBagBulkPaste();
   initArInput();
   initFrostTreeInput();
-  initSakuraTreeInput();
+  initMilestoneTreeInputs();
+  initTreeCollapse();
   await dataReady;
   applyDarkMode();
   applyAutosaveUI();
@@ -9552,7 +9607,7 @@ async function init(){
   buildArtifactSlots();
   renderSkillsPanel();
   renderArInput();
-  renderFrostTree(); renderSakuraTree();
+  renderFrostTree(); renderMilestoneTrees();
   renderTotals();
   openSharedBuild();
   window.addEventListener('hashchange', openSharedBuild);
