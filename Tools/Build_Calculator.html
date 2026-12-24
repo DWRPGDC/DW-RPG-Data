@@ -626,8 +626,6 @@
     #nicknameOverlay .picker-modal{ max-width:260px; max-height:none; height:auto; border-radius:var(--radius); }
     #confirmOverlay{ padding:16px; align-items:center; }
     #confirmOverlay .picker-modal{ max-width:280px; max-height:none; height:auto; border-radius:var(--radius); }
-    #settingsOverlay{ padding:16px; align-items:center; }
-    #settingsOverlay .picker-modal{ max-width:320px; max-height:none; height:auto; border-radius:var(--radius); }
   }
 
   /* ---------- Nickname modal (styled like the picker modal) ---------- */
@@ -662,14 +660,20 @@
   }
 
   /* ---------- Settings modal (styled like the nickname/picker modal) ---------- */
-  .settings-modal{ max-width:320px; width:100%; }
-  .settings-body{ padding:12px 16px 16px; display:flex; flex-direction:column; gap:14px; }
-  .settings-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .settings-modal{ max-width:420px; width:100%; }
+  .settings-body{ padding:4px 14px 16px; overflow-y:auto; min-height:0; overscroll-behavior:contain; }
+  .settings-group-title{ font-size:.75rem; font-weight:600; color:var(--ink-dim); margin:14px 2px 6px; }
+  .settings-group{ border:1.5px solid var(--divider); border-radius:var(--radius); background:var(--card); }
+  .settings-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 12px; min-height:64px; }
+  .settings-row + .settings-row{ border-top:1px solid var(--divider); }
+  .settings-row.is-stacked{ flex-direction:column; align-items:stretch; }
   .settings-row-text{ min-width:0; }
-  .settings-row-title{ font-size:.82rem; font-weight:600; color:var(--ink); }
-  .settings-row-desc{ font-size:.68rem; color:var(--ink-dim); margin-top:2px; line-height:1.35; }
-  .settings-row button{ flex-shrink:0; }
-
+  .settings-row-title{ font-size:.9rem; font-weight:600; color:var(--ink); }
+  .settings-row-desc{ font-size:.75rem; color:var(--ink-dim); margin-top:2px; line-height:1.35; }
+  .settings-row button{ flex-shrink:0; min-height:42px; min-width:92px; }
+  .settings-row select{ flex:0 0 auto; min-height:42px; font-size:16px; margin:0; width:auto; }
+  .settings-row .custom-select{ flex:0 0 150px; }
+  .settings-row .custom-select-trigger{ min-height:42px; margin:0; }
   /* ---------- DPS modal ---------- */
   #dpsOverlay .picker-modal{ max-width:420px; width:100%; }
   .dps-body{ padding:14px 16px 18px; overflow-y:auto; }
@@ -677,14 +681,24 @@
     #dpsOverlay{ padding:16px; align-items:center; }
     #dpsOverlay .picker-modal{ max-width:360px; max-height:80vh; height:auto; border-radius:var(--radius); }
   }
-  .settings-row-btns{ display:flex; gap:6px; flex-shrink:0; }
-  .settings-row-btns button{ flex-shrink:0; }
-  #darkToggle.is-active{ background:var(--gold); color:var(--bg); border-color:var(--gold); }
-  #autosaveToggle.is-active{ background:var(--gold); color:var(--bg); border-color:var(--gold); }
-  #rollQualityToggle.is-active{ background:var(--gold); color:var(--bg); border-color:var(--gold); }
-  #wlUnlockToggle.is-active{ background:var(--gold); color:var(--bg); border-color:var(--gold); }
-  .settings-divider{ border-top:1px dashed var(--divider); }
+  .settings-row-btns{ display:flex; gap:8px; }
+  .settings-row-btns button{ flex:1; }
+  /* on/off switches */
+  .settings-row button.settings-switch{ position:relative; min-width:52px; width:52px; min-height:30px; height:30px; padding:0; font-size:0; border-radius:15px; }
+  .settings-switch::before{ content:""; position:absolute; inset:-9px -4px; }
+  .settings-switch::after{ content:""; position:absolute; top:3px; left:3px; width:21px; height:21px; border-radius:50%; background:var(--ink-dim); transition:transform .15s ease; }
+  .settings-switch.is-active{ background:var(--gold); border-color:var(--gold); }
+  .settings-switch.is-active::after{ background:var(--bg); transform:translateX(22px); }
+  .settings-row button.settings-danger{ color:#d33; border-color:#d33; }
   .settings-full-btn{ width:100%; font-size:.78rem; padding:9px 10px; }
+  .settings-body .settings-full-btn{ margin-top:14px; min-height:46px; }
+  /* phones: settings slides up as a bottom sheet (after .settings-modal so it wins) */
+  @media(max-width:600px){
+    #settingsOverlay{ padding:0; align-items:flex-end; }
+    #settingsOverlay .picker-modal{ max-width:none; height:auto; max-height:88vh; max-height:88dvh; border-radius:16px 16px 0 0; border-width:1.5px 0 0; }
+    #settingsOverlay .settings-body{ padding-bottom:calc(16px + env(safe-area-inset-bottom, 0px)); }
+    #settingsOverlay .picker-close{ min-width:44px; min-height:44px; margin:-10px -10px -10px 0; }
+  }
 
   /* ---------- Build Slots modal ---------- */
   .builds-modal{ max-width:480px; width:100%; max-height:88vh; }
@@ -1428,54 +1442,31 @@
       <button class="picker-close" id="settingsCloseBtn">✕</button>
     </div>
     <div class="settings-body">
+      <h3 class="settings-group-title">Display</h3>
+      <div class="settings-group">
       <div class="settings-row">
         <div class="settings-row-text">
           <div class="settings-row-title">Dark Mode</div>
           <div class="settings-row-desc">Switch between light and dark theme.</div>
         </div>
-        <button type="button" id="darkToggle">🌙 Dark</button>
-      </div>
-      <div class="settings-row">
-        <div class="settings-row-text">
-          <div class="settings-row-title">Autosave</div>
-          <div class="settings-row-desc">Automatically save changes as you build.</div>
-        </div>
-        <button type="button" id="autosaveToggle">Autosave: On</button>
+        <button type="button" id="darkToggle" class="settings-switch" role="switch" aria-label="Dark Mode">🌙 Dark</button>
       </div>
       <div class="settings-row">
         <div class="settings-row-text">
           <div class="settings-row-title">Roll Quality %</div>
           <div class="settings-row-desc">Show how close each stat roll is to its max possible value.</div>
         </div>
-        <button type="button" id="rollQualityToggle">Roll Quality: Off</button>
+        <button type="button" id="rollQualityToggle" class="settings-switch" role="switch" aria-label="Roll Quality %">Roll Quality: Off</button>
       </div>
+      </div>
+      <h3 class="settings-group-title">Gear rules</h3>
+      <div class="settings-group">
       <div class="settings-row">
         <div class="settings-row-text">
           <div class="settings-row-title">WL Unlock</div>
           <div class="settings-row-desc">Ignore World Level locks: evolve any item and use any weapon no matter your WL (e.g. WL 1 using WL 8 evolved gear).</div>
         </div>
-        <button type="button" id="wlUnlockToggle">WL Unlock: Off</button>
-      </div>
-      <div class="settings-row">
-        <div class="settings-row-text">
-          <div class="settings-row-title">Save Build</div>
-          <div class="settings-row-desc" id="saveBuildDesc">Store your current build in this browser.</div>
-        </div>
-        <button type="button" id="saveBtn">💾 Save</button>
-      </div>
-      <div class="settings-row">
-        <div class="settings-row-text">
-          <div class="settings-row-title">Reset Build</div>
-          <div class="settings-row-desc">Clear the weapon, artifacts, and skills on screen.</div>
-        </div>
-        <button type="button" id="resetBtn">↺ Reset</button>
-      </div>
-      <div class="settings-row">
-        <div class="settings-row-text">
-          <div class="settings-row-title">Clear Bag</div>
-          <div class="settings-row-desc">Remove every weapon and artifact piece saved in your Bag.</div>
-        </div>
-        <button type="button" id="clearBagBtn">🗑️ Clear</button>
+        <button type="button" id="wlUnlockToggle" class="settings-switch" role="switch" aria-label="WL Unlock">WL Unlock: Off</button>
       </div>
       <div class="settings-row">
         <div class="settings-row-text">
@@ -1488,8 +1479,24 @@
           <option value="stepper">+ / − Buttons</option>
         </select>
       </div>
-      <div class="settings-divider"></div>
+      </div>
+      <h3 class="settings-group-title">Saving</h3>
+      <div class="settings-group">
       <div class="settings-row">
+        <div class="settings-row-text">
+          <div class="settings-row-title">Autosave</div>
+          <div class="settings-row-desc">Automatically save changes as you build.</div>
+        </div>
+        <button type="button" id="autosaveToggle" class="settings-switch" role="switch" aria-label="Autosave">Autosave: On</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-text">
+          <div class="settings-row-title">Save Build</div>
+          <div class="settings-row-desc" id="saveBuildDesc">Store your current build in this browser.</div>
+        </div>
+        <button type="button" id="saveBtn">💾 Save</button>
+      </div>
+      <div class="settings-row is-stacked">
         <div class="settings-row-text">
           <div class="settings-row-title">Backup</div>
           <div class="settings-row-desc">Export your bag and build slots to a file, or import from one.</div>
@@ -1499,8 +1506,25 @@
           <button type="button" id="importBagBtn">⬆ Import</button>
         </div>
       </div>
+      </div>
+      <h3 class="settings-group-title">Clear data</h3>
+      <div class="settings-group">
+      <div class="settings-row">
+        <div class="settings-row-text">
+          <div class="settings-row-title">Reset Build</div>
+          <div class="settings-row-desc">Clear the weapon, artifacts, and skills on screen.</div>
+        </div>
+        <button type="button" id="resetBtn">↺ Reset</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-text">
+          <div class="settings-row-title">Clear Bag</div>
+          <div class="settings-row-desc">Remove every weapon and artifact piece saved in your Bag.</div>
+        </div>
+        <button type="button" id="clearBagBtn" class="settings-danger">🗑️ Clear</button>
+      </div>
+      </div>
       <input type="file" id="importBagFile" accept="application/json" style="display:none">
-      <div class="settings-divider"></div>
       <button type="button" class="settings-full-btn" id="howToUseBtn">❓ How to Use</button>
     </div>
   </div>
@@ -5184,6 +5208,7 @@ function setToggleBtn(id, on, onText, offText){
   if(!btn) return;
   btn.textContent = on ? onText : offText;
   btn.classList.toggle('is-active', !!on);
+  if(btn.getAttribute('role') === 'switch') btn.setAttribute('aria-checked', String(!!on));
 }
 function applyDarkMode(){
   document.documentElement.setAttribute('data-theme', state.darkMode ? 'dark' : 'light');
