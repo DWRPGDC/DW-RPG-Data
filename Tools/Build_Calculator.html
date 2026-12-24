@@ -462,6 +462,9 @@
   .custom-select{ position:relative; display:inline-block; }
   .custom-select.full-width{ display:block; width:100%; }
   .custom-select-native{ display:none; }
+  .skill-levels{ gap:4px; margin-top:5px; }
+  .skill-levels button{ flex:1; min-width:0; min-height:32px; margin:0; padding:4px 0; cursor:pointer; font:inherit; font-size:.82rem; color:var(--ink-dim); background:none; border:1px solid rgba(128,128,128,.4); border-radius:7px; }
+  .skill-levels button[aria-pressed="true"]{ color:var(--ink); font-weight:700; border-color:currentColor; background:rgba(128,128,128,.18); }
   .custom-select-trigger{
     display:inline-flex; align-items:center; justify-content:space-between; gap:10px;
     padding:9px 10px; border:1.5px solid var(--line); border-radius:8px;
@@ -2658,6 +2661,28 @@ const openSelectMenus = new Set();
 document.addEventListener('click', e => { openSelectMenus.forEach(m => { if(!m.wrap.contains(e.target)) m.close(); }); });
 document.addEventListener('keydown', e => { if(e.key === 'Escape') openSelectMenus.forEach(m => m.close()); });
 
+// ---- Skill level buttons ----
+// Options whose value is "skillId|level" (or "spell:skillId|level") are listed once per skill in the menu,
+// with the level picked from a row of buttons under the dropdown. The last level used is remembered.
+const SKILL_LEVELS_KEY = 'buildCalculator.skillLevels';
+let skillLevelMemory = {};
+try{ skillLevelMemory = JSON.parse(localStorage.getItem(SKILL_LEVELS_KEY)) || {}; }catch(e){}
+function skillOptionInfo(opt){
+  const m = opt && opt.value.match(/^((?:spell:)?([a-z_]+))\|(\d+)$/);
+  return m && skillsData[m[2]] ? { group: m[1], id: m[2], level: parseInt(m[3], 10), opt } : null;
+}
+function skillOptionLevels(select, group){
+  return Array.prototype.map.call(select.options, skillOptionInfo).filter(i => i && i.group === group);
+}
+function preferredSkillOption(levels){
+  return levels.find(i => i.level === skillLevelMemory[i.id]) || levels.reduce((a, b) => b.level > a.level ? b : a);
+}
+function rememberSkillLevel(info){
+  if(skillLevelMemory[info.id] === info.level) return;
+  skillLevelMemory[info.id] = info.level;
+  try{ localStorage.setItem(SKILL_LEVELS_KEY, JSON.stringify(skillLevelMemory)); }catch(e){}
+}
+
 function enhanceSelectEl(select){
   if(!select) return null;
 
@@ -2681,34 +2706,69 @@ function enhanceSelectEl(select){
 
   const labelEl = trigger.querySelector('.custom-select-trigger-label');
 
+  const levelBar = document.createElement('div');
+  levelBar.className = 'skill-levels';
+  levelBar.setAttribute('role', 'group');
+  levelBar.setAttribute('aria-label', 'Skill level');
+  wrap.appendChild(levelBar);
+
+  function choose(value){
+    if(select.value !== value){
+      select.value = value;
+      select.dispatchEvent(new Event('change', { bubbles:true }));
+    }
+    sync();
+  }
+
   function buildMenu(){
     menu.innerHTML = '';
+    const current = skillOptionInfo(select.options[select.selectedIndex]);
+    const listed = new Set();
     Array.prototype.forEach.call(select.options, opt => {
+      const info = skillOptionInfo(opt);
+      let value = opt.value, text = opt.textContent, selected = opt.value === select.value;
+      if(info){
+        if(listed.has(info.group)) return;
+        listed.add(info.group);
+        value = preferredSkillOption(skillOptionLevels(select, info.group)).opt.value;
+        text = text.replace(/\s*\(?Lv\s*\d+.*$/, '');
+        selected = !!current && current.group === info.group;
+        if(selected) value = select.value;
+      }
       const item = document.createElement('div');
-      item.className = 'custom-select-option' + (opt.value === select.value ? ' is-selected' : '');
-      item.textContent = opt.textContent;
-      item.dataset.value = opt.value;
-      item.addEventListener('click', () => {
-        if(select.value !== opt.value){
-          select.value = opt.value;
-          select.dispatchEvent(new Event('change', { bubbles:true }));
-        }
-        sync();
-        closeMenu();
-      });
+      item.className = 'custom-select-option' + (selected ? ' is-selected' : '');
+      item.textContent = text;
+      item.dataset.value = value;
+      item.addEventListener('click', () => { choose(value); closeMenu(); });
       menu.appendChild(item);
     });
   }
 
-  // The option list is only built when the menu is opened; sync() just refreshes the label.
+  // The option list is only built when the menu is opened; sync() refreshes the label and level buttons.
   function sync(){
     const opt = select.options[select.selectedIndex];
     labelEl.textContent = opt ? opt.textContent : '';
+    const info = skillOptionInfo(opt);
+    if(info) rememberSkillLevel(info);
+    const levels = info ? skillOptionLevels(select, info.group) : [];
+    levelBar.innerHTML = '';
+    levelBar.style.display = levels.length > 1 ? 'flex' : 'none';
+    if(levels.length < 2) return;
+    levels.forEach(l => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = l.level;
+      btn.setAttribute('aria-label', 'Level ' + l.level);
+      btn.setAttribute('aria-pressed', l.level === info.level);
+      btn.addEventListener('click', () => choose(l.opt.value));
+      levelBar.appendChild(btn);
+    });
   }
 
   function openMenu(){
     openSelectMenus.forEach(m => m.close());
     buildMenu();
+    menu.style.top = (trigger.offsetTop + trigger.offsetHeight + 4) + 'px';
     menu.classList.add('is-open');
     trigger.classList.add('is-open');
     openSelectMenus.add(api);
