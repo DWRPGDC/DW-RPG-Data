@@ -803,15 +803,34 @@
   /* ---------- How to Use modal ---------- */
   .howto-modal{ max-width:560px; }
   .howto-body{ padding:6px 18px 18px; overflow-y:auto; }
-  .howto-section{ margin-top:14px; }
-  .howto-section:first-child{ margin-top:2px; }
-  .howto-section h3{
-    font-family:'Cinzel', serif; font-size:.88rem; color:var(--ink); margin:0 0 6px;
-  }
-  .howto-section p, .howto-section li{ font-size:.8rem; color:var(--ink-dim); line-height:1.55; }
-  .howto-section ul{ margin:0; padding-left:18px; }
-  .howto-section li + li{ margin-top:4px; }
-  .howto-section strong{ color:var(--ink); }
+  .howto-body details.glow{ animation:howtoGlow 1.5s ease-in-out 1; border-radius:8px; }
+  @keyframes howtoGlow{ 50%{ background:rgba(255,193,7,.22); box-shadow:inset 0 0 0 2px #ffc107, 0 0 12px rgba(255,193,7,.7); } }
+  .code-row{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+  .code-row input{ flex:1 1 100%; min-width:0; padding:8px; font:inherit; font-size:.8rem; }
+  .code-row #codeInfoBtn{ flex:0 0 auto; min-width:38px; }
+  .code-row button{ flex:1; padding:8px; cursor:pointer; font:inherit; font-size:.8rem; }
+  .upg-picks{ display:flex; gap:6px; margin:8px 0; }
+  .upg-picks button{ flex:1; padding:6px; cursor:pointer; font:inherit; font-size:.8rem; }
+  .upg-picks button[aria-pressed="true"]{ outline:2px solid currentColor; font-weight:700; }
+  .ui-emo{ width:1.15em; height:1.15em; vertical-align:-.2em; }
+  .cmp-picks{ display:flex; gap:6px; margin:8px 0; }
+  .cmp-picks select{ flex:1; min-width:0; padding:6px; font:inherit; font-size:.8rem; }
+  .cmp-table{ width:100%; table-layout:fixed; border-collapse:collapse; font-size:.78rem; color:var(--ink); margin-bottom:12px; }
+  .cmp-table th, .cmp-table td{ padding:5px 3px; text-align:right; overflow-wrap:anywhere; border-bottom:1px solid rgba(128,128,128,.3); }
+  .cmp-table tbody th{ text-align:left; color:var(--ink-dim); }
+  .cmp-up{ color:#2e9e54; font-weight:700; }
+  .cmp-down{ color:#d9534f; font-weight:700; }
+  .howto-switch{ display:flex; gap:6px; margin:6px 0 12px; }
+  .howto-switch button{ flex:1; padding:8px; cursor:pointer; font:inherit; font-size:.85rem; font-weight:700; color:var(--ink-dim); background:none; border:1px solid rgba(128,128,128,.4); border-radius:8px; }
+  .howto-switch button[aria-pressed="true"]{ color:var(--ink); border-color:currentColor; background:rgba(128,128,128,.18); }
+  .howto-steps{ margin:4px 0 12px; padding-left:20px; }
+  .howto-body li, .howto-hint{ font-size:.84rem; color:var(--ink-dim); line-height:1.5; }
+  .howto-body li + li{ margin-top:4px; }
+  .howto-body strong{ color:var(--ink); }
+  .howto-hint{ margin:0 0 4px; }
+  .howto-body details{ border-top:1px solid rgba(128,128,128,.3); }
+  .howto-body summary{ cursor:pointer; padding:11px 0; font-size:.9rem; font-weight:700; color:var(--ink); }
+  .howto-body details ul{ margin:0 0 12px; padding-left:18px; }
   /* ===== Readability pass: Avg Damage panel + Skills ===== */
   .dps-body, #skillsPanel{ --rf:'Atkinson Hyperlegible','Inter',sans-serif; --on:#2e9e5b; }
   #dpsOverlay .picker-modal{ max-width:540px; max-height:92vh; }
@@ -1031,7 +1050,7 @@
         </div>
         <div class="dps-toggle-row" id="dpsHomaRow" style="display:none;">
           <label for="dpsHomaHp">🩸 Current HP %
-            <span class="dps-term-def">The Staff of Homa deals more damage the lower your HP is. Enter your current HP as a percent of your max HP (100% = full health). Multiplier: 2x at 50% or below, 3x at 20% or below, 4x at 5% or below.</span>
+            <span class="dps-term-def">Used by Staff of Homa, Focus and Lust. Enter your current HP as a percent of your max HP (100% = full health), as it is now (after Wrath halves it, if active). Homa: 2x at 50% or below, 3x at 20% or below, 4x at 5% or below.</span>
           </label>
           <div class="val-wrap"><input type="range" id="dpsHomaHpRange" min="0" max="100" step="0.1" style="width:100px;"><input type="number" id="dpsHomaHp" min="0" max="100" step="0.1" style="width:60px;"><span class="val">%</span></div>
         </div>
@@ -1125,7 +1144,30 @@
             <option value="kindness">🤝 Kindness (2x per enemy alive, stacking)</option>
             <option value="pride">👑 Pride (3x, never act first)</option>
             <option value="wrath">😡 Wrath (2x, -50% starting HP)</option>
+            <option value="patience">⏳ Patience (ATK x2 per skipped turn)</option>
+            <option value="envy">👁️ Envy (adds enemies' ATK to yours)</option>
+            <option value="sloth">💤 Sloth (+50% max HP)</option>
+            <option value="temperance">⚖️ Temperance (no crits for you or enemies)</option>
+            <option value="lust">💋 Lust (act first, DEX from missing HP)</option>
           </select>
+        </div>
+        <div class="dps-toggle-row" id="dpsPatienceSkipsRow" style="display:none;">
+          <label for="dpsPatienceSkips">Turns skipped so far
+            <span class="dps-term-def">Only voluntary Skip Turns count (5 Mana each).</span>
+          </label>
+          <input type="number" id="dpsPatienceSkips" min="0" step="1" value="0" style="width:90px; margin-bottom:0;">
+        </div>
+        <div class="dps-toggle-row" id="dpsEnvyLowRow" style="display:none;">
+          <label for="dpsEnvyLow">Enemies' total ATK (low)
+            <span class="dps-term-def">Add up the lowest ATK of every living enemy.</span>
+          </label>
+          <input type="number" id="dpsEnvyLow" min="0" step="1" value="0" style="width:90px; margin-bottom:0;">
+        </div>
+        <div class="dps-toggle-row" id="dpsEnvyHighRow" style="display:none;">
+          <label for="dpsEnvyHigh">Enemies' total ATK (high)
+            <span class="dps-term-def">Add up the highest ATK of every living enemy. Envy does not affect spells.</span>
+          </label>
+          <input type="number" id="dpsEnvyHigh" min="0" step="1" value="0" style="width:90px; margin-bottom:0;">
         </div>
         <div class="dps-toggle-row" id="dpsKindnessRow" style="display:none;">
           <label for="dpsKindnessInput">Enemies still alive</label>
@@ -1135,6 +1177,30 @@
         </details>
         <details class="dps-sec" open>
         <summary>Battle effects</summary>
+        <div class="dps-toggle-row">
+          <label for="dpsCharityToggle">🎁 Charity from an ally
+            <span class="dps-term-def">You gain 25% of the caster's ATK and max HP for the battle. The ATK bonus does not affect spells.</span>
+          </label>
+          <div class="dps-toggle" id="dpsCharityToggle"></div>
+        </div>
+        <div class="dps-toggle-row" id="dpsCharityLowRow" style="display:none;">
+          <label for="dpsCharityLow">Caster's ATK (low)
+            <span class="dps-term-def">Lowest ATK of the ally who used Charity.</span>
+          </label>
+          <input type="number" id="dpsCharityLow" min="0" step="1" value="0" style="width:90px; margin-bottom:0;">
+        </div>
+        <div class="dps-toggle-row" id="dpsCharityHighRow" style="display:none;">
+          <label for="dpsCharityHigh">Caster's ATK (high)
+            <span class="dps-term-def">Highest ATK of that ally.</span>
+          </label>
+          <input type="number" id="dpsCharityHigh" min="0" step="1" value="0" style="width:90px; margin-bottom:0;">
+        </div>
+        <div class="dps-toggle-row" id="dpsCharityHpRow" style="display:none;">
+          <label for="dpsCharityHp">Caster's max HP
+            <span class="dps-term-def">Max HP of that ally.</span>
+          </label>
+          <input type="number" id="dpsCharityHp" min="0" step="1" value="0" style="width:90px; margin-bottom:0;">
+        </div>
         <div class="dps-toggle-row">
           <label for="dpsAtkUpFlatInput">⚔️ Attack Up (flat)
             <span class="dps-term-def">Adds this amount to both ends of your attack range, before any % bonus. Add up every flat food or potion you have active (different foods stack, the same food only refreshes): Sticky Honey Roast +12 / +22 / +35, Barbatos Ratatouille +5, Sunset Berry Tea +100, Perfect Mondstadt Grilled Fish +20.</span>
@@ -1238,6 +1304,17 @@
           <span class="dps-term-def">Once per turn, after your weapon attack lands, deals bonus damage. Kindle is a % of your max HP. Spice is a % of the target's current HP (enter it below), capped by your max ATK. Doesn't affect spells.</span>
           <select id="dpsKindleSelect"></select>
         </div>
+        <div class="dps-toggle-row" style="display:block;">
+          <label for="dpsLeechSelect" style="display:block; margin-bottom:4px;">🩸 Leech / Drain / Parasite / Sting</label>
+          <span class="dps-term-def">50% chance each turn to steal HP from the enemy with the most HP. Counted as expected (average) damage. Only one of the four can be active.</span>
+          <select id="dpsLeechSelect"><option value="">— None —</option></select>
+        </div>
+        <div class="dps-toggle-row" id="dpsLeechHpRow" style="display:none;">
+          <label for="dpsLeechHp">Highest enemy HP (for Leech)
+            <span class="dps-term-def">HP of the enemy that has the most.</span>
+          </label>
+          <input type="number" id="dpsLeechHp" min="0" step="1" value="0" style="width:90px; margin-bottom:0;">
+        </div>
         <div class="dps-toggle-row" id="dpsTargetHpRow" style="display:none;">
           <label for="dpsTargetHpInput">Target's current HP (for Spice)</label>
           <input type="number" id="dpsTargetHpInput" min="0" step="1" value="0" style="width:90px; margin-bottom:0;">
@@ -1289,7 +1366,7 @@
         </div>
         <button type="button" id="dpsOptimizeBtn" class="primary" style="width:100%;">🏆 Best Build (from Bag)</button>
         <div class="dps-hint">Tries every weapon/artifact combo currently in your Bag (plus what's equipped) against the settings above, and equips whichever scores best for the goal picked above.</div>
-        <button type="button" id="dpsPrefixBtn" style="width:100%; margin-top:8px;">🔤 Suggest Best Prefix (per item)</button>
+        <button type="button" id="dpsPrefixBtn" style="width:100%; margin-top:8px;">Suggest Best Prefix (per item)</button>
         <div class="dps-hint">Tries every prefix on each weapon and artifact piece (equipped + Bag) with the rest of your equipped build held fixed, scored by the goal picked above. Shows the best 3 for each; tap one to apply it.</div>
         <div id="dpsOptimizeResult"></div>
         </div>
@@ -1458,6 +1535,13 @@
         </div>
         <button type="button" id="rollQualityToggle" class="settings-switch" role="switch" aria-label="Roll Quality %">Roll Quality: Off</button>
       </div>
+        <div class="settings-row">
+        <div class="settings-row-text">
+          <div class="settings-row-title">Icons</div>
+          <div class="settings-row-desc">Use emoji or your SVGs from the UI Svg folder.</div>
+        </div>
+        <button type="button" id="iconToggle" class="settings-switch" role="switch" aria-label="Custom icons" aria-checked="false">Icons: Emoji</button>
+      </div>
       </div>
       <h3 class="settings-group-title">Gear rules</h3>
       <div class="settings-group">
@@ -1538,7 +1622,18 @@
     </div>
     <div class="builds-body">
       <button type="button" class="settings-full-btn" id="saveNewBuildBtn">💾 Save Current as New Build</button>
+      <button type="button" class="settings-full-btn" id="compareBuildsBtn">⚖️ Compare Builds</button>
+      <div id="compareBox" hidden>
+        <div class="cmp-picks"><select id="cmpA" aria-label="First build"></select><select id="cmpB" aria-label="Second build"></select></div>
+        <div id="cmpResult"></div>
+      </div>
       <div id="buildsList"></div>
+      <div class="code-row">
+        <input type="text" id="codeInput" placeholder="Build code" aria-label="Build code" autocomplete="off" spellcheck="false">
+        <button type="button" id="copyCodeBtn">Copy code</button>
+        <button type="button" id="loadCodeBtn">Load code</button>
+        <button type="button" id="codeInfoBtn" aria-label="How share codes work">ⓘ</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1638,17 +1733,75 @@
       <button class="picker-close" id="howToUseCloseBtn">✕</button>
     </div>
     <div class="howto-body">
-      <div class="howto-section">
-        <h3>Building your character</h3>
+      <div class="howto-switch">
+        <button type="button" data-howto="basic" aria-pressed="true">Basic</button>
+        <button type="button" data-howto="adv" aria-pressed="false">Advanced</button>
+      </div>
+      <div id="howtoBasic">
+      <ol class="howto-steps">
+        <li><strong>Pick gear.</strong> Tap a weapon or artifact slot.</li>
+        <li><strong>Enter rolls</strong> and your AR, Tree and Sakura levels.</li>
+        <li><strong>Check Final Stats.</strong> They update as you go.</li>
+      </ol>
+      <p class="howto-hint">Tap a topic for more.</p>
+      <details name="howto">
+        <summary>🎒 Bag</summary>
         <ul>
+          <li><strong>Save to Bag</strong> keeps an item. <strong>➕ Add New</strong> (inside an item tab) adds one without equipping.</li>
+          <li><strong>☆</strong> favorite, <strong>⧉</strong> copy, <strong>✕</strong> remove.</li>
+          <li><strong>📋 Paste from Text</strong> adds many at once, one item per line.</li>
+        </ul>
+      </details>
+      <details name="howto">
+        <summary>📋 Builds and backup</summary>
+        <ul>
+          <li><strong>Builds</strong> saves your whole setup under a name.</li>
+          <li><strong>⚖️ Compare Builds</strong> (inside Builds) shows two side by side.</li>
+          <li><strong>Settings → Backup</strong> moves your Bag and Builds to another device.</li>
+          <li>Removed something? Tap <strong>Undo</strong> right away.</li>
+        </ul>
+      </details>
+      <details name="howto" id="howtoCodes">
+        <summary>🔗 Share codes</summary>
+        <ul>
+          <li><strong>Copy code</strong> turns your current gear into a code you can send to a friend.</li>
+          <li>Got one? Paste it in the box in <strong>📋 Builds</strong> and tap <strong>Load code</strong>.</li>
+          <li>It appears as <strong>Imported build</strong>. Tap <strong>Load</strong> on it to use it.</li>
+          <li>Nicknames are not included.</li>
+        </ul>
+      </details>
+      <details name="howto">
+        <summary>✪ Upgrades</summary>
+        <ul>
+          <li><strong>Prefix</strong> and <strong>Anvil Star</strong> multiply that item’s rolls.</li>
+          <li><strong>Evolve</strong> (⍟) is stronger. Needs you 2 WL above the item, and it then counts as +2 WL. <strong>Settings → WL Unlock</strong> skips WL checks.</li>
+          <li><strong>Enchants</strong> and <strong>Souls</strong> add flat stats on top.</li>
+          <li><strong>Upgrade</strong> on a gear panel previews one more star or Evolve.</li>
+          <li>Unsure on Prefix? Tap <strong>Prefix</strong> on a gear panel for suggestions.</li>
+        </ul>
+      </details>
+      <details name="howto">
+        <summary>📊 Damage</summary>
+        <ul>
+          <li>Tap <strong>Show Avg DPS</strong>, pick your action, then toggle your active buffs.</li>
+          <li>Cooldowns: Slash 1 turn, Heavy Attack 4 turns. Spells need a Catalyst.</li>
+          <li><strong>Avg basic hit</strong> skips one-turn effects. <strong>This turn</strong> includes them.</li>
+          <li>Enemy DR and DV are not counted.</li>
+        </ul>
+      </details>
+      </div>
+      <div id="howtoAdv" hidden>
+        <details name="howto-adv">
+          <summary>Building your character</summary>
+          <ul>
           <li>Pick a weapon and artifact pieces from the panels on the page — click a slot to open the picker.</li>
           <li>Enter rolled stats for each piece, and set your AR, Frostbearing Tree and Sacred Sakura levels to shape your final totals.</li>
           <li><strong>Final Stats</strong> updates live as you change anything.</li>
         </ul>
-      </div>
-      <div class="howto-section">
-        <h3>Using the Bag</h3>
-        <ul>
+        </details>
+        <details name="howto-adv">
+          <summary>Using the Bag</summary>
+          <ul>
           <li>Click <strong>🎒 Save to Bag</strong> under a weapon or artifact panel to store it for later — you'll be asked for an optional nickname first (leave it blank to just use the item's real name).</li>
           <li>Open <strong>🎒 Bag</strong> in the top bar to view saved items, sorted into tabs — including an <strong>All</strong> tab showing everything at once.</li>
           <li>From the Bag, click <strong>☆</strong> to favorite an item (favorites float to the top of their tab), <strong>Equip</strong> to put it back on your character, <strong>⧉</strong> to duplicate it, or ✕ to remove it.</li>
@@ -1656,36 +1809,36 @@
           <li>Click <strong>📋 Paste from Text</strong> in the Bag to add several items at once — paste one item per line (e.g. copied from a Discord inventory bot) and click <strong>Apply</strong>. It reads rolled stats from a <code>( +48 ATK, -8% CR )</code> style block (including <code>X to Y</code> roll ranges), an emoji tag to identify the item even if it's been renamed, a leading known Prefix word, <code>⭐</code> for Favorite, and trailing <code>✪</code>/<code>✪✪</code>/<code>✪✪✪</code> for Anvil Star (<code>⍟</code> for Evolved) — lines it can't recognize are listed as skipped.</li>
           <li>Use the <strong>🔍 Search bag</strong> box at the top of the Bag to find an item by name across every tab at once.</li>
         </ul>
-      </div>
-      <div class="howto-section">
-        <h3>Build Slots</h3>
-        <ul>
+        </details>
+        <details name="howto-adv">
+          <summary>Build Slots</summary>
+          <ul>
           <li>Open <strong>📋 Builds</strong> in the top bar to save your entire current build — weapon, artifacts, skills, AR, Frostbearing Tree, and Sacred Sakura — under a name.</li>
           <li><strong>Load</strong> switches to that build, <strong>Rename</strong> renames it, and ✕ deletes it.</li>
           <li>Build Slots capture everything, including your skill picks and AR/tree levels — not just gear.</li>
         </ul>
-      </div>
-      <div class="howto-section">
-        <h3>Undo</h3>
-        <ul>
+        </details>
+        <details name="howto-adv">
+          <summary>Undo</summary>
+          <ul>
           <li>After resetting your build or removing something from the Bag or Build Slots, a brief <strong>Undo</strong> toast appears at the bottom of the screen — tap it to bring the item back.</li>
         </ul>
-      </div>
-      <div class="howto-section">
-        <h3>Prefixes & Anvil Star</h3>
-        <ul>
+        </details>
+        <details name="howto-adv">
+          <summary>Prefixes & Anvil Star</summary>
+          <ul>
           <li><strong>Prefix</strong> multiplies that specific weapon or artifact piece's own rolled stats — pick one from the dropdown on its detail panel. Hover/read the option text to see exactly which stats it affects and by how much.</li>
           <li><strong>Anvil Star</strong> is a separate multiplier stacked on top of the prefix, also applied to that piece's own rolls. It has 4 levels: OFF, ✪, ✪✪, and ✪✪✪ — weapons and artifacts both scale 1.5x / 2x / 2.5x per star.</li>
           <li><strong>Evolve</strong> is an on/off toggle under the Anvil Star control. When on, the stars become ⍟ and scale 3x / 4x / 5x instead. You can only evolve an item if you're at least 2 WL above it (an ascended weapon counts at its ascended WL, so a WL7 weapon needs you at WL9). An evolved item also counts as +2 WL to use, so lower-WL players can't use it. Turn on <strong>Settings → WL Unlock</strong> to skip both checks.</li>
-          <li><strong>Not sure which Prefix to use?</strong> Open the optimizer under <strong>Show Avg DPS</strong> and tap <strong>🔤 Suggest Best Prefix</strong>. It tries every prefix on each weapon and artifact piece (equipped and in your Bag) using the goal you picked there, and lists the best 3 for each. Tap one to apply it. For a single equipped weapon or artifact, tap the small <strong>🔤</strong> button next to <strong>Save to Bag</strong> on its panel.</li>
+          <li><strong>Not sure which Prefix to use?</strong> Open the optimizer under <strong>Show Avg DPS</strong> and tap <strong>Suggest Best Prefix</strong>. It tries every prefix on each weapon and artifact piece (equipped and in your Bag) using the goal you picked there, and lists the best 3 for each. Tap one to apply it. For a single equipped weapon or artifact, tap the small <strong>Prefix</strong> button next to <strong>Save to Bag</strong> on its panel.</li>
           <li><strong>Enchants</strong> (Tamaki's <code>/rpg enchant</code>) add a flat bonus to a stat the piece already has: ATK +10, DV +5, DR +1%, HP +20, CV +2, CR +1%, DEX +1 each, up to 10 per piece. Set them in the <strong>Enchants</strong> box on a weapon or artifact; the bonus is added after Prefix / Anvil / Evolve, not multiplied by them.</li>
           <li><strong>Crimson Moon's Semblance Souls:</strong> type your Souls (or the Soul ATK if that's all you know) in the <strong>Souls</strong> box. Souls buy ATK in tiers: 1 Soul per +1 ATK up to +1000, 2 up to +2000, 3 up to +4000, 4 up to +8000, and so on. It's a flat ATK bonus added after Prefix / Anvil / Evolve.</li>
           <li>Change how you set the Anvil Star level in <strong>Settings → Anvil Star Control</strong>: <strong>Tap to Cycle</strong> (tap through OFF → ✪ → ✪✪ → ✪✪✪ → back to OFF), <strong>Dropdown</strong> (pick a level directly), or <strong>+ / − Buttons</strong> (step one level at a time).</li>
         </ul>
-      </div>
-      <div class="howto-section">
-        <h3>Settings</h3>
-        <ul>
+        </details>
+        <details name="howto-adv">
+          <summary>Settings</summary>
+          <ul>
           <li><strong>Dark Mode</strong> switches the app theme.</li>
           <li><strong>Autosave</strong> automatically saves your build as you make changes.</li>
           <li><strong>Roll Quality %</strong> shows how close each stat roll is to its max possible value.</li>
@@ -1696,10 +1849,10 @@
           <li><strong>Clear Bag</strong> removes everything saved in your Bag (weapons and artifact pieces) in one go — your equipped build isn't touched, and it can be undone right after via the Undo toast.</li>
           <li><strong>Backup</strong> lets you <strong>Export</strong> your Bag and Build Slots to a file, or <strong>Import</strong> one back in — handy for switching devices or keeping a backup.</li>
         </ul>
-      </div>
-      <div class="howto-section">
-        <h3>Expected Damage</h3>
-        <ul>
+        </details>
+        <details name="howto-adv">
+          <summary>Expected Damage</summary>
+          <ul>
           <li>Click <strong>📊 Show Avg DPS</strong> under Final Stats to open the damage calculator.</li>
           <li><strong>What are you doing this turn?</strong> picks your action: a Basic Attack, Slash (Primordial Jade Winged-Spear only — locked on turn 1 unless Vigilance/Bash also procs that turn, and has a 1-turn cooldown; toggle "This is turn 1" to match), Heavy Attack (any Claymore — 1.5x damage, 4-turn cooldown), or a catalyst spell (Chihayaburu, Fireball line, Meteor, Stormeye) — spells only show up here if you have a Catalyst-type weapon equipped. Lost Prayer to the Sacred Winds gives you an extra turn after casting a spell to cast one more spell (same or different) — that bonus cast can't trigger Lost Prayer again.</li>
           <li><strong>Enemy has an element</strong> (Bows only): Bows deal 20% less damage to enemies with an element, so toggle this on when your target has one — it applies to every damage source below.</li>
@@ -1710,6 +1863,7 @@
           <li><strong>Avg basic hit</strong> (top of the window) is your plain basic attack with everything that only lasts one turn left out: the Vigilance/Bash follow-up, Bolster, Kindle/Spice, Empowered/Hexed, Curse/Plague stacks, the 5th-attack bonuses and unique ultimates. <strong>This turn</strong> below it includes those.</li>
           <li>This ignores enemy DR/DV — it's your raw expected output, not damage after enemy defense.</li>
         </ul>
+        </details>
       </div>
     </div>
   </div>
@@ -2288,6 +2442,10 @@ let state = {
   dpsKatzlein: false,   // DPS panel: Katzlein Style (Sword) — this is the 5th basic attack, +50% dmg
   dpsSobp: false,       // DPS panel: Song of Broken Pines — this is the 5th attack (Basic/Heavy), 5x damage
   dpsUniqueUltimate: '', // DPS panel: '' / 'kindness' / 'pride' / 'wrath' — Unique alignment skill damage multiplier
+  dpsPatienceSkips: 0,  // Patience: voluntary turns skipped (ATK x2 per skip)
+  dpsEnvyLow: 0, dpsEnvyHigh: 0, // Envy: summed ATK range of living enemies
+  dpsCharity: false, dpsCharityLow: 0, dpsCharityHigh: 0, dpsCharityHp: 0, // Charity received from an ally
+  dpsLeechSel: '', dpsLeechHp: 0, // 'drain|2' etc, and the highest enemy HP
   dpsKindnessEnemies: 1, // DPS panel: enemies still alive, used by Kindness (2x damage per enemy alive)
   dpsTargetType: 'normal', // DPS panel: 'normal' / 'human' / 'boss' / 'player' / 'special' (Abyss enemy or quest fighter) — decides Backstab / Sniper / Spice
   dpsBackstabLevel: 0,  // DPS panel: Backstab level learned (0 = none) — +% damage vs Human enemies
@@ -2822,6 +2980,12 @@ let howToUseModal = null;
 
 function initHowToUseModal(){
   howToUseModal = bindSimpleOverlay('howToUseOverlay', 'howToUseCloseBtn');
+  const tabs = document.querySelectorAll('.howto-switch button');
+  tabs.forEach(btn => btn.addEventListener('click', ()=>{
+    tabs.forEach(b => b.setAttribute('aria-pressed', b === btn));
+    document.getElementById('howtoBasic').hidden = btn.dataset.howto !== 'basic';
+    document.getElementById('howtoAdv').hidden = btn.dataset.howto !== 'adv';
+  }));
 }
 
 function openHowToUseModal(){ howToUseModal.open(); }
@@ -2832,6 +2996,40 @@ let buildsModal = null;
 let builds = [];
 
 function initBuildsModal(){
+  const codeInput = document.getElementById('codeInput');
+  document.getElementById('codeInfoBtn').addEventListener('click', ()=>{
+    closeBuildsModal();
+    openHowToUseModal();
+    document.querySelector('[data-howto="basic"]').click();
+    const topic = document.getElementById('howtoCodes');
+    topic.open = true;
+    topic.scrollIntoView({ block:'nearest' });
+    topic.classList.remove('glow');
+    void topic.offsetWidth; // restarts the glow on a second tap
+    topic.classList.add('glow');
+  });
+  document.getElementById('copyCodeBtn').addEventListener('click', async ()=>{
+    try{ codeInput.value = encodeBuild(snapshotCurrentBuildData()); }
+    catch(e){ showToast('Could not make a code for this build'); return; }
+    codeInput.select();
+    try{ await navigator.clipboard.writeText(codeInput.value); showToast('Code copied'); }
+    catch(e){ showToast('Copy the selected code'); }
+  });
+  document.getElementById('loadCodeBtn').addEventListener('click', ()=>{
+    let data;
+    try{ data = decodeBuild(codeInput.value); }
+    catch(e){ showToast('That code did not work'); return; }
+    builds.push({ id: 's' + Date.now() + Math.random().toString(36).slice(2, 7), name: 'Imported build', favorite: false, data });
+    saveBuildsToStorage();
+    renderBuildsList();
+    codeInput.value = '';
+    showToast('Added to your builds. Tap Load to use it');
+  });
+  document.getElementById('compareBuildsBtn').addEventListener('click', ()=>{
+    const box = document.getElementById('compareBox');
+    box.hidden = !box.hidden;
+    if(!box.hidden) fillComparePickers();
+  });
   buildsModal = bindSimpleOverlay('buildsOverlay', 'buildsCloseBtn');
   document.getElementById('saveNewBuildBtn').addEventListener('click', saveCurrentAsBuildSlot);
 }
@@ -2941,7 +3139,141 @@ function deleteBuildSlot(id){
   });
 }
 
+// ---------- Share codes (BC2) ----------
+// Names are stored as 2-byte hashes, so adding new items never breaks old codes (renaming one does).
+const CODE_KEYS = ['atk','atkMin','atkMax','hp','critRate','critValue','defRate','defValue','dodge','souls','HP','ATK','CR','CV','DR','DV','DEX','DODGE','Dodge','Dexterity'];
+const nameHash = s => { let h = 2166136261; for(const ch of s) h = Math.imul(h ^ ch.codePointAt(0), 16777619); return (h ^ (h >>> 16)) & 0xffff; };
+
+function encodeBuild(d){
+  const out = [];
+  const num = n => { do{ let b = n % 128; n = Math.floor(n / 128); out.push(n ? b + 128 : b); }while(n); };
+  const signed = v => { if(!Number.isInteger(v)) throw new Error('decimal value'); num(v < 0 ? -v * 2 - 1 : v * 2); };
+  const name = s => { const h = nameHash(s || ''); out.push(h >> 8, h & 255); };
+  const map = (obj, keys) => {
+    const used = Object.keys(obj || {}).filter(k => obj[k]);
+    if(used.some(k => !keys.includes(k))) throw new Error('unknown stat');
+    num(keys.reduce((m, k, i) => used.includes(k) ? m + 2 ** i : m, 0));
+    keys.forEach(k => { if(used.includes(k)) signed(obj[k]); });
+  };
+  num(d.ar || 1); num(d.frostTreeLevel || 0); num(d.sakuraTreeLevel || 0);
+  name(d.weapon); name(d.weaponPrefix || 'None'); num(Number(d.weaponStarred) || 0);
+  map(d.weaponRolls, CODE_KEYS); map(d.weaponEnchants, ENCHANT_ORDER);
+  const skills = Object.values(d.skillChoices || {}).filter(Boolean);
+  num(skills.length);
+  skills.forEach(s => { name(s.skillId); num(s.level); });
+  num(SLOTS.reduce((m, slot, i) => d.artifacts[slot] ? m | (1 << i) : m, 0));
+  SLOTS.forEach(slot => {
+    const a = d.artifacts[slot];
+    if(!a) return;
+    name(a.setName); name(a.prefix || 'None'); num(Number(a.starred) || 0);
+    map(a.rolls, CODE_KEYS); map(a.enchants, ENCHANT_ORDER);
+    const sp = typeof a.specialRoll === 'number';
+    num(sp ? 1 : 0); if(sp) signed(a.specialRoll);
+  });
+  out.push(out.reduce((x, b) => (x + b) & 255, 0)); // checksum
+  return 'BC2-' + btoa(String.fromCharCode(...out)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+
+function decodeBuild(code){
+  const text = String(code).trim();
+  if(!text.startsWith('BC2-')) throw new Error('not a code');
+  const bytes = Array.from(atob(text.slice(4).replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0));
+  if(bytes.pop() !== bytes.reduce((x, b) => (x + b) & 255, 0)) throw new Error('damaged code');
+  let i = 0;
+  const byte = () => { if(i >= bytes.length) throw new Error('short code'); return bytes[i++]; };
+  const num = () => { let n = 0, m = 1, b; do{ b = byte(); n += (b % 128) * m; m *= 128; }while(b > 127); return n; };
+  const signed = () => { const n = num(); return n % 2 ? -(n + 1) / 2 : n / 2; };
+  const name = list => { const h = byte() * 256 + byte(); const f = list.filter(s => nameHash(s) === h); if(f.length !== 1) throw new Error('unknown item'); return f[0]; };
+  const map = keys => { const m = num(), obj = {}; keys.forEach((k, j) => { if(Math.floor(m / 2 ** j) % 2) obj[k] = signed(); }); return obj; };
+  const prefixes = [...new Set(['None', ...PREFIX_NAMES])];
+  const d = { ar: num(), frostTreeLevel: num(), sakuraTreeLevel: num() };
+  d.weapon = name(['', ...weapons.map(w => w.name)]) || null;
+  d.weaponPrefix = name(prefixes);
+  d.weaponStarred = num();
+  d.weaponRolls = map(CODE_KEYS); d.weaponEnchants = map(ENCHANT_ORDER);
+  d.skillChoices = {};
+  for(let n = num(); n > 0; n--){ const id = name(Object.keys(skillsData)); d.skillChoices[id] = { skillId: id, level: num() }; }
+  d.artifacts = {};
+  const mask = num();
+  SLOTS.forEach((slot, j) => {
+    if(!(mask & (1 << j))) return;
+    const options = findPieceOptions(slot);
+    const setName = name(options.map(o => o.setName));
+    const o = options.find(x => x.setName === setName);
+    const a = { setName, pieceName: o.pieceName, icon: o.icon, statsDef: o.stats, special: o.special, weight: o.weight };
+    a.prefix = name(prefixes); a.starred = num();
+    a.rolls = map(CODE_KEYS); a.enchants = map(ENCHANT_ORDER);
+    if(num()) a.specialRoll = signed();
+    d.artifacts[slot] = a;
+  });
+  return d;
+}
+
+// ---------- Compare two builds ----------
+const CMP_KEYS = ['weapon','weaponRolls','weaponPrefix','weaponStarred','weaponEnchants','skillChoices','artifacts','ar','frostTreeLevel','sakuraTreeLevel'];
+
+// Borrows the live state to total a saved build, then always puts the current gear back.
+function statsForBuildData(d){
+  const keep = {};
+  CMP_KEYS.forEach(k => keep[k] = state[k]);
+  try{
+    CMP_KEYS.forEach(k => { if(d[k] !== undefined) state[k] = JSON.parse(JSON.stringify(d[k])); });
+    state.weaponPrefix = d.weaponPrefix || 'None';
+    state.weaponStarred = Number(d.weaponStarred) || 0;
+    state.weaponEnchants = cleanEnchants(d.weaponEnchants);
+    state.skillChoices = state.skillChoices || {};
+    state.artifacts = state.artifacts || {};
+    state.ar = d.ar || 1;
+    state.frostTreeLevel = d.frostTreeLevel || 0;
+    state.sakuraTreeLevel = d.sakuraTreeLevel || 0;
+    Object.values(state.artifacts).forEach(a => { if(a) a.enchants = cleanEnchants(a.enchants); });
+    const t = computeLoadoutTotals(state.weaponRolls || {}, state.weaponPrefix, state.weaponStarred, state.weaponEnchants, state.artifacts);
+    t.dr = capDef(t.dr);
+    const hit = weapons.some(w => w.name === state.weapon) ? computeDpsForLoadout(state.weapon, t) : null;
+    return { t, hit, weapon: state.weapon || 'No weapon' };
+  } finally {
+    Object.assign(state, keep);
+  }
+}
+
+function renderCompare(){
+  const pick = id => {
+    const v = document.getElementById(id).value;
+    const b = builds.find(x => x.id === v);
+    return statsForBuildData(b ? b.data : snapshotCurrentBuildData());
+  };
+  const a = pick('cmpA'), b = pick('cmpB');
+  const esc = v => String(v).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const diff = (x, y) => {
+    const n = round(y - x);
+    return n ? `<span class="${n > 0 ? 'cmp-up' : 'cmp-down'}">${n > 0 ? '+' : ''}${n}</span>` : '–';
+  };
+  const row = (label, x, y, show) => `<tr><th>${label}</th><td>${show ? show(a) : round(x)}</td><td>${show ? show(b) : round(y)}</td><td>${diff(x, y)}</td></tr>`;
+  const atk = r => r.t.atkLow === r.t.atkHigh ? round(r.t.atkLow) : `${round(r.t.atkLow)}–${round(r.t.atkHigh)}`;
+  let rows = `<tr><th>Weapon</th><td>${esc(a.weapon)}</td><td>${esc(b.weapon)}</td><td></td></tr>`;
+  rows += row('Max HP', a.t.hp, b.t.hp);
+  rows += row('ATK', (a.t.atkLow + a.t.atkHigh) / 2, (b.t.atkLow + b.t.atkHigh) / 2, atk);
+  [['Crit Rate %','cr'], ['Crit Value','cv'], ['Def Rate %','dr'], ['Def Value','dv'], ['DEX','dodge']].forEach(([label, k]) => rows += row(label, a.t[k], b.t[k]));
+  if(a.hit !== null && b.hit !== null) rows += row('Avg basic hit', a.hit, b.hit);
+  document.getElementById('cmpResult').innerHTML = `<table class="cmp-table"><thead><tr><th></th><th>A</th><th>B</th><th>B vs A</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function fillComparePickers(){
+  ['cmpA','cmpB'].forEach((id, i) => {
+    const sel = document.getElementById(id);
+    const old = sel.value;
+    sel.innerHTML = '';
+    sel.add(new Option('Current gear', ''));
+    sortByFavorite(builds).forEach(b => sel.add(new Option(b.name, b.id)));
+    sel.value = old || (i && builds.length ? sortByFavorite(builds)[0].id : '');
+    if(sel.selectedIndex < 0) sel.value = '';
+    sel.onchange = renderCompare;
+  });
+  renderCompare();
+}
+
 function renderBuildsList(){
+  if(!document.getElementById('compareBox').hidden) fillComparePickers();
   const list = document.getElementById('buildsList');
   list.innerHTML = '';
   if(!builds.length){
@@ -4174,6 +4506,7 @@ function computeAndRenderTotals(){
     : '<div class="empty-hint">None</div>';
 
   currentTotals = totals;
+  Object.values(upgradeRefresh).forEach(f => f());
   // The DPS window re-renders itself when it is opened, so don't rebuild it on every slider tick while it's closed.
   if(dpsModal && dpsModal.overlay.classList.contains('is-open')) renderDpsPanel();
 }
@@ -5326,6 +5659,70 @@ function battleBuffConstants(){
   };
 }
 
+// ---- Battle-only skills (Focus / Temperance / Envy / Charity / Sloth / Lust / Leech tree) ----
+const FOCUS_RE = /([\d.]+)% Crit Rate in battle for every full ([\d.]+)% of max HP you are missing/i;
+function dpsMissingHpPct(){ return 100 - (state.dpsHomaHpPct != null ? state.dpsHomaHpPct : 100); }
+// The picked Focus level (it lives in the Critical Focus skill card, so it replaces the other crit skills).
+function activeFocusEffect(){
+  for(const c of Object.values(state.skillChoices || {})){
+    const lvl = c && skillsData[c.skillId] && (skillsData[c.skillId].levels || []).find(l => l.level === c.level);
+    const m = lvl && lvl.effect && lvl.effect.match(FOCUS_RE);
+    if(m) return { per: parseFloat(m[1]), step: parseFloat(m[2]) };
+  }
+  return null;
+}
+function focusCritBonus(){
+  const f = activeFocusEffect();
+  return f ? f.per * Math.floor(dpsMissingHpPct() / f.step + 1e-9) : 0;
+}
+function battleCritRate(cr, focusCr){
+  if(state.dpsUniqueUltimate === 'temperance') return 0;
+  return focusCr ? Math.max(cr, Math.min(100, cr + focusCr)) : cr;
+}
+// Flat ATK from Envy (enemies' ATK) and an ally's Charity (25% of theirs). Weapon attacks only, not spells.
+function battleExtraAtk(){
+  const envy = state.dpsUniqueUltimate === 'envy', ch = state.dpsCharity;
+  return {
+    low:  (envy ? state.dpsEnvyLow  || 0 : 0) + (ch ? (state.dpsCharityLow  || 0) * 0.25 : 0),
+    high: (envy ? state.dpsEnvyHigh || 0 : 0) + (ch ? (state.dpsCharityHigh || 0) * 0.25 : 0)
+  };
+}
+function battleMaxHp(hp){
+  const charity = state.dpsCharity ? (state.dpsCharityHp || 0) * 0.25 : 0;
+  return (hp + charity) * dpsMaxHpMult() * (state.dpsUniqueUltimate === 'sloth' ? 1.5 : 1);
+}
+const LEECH_RE = /steal ([\d.]+)% of the highest enemy's HP, up to ([\d.]+) HP/i;
+function setupDpsLeech(){
+  const el = document.getElementById('dpsLeechSelect');
+  if(!el || !Object.keys(skillsData).length) return;
+  if(!el.dataset.built){
+    el.dataset.built = '1';
+    ['leech','drain','parasite','sting'].forEach(id => {
+      ((skillsData[id] && skillsData[id].levels) || []).forEach(l => {
+        const m = l.effect && l.effect.match(LEECH_RE);
+        if(!m) return;
+        const o = document.createElement('option');
+        o.value = `${id}|${l.level}`;
+        o.textContent = `${skillsData[id].name} Lv${l.level} (${m[1]}%, max ${m[2]})`;
+        el.appendChild(o);
+      });
+    });
+    el.value = state.dpsLeechSel || '';
+    el.addEventListener('change', () => { state.dpsLeechSel = el.value; scheduleAutosave(); renderDpsPanel(); });
+    dpsSelectEnhanced.leech = enhanceSelectEl(el);
+  } else {
+    el.value = state.dpsLeechSel || '';
+    if(dpsSelectEnhanced.leech) dpsSelectEnhanced.leech.sync();
+  }
+}
+function dpsLeechChoice(){
+  const [id, lv] = (state.dpsLeechSel || '').split('|');
+  const sk = skillsData[id];
+  const lvl = sk && (sk.levels || []).find(l => l.level === parseInt(lv, 10));
+  const m = lvl && lvl.effect && lvl.effect.match(LEECH_RE);
+  return m ? { id, name: sk.name, level: lvl.level, pct: parseFloat(m[1]), cap: parseFloat(m[2]), effect: lvl.effect } : null;
+}
+
 // Staff of Homa: tiered low-HP multiplier (wiki): 2x at 50% HP or below,
 // 3x at 20% or below, 4x at 5% or below. Not active vs Weekly Bosses.
 function homaMultiplier(currentHp, maxHp){
@@ -5535,13 +5932,16 @@ const dpsBuffSelects = [
 const dpsBuffToggles = [
   { id:'dpsTipsyToggle', key:'dpsTipsy' },
   { id:'dpsOilToggle', key:'dpsOilActive' },
-  { id:'dpsEmpoweredToggle', key:'dpsEmpowered' }
+  { id:'dpsEmpoweredToggle', key:'dpsEmpowered' },
+  { id:'dpsCharityToggle', key:'dpsCharity' }
 ];
 const dpsBuffNumbers = [
   { id:'dpsAtkUpFlatInput', key:'dpsAtkUpFlat', min:0, max:1000000 },
   { id:'dpsCritUpInput', key:'dpsCritUp', min:-100, max:100 },
   { id:'dpsMaxHpUpInput', key:'dpsMaxHpUp', min:0, max:1000000 },
-  { id:'dpsPlagueStacks', key:'dpsPlagueStacks', min:0, max:5, int:true }
+  { id:'dpsPlagueStacks', key:'dpsPlagueStacks', min:0, max:5, int:true },
+  ...['dpsPatienceSkips','dpsEnvyLow','dpsEnvyHigh','dpsCharityLow','dpsCharityHigh','dpsCharityHp','dpsLeechHp']
+    .map(k => ({ id:k, key:k, min:0, max:100000000, int:true }))
 ];
 function setupDpsBattleEffects(){
   dpsBuffSelects.forEach(d => {
@@ -5596,6 +5996,12 @@ function renderDpsPanel(){
   if(!resultsDiv || !currentTotals) return;
   setupDpsExtraSkills();
   setupDpsBattleEffects();
+  setupDpsLeech();
+  const showRow = (id, on) => { const el = document.getElementById(id + 'Row'); if(el) el.style.display = on ? 'flex' : 'none'; };
+  showRow('dpsPatienceSkips', state.dpsUniqueUltimate === 'patience');
+  ['dpsEnvyLow','dpsEnvyHigh'].forEach(id => showRow(id, state.dpsUniqueUltimate === 'envy'));
+  ['dpsCharityLow','dpsCharityHigh','dpsCharityHp'].forEach(id => showRow(id, !!state.dpsCharity));
+  showRow('dpsLeechHp', !!state.dpsLeechSel);
 
   // Populate the follow-up select once.
   const followSelect = document.getElementById('dpsVigilanceSelect');
@@ -5642,6 +6048,11 @@ function renderDpsPanel(){
     actionSelect.innerHTML = `
       <option value="basic">Basic Attack</option>
     `;
+    if(((skillsData.shock || {}).levels || []).length){
+      const o = document.createElement('option');
+      o.value = 'shock'; o.textContent = '⚡ Shock (50% of DV to all enemies, stun, 2-turn cooldown)';
+      actionSelect.appendChild(o);
+    }
     if(slashAvailable){
       const o = document.createElement('option');
       o.value = 'slash'; o.textContent = '🌊 Slash (replaces basic attack — 100% ATK, AoE)';
@@ -5681,6 +6092,7 @@ function renderDpsPanel(){
   const actionHint = document.getElementById('dpsActionHint');
   if(actionHint){
     const hints = {
+      shock: 'Uses your turn: damages all enemies from your Defence Value and stuns them for 1 turn. Works with any weapon.',
       basic: 'Rolls your ATK range and applies crit. Adds the Vigilance/Bash follow-up below if you have one selected.',
       slash: 'Hits every enemy for 100% of your ATK and heals 10% of the damage dealt. Doesn\'t trigger the follow-up. Locked on turn 1 unless Vigilance/Bash also procs that turn, and has a 1-turn cooldown after use.',
       heavyAttack: 'Deals 1.5x your normal hit to one enemy. Doesn\'t trigger the follow-up. Has a 4-turn cooldown after use.',
@@ -6177,9 +6589,10 @@ function renderDpsPanel(){
   const homaAbsRow = document.getElementById('dpsHomaAbsRow');
   const homaAbsInput = document.getElementById('dpsHomaHpAbs');
   const homaMaxHpLabel = document.getElementById('dpsHomaMaxHpLabel');
-  const homaMaxHp = (((currentTotals && currentTotals.hp) || 0) + (state.dpsMaxHpUp || 0)) * dpsMaxHpMult();
-  if(homaRow) homaRow.style.display = isHoma ? 'flex' : 'none';
-  if(homaAbsRow) homaAbsRow.style.display = isHoma ? 'flex' : 'none';
+  const homaMaxHp = battleMaxHp(((currentTotals && currentTotals.hp) || 0) + (state.dpsMaxHpUp || 0));
+  const needsHp = isHoma || !!activeFocusEffect() || state.dpsUniqueUltimate === 'lust';
+  if(homaRow) homaRow.style.display = needsHp ? 'flex' : 'none';
+  if(homaAbsRow) homaAbsRow.style.display = needsHp ? 'flex' : 'none';
   function setHomaHp(v){
     if(isNaN(v)) v = 100;
     v = Math.max(0, Math.min(100, v));
@@ -6216,15 +6629,22 @@ function renderDpsPanel(){
   const bc = battleBuffConstants(); // Battle effects (Attack Up, Crit Rate Up, Max HP Up, Damage Up, Empowered / Hexed)
   let { atkLow, atkHigh, cr, cv, dv, hp: maxHp } = currentTotals;
   const hpBeforeOmen = maxHp + bc.hpUp;
-  maxHp = hpBeforeOmen * dpsMaxHpMult(); // Bad Omen: -10% Max HP
-  cr += bc.crUp;
+  maxHp = battleMaxHp(hpBeforeOmen); // Charity, Bad Omen, Sloth
+  const focusCr = focusCritBonus();
+  const crBefore = cr + bc.crUp;
+  cr = battleCritRate(crBefore, focusCr);
   const debuffMult = dpsFinalDamageMult(); // Sluggish / Fear / Overhealed
   const finalMult = debuffMult * bc.buffMult; // ...and Damage Up / Essential Oil
   const nextAttackMult = bc.nextMult; // Empowered / Hexed - first hit only
   const notes = [];
   if(state.dpsBadOmen){
-    notes.push(`Bad Omen: Max HP -10% (${round(hpBeforeOmen)} → ${round(maxHp)}).`);
+    notes.push('Bad Omen: Max HP -10%.');
   }
+  if(activeFocusEffect()) notes.push(`Focus: +${focusCr}% Crit Rate at ${round(100 - dpsMissingHpPct())}% HP (${round(crBefore)}% → ${round(cr)}%).`);
+  if(state.dpsUniqueUltimate === 'temperance') notes.push('Temperance: you cannot crit (neither can enemies; allies still can). 20 Mana.');
+  if(state.dpsUniqueUltimate === 'sloth') notes.push(`Sloth: max HP +50% (now ${round(maxHp)}). 25 Mana.`);
+  if(state.dpsUniqueUltimate === 'lust') notes.push(`Lust: +${10 * Math.floor(dpsMissingHpPct() / 20 + 1e-9)} DEX and act first. No damage change. 20 Mana.`);
+  if(state.dpsCharity) notes.push('Charity: +25% of the caster\'s ATK (weapon attacks only) and max HP.');
   if(debuffMult !== 1){
     const parts = [];
     if(state.dpsSluggish) parts.push('Sluggish -10%');
@@ -6263,6 +6683,11 @@ function renderDpsPanel(){
     atkHigh = (atkHigh + bc.atkFlat) * bc.atkPctMult;
   }
 
+  const spellAtkLow = atkLow, spellAtkHigh = atkHigh; // Envy / Charity don't boost spells
+  const extraAtk = battleExtraAtk();
+  atkLow += extraAtk.low; atkHigh += extraAtk.high;
+  if(state.dpsUniqueUltimate === 'envy') notes.push(`Envy: +${state.dpsEnvyLow || 0} to ${state.dpsEnvyHigh || 0} ATK from enemies. 20 Mana.`);
+
   const dpsConst = precomputeDpsSearchConstants();
   const wctx = precomputeWeaponDpsContext(state.weapon);
   const { curseStacks, curseMult, sageBonus, uniqueMult } = dpsConst;
@@ -6290,7 +6715,8 @@ function renderDpsPanel(){
   if(uniqueMult !== 1){
     const label = state.dpsUniqueUltimate === 'pride' ? 'Pride: 3x damage (never act first).'
       : state.dpsUniqueUltimate === 'wrath' ? 'Wrath: 2x damage (-50% starting HP).'
-      : `Kindness: 2x damage per enemy alive, multiplicatively (${state.dpsKindnessEnemies || 1} enemies = ${round(uniqueMult)}x).`;
+      : state.dpsUniqueUltimate === 'patience' ? `Patience: ${round(uniqueMult)}x after ${state.dpsPatienceSkips} skipped turn(s).`
+      : `Kindness: 2x damage per living enemy (${state.dpsKindnessEnemies || 1} = ${round(uniqueMult)}x). 5 Mana per enemy.`;
     notes.push(label);
   }
 
@@ -6345,12 +6771,18 @@ function renderDpsPanel(){
     // Heavy Attack: 1.5x of the basic-attack roll, single target, 4-turn cooldown.
     heavyDmg = basicHit() * 1.5;
     notes.push(`Heavy Attack: 1.5x damage, 4-turn cooldown after use. Doesn't trigger the follow-up.`);
+  } else if(action === 'shock'){
+    const eff = skillsData.shock.levels[0].effect;
+    const m = eff.match(/([\d.]+)% of your Defence Value/i);
+    spellDmg = dv * (m ? parseFloat(m[1]) : 0) / 100;
+    spellLabel = 'Shock (AoE, per enemy)';
+    notes.push('Shock: stuns for 1 turn, 2-turn cooldown. Damage to a boss is capped at 40% of its HP bar.');
   } else if(action.startsWith('spell:')){
     const [skillId, levelStr] = action.slice(6).split('|');
     const sk = skillsData[skillId];
     const lvl = sk && (sk.levels || []).find(l => l.level === parseInt(levelStr, 10));
     if(lvl){
-      const atkAvg = avgRoll(atkLow, atkHigh);
+      const atkAvg = avgRoll(spellAtkLow, spellAtkHigh);
       const result = computeSpellDamage(lvl.effect, maxHp, atkAvg);
       spellDmg = result.dmg;
       spellLabel = `${sk.name} (Lv${lvl.level})`;
@@ -6428,7 +6860,16 @@ function renderDpsPanel(){
     if(spellDmg2 != null) spellDmg2 *= finalMult;
   }
 
-  const total = hit1 + hit2 + slashDmg + heavyDmg + kindleDmg + (spellDmg || 0) + (spellDmg2 || 0);
+  const leech = dpsLeechChoice();
+  let leechDmg = 0;
+  if(leech){
+    const steal = Math.min((state.dpsLeechHp || 0) * leech.pct / 100, leech.cap);
+    leechDmg = steal * 0.5;
+    notes.push(`${leech.name}: 50% chance to steal ${round(steal)} HP (average ${round(leechDmg)} per turn).${leech.id === 'parasite' ? ' Also weakens their next attack.' : leech.id === 'sting' ? ' Also stuns them.' : ''}`);
+    if(!state.dpsLeechHp) notes.push('Leech: enter the highest enemy HP to see its damage.');
+  }
+
+  const total = hit1 + hit2 + slashDmg + heavyDmg + kindleDmg + leechDmg + (spellDmg || 0) + (spellDmg2 || 0);
   const showBasicHit = action === 'basic';
 
   resultsDiv.innerHTML = `
@@ -6438,6 +6879,7 @@ function renderDpsPanel(){
     ${slashDmg ? `<div class="dps-row"><span>Slash heal (10%, single-target basis)</span><span class="dps-val">${round(slashHeal)}</span></div>` : ''}
     ${heavyDmg ? `<div class="dps-row"><span>Heavy Attack (1.5x)</span><span class="dps-val">${round(heavyDmg)}</span></div>` : ''}
     ${kindleLabel ? `<div class="dps-row"><span>${kindleLabel}</span><span class="dps-val">${round(kindleDmg)}</span></div>` : ''}
+    ${leech ? `<div class="dps-row"><span>${leech.name} Lv${leech.level} (expected)</span><span class="dps-val">${round(leechDmg)}</span></div>` : ''}
     ${spellLabel ? `<div class="dps-row"><span>${spellLabel}</span><span class="dps-val">${spellDmg == null ? '—' : round(spellDmg)}</span></div>` : ''}
     ${spellLabel2 ? `<div class="dps-row"><span>${spellLabel2}</span><span class="dps-val">${spellDmg2 == null ? '—' : round(spellDmg2)}</span></div>` : ''}
     <div class="dps-row dps-total"><span>Total expected (this turn)</span><span class="dps-val">${total ? round(total) : (spellDmg == null ? '—' : 0)}</span></div>
@@ -6650,7 +7092,8 @@ function precomputeDpsSearchConstants(){
   const sageBonus = state.dpsSageBonus || 0;
   const uniqueMult = state.dpsUniqueUltimate === 'pride' ? 3
     : state.dpsUniqueUltimate === 'wrath' ? 2
-    : state.dpsUniqueUltimate === 'kindness' ? Math.pow(2, Math.max(1, state.dpsKindnessEnemies || 1))
+    : state.dpsUniqueUltimate === 'kindness' ? 2 * Math.max(1, state.dpsKindnessEnemies || 1)
+    : state.dpsUniqueUltimate === 'patience' ? Math.max(1, 2 * (state.dpsPatienceSkips || 0))
     : 1;
 
   let followUp = null;
@@ -6664,6 +7107,7 @@ function precomputeDpsSearchConstants(){
   return { curseStacks, curseMult, sageBonus, uniqueMult, followUp, skillMult: dpsSkillHitMult(),
            plagueStacks, plagueMult: Math.pow(1.2, plagueStacks),
            katzlein: !!state.dpsKatzlein, sobp: !!state.dpsSobp,
+           focusCr: focusCritBonus(), extraAtk: battleExtraAtk(),
            ...battleBuffConstants() };
 }
 
@@ -6714,7 +7158,8 @@ function computeDpsFast(ctx, totals, c){
     atkLow = (atkLow + c.atkFlat) * c.atkPctMult;
     atkHigh = (atkHigh + c.atkFlat) * c.atkPctMult;
   }
-  cr += c.crUp;
+  cr = battleCritRate(cr + c.crUp, c.focusCr);
+  atkLow += c.extraAtk.low; atkHigh += c.extraAtk.high;
   const hit1 = basicHitDamage(ctx, c, atkLow, atkHigh, cr, cv);
   let hit2 = 0;
   if(c.followUp){
@@ -7362,11 +7807,21 @@ function applyPrefixSuggestion(e, prefix, refresh){
 // Small 🔤 button beside "Save to Bag" on the equipped weapon / artifact panels: toggles an inline
 // box with the best prefixes for just that item. Open state is remembered across re-renders.
 const prefixSugOpen = new Set();
+// Icon from ../Textures/UI Svg/; shows the word instead if the file is missing.
+function setIconButton(btn, name){
+  const img = new Image(20, 20);
+  img.alt = name;
+  img.style.verticalAlign = 'middle';
+  img.onerror = () => { btn.textContent = name; };
+  img.src = `../Textures/UI%20Svg/${name.toLowerCase()}.svg`;
+  btn.setAttribute('aria-label', name);
+  btn.appendChild(img);
+}
 function attachPrefixSuggest(slotDiv, btnRow, kind, slot){
   const key = kind === 'weapon' ? 'weapon' : slot;
   const btn = document.createElement('button');
   btn.type = 'button';
-  btn.textContent = '🔤';
+  setIconButton(btn, 'Prefix');
   btn.title = 'Suggest best prefix';
   btn.setAttribute('aria-label', 'Suggest best prefix');
   let box = null;
@@ -7391,8 +7846,84 @@ function attachPrefixSuggest(slotDiv, btnRow, kind, slot){
     prefixSugOpen.delete(key);
   };
   btn.addEventListener('click', () => { box ? close() : open(); });
-  btnRow.insertBefore(btn, btnRow.firstChild);
+  btnRow.appendChild(btn);
   if(prefixSugOpen.has(key)) open();
+  attachUpgradePreview(slotDiv, btnRow, kind, slot);
+}
+
+// "Upgrade" button: previews one more Anvil Star, or Evolve, without changing the real gear.
+const upgradeOpen = new Set();
+const upgradeRefresh = {};
+function attachUpgradePreview(slotDiv, btnRow, kind, slot){
+  const key = kind === 'weapon' ? 'weapon' : slot;
+  delete upgradeRefresh[key];
+  const item = () => kind === 'weapon' ? state.weaponStarred : (state.artifacts[slot] || {}).starred;
+  const choicesFor = v => {
+    const list = [];
+    if(starLevel(v) < 3) list.push(['+1 Anvil Star', (v|0) + 1]);
+    if(!isEvolved(v) && starLevel(v) > 0) list.push(['Evolve', (v|0) | EVOLVE_FLAG]);
+    return list;
+  };
+  if(!choicesFor(item()).length) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  setIconButton(btn, 'Upgrade');
+  btn.title = 'Preview an upgrade';
+  let box = null, choice = 0;
+  const draw = () => {
+    if(!box) return;
+    box.textContent = '';
+    const choices = choicesFor(item());
+    if(!choices.length) return;
+    choice = Math.min(choice, choices.length - 1);
+    const picks = document.createElement('div');
+    picks.className = 'upg-picks';
+    choices.forEach(([label], i) => {
+      const c = document.createElement('button');
+      c.type = 'button';
+      c.textContent = label;
+      c.setAttribute('aria-pressed', i === choice);
+      c.onclick = () => { choice = i; draw(); };
+      picks.appendChild(c);
+    });
+    const [label, next] = choices[choice];
+    const now = snapshotCurrentBuildData();
+    const up = snapshotCurrentBuildData();
+    if(kind === 'weapon') up.weaponStarred = next; else up.artifacts[slot].starred = next;
+    const a = statsForBuildData(now), b = statsForBuildData(up);
+    const rows = [['Max HP', x => x.t.hp], ['ATK', x => (x.t.atkLow + x.t.atkHigh) / 2], ['Crit Rate %', x => x.t.cr], ['Crit Value', x => x.t.cv],
+      ['Def Rate %', x => x.t.dr], ['Def Value', x => x.t.dv], ['DEX', x => x.t.dodge], ['Avg basic hit', x => x.hit]]
+      .filter(([, get]) => get(a) !== null && round(get(b) - get(a)))
+      .map(([name, get]) => { const n = round(get(b) - get(a)); return `<tr><th>${name}</th><td>${round(get(a))}</td><td>${round(get(b))}</td><td class="${n > 0 ? 'cmp-up' : 'cmp-down'}">${n > 0 ? '+' : ''}${n}</td></tr>`; }).join('');
+    const table = document.createElement('table');
+    table.className = 'cmp-table';
+    table.innerHTML = `<thead><tr><th></th><th>Now</th><th>After</th><th>Change</th></tr></thead><tbody>${rows || '<tr><th>No stat change</th></tr>'}</tbody>`;
+    box.append(picks, table);
+    const wl = kind === 'weapon' ? weaponEffWL(weapons.find(w => w.name === state.weapon), state.weaponRolls) : setWorldLevel(state.artifacts[slot].setName);
+    if(label === 'Evolve' && wl != null && !evolveEligible(wl)){
+      const n = document.createElement('div');
+      n.className = 'enchant-hint';
+      n.textContent = `Evolve needs WL${wl + EVOLVE_WL_GAP}.`;
+      box.appendChild(n);
+    }
+  };
+  const open = () => {
+    box = document.createElement('div');
+    slotDiv.appendChild(box);
+    btn.classList.add('is-active');
+    upgradeOpen.add(key);
+    upgradeRefresh[key] = draw;
+    draw();
+  };
+  btn.addEventListener('click', () => {
+    if(!box){ open(); return; }
+    box.remove(); box = null;
+    btn.classList.remove('is-active');
+    upgradeOpen.delete(key);
+    delete upgradeRefresh[key];
+  });
+  btnRow.appendChild(btn);
+  if(upgradeOpen.has(key)) open();
 }
 
 // ---------- Skills panel ----------
@@ -7438,13 +7969,14 @@ function getCritSkillGroups(){
   Object.entries(skillsData).forEach(([id, sk]) => {
     (sk.levels || []).forEach(lvl => {
       const {cr, cv, dodge} = parseCritFromEffect(lvl.effect);
-      if(cr > 0 || cv > 0 || dodge > 0){
+      const focus = FOCUS_RE.test(lvl.effect || '');
+      if(cr > 0 || cv > 0 || dodge > 0 || focus){
         const root = skillRootId(id);
         if(!groups[root]){
           groups[root] = { rootId: root, rootName: (skillsData[root] && skillsData[root].name) || root,
             rootEmoji: (skillsData[root] && skillsData[root].emoji) || '', options: [] };
         }
-        groups[root].options.push({ skillId:id, skillName:sk.name, emoji: sk.emoji || '', level:lvl.level, effect:lvl.effect, cr, cv, dodge });
+        groups[root].options.push({ skillId:id, skillName:sk.name, emoji: sk.emoji || '', level:lvl.level, effect:lvl.effect, cr, cv, dodge, focus });
       }
     });
   });
@@ -7476,7 +8008,7 @@ function renderSkillsPanel(){
       const opt = c && group.options.find(o => o.skillId === c.skillId && o.level === c.level);
       wrap.classList.toggle('is-set', !!opt);
       summary.textContent = opt
-        ? `Active: ${opt.skillName} Lv${opt.level} → ${[opt.cr ? '+'+opt.cr+'% Crit Rate' : '', opt.cv ? '+'+opt.cv+' Crit Value' : '', opt.dodge ? '+'+opt.dodge+' DEX' : ''].filter(Boolean).join(', ')}`
+        ? `Active: ${opt.skillName} Lv${opt.level} → ${opt.focus ? 'Crit Rate from missing HP (set Current HP in Avg Damage)' : ''}${[opt.cr ? '+'+opt.cr+'% Crit Rate' : '', opt.cv ? '+'+opt.cv+' Crit Value' : '', opt.dodge ? '+'+opt.dodge+' DEX' : ''].filter(Boolean).join(', ')}`
         : 'Not picked';
     };
 
@@ -7490,7 +8022,7 @@ function renderSkillsPanel(){
     group.options.forEach(opt => {
       const o = document.createElement('option');
       o.value = `${opt.skillId}|${opt.level}`;
-      o.textContent = `${opt.emoji ? opt.emoji + ' ' : ''}${opt.skillName} (Lv${opt.level}) — ${opt.cr ? opt.cr+'% CR ' : ''}${opt.cv ? opt.cv+' CV ' : ''}${opt.dodge ? opt.dodge+' DEX' : ''}`.trim();
+      o.textContent = `${opt.emoji ? opt.emoji + ' ' : ''}${opt.skillName} (Lv${opt.level}) — ${opt.cr ? opt.cr+'% CR ' : ''}${opt.cv ? opt.cv+' CV ' : ''}${opt.dodge ? opt.dodge+' DEX' : ''}${opt.focus ? 'CR from missing HP' : ''}`.trim();
       if(current && current.skillId === opt.skillId && current.level === opt.level) o.selected = true;
       select.appendChild(o);
     });
@@ -8863,6 +9395,67 @@ async function init(){
 }
 
 init();
+</script>
+<script>
+// ---------- Emoji <-> custom SVG icons ----------
+(() => {
+  const ICONS = {"🍀": "clover", "👁": "eye", "💤": "zzz", "💋": "lips", "🎁": "gift", "🏹": "move-up-right", "⚔": "swords", "🎒": "backpack", "📋": "clipboard-list", "🛡": "shield", "🎯": "target", "💥": "zap", "⭐": "star", "📊": "chart-column", "⚡": "zap", "❤": "heart", "💧": "droplet", "💨": "wind", "💾": "save", "➕": "plus", "🔰": "shield-half", "🌸": "flower", "🩸": "droplet", "🪶": "feather", "⏳": "hourglass", "🏆": "trophy", "👑": "crown", "☠": "skull", "🐌": "snail", "😨": "frown", "💜": "heart", "🌑": "moon", "🔮": "orbit", "🔥": "flame", "⚖": "scale", "⧉": "copy", "⚠": "triangle-alert", "💠": "diamond", "🔶": "diamond", "🌀": "tornado", "⚙": "settings", "🌲": "tree-pine", "📤": "share", "🌊": "waves", "🍷": "wine", "✨": "sparkles", "🗑": "trash-2", "🔺": "triangle", "📈": "trending-up", "🔒": "lock", "🔍": "search", "🌙": "moon-star", "⬇": "download", "❓": "circle-help", "🖼": "image", "✅": "circle-check", "🌋": "mountain", "😇": "smile-plus", "😈": "angry", "❄": "snowflake", "⏱": "timer", "🌬": "wind", "📖": "book-open", "🌫": "cloud-fog", "🍃": "leaf", "🎶": "music", "🤝": "handshake", "😡": "angry", "🛢": "cylinder", "🧪": "flask-conical", "🔪": "utensils", "🎚": "sliders-vertical", "🧮": "calculator", "🎨": "palette", "📍": "map-pin", "🗺": "map", "🧿": "eye", "📲": "smartphone", "🔗": "link", "📦": "package", "☀": "sun", "🪓": "axe", "🌿": "sprout", "⬆": "chevrons-up", "🔤": "tag"};
+  const KEY = 'buildCalculator.customIcons';
+  const RE = new RegExp('(?:' + Object.keys(ICONS).join('|') + ')\uFE0F?', 'gu');
+  const btn = document.getElementById('iconToggle');
+  let on = false;
+  try{ on = localStorage.getItem(KEY) === '1'; }catch(e){}
+
+  function swap(node){
+    const parent = node.parentNode;
+    if(!parent || parent.closest('script,style,textarea,option,svg')) return;
+    const text = node.nodeValue;
+    const hits = [...text.matchAll(RE)];
+    if(!hits.length) return;
+    const frag = document.createDocumentFragment();
+    let at = 0;
+    hits.forEach(h => {
+      frag.append(text.slice(at, h.index));
+      const img = document.createElement('img');
+      img.className = 'ui-emo';
+      img.alt = h[0];
+      img.onerror = () => img.replaceWith(h[0]);
+      img.src = `../Textures/UI%20Svg/${ICONS[h[0].replace('\uFE0F','')]}.svg`;
+      frag.append(img);
+      at = h.index + h[0].length;
+    });
+    frag.append(text.slice(at));
+    node.replaceWith(frag);
+  }
+  function walk(root){
+    if(root.nodeType === 3){ swap(root); return; }
+    if(root.nodeType !== 1) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+    while(w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(swap);
+  }
+  const watcher = new MutationObserver(list => list.forEach(r => {
+    if(r.type === 'characterData') swap(r.target); else r.addedNodes.forEach(walk);
+  }));
+  function apply(){
+    btn.textContent = on ? 'Icons: Custom' : 'Icons: Emoji';
+    btn.setAttribute('aria-checked', on);
+    btn.classList.toggle('is-active', on);
+    watcher.disconnect();
+    if(on){
+      walk(document.body);
+      watcher.observe(document.body, { childList:true, subtree:true, characterData:true });
+    } else {
+      document.querySelectorAll('img.ui-emo').forEach(i => i.replaceWith(i.alt));
+    }
+  }
+  btn.addEventListener('click', () => {
+    on = !on;
+    try{ localStorage.setItem(KEY, on ? '1' : '0'); }catch(e){}
+    apply();
+  });
+  apply();
+})();
 </script>
 </body>
 </html>
