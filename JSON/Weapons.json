@@ -1482,5 +1482,21 @@
     "icon": "Weapon_Crimson_Moons_Semblance.webp",
     "ability": "Every monster you kill with this weapon gives it 1 Soul. Souls add permanent ATK: 1 Soul per +1 ATK up to +1000, 2 up to +2000, 3 up to +4000, 4 up to +8000, and so on.",
     "special": true
+  },
+  {
+    "name": "Wishmaker",
+    "worldLevel": 3,
+    "crucible": 75,
+    "weight": 1,
+    "hp": "-5 to -1",
+    "atkType": "flat",
+    "atkRoll": "0 to 1",
+    "critRate": "-",
+    "critValue": "-",
+    "defRate": "-",
+    "defValue": "-",
+    "type": "Polearm",
+    "icon": "Item_Wishmaker.webp",
+    "ability": "Equipping the Rod allows players to go fishing. Unlocks Tier 3 species, +15% catch Angler Tokens, +10% size bias, and a low chance of a Luxurious Sea-Lord in Liyue."
   }
 ]

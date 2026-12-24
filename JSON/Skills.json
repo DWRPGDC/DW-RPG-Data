@@ -1007,6 +1007,10 @@
           "ar": 17,
           "materials": [
             {
+              "item": "geo_resonance",
+              "qty": 40
+            },
+            {
               "item": "sealed_scroll",
               "qty": 50
             },
@@ -1022,6 +1026,10 @@
           "effect": "The first time you would fall in a battle, there is an 80% chance you survive at 1 HP instead.",
           "ar": 20,
           "materials": [
+            {
+              "item": "geo_resonance",
+              "qty": 40
+            },
             {
               "item": "sealed_scroll",
               "qty": 100
@@ -1042,6 +1050,10 @@
           "effect": "The first time you would fall in a battle, you are guaranteed to survive at 1 HP instead. This can happen once per battle.",
           "ar": 20,
           "materials": [
+            {
+              "item": "geo_resonance",
+              "qty": 40
+            },
             {
               "item": "sealed_scroll",
               "qty": 200
@@ -1071,6 +1083,10 @@
           "ar": 20,
           "materials": [
             {
+              "item": "geo_resonance",
+              "qty": 40
+            },
+            {
               "item": "kageuchi_handguard",
               "qty": 50
             },
@@ -1081,6 +1097,54 @@
             {
               "item": "silver",
               "qty": 2500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 2,
+          "effect": "The first time you would fall each battle, you have a 50% chance to survive at 1 HP. When you die, heal every living ally for 200% of your Max HP, up to their HP cap.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "geo_resonance",
+              "qty": 40
+            },
+            {
+              "item": "kageuchi_handguard",
+              "qty": 100
+            },
+            {
+              "item": "famed_handguard",
+              "qty": 50
+            },
+            {
+              "item": "silver",
+              "qty": 5000
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 3,
+          "effect": "The first time you would fall each battle, you have a 50% chance to survive at 1 HP. When you die, heal every living ally for 300% of your Max HP, up to their HP cap.",
+          "ar": 20,
+          "materials": [
+            {
+              "item": "geo_resonance",
+              "qty": 40
+            },
+            {
+              "item": "kageuchi_handguard",
+              "qty": 200
+            },
+            {
+              "item": "famed_handguard",
+              "qty": 100
+            },
+            {
+              "item": "silver",
+              "qty": 10000
             }
           ],
           "tbd": false
@@ -1098,6 +1162,10 @@
           "effect": "Upon death, heal all allies to Max HP and revive yourself once.",
           "ar": 20,
           "materials": [
+            {
+              "item": "geo_resonance",
+              "qty": 40
+            },
             {
               "item": "dvalins_sigh",
               "qty": 20
@@ -1123,6 +1191,10 @@
           "ar": 20,
           "materials": [
             {
+              "item": "geo_resonance",
+              "qty": 40
+            },
+            {
               "item": "kageuchi_handguard",
               "qty": 50
             },
@@ -1143,6 +1215,10 @@
           "ar": 20,
           "materials": [
             {
+              "item": "geo_resonance",
+              "qty": 40
+            },
+            {
               "item": "kageuchi_handguard",
               "qty": 100
             },
@@ -1162,6 +1238,10 @@
           "effect": "The first time you would fall each battle, you have a 50% chance to survive at 1 HP. When you die, deal 300% of your Max HP as damage to every living enemy.",
           "ar": 20,
           "materials": [
+            {
+              "item": "geo_resonance",
+              "qty": 40
+            },
             {
               "item": "kageuchi_handguard",
               "qty": 200
@@ -1190,6 +1270,10 @@
           "effect": "Upon death, deal 200% of your Max HP to all monsters and revive yourself once.",
           "ar": 20,
           "materials": [
+            {
+              "item": "geo_resonance",
+              "qty": 40
+            },
             {
               "item": "dvalins_plume",
               "qty": 20
@@ -1245,6 +1329,26 @@
             {
               "item": "silver",
               "qty": 1000
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 3,
+          "effect": "Restore heals 4× the consumed gear's Crucible Silver value in HP.",
+          "ar": 30,
+          "materials": [
+            {
+              "item": "slime_concentrate",
+              "qty": 200
+            },
+            {
+              "item": "forbidden_curse_scroll",
+              "qty": 200
+            },
+            {
+              "item": "silver",
+              "qty": 2000
             }
           ],
           "tbd": false
@@ -1966,10 +2070,43 @@
         },
         {
           "level": 4,
-          "effect": null,
-          "ar": null,
-          "materials": null,
-          "tbd": true
+          "effect": "Cooked dishes you eat are 20% more effective: more healing and stronger buffs. Master Chef instant cooking still applies.",
+          "ar": 30,
+          "materials": [
+            {
+              "item": "raw_meat",
+              "qty": 125
+            },
+            {
+              "item": "fowl",
+              "qty": 125
+            },
+            {
+              "item": "bird_egg",
+              "qty": 125
+            },
+            {
+              "item": "mushroom",
+              "qty": 125
+            },
+            {
+              "item": "carrot",
+              "qty": 125
+            },
+            {
+              "item": "radish",
+              "qty": 125
+            },
+            {
+              "item": "berry",
+              "qty": 125
+            },
+            {
+              "item": "silver",
+              "qty": 7000
+            }
+          ],
+          "tbd": false
         },
         {
           "level": 5,
@@ -1991,6 +2128,10 @@
           "effect": "While active, swap your ATK with your DV. Your Defence Value becomes your ATK, and your current ATK (lowest in range) becomes your Defence Value.",
           "ar": 1,
           "materials": [
+            {
+              "item": "geo_resonance",
+              "qty": 80
+            },
             {
               "item": "black_bronze_horn",
               "qty": 50
@@ -2015,6 +2156,10 @@
           "effect": "Uses your turn to reflect the next incoming enemy attack back at its attacker, preventing the hit and dealing 50% of its attack damage to every other enemy. Lasts until triggered; cannot stack. Works with any weapon.",
           "ar": 1,
           "materials": [
+            {
+              "item": "electro_resonance",
+              "qty": 80
+            },
             {
               "item": "forbidden_curse_scroll",
               "qty": 50
@@ -2269,6 +2414,10 @@
           "ar": 1,
           "materials": [
             {
+              "item": "electro_resonance",
+              "qty": 40
+            },
+            {
               "item": "sealed_scroll",
               "qty": 50
             },
@@ -2335,6 +2484,46 @@
             {
               "item": "silver",
               "qty": 1200
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 4,
+          "effect": "Unlocks the Taunt action in battle. Has a 80% chance to force enemies to focus on you until you fall. A failed attempt still uses your turn.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "silver_raven_insignia",
+              "qty": 100
+            },
+            {
+              "item": "golden_raven_insignia",
+              "qty": 30
+            },
+            {
+              "item": "silver",
+              "qty": 2500
+            }
+          ],
+          "tbd": false
+        },
+        {
+          "level": 5,
+          "effect": "Unlocks the Taunt action in battle. Has a 90% chance to force enemies to focus on you until you fall. A failed attempt still uses your turn.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "silver_raven_insignia",
+              "qty": 150
+            },
+            {
+              "item": "golden_raven_insignia",
+              "qty": 60
+            },
+            {
+              "item": "silver",
+              "qty": 5000
             }
           ],
           "tbd": false
@@ -2788,6 +2977,10 @@
           "ar": 1,
           "materials": [
             {
+              "item": "anemo_resonance",
+              "qty": 40
+            },
+            {
               "item": "vayuda_turquoise_chunk",
               "qty": 5
             },
@@ -2896,17 +3089,43 @@
         },
         {
           "level": 4,
-          "effect": null,
-          "ar": null,
-          "materials": null,
-          "tbd": true
+          "effect": "Cast Hex on one enemy instead of attacking, making their next attack 80% weaker. Two turn cooldown.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "dismal_prism",
+              "qty": 80
+            },
+            {
+              "item": "crystal_prism",
+              "qty": 75
+            },
+            {
+              "item": "silver",
+              "qty": 6500
+            }
+          ],
+          "tbd": false
         },
         {
           "level": 5,
-          "effect": null,
-          "ar": null,
-          "materials": null,
-          "tbd": true
+          "effect": "Cast Hex on one enemy instead of attacking, making their next attack 90% weaker. Two turn cooldown.",
+          "ar": 25,
+          "materials": [
+            {
+              "item": "dismal_prism",
+              "qty": 110
+            },
+            {
+              "item": "crystal_prism",
+              "qty": 100
+            },
+            {
+              "item": "silver",
+              "qty": 9000
+            }
+          ],
+          "tbd": false
         }
       ]
     },
@@ -3185,7 +3404,7 @@
           "effect": "Sacrifice 10% of your max HP to deal 150% of your max HP to one enemy when cast.",
           "ar": null,
           "materials": null,
-          "tbd": true
+          "tbd": false
         }
       ]
     },
@@ -3875,6 +4094,10 @@
           "effect": "Unlocks the Stormeye action in battle while a Catalyst is equipped. Cast to deal 50% of the current enemy's HP, ending your turn. Usable once every 4 turns. Damage to a boss is capped at 22% of its HP bar.",
           "ar": 1,
           "materials": [
+            {
+              "item": "anemo_resonance",
+              "qty": 80
+            },
             {
               "item": "vayuda_turquoise_chunk",
               "qty": 30
