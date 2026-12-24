@@ -2143,8 +2143,7 @@ function makeWeaponUseWarning(w, rolls, starred){
   const d = document.createElement('div');
   d.className = 'enchant-hint';
   d.style.cssText = 'color:var(--bad, #d9534f); font-weight:600; margin:4px 0 8px;';
-  const eff = weaponEffWL(w, rolls);
-  d.textContent = `⚠ Needs WL${weaponUseWL(w, rolls, starred)} to use` + (isEvolved(starred) ? ` (Evolved WL${eff} weapon counts as WL${eff + EVOLVE_WL_GAP}).` : '.') + ` You're WL${worldLevelForAR(state.ar)}.`;
+  d.textContent = `⚠ Needs WL${weaponUseWL(w, rolls, starred)} to use. Remove WL restriction in Settings.`;
   return d;
 }
 function setWorldLevel(setName){
@@ -2174,7 +2173,7 @@ function makeStarToggle(currentValue, onChange, itemWL){
   if(!canEvo){
     const n = document.createElement('div');
     n.className = 'enchant-hint';
-    n.textContent = `Can't evolve: WL${itemWL} item needs you at WL${itemWL + EVOLVE_WL_GAP}+ (you're WL${worldLevelForAR(state.ar)}).`;
+    n.textContent = `Evolve needs WL${itemWL + EVOLVE_WL_GAP}. Remove WL restriction in Settings.`;
     box.appendChild(n);
   }
   return box;
