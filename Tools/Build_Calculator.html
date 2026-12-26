@@ -412,6 +412,10 @@
   .bag-quickadd-row{ padding:10px 16px 0; flex-shrink:0; display:flex; gap:8px; }
   .bag-quickadd-row button{ flex:1; }
   .bag-search-row{ padding:12px 16px 0; flex-shrink:0; }
+  .bag-sort-row{ display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:8px 16px 0; flex-shrink:0; font-size:.74rem; }
+  .bag-sort-row > div{ min-width:0; }
+  .bag-sort-row .custom-select, .bag-sort-row .custom-select-trigger{ width:100%; min-width:0; max-width:100%; box-sizing:border-box; }
+  .bag-equipped-tag{ display:inline-block; margin-right:6px; padding:1px 6px; border:1px solid var(--gold); border-radius:4px; font-size:.62rem; font-weight:700; color:var(--ink); }
   /* ---------- Bulk paste (bag) — modal ---------- */
   #bulkPasteOverlay .picker-modal{ max-width:460px; width:100%; }
   .bulk-paste-body{ padding:14px 16px 18px; }
@@ -707,15 +711,15 @@
   .builds-modal{ max-width:480px; width:100%; max-height:88vh; }
   .builds-body{ padding:12px 16px 16px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; }
   .build-row{
-    display:flex; align-items:center; gap:10px; padding:10px 6px;
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; padding:10px 6px;
     border-bottom:1px solid var(--divider); border-radius:6px;
   }
   .build-row.is-favorite{ background:var(--bg-alt); box-shadow:inset 0 0 0 1px var(--gold); }
   .build-row:last-child{ border-bottom:none; }
-  .build-row-text{ flex:1; min-width:0; }
+  .build-row-text{ flex:1 1 180px; min-width:0; }
   .build-row-name{ font-size:.82rem; font-weight:600; color:var(--ink); overflow-wrap:break-word; }
   .build-row-meta{ font-size:.68rem; color:var(--ink-dim); margin-top:2px; }
-  .build-row-actions{ display:flex; gap:5px; flex-shrink:0; }
+  .build-row-actions{ display:flex; gap:5px; flex-shrink:0; margin-left:auto; }
   .build-row-actions button{ font-size:.68rem; padding:5px 8px; }
 
   /* ---------- Share Build modal ---------- */
@@ -1478,6 +1482,10 @@
   <div class="bag-search-row">
     <input type="text" id="bagSearchInput" placeholder="🔍 Search bag...">
   </div>
+  <div class="bag-sort-row">
+    <div><select id="bagSortSelect" aria-label="Sort bag"></select></div>
+    <div><select id="bagFilterSelect" aria-label="Filter bag"></select></div>
+  </div>
   <div class="bag-controls-row">
     <div class="bag-tabs" id="bagTabs"></div>
     <div class="picker-view-toggle" id="bagViewToggle">
@@ -1940,6 +1948,7 @@
           <li>From the Bag, click <strong>☆</strong> to favorite an item (favorites float to the top of their tab), <strong>Equip</strong> to put it back on your character, <strong>⧉</strong> to duplicate it, or ✕ to remove it.</li>
           <li>To add an item straight to the Bag without equipping it first, switch to a specific tab (Weapon, Flower, Plume, Sands, Goblet, or Circlet) and click <strong>➕ Add New</strong>. Pick the item, set its stats, and click <strong>🎒 Save to Bag</strong>.</li>
           <li>Click <strong>📋 Paste from Text</strong> in the Bag to add several items at once — paste one item per line (e.g. copied from a Discord inventory bot) and click <strong>Apply</strong>. It reads rolled stats from a <code>( +48 ATK, -8% CR )</code> style block (including <code>X to Y</code> roll ranges), an emoji tag to identify the item even if it's been renamed, a leading known Prefix word, <code>⭐</code> for Favorite, and trailing <code>✪</code>/<code>✪✪</code>/<code>✪✪✪</code> for Anvil Star (<code>⍟</code> for Evolved) — lines it can't recognize are listed as skipped.</li>
+          <li>Sort by newest, name or a stat, and filter by weapon type or artifact set. Favorites stay on top, and the item you're wearing is tagged <strong>✔ Equipped</strong>.</li>
           <li>Use the <strong>🔍 Search bag</strong> box at the top of the Bag to find an item by name across every tab at once.</li>
         </ul>
         </details>
@@ -1947,7 +1956,7 @@
           <summary>Build Slots</summary>
           <ul>
           <li>Open <strong>📋 Builds</strong> in the top bar to save your entire current build — weapon, artifacts, skills, AR, Frostbearing Tree, Sacred Sakura, and Tree of Dreams — under a name.</li>
-          <li><strong>Load</strong> switches to that build, <strong>Rename</strong> renames it, and ✕ deletes it.</li>
+          <li><strong>Load</strong> switches to that build, <strong>Update</strong> saves your current gear over it, <strong>Rename</strong> renames it, and ✕ deletes it.</li>
           <li>Build Slots capture everything, including your skill picks and AR/tree levels — not just gear.</li>
         </ul>
         </details>
@@ -3305,11 +3314,9 @@ function saveCurrentAsBuildSlot(){
   });
 }
 
-function loadBuildSlot(id){
-  const b = builds.find(x => x.id === id);
-  if(!b) return;
-  const d = b.data;
+function applyBuildData(d){
   state.weapon = d.weapon;
+  state.weaponBagId = d.weaponBagId || null;
   state.weaponRolls = {...d.weaponRolls};
   state.weaponPrefix = d.weaponPrefix || 'None';
   state.weaponStarred = typeof d.weaponStarred === 'number' ? d.weaponStarred : (d.weaponStarred ? 1 : 0);
@@ -3330,9 +3337,35 @@ function loadBuildSlot(id){
   renderArInput();
   renderFrostTree(); renderMilestoneTrees();
   renderTotals();
+}
+
+function loadBuildSlot(id){
+  const b = builds.find(x => x.id === id);
+  if(!b) return;
+  const before = { ...snapshotCurrentBuildData(), weaponBagId: state.weaponBagId };
+  applyBuildData(b.data);
   closeBuildsModal();
   setStatus(`Loaded "${b.name}".`);
-  showToast('Load successful');
+  offerUndo(`Loaded "${b.name}".`, () => {
+    applyBuildData(before);
+    setStatus('Previous setup restored.');
+  });
+}
+
+function updateBuildSlot(id){
+  const b = builds.find(x => x.id === id);
+  if(!b) return;
+  openConfirmModal('Update build?', `Replace "${b.name}" with what you have equipped now? You can undo this right after.`, 'Update', () => {
+    const old = b.data;
+    b.data = snapshotCurrentBuildData();
+    saveBuildsToStorage();
+    renderBuildsList();
+    offerUndo(`Updated "${b.name}".`, () => {
+      b.data = old;
+      saveBuildsToStorage();
+      renderBuildsList();
+    });
+  });
 }
 
 function renameBuildSlot(id){
@@ -3520,7 +3553,7 @@ function renderBuildsList(){
     const text = document.createElement('div');
     text.className = 'build-row-text';
     const pieceCount = SLOTS.reduce((sum, slot) => sum + (b.data.artifacts && b.data.artifacts[slot] ? 1 : 0), 0);
-    text.innerHTML = `<div class="build-row-name">${b.name}</div><div class="build-row-meta">${b.data.weapon || 'No weapon'} · ${pieceCount} piece${pieceCount === 1 ? '' : 's'}</div>`;
+    text.innerHTML = `<div class="build-row-name">${escapeHtml(b.name)}</div><div class="build-row-meta">${escapeHtml(b.data.weapon || 'No weapon')} · ${pieceCount} piece${pieceCount === 1 ? '' : 's'}</div>`;
     row.appendChild(text);
 
     const actions = document.createElement('div');
@@ -3533,6 +3566,10 @@ function renderBuildsList(){
     const loadBtn = document.createElement('button');
     loadBtn.textContent = 'Load';
     loadBtn.addEventListener('click', () => loadBuildSlot(b.id));
+    const updateBtn = document.createElement('button');
+    updateBtn.textContent = 'Update';
+    updateBtn.title = 'Replace this build with your current gear';
+    updateBtn.addEventListener('click', () => updateBuildSlot(b.id));
     const renameBtn = document.createElement('button');
     renameBtn.textContent = 'Rename';
     renameBtn.addEventListener('click', () => renameBuildSlot(b.id));
@@ -3542,6 +3579,7 @@ function renderBuildsList(){
     delBtn.addEventListener('click', () => openConfirmModal('Delete build?', `Delete "${b.name}"? You can undo this right after.`, 'Delete', () => deleteBuildSlot(b.id)));
     actions.appendChild(favBtn);
     actions.appendChild(loadBtn);
+    actions.appendChild(updateBtn);
     actions.appendChild(renameBtn);
     actions.appendChild(delBtn);
     row.appendChild(actions);
@@ -3574,6 +3612,55 @@ function exportBagData(){
   }
 }
 
+// A backup file may come from someone else, so strip anything that could be read as HTML.
+function cleanImported(v){
+  const text = x => x.replace(/</g, '‹').replace(/>/g, '›').replace(/"/g, '”');
+  if(typeof v === 'string') return text(v);
+  if(Array.isArray(v)) return v.map(cleanImported);
+  if(v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [text(k), cleanImported(x)]));
+  return v;
+}
+
+// Same content gives the same text, whatever the key order. id and favorite don't count.
+function contentKey(item){
+  const stable = v => Array.isArray(v) ? v.map(stable)
+    : v && typeof v === 'object' ? Object.keys(v).sort().reduce((o, k) => { o[k] = stable(v[k]); return o; }, {}) : v;
+  const {id, favorite, ...rest} = item;
+  return JSON.stringify(stable(cleanImported(rest)));
+}
+
+// Entries of `incoming` that `existing` doesn't already cover. Counted one for one, so
+// intentional duplicates in a backup are still restored.
+function notAlreadyHave(existing, incoming, prefix){
+  const have = new Map(), ids = new Set();
+  existing.forEach(i => { const k = contentKey(i); have.set(k, (have.get(k) || 0) + 1); ids.add(i.id); });
+  const out = [];
+  incoming.forEach(raw => {
+    if(!raw || typeof raw !== 'object') return;
+    const item = cleanImported(raw), k = contentKey(item);
+    if(have.get(k) > 0){ have.set(k, have.get(k) - 1); return; }
+    if(!item.id || ids.has(item.id) || !/^[a-z0-9]+$/i.test(item.id)) item.id = prefix + Date.now() + Math.random().toString(36).slice(2, 7);
+    ids.add(item.id);
+    out.push(item);
+  });
+  return out;
+}
+
+function newImportItems(data){
+  const list = v => Array.isArray(v) ? v : [];
+  const res = { bag:{}, total:0, count:0 };
+  const take = (existing, incoming, prefix) => {
+    const out = notAlreadyHave(existing || [], list(incoming), prefix);
+    res.total += list(incoming).length;
+    res.count += out.length;
+    return out;
+  };
+  SLOTS.forEach(slot => res.bag[slot] = take(state.bag[slot], data && data.bag && data.bag[slot], 'b'));
+  res.weaponBag = take(state.weaponBag, data && data.weaponBag, 'w');
+  res.builds = take(builds, data && data.builds, 's');
+  return res;
+}
+
 function triggerImportBag(){
   document.getElementById('importBagFile').click();
 }
@@ -3588,22 +3675,23 @@ function handleImportBagFile(e){
     try{ data = JSON.parse(reader.result); }
     catch(err){ setStatus('That file is not valid JSON.'); return; }
 
-    let count = 0;
-    SLOTS.forEach(slot => { if(data.bag && Array.isArray(data.bag[slot])) count += data.bag[slot].length; });
-    if(Array.isArray(data.weaponBag)) count += data.weaponBag.length;
-    if(Array.isArray(data.builds)) count += data.builds.length;
-
-    if(!count){
+    const fresh = newImportItems(data);
+    if(!fresh.total){
       setStatus('No importable items found in that file.');
       return;
     }
+    const count = fresh.count, skipped = fresh.total - fresh.count;
+    if(!count){
+      showToast('Nothing new: you already have everything in that file');
+      setStatus('Nothing new to import.');
+      return;
+    }
+    const skipNote = skipped ? ` ${skipped} you already have will be skipped.` : '';
 
-    openConfirmModal('Import items?', `Add ${count} item${count === 1 ? '' : 's'} from this file into your bag and build slots? Nothing you already have will be removed.`, 'Import', () => {
-      SLOTS.forEach(slot => {
-        if(data.bag && Array.isArray(data.bag[slot])) state.bag[slot] = (state.bag[slot] || []).concat(data.bag[slot]);
-      });
-      if(Array.isArray(data.weaponBag)) state.weaponBag = (state.weaponBag || []).concat(data.weaponBag);
-      if(Array.isArray(data.builds)) builds = (builds || []).concat(data.builds);
+    openConfirmModal('Import items?', `Add ${count} new item${count === 1 ? '' : 's'} from this file into your bag and build slots?${skipNote} Nothing you already have will be removed.`, 'Import', () => {
+      SLOTS.forEach(slot => { state.bag[slot] = (state.bag[slot] || []).concat(fresh.bag[slot]); });
+      state.weaponBag = (state.weaponBag || []).concat(fresh.weaponBag);
+      builds = (builds || []).concat(fresh.builds);
       saveBagToStorage();
       saveWeaponBagToStorage();
       saveBuildsToStorage();
@@ -3947,6 +4035,7 @@ function equipWeaponFromBag(id){
   if(weaponPickerBtn) weaponPickerBtn.refresh();
   renderWeaponSlot();
   renderTotals();
+  refreshBagUI();
   setStatus('Equipped from bag.');
 }
 
@@ -4406,6 +4495,7 @@ function equipFromBag(slot, id){
   if(artifactPickerBtns[slot]) artifactPickerBtns[slot].refresh();
   renderArtifactSlotDetail(slot, options);
   renderTotals();
+  refreshBagUI();
   setStatus('Equipped from bag.');
 }
 
@@ -4779,9 +4869,12 @@ function addStatToTotals(totals, statKey, value){
 }
 
 function round(n){ return Math.round(n * 100) / 100; }
+// Anything a person can type (or import) goes through this before it is put into innerHTML.
+function escapeHtml(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 // ---------- Bag sidebar ----------
-const bagUI = { open:false, tab:'all', search:'' };
+const bagUI = { open:false, tab:'all', search:'', sort:'default', filter:'' };
+try{ bagUI.sort = localStorage.getItem('buildCalculator.bagSort') || 'default'; }catch(e){}
 let bagViewMode = 'list';
 try{ bagViewMode = localStorage.getItem('buildCalculator.bagView') || 'list'; }catch(e){}
 const BAG_TABS = [
@@ -4882,56 +4975,110 @@ function renderBagSidebar(){
   content.innerHTML = '';
   content.classList.toggle('is-grid', bagViewMode === 'grid');
 
-  if(searching){
-    const term = bagUI.search;
-    const matched = [];
-    (state.weaponBag || []).forEach(item => {
-      if(weaponSearchText(item).includes(term)) matched.push({type:'weapon', item});
-    });
-    SLOTS.forEach(slot => {
-      (state.bag[slot] || []).forEach(item => {
-        if(artifactSearchText(item).includes(term)) matched.push({type:'artifact', slot, item});
-      });
-    });
-    if(!matched.length){
-      content.innerHTML = '<div class="empty-hint">No matches found.</div>';
-      return;
-    }
-    matched.sort((a, b) => (b.item.favorite ? 1 : 0) - (a.item.favorite ? 1 : 0));
-    matched.forEach(m => {
-      if(m.type === 'weapon') content.appendChild(buildWeaponBagRow(m.item, true));
-      else content.appendChild(buildArtifactBagRow(m.slot, m.item, true));
-    });
+  // Which items the current tab (or a search, which spans every tab) is looking at.
+  const inTab = key => searching || bagUI.tab === 'all' || bagUI.tab === key;
+  let list = [];
+  if(inTab('weapon')) (state.weaponBag || []).forEach(item => list.push({slot:null, item}));
+  SLOTS.forEach(slot => { if(inTab(slot)) (state.bag[slot] || []).forEach(item => list.push({slot, item})); });
+  const total = list.length;
+
+  syncBagControls(list);
+  if(searching) list = list.filter(m => (m.slot ? artifactSearchText(m.item) : weaponSearchText(m.item)).includes(bagUI.search));
+  if(bagUI.filter) list = list.filter(m => bagGroupOf(m) === bagUI.filter);
+
+  if(!list.length){
+    const empty = searching || (total && bagUI.filter) ? 'No matches found.'
+      : bagUI.tab === 'all' ? 'No items saved yet.' : bagUI.tab === 'weapon' ? 'No weapons saved yet.' : 'No pieces saved yet.';
+    content.innerHTML = `<div class="empty-hint">${empty}</div>`;
     return;
   }
 
-  if(bagUI.tab === 'all'){
-    const weaponItems = state.weaponBag || [];
-    const artifactCount = SLOTS.reduce((sum, slot) => sum + (state.bag[slot] || []).length, 0);
-    if(!weaponItems.length && !artifactCount){
-      content.innerHTML = '<div class="empty-hint">No items saved yet.</div>';
-      return;
-    }
-    sortByFavorite(weaponItems).forEach(item => content.appendChild(buildWeaponBagRow(item, true)));
-    SLOTS.forEach(slot => {
-      sortByFavorite(state.bag[slot] || []).forEach(item => content.appendChild(buildArtifactBagRow(slot, item, true)));
+  sortBagList(list);
+  const equipped = equippedBagIds();
+  const showTag = searching || bagUI.tab === 'all';
+  list.forEach(m => {
+    const row = m.slot ? buildArtifactBagRow(m.slot, m.item, showTag) : buildWeaponBagRow(m.item, showTag);
+    if(equipped.has(m.item.id)) row.querySelector('.bag-meta').insertAdjacentHTML('afterbegin', '<span class="bag-equipped-tag">✔ Equipped</span>');
+    content.appendChild(row);
+  });
+}
+
+// ---------- Bag sort, filter and "equipped" tag ----------
+const BAG_SORTS = [['default','Sort: Default'], ['newest','Sort: Newest'], ['name','Sort: Name'], ['atk','Sort: ATK'], ['cr','Sort: Crit Rate'],
+  ['cv','Sort: Crit Value'], ['hp','Sort: HP'], ['dr','Sort: Def Rate'], ['dv','Sort: Def Value'], ['dodge','Sort: Dexterity']];
+let bagSortDropdown = null, bagFilterDropdown = null;
+const bagGroupOf = m => m.slot ? 'set:' + m.item.setName : 'type:' + m.item.type;
+
+function syncBagControls(list){
+  const sortSel = document.getElementById('bagSortSelect'), filterSel = document.getElementById('bagFilterSelect');
+  if(!bagSortDropdown){
+    BAG_SORTS.forEach(([value, label]) => sortSel.add(new Option(label, value)));
+    sortSel.addEventListener('change', () => {
+      bagUI.sort = sortSel.value;
+      try{ localStorage.setItem('buildCalculator.bagSort', bagUI.sort); }catch(e){}
+      renderBagSidebar();
     });
-  } else if(bagUI.tab === 'weapon'){
-    const items = state.weaponBag || [];
-    if(!items.length){
-      content.innerHTML = '<div class="empty-hint">No weapons saved yet.</div>';
-      return;
-    }
-    sortByFavorite(items).forEach(item => content.appendChild(buildWeaponBagRow(item)));
-  } else {
-    const slot = bagUI.tab;
-    const items = state.bag[slot] || [];
-    if(!items.length){
-      content.innerHTML = '<div class="empty-hint">No pieces saved yet.</div>';
-      return;
-    }
-    sortByFavorite(items).forEach(item => content.appendChild(buildArtifactBagRow(slot, item)));
+    filterSel.addEventListener('change', () => { bagUI.filter = filterSel.value; renderBagSidebar(); });
+    bagSortDropdown = enhanceSelectEl(sortSel);
+    bagFilterDropdown = enhanceSelectEl(filterSel);
   }
+  if(!BAG_SORTS.some(s => s[0] === bagUI.sort)) bagUI.sort = 'default';
+  sortSel.value = bagUI.sort;
+  bagSortDropdown.sync();
+
+  const groups = [...new Set(list.map(bagGroupOf))].sort((a, b) => b.startsWith('type:') - a.startsWith('type:') || a.localeCompare(b));
+  if(!groups.includes(bagUI.filter)) bagUI.filter = '';
+  filterSel.innerHTML = '';
+  filterSel.add(new Option('Filter: All', ''));
+  groups.forEach(g => filterSel.add(new Option(g.slice(g.indexOf(':') + 1), g)));
+  filterSel.value = bagUI.filter;
+  bagFilterDropdown.sync();
+}
+
+// Stat value after prefix, stars, enchants and souls (same maths as the build totals).
+function bagItemStat(m, key){
+  const t = {hp:0, atkLow:0, atkHigh:0, cr:0, cv:0, dr:0, dv:0, dodge:0};
+  if(m.slot) addArtifactStats(t, m.item);
+  else addWeaponStats(t, m.item.rolls, m.item.prefix, m.item.starred, m.item.enchants);
+  return key === 'atk' ? (t.atkLow + t.atkHigh) / 2 : t[key];
+}
+
+// Favorites stay on top whatever the sort; ties keep their saved order.
+function sortBagList(list){
+  const key = bagUI.sort;
+  const added = m => Number(String(m.item.id).slice(1, 14)) || 0; // ids start with the time they were made
+  const name = m => String(m.item.nickname || m.item.pieceName || m.item.weaponName);
+  const value = new Map();
+  if(!['default','newest','name'].includes(key)) list.forEach(m => value.set(m, bagItemStat(m, key)));
+  list.sort((a, b) => ((b.item.favorite ? 1 : 0) - (a.item.favorite ? 1 : 0))
+    || (key === 'default' ? 0 : key === 'newest' ? added(b) - added(a) : key === 'name' ? name(a).localeCompare(name(b)) : value.get(b) - value.get(a)));
+}
+
+// One bag item per equipped piece: the one it was equipped from if it still matches, else the first exact match.
+function equippedBagIds(){
+  const nonZero = o => JSON.stringify(Object.keys(o || {}).filter(k => o[k]).sort().map(k => [k, o[k]]));
+  const ids = new Set();
+  // `eq` is what's equipped. Equipping fills in stats an item never had, so for the source item only
+  // the stats it actually stores are compared.
+  const pick = (items, eq, fromId, evolveWL) => {
+    const same = (i, loose) => (i.prefix || 'None') === (eq.prefix || 'None')
+      && stripIneligibleEvolve(i.starred | 0, evolveWL(i)) === (eq.starred | 0)
+      && nonZero(cleanEnchants(i.enchants)) === nonZero(cleanEnchants(eq.enchants))
+      && (loose ? Object.entries(i.rolls || {}).every(([k, v]) => (eq.rolls || {})[k] === v) && (i.specialRoll === undefined || i.specialRoll === eq.specialRoll)
+                : nonZero(i.rolls) === nonZero(eq.rolls) && i.specialRoll === eq.specialRoll);
+    const hit = items.find(i => i.id === fromId && same(i, true)) || items.find(i => same(i, false));
+    if(hit) ids.add(hit.id);
+  };
+  if(state.weapon){
+    pick((state.weaponBag || []).filter(i => i.weaponName === state.weapon),
+      {rolls: state.weaponRolls, prefix: state.weaponPrefix, starred: state.weaponStarred, enchants: state.weaponEnchants},
+      state.weaponBagId, i => weaponWorldLevel(i.weaponName));
+  }
+  SLOTS.forEach(slot => {
+    const a = state.artifacts[slot];
+    if(a) pick((state.bag[slot] || []).filter(i => i.setName === a.setName && i.pieceName === a.pieceName), a, a.bagId, i => setWorldLevel(i.setName));
+  });
+  return ids;
 }
 
 function weaponSearchText(item){
@@ -5007,7 +5154,7 @@ function buildWeaponBagRow(item, showSlotTag){
   const slotTag = showSlotTag ? '<span class="bag-slot-tag">Weapon</span>' : '';
   return buildBagRow({
     icon: item.icon, iconPath: WEAPON_ICON_PATH, iconAlt: item.weaponName,
-    nameHtml: `${item.nickname ? item.nickname + ' — ' : ''}${item.weaponName}${item.starred ? ' ' + starGlyph(item.starred) : ''}`,
+    nameHtml: `${item.nickname ? escapeHtml(item.nickname) + ' — ' : ''}${item.weaponName}${item.starred ? ' ' + starGlyph(item.starred) : ''}`,
     metaHtml: `${slotTag}${weaponBagMeta(item)}`,
     chips: weaponBagChips(item),
     favorite: !!item.favorite,
@@ -5024,7 +5171,7 @@ function buildArtifactBagRow(slot, item, showSlotTag){
   const slotTag = showSlotTag ? `<span class="bag-slot-tag">${SLOT_LABELS[slot] || slot}</span>` : '';
   return buildBagRow({
     icon: item.icon, iconPath: ARTIFACT_ICON_PATH, iconAlt: item.pieceName,
-    nameHtml: `${item.nickname ? item.nickname + ' — ' : ''}${item.pieceName}${item.starred ? ' ' + starGlyph(item.starred) : ''}`,
+    nameHtml: `${item.nickname ? escapeHtml(item.nickname) + ' — ' : ''}${item.pieceName}${item.starred ? ' ' + starGlyph(item.starred) : ''}`,
     metaHtml: `${slotTag}${artifactBagMeta(item)}`,
     chips: artifactBagChips(item),
     favorite: !!item.favorite,
