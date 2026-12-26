@@ -1063,7 +1063,20 @@
         "critValue": "-",
         "defRate": "-",
         "defValue": "-",
-        "cost": null
+        "cost": [
+          {
+            "item": "silver",
+            "qty": 5000
+          },
+          {
+            "item": "shadow_of_the_warrior",
+            "qty": 8
+          },
+          {
+            "item": "robust_fungal_nucleus",
+            "qty": 30
+          }
+        ]
       }
     ]
   },
