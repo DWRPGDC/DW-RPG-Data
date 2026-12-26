@@ -3,6 +3,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Adventurer's Build Calculator</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -707,6 +710,24 @@
     #settingsOverlay .picker-close{ min-width:44px; min-height:44px; margin:-10px -10px -10px 0; }
   }
 
+  /* ---------- Optimizer slot locks, upgrade list, set browser ---------- */
+  .lock-row{ display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+  .lock-row button{ font-size:.72rem; padding:6px 9px; }
+  .lock-row button[aria-pressed="true"]{ background:var(--gold); color:var(--bg); border-color:var(--gold); }
+  .upg-row{ display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px solid var(--divider); font-size:.78rem; }
+  .upg-row > div{ min-width:0; }
+  .upg-row > .upg-gain{ flex-shrink:0; font-weight:700; text-align:right; white-space:nowrap; }
+  .upg-note{ font-size:.68rem; color:var(--ink-dim); margin-top:2px; }
+  .upg-row.is-locked{ opacity:.65; }
+  .sets-modal{ max-width:560px; width:100%; max-height:88vh; }
+  .sets-body{ padding:12px 16px 16px; overflow-y:auto; }
+  .set-card{ border:1px solid var(--divider); border-radius:8px; padding:10px; margin-top:10px; }
+  .set-name{ font-weight:700; font-size:.86rem; display:flex; justify-content:space-between; gap:8px; }
+  .set-bonus{ font-size:.74rem; margin-top:5px; }
+  .set-piece{ display:flex; gap:8px; align-items:center; margin-top:8px; font-size:.72rem; }
+  .set-piece img{ width:32px; height:32px; object-fit:contain; flex-shrink:0; }
+  .set-piece .upg-note{ margin-top:0; }
+
   /* ---------- Build Slots modal ---------- */
   .builds-modal{ max-width:480px; width:100%; max-height:88vh; }
   .builds-body{ padding:12px 16px 16px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; }
@@ -1395,6 +1416,12 @@
         <div class="dps-results" id="dpsResults"></div>
         </details>
 
+        <div class="dps-subhead dps-collapse-trigger" id="upgradeToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="upgradeBody">
+          <span>Next Upgrades</span>
+          <span class="dps-collapse-caret">▶</span>
+        </div>
+        <div id="upgradeBody" class="dps-collapse-body"><div id="upgradeList"></div></div>
+
         <div class="dps-subhead dps-collapse-trigger" id="dpsOptimizeToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="dpsOptimizeBody">
           <span>Bag Optimizer</span>
           <span class="dps-collapse-caret">▶</span>
@@ -1434,6 +1461,10 @@
           <div class="dps-term-def" style="margin-bottom:8px;">Compares every combo against your <strong>currently equipped</strong> gear. Check <strong>📈 Improve</strong> on the stat(s) you want pushed higher (only combos that clear the floor on all of them are considered, ranked by how much they improve). Check <strong>🔒 Lock</strong> on stat(s) that must not drop below the floor, without them driving the ranking. By default the floor is your current value — but if a stat is checked, a "Floor ≥" box appears where you can type your own number instead. That's the fix for an overcapped stat: if you're sitting at 130% Crit Rate, locking it as-is would require every candidate to also hit 130%, which may be impossible — set the floor to 100 instead and it only requires 100%+, freeing up the rest to move. Leave a stat unchecked to let it move freely either way.</div>
           <div id="dpsOptimizeUpgradeBody"></div>
         </div>
+        <div class="dps-toggle-row" style="display:block;">
+          <label style="display:block;">🔒 Keep what's equipped in</label>
+          <div class="lock-row" id="dpsLockRow"></div>
+        </div>
         <button type="button" id="dpsOptimizeBtn" class="primary" style="width:100%;">🏆 Best Build (from Bag)</button>
         <div class="dps-hint">Tries every weapon/artifact combo currently in your Bag (plus what's equipped) against the settings above, and equips whichever scores best for the goal picked above.</div>
         <button type="button" id="dpsPrefixBtn" style="width:100%; margin-top:8px;">Suggest Best Prefix (per item)</button>
@@ -1455,6 +1486,7 @@
 
   <section class="panel" id="artifactPanel">
     <h2>Artifacts</h2>
+    <button type="button" id="setBrowserBtn" style="width:100%; margin-bottom:10px;">📚 Browse Sets</button>
     <div id="artifactSlots"></div>
     <div class="weight-total" id="weightTotal"></div>
   </section>
@@ -1738,6 +1770,19 @@
   </div>
 </div>
 
+<div id="setsOverlay" class="picker-overlay">
+  <div class="picker-modal sets-modal">
+    <div class="picker-modal-head">
+      <div class="picker-modal-title">📚 Artifact Sets</div>
+      <button class="picker-close" id="setsCloseBtn">✕</button>
+    </div>
+    <div class="sets-body">
+      <select id="setsWlSelect" aria-label="World Level"></select>
+      <div id="setsList"></div>
+    </div>
+  </div>
+</div>
+
 <div id="buildsOverlay" class="picker-overlay">
   <div class="picker-modal builds-modal">
     <div class="picker-modal-head">
@@ -1948,6 +1993,7 @@
           <li>From the Bag, click <strong>☆</strong> to favorite an item (favorites float to the top of their tab), <strong>Equip</strong> to put it back on your character, <strong>⧉</strong> to duplicate it, or ✕ to remove it.</li>
           <li>To add an item straight to the Bag without equipping it first, switch to a specific tab (Weapon, Flower, Plume, Sands, Goblet, or Circlet) and click <strong>➕ Add New</strong>. Pick the item, set its stats, and click <strong>🎒 Save to Bag</strong>.</li>
           <li>Click <strong>📋 Paste from Text</strong> in the Bag to add several items at once — paste one item per line (e.g. copied from a Discord inventory bot) and click <strong>Apply</strong>. It reads rolled stats from a <code>( +48 ATK, -8% CR )</code> style block (including <code>X to Y</code> roll ranges), an emoji tag to identify the item even if it's been renamed, a leading known Prefix word, <code>⭐</code> for Favorite, and trailing <code>✪</code>/<code>✪✪</code>/<code>✪✪✪</code> for Anvil Star (<code>⍟</code> for Evolved) — lines it can't recognize are listed as skipped.</li>
+          <li><strong>Next Upgrades</strong> (under Show Avg DPS) ranks single changes to your gear, the Bag Optimizer can lock slots, and <strong>📚 Browse Sets</strong> lists every artifact set. After one online visit the calculator also works offline.</li>
           <li>Sort by newest, name or a stat, and filter by weapon type or artifact set. Favorites stay on top, and the item you're wearing is tagged <strong>✔ Equipped</strong>.</li>
           <li>Use the <strong>🔍 Search bag</strong> box at the top of the Bag to find an item by name across every tab at once.</li>
         </ul>
@@ -3197,7 +3243,163 @@ function initDpsModal(){
     });
   }
 }
-function openDpsModal(){ dpsModal.open(); renderDpsPanel(); }
+function openDpsModal(){ dpsModal.open(); renderLockRow(); renderDpsPanel(); }
+
+/* ---------- Optimizer slot locks ---------- */
+function renderLockRow(){
+  const row = document.getElementById('dpsLockRow');
+  if(!state.dpsLockSlots) state.dpsLockSlots = {};
+  row.innerHTML = '';
+  [['weapon','⚔️ Weapon'], ...SLOTS.map(s => [s, SLOT_LABELS[s]])].forEach(([key, label]) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = label;
+    btn.setAttribute('aria-pressed', state.dpsLockSlots[key] ? 'true' : 'false');
+    btn.addEventListener('click', () => {
+      state.dpsLockSlots[key] = !state.dpsLockSlots[key];
+      scheduleAutosave();
+      renderLockRow();
+    });
+    row.appendChild(btn);
+  });
+}
+
+/* ---------- Next Upgrades: every single-step change to the equipped gear, ranked ---------- */
+function collectUpgrades(){
+  const w = weapons.find(x => x.name === state.weapon);
+  if(!w) return null;
+  const gear = { rolls: state.weaponRolls || {}, prefix: state.weaponPrefix || 'None', starred: state.weaponStarred | 0,
+                 enchants: state.weaponEnchants || {}, artifacts: state.artifacts || {} };
+  const hit = patch => {
+    const g = { ...gear, ...patch };
+    return computeDpsForLoadout(w.name, computeLoadoutTotals(g.rolls, g.prefix, g.starred, g.enchants, g.artifacts));
+  };
+  const now = hit({});
+  const playerWL = worldLevelForAR(state.ar);
+  const list = [];
+  const add = (where, what, low, high, lock, note) => {
+    if(Math.max(low, high) - now < 0.005) return;
+    list.push({ where, what, low: low - now, high: high - now, lock: lock || '', note: note || '' });
+  };
+
+  // One entry per kind of change, for the weapon and for each equipped piece.
+  const steps = (where, item, itemWL, score, enchantKeys) => {
+    const starred = item.starred | 0, level = starLevel(starred);
+    if(level < 3) add(where, `${starGlyph(starred) || 'no star'} → ${starGlyph(starred + 1)}`, score({starred: starred + 1}), score({starred: starred + 1}));
+    if(level > 0 && !isEvolved(starred)){
+      const v = score({starred: starred | EVOLVE_FLAG}), need = itemWL + EVOLVE_WL_GAP;
+      add(where, `Evolve ${starGlyph(starred)} → ${starGlyph(starred | EVOLVE_FLAG)}`, v, v,
+        !state.ignoreWlLocks && itemWL != null && playerWL < need ? `Needs WL ${need} (you're WL ${playerWL})` : '');
+    }
+    let best = null;
+    PREFIX_NAMES.forEach(name => { const v = score({prefix: name}); if(!best || v > best.v) best = {name, v}; });
+    if(best.name !== (item.prefix || 'None')) add(where, `Prefix ${item.prefix || 'None'} → ${best.name}`, best.v, best.v);
+    const enchants = cleanEnchants(item.enchants);
+    if(enchantTotalCount(enchants) < ENCHANT_MAX){
+      let top = null;
+      enchantKeys.forEach(k => { const v = score({enchants: {...enchants, [k]: (enchants[k] | 0) + 1}}); if(!top || v > top.v) top = {k, v}; });
+      if(top) add(where, `Enchant ${ENCHANT_LABELS[top.k]} +${ENCHANT_ADD[top.k]}${ENCHANT_PCT[top.k] ? '%' : ''}`, top.v, top.v);
+    }
+  };
+
+  steps('⚔️ ' + w.name, gear, weaponEffWL(w, gear.rolls), patch => hit(patch), weaponEnchantKeys(w));
+  SLOTS.forEach(slot => {
+    const a = gear.artifacts[slot];
+    if(!a) return;
+    steps(`${SLOT_LABELS[slot]}: ${a.setName}`, a, setWorldLevel(a.setName),
+      patch => hit({artifacts: {...gear.artifacts, [slot]: {...a, ...patch}}}), artifactEnchantKeys(a.statsDef));
+  });
+
+  // Ascension rolls new stats, so it is shown as worst roll to best roll.
+  let noData = '';
+  if(canAscend(w)){
+    const tier = ascData(w)[ascSteps(gear.rolls)];
+    if(tier){
+      const next = { ...gear.rolls, asc: ascSteps(gear.rolls) + 1 };
+      const low = { ...next }, high = { ...next };
+      ['atk','atkMin','atkMax','hp','critRate','critValue','defRate','defValue','dodge'].forEach(k => {
+        delete low[k]; delete high[k];
+        const r = weaponStatRange(w, k, next);
+        if(r){ low[k] = r.min; high[k] = r.max; }
+      });
+      const need = tier.worldLevel + (isEvolved(gear.starred) ? EVOLVE_WL_GAP : 0);
+      const cost = (tier.cost || []).map(c => `${c.qty.toLocaleString('en-US')} ${c.item.split('_').map(x => x[0].toUpperCase() + x.slice(1)).join(' ')}`).join(', ');
+      add('⚔️ ' + w.name, `Ascend WL ${weaponEffWL(w, gear.rolls)} → ${tier.worldLevel}`, hit({rolls: low}), hit({rolls: high}),
+        !state.ignoreWlLocks && playerWL < need ? `You'd need WL ${need} to use it afterwards (you're WL ${playerWL})` : '',
+        cost ? 'Cost: ' + cost : '');
+    } else if(!ascData(w).length && w.worldLevel + ascSteps(gear.rolls) < MAX_WL){
+      noData = `No ascension data for ${w.name} yet, so ascending isn't ranked.`;
+    }
+  }
+
+  // Doable ones first, then by the middle of the gain.
+  list.sort((a, b) => (a.lock ? 1 : 0) - (b.lock ? 1 : 0) || (b.low + b.high) - (a.low + a.high));
+  return { now, list, noData };
+}
+
+function renderUpgrades(){
+  const box = document.getElementById('upgradeList');
+  if(!box || !document.getElementById('upgradeBody').classList.contains('is-open')) return;
+  const res = collectUpgrades();
+  if(!res){ box.innerHTML = '<div class="dps-hint">Equip a weapon to see upgrades.</div>'; return; }
+  const signed = n => (n >= 0 ? '+' : '') + round(n);
+  const pct = n => res.now > 0 ? ` (${n >= 0 ? '+' : ''}${Math.round(n / res.now * 100)}%)` : '';
+  const row = u => {
+    const gain = Math.abs(u.high - u.low) < 0.005 ? signed(u.high) + pct(u.high) : `${signed(u.low)} to ${signed(u.high)}`;
+    return `<div class="upg-row${u.lock ? ' is-locked' : ''}"><div><div>${escapeHtml(u.where)}</div><div><strong>${escapeHtml(u.what)}</strong></div>`
+      + (u.lock ? `<div class="upg-note">🔒 ${escapeHtml(u.lock)}</div>` : '') + (u.note ? `<div class="upg-note">${escapeHtml(u.note)}</div>` : '')
+      + `</div><div class="upg-gain">${gain}</div></div>`;
+  };
+  const group = (title, items) => items.length ? `<div class="prefix-sug-group">${title}</div>` + items.map(row).join('') : '';
+  box.innerHTML = `<div class="dps-hint">Average basic hit now: <strong>${round(res.now)}</strong>. Each line changes one thing and ignores cost. Ascension rerolls the stats, so it shows worst to best roll. It also assumes stars, Evolve, prefix and enchants carry over (untested in game).</div>`
+    + group('You can do now', res.list.filter(u => !u.lock)) + group('Locked', res.list.filter(u => u.lock))
+    + (res.list.length ? '' : '<div class="dps-hint">No single change raises your average hit.</div>')
+    + (res.noData ? `<div class="dps-hint">${escapeHtml(res.noData)}</div>` : '');
+}
+
+/* ---------- Set browser ---------- */
+function initSetBrowser(){
+  const modal = bindSimpleOverlay('setsOverlay', 'setsCloseBtn');
+  const sel = document.getElementById('setsWlSelect');
+  let dropdown = null;
+  sel.addEventListener('change', renderSetList);
+  document.getElementById('setBrowserBtn').addEventListener('click', () => {
+    if(!dropdown){
+      sel.add(new Option('All World Levels', ''));
+      [...new Set(artifactSets.map(s => s.worldLevel))].sort((a, b) => a - b).forEach(wl => sel.add(new Option('WL ' + wl, String(wl))));
+      dropdown = enhanceSelectEl(sel);
+    }
+    dropdown.sync();
+    renderSetList();
+    modal.open();
+  });
+}
+
+function renderSetList(){
+  const wl = document.getElementById('setsWlSelect').value;
+  const list = document.getElementById('setsList');
+  list.innerHTML = '';
+  artifactSets.filter(s => !wl || String(s.worldLevel) === wl).sort((a, b) => a.worldLevel - b.worldLevel || a.setName.localeCompare(b.setName)).forEach(set => {
+    const card = document.createElement('div');
+    card.className = 'set-card';
+    const worn = SLOTS.filter(slot => state.artifacts[slot] && state.artifacts[slot].setName === set.setName).length;
+    card.innerHTML = `<div class="set-name"><span>${escapeHtml(set.setName)}</span><span>WL ${set.worldLevel}${worn ? ` · wearing ${worn}` : ''}</span></div>`
+      + [['2pc', set.setBonus2pc], ['4pc', set.setBonus4pc]].filter(([, text]) => text)
+        .map(([n, text]) => `<div class="set-bonus"><strong>${n}:</strong> ${escapeHtml(text)}</div>`).join('');
+    SLOTS.forEach(slot => {
+      const piece = set.pieces && set.pieces[slot];
+      if(!piece) return;
+      const stats = Object.entries(piece.stats || {}).map(([k, r]) => `${statLabel(k)} ${r.min} to ${r.max}${isPctStat(k) ? '%' : ''}`);
+      if(piece.special) stats.push(piece.special.label);
+      const line = document.createElement('div');
+      line.className = 'set-piece';
+      line.appendChild(iconImg(piece.icon, ARTIFACT_ICON_PATH, piece.name));
+      line.insertAdjacentHTML('beforeend', `<div><div><strong>${SLOT_LABELS[slot]}:</strong> ${escapeHtml(piece.name)}</div><div class="upg-note">${escapeHtml(stats.join(' · '))}</div></div>`);
+      card.appendChild(line);
+    });
+    list.appendChild(card);
+  });
+}
 
 /* ---------- How to Use modal ---------- */
 let howToUseModal = null;
@@ -6581,6 +6783,7 @@ function setupDpsBattleEffects(){
 function renderDpsPanel(){
   const resultsDiv = document.getElementById('dpsResults');
   if(!resultsDiv || !currentTotals) return;
+  renderUpgrades();
   setupDpsExtraSkills();
   setupDpsBattleEffects();
   renderDpsFx();
@@ -7521,13 +7724,19 @@ const DPS_OPTIMIZE_WARN_THRESHOLD = 5000000;
 // search — used both to decide whether to show the size-warning modal, and as the
 // input to findBestDpsBuild itself (so the counting logic only lives in one place).
 function getDpsComboInfo(){
-  const weaponCandidates = gatherWeaponCandidates();
+  const locks = state.dpsLockSlots || {};
+  let weaponCandidates = gatherWeaponCandidates();
+  if(locks.weapon){
+    weaponCandidates = weaponCandidates.filter(c => c.label === 'Equipped');
+    if(!weaponCandidates.length) return { error: 'The weapon slot is locked but nothing is equipped there. Equip a weapon or unlock it.' };
+  }
   if(weaponCandidates.length === 0){ return { error: 'No weapon equipped or in your Bag to build around.' }; }
 
   const slotCandidates = {};
   let comboCount = weaponCandidates.length;
   SLOTS.forEach(slot => {
-    slotCandidates[slot] = gatherArtifactCandidates(slot);
+    // A locked slot keeps exactly what it has now, even if that is nothing.
+    slotCandidates[slot] = locks[slot] ? [state.artifacts[slot] || null] : gatherArtifactCandidates(slot);
     comboCount *= slotCandidates[slot].length;
   });
   if(comboCount === 0){ return { error: 'Nothing to compare — add some weapons/artifacts to your Bag first.' }; }
@@ -10058,6 +10267,7 @@ async function init(){
   initShareModal();
   initQuickAddModal();
   initBuildsModal();
+  initSetBrowser();
   initBagBulkPaste();
   initArInput();
   initFrostTreeInput();
@@ -10126,14 +10336,15 @@ async function init(){
   document.getElementById('shareOpenBtn').addEventListener('click', openShareModal);
   document.getElementById('dpsOptimizeBtn').addEventListener('click', runDpsOptimizer);
   document.getElementById('dpsPrefixBtn').addEventListener('click', runPrefixSuggester);
-  (function(){
-    const trigger = document.getElementById('dpsOptimizeToggle');
-    const body = document.getElementById('dpsOptimizeBody');
+  [['upgradeToggle', 'upgradeBody', renderUpgrades], ['dpsOptimizeToggle', 'dpsOptimizeBody']].forEach(([triggerId, bodyId, onOpen]) => {
+    const trigger = document.getElementById(triggerId);
+    const body = document.getElementById(bodyId);
     const toggle = () => {
       const open = !body.classList.contains('is-open');
       body.classList.toggle('is-open', open);
       trigger.classList.toggle('is-open', open);
       trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(open && onOpen) onOpen();
     };
     trigger.addEventListener('click', toggle);
     trigger.addEventListener('keydown', (e) => {
@@ -10142,7 +10353,7 @@ async function init(){
         toggle();
       }
     });
-  })();
+  });
   document.getElementById('howToUseBtn').addEventListener('click', ()=>{
     closeSettingsModal();
     openHowToUseModal();
@@ -10230,6 +10441,11 @@ init();
   });
   apply();
 })();
+
+// Offline support: sw.js keeps a copy of the page, game data and icons. Only works from a web address.
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('Offline mode unavailable', e)));
+}
 </script>
 </body>
 </html>
