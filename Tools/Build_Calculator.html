@@ -933,6 +933,16 @@
   .pin-sub{ font-size:.75rem; color:var(--ink-dim); margin:2px 0; }
   .pin-chips{ display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
   .pin-chips span{ font-size:.75rem; padding:2px 7px; border-radius:999px; background:var(--bg-alt); border:1px solid var(--divider); }
+  body.has-stat-breakdown #totalsList .stat-name{ cursor:pointer; text-decoration:underline dotted; text-underline-offset:4px; }
+  #statOverlay{ padding:16px; align-items:center; }
+  #statOverlay .picker-modal{ max-width:280px; height:auto; max-height:70vh; border-radius:var(--radius); }
+  #statOverlay .picker-modal-head{ padding:9px 12px; }
+  #statOverlay .pin-body{ padding:10px 12px 12px; font-size:.8rem; }
+  #statOverlay .stat-row{ padding:5px 9px; }
+  .stat-row{ display:flex; justify-content:space-between; gap:12px; padding:8px 10px; border-top:1px solid var(--divider); }
+  .stat-row:first-child{ border-top:0; }
+  .stat-row span:last-child{ font-weight:600; white-space:nowrap; }
+  .stat-row:last-child{ background:var(--bg-alt); font-weight:700; }
   .dps-delta{ margin-left:auto; margin-right:8px; font-size:.85rem; font-weight:700; white-space:nowrap; }
   .dps-delta.is-up{ color:#2e9e5b; }
   .dps-delta.is-down{ color:#d9534f; }
@@ -1558,6 +1568,16 @@
   </div>
 </div>
 
+<div id="statOverlay" class="picker-overlay">
+  <div class="picker-modal pin-modal">
+    <div class="picker-modal-head">
+      <div class="picker-modal-title" id="statTitle">Breakdown</div>
+      <button class="picker-close" id="statCloseBtn">✕</button>
+    </div>
+    <div class="pin-body" id="statBody"></div>
+  </div>
+</div>
+
 <div id="confirmOverlay" class="picker-overlay">
   <div class="picker-modal nickname-modal">
     <div class="picker-modal-head">
@@ -1635,6 +1655,9 @@
           <option value="stepper">+ / − Buttons</option>
         </select>
       </div>
+      </div>
+      <h3 class="settings-group-title">Extras</h3>
+      <div class="settings-group">
       <div class="settings-row">
         <div class="settings-row-text">
           <div class="settings-row-title">Damage bar</div>
@@ -1648,6 +1671,13 @@
           <div class="settings-row-desc">Show normal and crit hits in the bar and the damage panel.</div>
         </div>
         <button type="button" id="dmgRangeToggle" class="settings-switch" role="switch" aria-label="Damage range" aria-checked="false">Damage range: Off</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-text">
+          <div class="settings-row-title">Stat breakdown</div>
+          <div class="settings-row-desc">Tap a stat's name to see where it comes from.</div>
+        </div>
+        <button type="button" id="statBreakdownToggle" class="settings-switch" role="switch" aria-label="Stat breakdown" aria-checked="false">Stat breakdown: Off</button>
       </div>
       </div>
       <h3 class="settings-group-title">Saving</h3>
@@ -1881,6 +1911,17 @@
           <li>Enemy DR and DV are not counted.</li>
         </ul>
       </details>
+      <details name="howto">
+        <summary>✨ Extras</summary>
+        <ul>
+          <li><strong>Pin:</strong> in Avg Damage, tap <strong>📌 Pin this build</strong> to compare every change against it. <strong>View</strong> shows the pinned gear and stats.</li>
+          <li><strong>Active effects:</strong> tap a tag above the damage numbers to remove it, or clear all battle effects.</li>
+          <li><strong>Share link:</strong> in your saved builds, tap <strong>Copy share link</strong>. It opens the calculator with your build.</li>
+          <li><strong>Damage range on card:</strong> a switch in the share popup (Classic style) that adds normal and crit hits.</li>
+          <li><strong>Settings → Extras</strong> (all off by default): a damage bar at the bottom of the screen, its normal/crit range, and a stat breakdown when you tap a stat's name.</li>
+          <li><strong>Trees:</strong> tap a tree's name to open or close it. Tree of Dreams appears at WL8.</li>
+        </ul>
+      </details>
       </div>
       <div id="howtoAdv" hidden>
         <details name="howto-adv">
@@ -1926,6 +1967,17 @@
           <li><strong>Enchants</strong> (Tamaki's <code>/rpg enchant</code>) add a flat bonus to a stat the piece already has: ATK +10, DV +5, DR +1%, HP +20, CV +2, CR +1%, DEX +1 each, up to 10 per piece. Set them in the <strong>Enchants</strong> box on a weapon or artifact; the bonus is added after Prefix / Anvil / Evolve, not multiplied by them.</li>
           <li><strong>Crimson Moon's Semblance Souls:</strong> type your Souls (or the Soul ATK if that's all you know) in the <strong>Souls</strong> box. Souls buy ATK in tiers: 1 Soul per +1 ATK up to +1000, 2 up to +2000, 3 up to +4000, 4 up to +8000, and so on. It's a flat ATK bonus added after Prefix / Anvil / Evolve.</li>
           <li>Change how you set the Anvil Star level in <strong>Settings → Anvil Star Control</strong>: <strong>Tap to Cycle</strong> (tap through OFF → ✪ → ✪✪ → ✪✪✪ → back to OFF), <strong>Dropdown</strong> (pick a level directly), or <strong>+ / − Buttons</strong> (step one level at a time).</li>
+        </ul>
+        </details>
+        <details name="howto-adv">
+          <summary>Pin, sharing and extras</summary>
+        <ul>
+          <li><strong>Pin:</strong> in Avg Damage, tap <strong>📌 Pin this build</strong> to compare every change against it. <strong>View</strong> shows the pinned gear and stats.</li>
+          <li><strong>Active effects:</strong> tap a tag above the damage numbers to remove it, or clear all battle effects.</li>
+          <li><strong>Share link:</strong> in your saved builds, tap <strong>Copy share link</strong>. It opens the calculator with your build.</li>
+          <li><strong>Damage range on card:</strong> a switch in the share popup (Classic style) that adds normal and crit hits.</li>
+          <li><strong>Settings → Extras</strong> (all off by default): a damage bar at the bottom of the screen, its normal/crit range, and a stat breakdown when you tap a stat's name.</li>
+          <li><strong>Trees:</strong> tap a tree's name to open or close it. Tree of Dreams appears at WL8.</li>
         </ul>
         </details>
         <details name="howto-adv">
@@ -6293,12 +6345,14 @@ function storedSwitch(name, label){
 }
 const dmgBarSwitch = storedSwitch('dmgBar', 'Damage bar');
 const dmgRangeSwitch = storedSwitch('dmgRange', 'Damage range');
+const statSwitch = storedSwitch('statBreakdown', 'Stat breakdown');
 
 // Average, normal and crit basic hit for these totals. `crit` is the crit chance in %.
-function damageRange(totals){
+function damageRange(totals, averageOnly){
   const ctx = precomputeWeaponDpsContext(state.weapon);
   const c = steadyDpsConstants(precomputeDpsSearchConstants());
   const damage = constants => Number(round(computeDpsFast(ctx, totals, constants) || 0));
+  if(averageOnly) return { average: damage(c) };
   // Forcing crit rate far below 0% or above 100% gives the normal and crit hits.
   const normal = damage({ ...c, crUp: -1e6, focusCr: 0 }), high = damage({ ...c, crUp: 1e6, focusCr: 0 });
   let crit = Math.round(Math.max(0, Math.min(100, battleCritRate(totals.cr + c.crUp, c.focusCr))) * 10) / 10;
@@ -6319,7 +6373,7 @@ function renderDmgBar(){
   panel.hidden = bar.hidden = !showRange;
   if(!on || !currentTotals) return;
 
-  const r = damageRange(currentTotals);
+  const r = damageRange(currentTotals, !showRange);
   document.getElementById('mainDmg').textContent = r.average.toLocaleString();
   updateDpsDelta('mainDmg', r.average);
   if(!showRange) return;
@@ -7315,9 +7369,6 @@ function gatherArtifactCandidates(slot){
 // Combos beyond this trigger a warning modal (with risk info) instead of an outright
 // refusal — the user can still choose to run it. There is no hard upper limit anymore.
 const DPS_OPTIMIZE_WARN_THRESHOLD = 5000000;
-// How many combos to score per batch before yielding back to the browser, so the
-// tab stays responsive (and can repaint a progress message) during a big search.
-const DPS_OPTIMIZE_BATCH_SIZE = 25000;
 
 // Gathers candidates and computes the total combo count up front, without running the
 // search — used both to decide whether to show the size-warning modal, and as the
@@ -9720,6 +9771,130 @@ function openSharedBuild(){
   openConfirmModal('Load shared build?', 'This replaces what you have equipped now. The shared build is also in your saved builds.', 'Load', () => loadBuildSlot(id));
 }
 
+// ---------- Stat breakdown (tap a stat in the totals list) ----------
+// Same order as the rows of #totalsList.
+const BREAKDOWN_STATS = [['hp','Max HP'], ['atk','ATK'], ['cr','Crit Rate','%'], ['cv','Crit Value'], ['dr','Def Rate','%'], ['dv','Def Value'], ['dodge','Dexterity']];
+let statModal = null;
+
+// Where the current totals come from, using the same helpers that add them up.
+function totalsParts(){
+  const parts = [];
+  const add = (label, fill) => { const t = zeroDelta(); fill(t); parts.push([label, t]); return t; };
+  const trees = [];
+  const tree = (label, unlocked, fill) => { if(unlocked) trees.push([label, fill]); };
+  tree('Frostbearing Tree', frostTreeUnlocked(), t => { t.hp += frostTreeBonusHP(state.frostTreeLevel || 0); });
+  tree('Sacred Sakura', sakuraTreeUnlocked(), t => { t.atkLow = t.atkHigh = sakuraTreeBonusATK(state.sakuraTreeLevel || 0); });
+  tree('Tree of Dreams', dreamTreeUnlocked(), t => { t.dv += dreamTreeBonusDV(state.dreamTreeLevel || 0); });
+
+  // Base and AR = everything in baseTotals() that isn't a tree.
+  const base = add('Base + AR', t => Object.assign(t, baseTotals()));
+  trees.forEach(([label, fill]) => {
+    const t = add(label, fill);
+    Object.keys(t).forEach(k => { base[k] -= t[k]; });
+  });
+
+  const soul = soulAtk(state.weaponRolls);
+  add('Weapon', t => {
+    addWeaponStats(t, state.weaponRolls, state.weaponPrefix, state.weaponStarred, state.weaponEnchants);
+    t.atkLow -= soul; t.atkHigh -= soul;
+  });
+  if(soul) add('Soul ATK', t => { t.atkLow = t.atkHigh = soul; });
+
+  const sets = {};
+  SLOTS.forEach(slot => {
+    const a = state.artifacts[slot];
+    if(!a) return;
+    add(SLOT_LABELS[slot], t => addArtifactStats(t, a));
+    (sets[a.setName] = sets[a.setName] || {})[slot] = a;
+  });
+  Object.entries(sets).forEach(([name, pieces]) => {
+    add(`${name} (${Object.keys(pieces).length}pc)`, t => applySetBonuses(t, pieces));
+  });
+  activeSkillCritBonuses().forEach(b => add(b.label, t => { t.cr = b.cr; t.cv = b.cv; t.dodge = b.dodge || 0; }));
+  return parts;
+}
+
+function openStatBreakdown([key, title, unit = '']){
+  const body = document.getElementById('statBody');
+  body.textContent = '';
+  document.getElementById('statTitle').textContent = title + ' breakdown';
+  const value = t => key === 'atk'
+    ? (t.atkLow === t.atkHigh ? `${round(t.atkLow)}` : `${round(t.atkLow)} to ${round(t.atkHigh)}`)
+    : `${round(t[key])}`;
+  const table = document.createElement('div');
+  table.className = 'pin-table';
+  const row = (label, text) => {
+    const line = document.createElement('div');
+    line.className = 'stat-row';
+    [label, text].forEach(x => { const span = document.createElement('span'); span.textContent = x; line.appendChild(span); });
+    table.appendChild(line);
+  };
+  totalsParts().forEach(([label, t]) => {
+    const used = key === 'atk' ? t.atkLow || t.atkHigh : t[key];
+    if(used) row(label, value(t) + unit);
+  });
+  let total = value(currentTotals) + unit;
+  if(key === 'dr' && currentTotals.dr >= DEFENSE_CAP) total += ' (max)';
+  row('Total', total);
+  body.appendChild(table);
+  statModal.open();
+}
+
+function initStatBreakdown(){
+  statModal = bindSimpleOverlay('statOverlay', 'statCloseBtn');
+  const list = document.getElementById('totalsList');
+  const apply = () => {
+    statSwitch.paint();
+    document.body.classList.toggle('has-stat-breakdown', statSwitch.on);
+  };
+  document.getElementById('statBreakdownToggle').addEventListener('click', () => { statSwitch.flip(); apply(); });
+  apply();
+  list.addEventListener('click', e => {
+    if(!statSwitch.on) return;
+    // only the stat's name opens it, so taps elsewhere on the row do nothing
+    const li = e.target.closest('.stat-name')?.closest('li');
+    if(li && currentTotals) openStatBreakdown(BREAKDOWN_STATS[[...list.children].indexOf(li)]);
+  });
+}
+
+// ---------- Back button closes popups ----------
+// Each open popup gets one history entry, so phone Back closes the top one instead of leaving the page.
+// RULE: a new popup needs class "picker-overlay" and a ".picker-close" button to work with this.
+function initBackButton(){
+  const stack = [];   // open popups, newest last
+  let depth = 0;      // history entries added for them
+  let skipping = false;
+  const isOpen = el => el.classList.contains(el.id === 'bagOverlay' ? 'open' : 'is-open');
+  function matchHistory(){
+    if(skipping) return;
+    while(depth < stack.length){ history.pushState({ popup: ++depth }, ''); }
+    if(depth > stack.length){
+      // closed from the page itself: drop the leftover entries
+      skipping = true;
+      const extra = depth - stack.length;
+      depth = stack.length;
+      history.go(-extra);
+    }
+  }
+  const watcher = new MutationObserver(changes => {
+    changes.forEach(({ target }) => {
+      const i = stack.indexOf(target);
+      if(isOpen(target)){ if(i < 0) stack.push(target); }
+      else if(i >= 0) stack.splice(i, 1);
+    });
+    matchHistory();
+  });
+  document.querySelectorAll('.picker-overlay, #bagOverlay').forEach(el => watcher.observe(el, { attributes: true, attributeFilter: ['class'] }));
+  window.addEventListener('popstate', () => {
+    if(skipping){ skipping = false; matchHistory(); return; }
+    const top = stack.pop();
+    if(!top) return;
+    depth = Math.max(0, depth - 1);
+    const close = top.id === 'bagOverlay' ? document.getElementById('bagCloseBtn') : top.querySelector('.picker-close');
+    close.click();
+  });
+}
+
 // ---------- Init ----------
 async function init(){
   const dataReady = loadData(); // kick off the downloads now; the setup below runs while they're in flight
@@ -9741,6 +9916,8 @@ async function init(){
   initFrostTreeInput();
   initMilestoneTreeInputs();
   initTreeCollapse();
+  initStatBreakdown();
+  initBackButton();
   await dataReady;
   applyDarkMode();
   applyAutosaveUI();
