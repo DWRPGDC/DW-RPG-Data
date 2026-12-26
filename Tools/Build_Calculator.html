@@ -918,8 +918,21 @@
   .bonus-icon{ width:22px; height:22px; object-fit:contain; vertical-align:middle; margin-right:6px; }
   .dps-pin{ margin:8px 0 0; align-items:center; }
   .dps-pin span{ margin-right:auto; color:var(--ink-dim); font-size:.85rem; }
-  .pin-body{ max-height:65vh; overflow:auto; }
-  .pin-body pre{ white-space:pre-wrap; font-size:.8rem; margin:8px 0; }
+  .pin-modal{ max-width:440px; }
+  .pin-body{ flex:1; min-height:0; overflow-y:auto; padding:12px 14px calc(16px + env(safe-area-inset-bottom, 0px)); font-family:'Inter', sans-serif; font-size:.85rem; color:var(--ink); }
+  .pin-body h4{ margin:16px 0 8px; font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-dim); }
+  .pin-table{ border:1.5px solid var(--line); border-radius:10px; overflow:hidden; }
+  .pin-row{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; padding:7px 10px; border-top:1px solid var(--divider); }
+  .pin-row span:first-child{ color:var(--ink-dim); }
+  .pin-row span:not(:first-child){ text-align:right; font-weight:600; }
+  .pin-row span.is-changed{ color:#d4af37; }
+  .pin-head{ border-top:0; background:var(--bg-alt); font-size:.75rem; }
+  .pin-gear{ display:flex; gap:10px; padding:10px; margin-bottom:8px; border:1.5px solid var(--line); border-radius:10px; }
+  .pin-gear img{ width:40px; height:40px; object-fit:contain; flex-shrink:0; }
+  .pin-gear > div{ min-width:0; }
+  .pin-sub{ font-size:.75rem; color:var(--ink-dim); margin:2px 0; }
+  .pin-chips{ display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+  .pin-chips span{ font-size:.75rem; padding:2px 7px; border-radius:999px; background:var(--bg-alt); border:1px solid var(--divider); }
   .dps-delta{ margin-left:auto; margin-right:8px; font-size:.85rem; font-weight:700; white-space:nowrap; }
   .dps-delta.is-up{ color:#2e9e5b; }
   .dps-delta.is-down{ color:#d9534f; }
@@ -1536,15 +1549,12 @@
 </div>
 
 <div id="pinOverlay" class="picker-overlay">
-  <div class="picker-modal nickname-modal">
+  <div class="picker-modal pin-modal">
     <div class="picker-modal-head">
-      <div class="picker-modal-title">Pinned build</div>
+      <div class="picker-modal-title">📌 Pinned build</div>
       <button class="picker-close" id="pinCloseBtn">✕</button>
     </div>
-    <div class="nickname-body pin-body">
-      <details open><summary>Pinned</summary><pre id="pinText"></pre></details>
-      <details><summary>Current</summary><pre id="pinCurrentText"></pre></details>
-    </div>
+    <div class="pin-body" id="pinBody"></div>
   </div>
 </div>
 
@@ -6180,7 +6190,7 @@ function updateDpsDelta(id, value){
   const el = document.getElementById(id + 'Delta');
   if(!el) return;
   if(value !== dpsLastVals[id]){ dpsPrevVals[id] = dpsLastVals[id]; dpsLastVals[id] = value; }
-  const base = dpsPin ? dpsPin.values[id] : dpsPrevVals[id];
+  const base = dpsPin && dpsPin.data ? dpsPin.values[id] : dpsPrevVals[id];
   const pct = base > 0 && value != null ? (value - base) / base * 100 : 0;
   const shown = Math.round(pct * 10) / 10;
   el.textContent = shown ? (shown > 0 ? '▲ +' : '▼ ') + shown + '%' : '';
@@ -6190,14 +6200,54 @@ function setDpsPin(on){
   const basic = dpsLastVals.dpsHeroBasicVal;
   dpsPin = on ? {
     values: { dpsHeroBasicVal: basic, mainDmg: basic, dpsHeroVal: dpsLastVals.dpsHeroVal },
-    text: buildShareText(getShareData())
+    data: getShareData()
   } : null;
   try{ localStorage.setItem('buildCalculator.pin', JSON.stringify(dpsPin)); }catch(e){}
   renderDpsPanel();
 }
+// Stat table (pinned vs now), then the pinned gear as cards.
 function openPinPopup(){
-  document.getElementById('pinText').textContent = dpsPin.text;
-  document.getElementById('pinCurrentText').textContent = buildShareText(getShareData());
+  const body = document.getElementById('pinBody');
+  body.textContent = '';
+  const el = (tag, cls, text, parent) => {
+    const node = document.createElement(tag);
+    if(cls) node.className = cls;
+    if(text != null) node.textContent = text;
+    (parent || body).appendChild(node);
+    return node;
+  };
+  const then = dpsPin.data, now = getShareData();
+  const table = el('div', 'pin-table');
+  const row = (label, a, b, cls) => {
+    const line = el('div', 'pin-row ' + (cls || ''), null, table);
+    el('span', null, label, line);
+    el('span', null, a, line);
+    el('span', !cls && a !== b ? 'is-changed' : null, b, line);
+  };
+  row('', 'Pinned', 'Now', 'pin-head');
+  const num = v => v == null ? '—' : Number(v).toLocaleString();
+  row('Avg hit', num(dpsPin.values.dpsHeroBasicVal), num(dpsLastVals.dpsHeroBasicVal));
+  then.stats.forEach(([label, value], i) => row(label, value, now.stats[i][1]));
+
+  el('h4', null, 'Pinned gear');
+  if(!then.gear.length) el('p', 'pin-sub', 'Nothing equipped.');
+  then.gear.forEach(g => {
+    const card = el('div', 'pin-gear');
+    const img = el('img', null, null, card);
+    img.alt = '';
+    img.src = g.icon;
+    img.onerror = () => { img.style.visibility = 'hidden'; };
+    const info = el('div', null, null, card);
+    el('strong', null, g.name, info);
+    el('div', 'pin-sub', g.sub, info);
+    const chips = el('div', 'pin-chips', null, info);
+    g.chips.forEach(c => el('span', null, c, chips));
+  });
+  [['Set bonuses', then.sets], ['Skills', then.skills], ['Trees', then.trees]].forEach(([title, list]) => {
+    if(!list.length) return;
+    el('h4', null, title);
+    list.forEach(item => el('div', 'pin-sub', item));
+  });
   pinModal.open();
 }
 let pinModal = null;
@@ -6211,7 +6261,7 @@ function renderDpsPin(){
     b.addEventListener('click', onClick);
     box.appendChild(b);
   };
-  if(!dpsPin){ add('📌 Pin this build', () => setDpsPin(true)); return; }
+  if(!dpsPin || !dpsPin.data){ add('📌 Pin this build', () => setDpsPin(true)); return; }
   const label = document.createElement('span');
   label.textContent = `📌 Pinned: ${Number(dpsPin.values.dpsHeroBasicVal || 0).toLocaleString()}`;
   box.appendChild(label);
