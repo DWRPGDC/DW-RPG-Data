@@ -916,6 +916,10 @@
   .dmg-bar{ flex-wrap:wrap; }
   .dmg-bar small{ order:1; width:100%; }
   .bonus-icon{ width:22px; height:22px; object-fit:contain; vertical-align:middle; margin-right:6px; }
+  .dps-pin{ margin:8px 0 0; align-items:center; }
+  .dps-pin span{ margin-right:auto; color:var(--ink-dim); font-size:.85rem; }
+  .pin-body{ max-height:65vh; overflow:auto; }
+  .pin-body pre{ white-space:pre-wrap; font-size:.8rem; margin:8px 0; }
   .dps-delta{ margin-left:auto; margin-right:8px; font-size:.85rem; font-weight:700; white-space:nowrap; }
   .dps-delta.is-up{ color:#2e9e5b; }
   .dps-delta.is-down{ color:#d9534f; }
@@ -1043,7 +1047,7 @@
         </div>
       </div>
       <div class="dps-body">
-        <div class="dps-hero" id="dpsHero"><div class="dps-fx" id="dpsFx" aria-label="Active effects"></div><div class="dps-hero-row"><span class="dps-hero-label">Avg basic hit <small>(no one-turn effects)</small></span><span class="dps-delta" id="dpsHeroBasicValDelta"></span><span class="dps-hero-val" id="dpsHeroBasicVal">—</span></div><div class="dps-hero-row"><span class="dps-hero-label">This turn <small>(with the action below)</small></span><span class="dps-delta" id="dpsHeroValDelta"></span><span class="dps-hero-val is-sub" id="dpsHeroVal">—</span></div><div class="dmg-range" id="dpsRange" hidden></div></div>
+        <div class="dps-hero" id="dpsHero"><div class="dps-fx" id="dpsFx" aria-label="Active effects"></div><div class="dps-hero-row"><span class="dps-hero-label">Avg basic hit <small>(no one-turn effects)</small></span><span class="dps-delta" id="dpsHeroBasicValDelta"></span><span class="dps-hero-val" id="dpsHeroBasicVal">—</span></div><div class="dps-hero-row"><span class="dps-hero-label">This turn <small>(with the action below)</small></span><span class="dps-delta" id="dpsHeroValDelta"></span><span class="dps-hero-val is-sub" id="dpsHeroVal">—</span></div><div class="dmg-range" id="dpsRange" hidden></div><div class="dps-fx dps-pin" id="dpsPin"></div></div>
         <details class="dps-sec" open>
         <summary>Action</summary>
         <div class="dps-toggle-row" style="display:block;">
@@ -1531,6 +1535,19 @@
   </div>
 </div>
 
+<div id="pinOverlay" class="picker-overlay">
+  <div class="picker-modal nickname-modal">
+    <div class="picker-modal-head">
+      <div class="picker-modal-title">Pinned build</div>
+      <button class="picker-close" id="pinCloseBtn">✕</button>
+    </div>
+    <div class="nickname-body pin-body">
+      <details open><summary>Pinned</summary><pre id="pinText"></pre></details>
+      <details><summary>Current</summary><pre id="pinCurrentText"></pre></details>
+    </div>
+  </div>
+</div>
+
 <div id="confirmOverlay" class="picker-overlay">
   <div class="picker-modal nickname-modal">
     <div class="picker-modal-head">
@@ -1775,6 +1792,10 @@
       <div class="dps-toggle-row" id="shareDpsRow" style="margin-bottom:0;">
         <label for="shareDpsToggle">📊 Show Avg DPS</label>
         <div class="dps-toggle" id="shareDpsToggle"></div>
+      </div>
+      <div class="dps-toggle-row" id="shareRangeRow" style="margin-bottom:0;">
+        <label for="shareRangeToggle">🎯 Damage range on card</label>
+        <div class="dps-toggle" id="shareRangeToggle"></div>
       </div>
       <div class="share-btn-grid">
         <button type="button" class="primary" id="shareCopyTextBtn">📋 Copy as Text</button>
@@ -6151,17 +6172,52 @@ function renderDpsFx(){
   });
   if(active.length) add('Clear battle effects', 'Clear battle effects', () => clearDpsFx(active.map(a => a[0]), 'Battle effects cleared'), 'dps-fx-clear');
 }
-// Shows the change from the previous value; stays until the value changes again.
-const dpsLastVals = {};
+// Shows the change from the pinned build, or from the previous value when nothing is pinned.
+const dpsLastVals = {}, dpsPrevVals = {};
+let dpsPin = null;
+try{ dpsPin = JSON.parse(localStorage.getItem('buildCalculator.pin')); }catch(e){}
 function updateDpsDelta(id, value){
   const el = document.getElementById(id + 'Delta');
-  const prev = dpsLastVals[id];
-  if(!el || value === prev) return;
-  dpsLastVals[id] = value;
-  const pct = prev > 0 && value != null ? (value - prev) / prev * 100 : 0;
+  if(!el) return;
+  if(value !== dpsLastVals[id]){ dpsPrevVals[id] = dpsLastVals[id]; dpsLastVals[id] = value; }
+  const base = dpsPin ? dpsPin.values[id] : dpsPrevVals[id];
+  const pct = base > 0 && value != null ? (value - base) / base * 100 : 0;
   const shown = Math.round(pct * 10) / 10;
   el.textContent = shown ? (shown > 0 ? '▲ +' : '▼ ') + shown + '%' : '';
   el.className = 'dps-delta' + (shown > 0 ? ' is-up' : shown < 0 ? ' is-down' : '');
+}
+function setDpsPin(on){
+  const basic = dpsLastVals.dpsHeroBasicVal;
+  dpsPin = on ? {
+    values: { dpsHeroBasicVal: basic, mainDmg: basic, dpsHeroVal: dpsLastVals.dpsHeroVal },
+    text: buildShareText(getShareData())
+  } : null;
+  try{ localStorage.setItem('buildCalculator.pin', JSON.stringify(dpsPin)); }catch(e){}
+  renderDpsPanel();
+}
+function openPinPopup(){
+  document.getElementById('pinText').textContent = dpsPin.text;
+  document.getElementById('pinCurrentText').textContent = buildShareText(getShareData());
+  pinModal.open();
+}
+let pinModal = null;
+function renderDpsPin(){
+  const box = document.getElementById('dpsPin');
+  if(!pinModal) pinModal = bindSimpleOverlay('pinOverlay', 'pinCloseBtn');
+  box.textContent = '';
+  const add = (text, onClick) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = text;
+    b.addEventListener('click', onClick);
+    box.appendChild(b);
+  };
+  if(!dpsPin){ add('📌 Pin this build', () => setDpsPin(true)); return; }
+  const label = document.createElement('span');
+  label.textContent = `📌 Pinned: ${Number(dpsPin.values.dpsHeroBasicVal || 0).toLocaleString()}`;
+  box.appendChild(label);
+  add('View', openPinPopup);
+  add('Re-pin', () => setDpsPin(true));
+  add('Unpin', () => setDpsPin(false));
 }
 
 // ---- Main screen damage bar (can be turned off in Settings) ----
@@ -6188,6 +6244,18 @@ function storedSwitch(name, label){
 const dmgBarSwitch = storedSwitch('dmgBar', 'Damage bar');
 const dmgRangeSwitch = storedSwitch('dmgRange', 'Damage range');
 
+// Average, normal and crit basic hit for these totals. `crit` is the crit chance in %.
+function damageRange(totals){
+  const ctx = precomputeWeaponDpsContext(state.weapon);
+  const c = steadyDpsConstants(precomputeDpsSearchConstants());
+  const damage = constants => Number(round(computeDpsFast(ctx, totals, constants) || 0));
+  // Forcing crit rate far below 0% or above 100% gives the normal and crit hits.
+  const normal = damage({ ...c, crUp: -1e6, focusCr: 0 }), high = damage({ ...c, crUp: 1e6, focusCr: 0 });
+  let crit = Math.round(Math.max(0, Math.min(100, battleCritRate(totals.cr + c.crUp, c.focusCr))) * 10) / 10;
+  if(normal === high) crit = 0; // something (or no damage at all) stops crits from mattering
+  return { average: damage(c), normal, high, crit };
+}
+
 // Bar, plus the normal / crit line. Skips all damage math while the bar is off.
 function renderDmgBar(){
   const on = dmgBarSwitch.on;
@@ -6201,18 +6269,14 @@ function renderDmgBar(){
   panel.hidden = bar.hidden = !showRange;
   if(!on || !currentTotals) return;
 
-  const ctx = precomputeWeaponDpsContext(state.weapon);
-  const c = steadyDpsConstants(precomputeDpsSearchConstants());
-  const damage = constants => Number(round(computeDpsFast(ctx, currentTotals, constants) || 0));
-  const average = damage(c);
-  document.getElementById('mainDmg').textContent = average.toLocaleString();
-  updateDpsDelta('mainDmg', average);
+  const r = damageRange(currentTotals);
+  document.getElementById('mainDmg').textContent = r.average.toLocaleString();
+  updateDpsDelta('mainDmg', r.average);
   if(!showRange) return;
-
-  // Forcing crit rate far below 0% or above 100% gives the normal and crit hits.
-  const hit = crUp => damage({ ...c, crUp, focusCr: 0 }).toLocaleString();
-  const crit = Math.round(Math.max(0, Math.min(100, battleCritRate(currentTotals.cr + c.crUp, c.focusCr))) * 10) / 10;
-  panel.textContent = bar.textContent = `Normal ${hit(-1e6)} (${Math.round((100 - crit) * 10) / 10}%) · Crit ${hit(1e6)} (${crit}%)`;
+  panel.textContent = bar.textContent =
+    r.crit >= 100 ? `Every hit crits: ${r.high.toLocaleString()}` :
+    r.crit <= 0 ? `No crits: ${r.normal.toLocaleString()}` :
+    `Normal ${r.normal.toLocaleString()} (${Math.round((100 - r.crit) * 10) / 10}%) · Crit ${r.high.toLocaleString()} (${r.crit}%)`;
 }
 
 function setupDpsBattleEffects(){
@@ -7164,6 +7228,7 @@ function renderDpsPanel(){
   if(heroVal) heroVal.textContent = total ? Number(round(total)).toLocaleString() : (spellDmg == null ? '—' : '0');
   updateDpsDelta('dpsHeroBasicVal', Number(round(steadyHit || 0)));
   updateDpsDelta('dpsHeroVal', total ? Number(round(total)) : (spellDmg == null ? null : 0));
+  renderDpsPin();
   if(notes.length){
     resultsDiv.innerHTML += `<div class="dps-note">${notes.join('<br>')}</div>`;
   }
@@ -8476,12 +8541,13 @@ function getShareData(){
 
   // Avg DPS: expected basic-attack hit using the DPS panel's current settings, without the
   // Vigilance/Bash follow-up (temporarily cleared so it isn't included).
-  if(state.weapon && state.shareShowDps !== false){
+  if(state.weapon && (state.shareShowDps !== false || state.shareShowRange)){
     const savedFollow = state.dpsFollowUp;
     try{
       state.dpsFollowUp = '';
       const v = computeDpsForLoadout(state.weapon, t);
-      if(isFinite(v)) data.dps = v;
+      if(isFinite(v) && state.shareShowDps !== false) data.dps = v;
+      if(state.shareShowRange) data.range = damageRange(t);
     }catch(e){ /* leave DPS out if it can't be computed */ }
     finally{ state.dpsFollowUp = savedFollow; }
   }
@@ -8677,7 +8743,8 @@ async function renderShareImage(d, withIcons){
   }
 
   // Avg DPS bar is drawn later, pinned to the bottom of the Stats box; just reserve room for it here.
-  if(d.dps != null) ly += 4 + 30;
+  if(d.range) ly += 4 + 58;
+  else if(d.dps != null) ly += 4 + 30;
   ly += 12;
 
   // ----- Right column -----
@@ -8765,7 +8832,25 @@ async function renderShareImage(d, withIcons){
   // Footer + finish
   const bottom = Math.max(ly, ry) + 4;
   boxes.push([PAD, top, LW, bottom - top, 12]);
-  if(d.dps != null){
+  if(d.range){
+    const r = d.range, dy = bottom - 12 - 58, mid = PAD + LW / 2;
+    ctx.fillStyle = C.bg; shareRoundRect(ctx, PAD + 12, dy, LW - 24, 58, 8); ctx.fill();
+    ctx.strokeStyle = col('--gold') || C.ink; ctx.lineWidth = 1.5; shareRoundRect(ctx, PAD + 12, dy, LW - 24, 58, 8); ctx.stroke();
+    const cell = (x, label, value, note) => {
+      ctx.textAlign = 'center';
+      ctx.fillStyle = C.dim; ctx.font = `600 10px ${MONO}`; ctx.fillText(label, x, dy + 9);
+      ctx.fillStyle = C.ink; ctx.font = `700 14px ${MONO}`; ctx.fillText(String(value), x, dy + 24);
+      if(note){ ctx.fillStyle = C.dim; ctx.font = `400 10px ${MONO}`; ctx.fillText(note, x, dy + 43); }
+      ctx.textAlign = 'left';
+    };
+    if(r.crit >= 100) cell(mid, 'EVERY HIT CRITS', r.high);
+    else if(r.crit <= 0) cell(mid, 'NO CRITS', r.normal);
+    else {
+      cell(mid - 92, 'NORMAL', r.normal, `${Math.round((100 - r.crit) * 10) / 10}%`);
+      cell(mid, 'AVERAGE', r.average);
+      cell(mid + 92, 'CRIT', r.high, `${r.crit}%`);
+    }
+  } else if(d.dps != null){
     const gold = col('--gold') || C.ink;
     const dy = bottom - 12 - 30;
     ctx.fillStyle = C.bg; shareRoundRect(ctx, PAD + 12, dy, LW - 24, 30, 8); ctx.fill();
@@ -9451,6 +9536,7 @@ function initShareModal(){
     document.getElementById('shareBotOptions').style.display = bot ? 'flex' : 'none';
     updateAvatarThumb(); syncManaRow();
     document.getElementById('shareDpsRow').style.display = bot ? 'none' : '';
+    document.getElementById('shareRangeRow').style.display = bot ? 'none' : '';
   };
   syncShareUI();
   styleSel.addEventListener('change', () => { shareBot.style = styleSel.value; saveShareBot(); syncShareUI(); refreshShareImage(); });
@@ -9481,6 +9567,14 @@ function initShareModal(){
   dpsToggle.addEventListener('click', () => {
     state.shareShowDps = state.shareShowDps === false;
     dpsToggle.classList.toggle('is-active', state.shareShowDps !== false);
+    scheduleAutosave();
+    refreshShareImage();
+  });
+
+  const rangeToggle = document.getElementById('shareRangeToggle');
+  rangeToggle.addEventListener('click', () => {
+    state.shareShowRange = !state.shareShowRange;
+    rangeToggle.classList.toggle('is-active', state.shareShowRange);
     scheduleAutosave();
     refreshShareImage();
   });
@@ -9522,6 +9616,7 @@ function openShareModal(){
   shareModal.open();
   syncShareBuffInputs();
   document.getElementById('shareDpsToggle').classList.toggle('is-active', state.shareShowDps !== false);
+  document.getElementById('shareRangeToggle').classList.toggle('is-active', !!state.shareShowRange);
   return refreshShareImage();
 }
 
