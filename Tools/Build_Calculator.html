@@ -127,8 +127,8 @@
   .stat-row .val{ color:var(--ink); font-weight:600; text-transform:none; letter-spacing:0; }
   .stat-row .val-wrap{ display:inline-flex; align-items:center; gap:2px; color:var(--ink); font-weight:600; }
   .stat-row .val-input{
-    width:4.2em; padding:1px 4px; border:1px solid transparent; border-radius:4px;
-    background:transparent; color:var(--ink); font-family:'JetBrains Mono', monospace;
+    width:4.2em; padding:1px 4px; border:1px solid var(--line); border-radius:4px;
+    background:var(--bg-alt); color:var(--ink); font-family:'JetBrains Mono', monospace;
     font-weight:600; font-size:.72rem; text-align:right; text-transform:none; letter-spacing:0;
     -moz-appearance:textfield;
   }
@@ -727,6 +727,14 @@
   .set-piece{ display:flex; gap:8px; align-items:center; margin-top:8px; font-size:.72rem; }
   .set-piece img{ width:32px; height:32px; object-fit:contain; flex-shrink:0; }
   .set-piece .upg-note{ margin-top:0; }
+
+  .try-bar{ position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); max-width:420px; margin:0 auto; z-index:150;
+    background:var(--panel); border:1.5px solid var(--gold); border-radius:var(--radius); padding:10px 12px; box-shadow:0 8px 24px rgba(0,0,0,0.25); font-size:.8rem; }
+  .try-bar[hidden]{ display:none; }
+  .try-actions{ display:flex; justify-content:flex-end; gap:8px; margin-top:8px; }
+  .upg-try{ margin-top:4px; font-size:.68rem; padding:4px 10px; }
+  .upg-side{ flex-shrink:0; text-align:right; }
+  .app-version{ text-align:center; font-size:.68rem; color:var(--ink-dim); margin-top:10px; }
 
   /* ---------- Build Slots modal ---------- */
   .builds-modal{ max-width:480px; width:100%; max-height:88vh; }
@@ -1765,7 +1773,16 @@
       </div>
       <input type="file" id="importBagFile" accept="application/json" style="display:none">
       <button type="button" class="settings-full-btn" id="howToUseBtn">❓ How to Use</button>
+      <div class="app-version" id="appVersion"></div>
     </div>
+  </div>
+</div>
+
+<div class="try-bar" id="tryBar" role="status" hidden>
+  <div id="tryText"></div>
+  <div class="try-actions">
+    <button type="button" id="tryUndoBtn">Undo</button>
+    <button type="button" class="primary" id="tryKeepBtn">Keep</button>
   </div>
 </div>
 
@@ -2069,6 +2086,7 @@
 
 <script>
 
+const APP_VERSION = '4.6'; // shown in Settings; bump it with each update
 const WEAPON_ICON_PATH = '../Textures/Weapons/';
 const ARTIFACT_ICON_PATH = '../Textures/Artifacts/';
 const SLOTS = ['flower','plume','sands','goblet','circlet'];
@@ -3276,36 +3294,37 @@ function collectUpgrades(){
   const now = hit({});
   const playerWL = worldLevelForAR(state.ar);
   const list = [];
-  const add = (where, what, low, high, lock, note) => {
+  const add = (where, what, low, high, lock, note, trial) => {
     if(Math.max(low, high) - now < 0.005) return;
-    list.push({ where, what, low: low - now, high: high - now, lock: lock || '', note: note || '' });
+    list.push({ where, what, low: low - now, high: high - now, lock: lock || '', note: note || '', trial });
   };
 
   // One entry per kind of change, for the weapon and for each equipped piece.
-  const steps = (where, item, itemWL, score, enchantKeys) => {
+  const steps = (where, slot, item, itemWL, score, enchantKeys) => {
+    const t = change => ({ slot, change });
     const starred = item.starred | 0, level = starLevel(starred);
-    if(level < 3) add(where, `${starGlyph(starred) || 'no star'} → ${starGlyph(starred + 1)}`, score({starred: starred + 1}), score({starred: starred + 1}));
+    if(level < 3) add(where, `${starGlyph(starred) || 'no star'} → ${starGlyph(starred + 1)}`, score({starred: starred + 1}), score({starred: starred + 1}), '', '', t({starred: starred + 1}));
     if(level > 0 && !isEvolved(starred)){
       const v = score({starred: starred | EVOLVE_FLAG}), need = itemWL + EVOLVE_WL_GAP;
       add(where, `Evolve ${starGlyph(starred)} → ${starGlyph(starred | EVOLVE_FLAG)}`, v, v,
-        !state.ignoreWlLocks && itemWL != null && playerWL < need ? `Needs WL ${need} (you're WL ${playerWL})` : '');
+        !state.ignoreWlLocks && itemWL != null && playerWL < need ? `Needs WL ${need} (you're WL ${playerWL})` : '', '', t({starred: starred | EVOLVE_FLAG}));
     }
     let best = null;
     PREFIX_NAMES.forEach(name => { const v = score({prefix: name}); if(!best || v > best.v) best = {name, v}; });
-    if(best.name !== (item.prefix || 'None')) add(where, `Prefix ${item.prefix || 'None'} → ${best.name}`, best.v, best.v);
+    if(best.name !== (item.prefix || 'None')) add(where, `Prefix ${item.prefix || 'None'} → ${best.name}`, best.v, best.v, '', '', t({prefix: best.name}));
     const enchants = cleanEnchants(item.enchants);
     if(enchantTotalCount(enchants) < ENCHANT_MAX){
       let top = null;
       enchantKeys.forEach(k => { const v = score({enchants: {...enchants, [k]: (enchants[k] | 0) + 1}}); if(!top || v > top.v) top = {k, v}; });
-      if(top) add(where, `Enchant ${ENCHANT_LABELS[top.k]} +${ENCHANT_ADD[top.k]}${ENCHANT_PCT[top.k] ? '%' : ''}`, top.v, top.v);
+      if(top) add(where, `Enchant ${ENCHANT_LABELS[top.k]} +${ENCHANT_ADD[top.k]}${ENCHANT_PCT[top.k] ? '%' : ''}`, top.v, top.v, '', '', t({enchants: {...enchants, [top.k]: (enchants[top.k] | 0) + 1}}));
     }
   };
 
-  steps('⚔️ ' + w.name, gear, weaponEffWL(w, gear.rolls), patch => hit(patch), weaponEnchantKeys(w));
+  steps('⚔️ ' + w.name, null, gear, weaponEffWL(w, gear.rolls), patch => hit(patch), weaponEnchantKeys(w));
   SLOTS.forEach(slot => {
     const a = gear.artifacts[slot];
     if(!a) return;
-    steps(`${SLOT_LABELS[slot]}: ${a.setName}`, a, setWorldLevel(a.setName),
+    steps(`${SLOT_LABELS[slot]}: ${a.setName}`, slot, a, setWorldLevel(a.setName),
       patch => hit({artifacts: {...gear.artifacts, [slot]: {...a, ...patch}}}), artifactEnchantKeys(a.statsDef));
   });
 
@@ -3325,7 +3344,10 @@ function collectUpgrades(){
       const cost = (tier.cost || []).map(c => `${c.qty.toLocaleString('en-US')} ${c.item.split('_').map(x => x[0].toUpperCase() + x.slice(1)).join(' ')}`).join(', ');
       add('⚔️ ' + w.name, `Ascend WL ${weaponEffWL(w, gear.rolls)} → ${tier.worldLevel}`, hit({rolls: low}), hit({rolls: high}),
         !state.ignoreWlLocks && playerWL < need ? `You'd need WL ${need} to use it afterwards (you're WL ${playerWL})` : '',
-        cost ? 'Cost: ' + cost : '');
+        cost ? 'Cost: ' + cost : '',
+        // New stats are unknown, so a try uses the middle of each range and can't be kept.
+        { slot: null, estimate: true, change: { rolls: Object.fromEntries(Object.keys({ ...low }).map(k =>
+          [k, typeof high[k] === 'number' && !['asc','souls'].includes(k) ? Math.round((low[k] + high[k]) / 2) : low[k]])) } });
     } else if(!ascData(w).length && w.worldLevel + ascSteps(gear.rolls) < MAX_WL){
       noData = `No ascension data for ${w.name} yet, so ascending isn't ranked.`;
     }
@@ -3347,13 +3369,61 @@ function renderUpgrades(){
     const gain = Math.abs(u.high - u.low) < 0.005 ? signed(u.high) + pct(u.high) : `${signed(u.low)} to ${signed(u.high)}`;
     return `<div class="upg-row${u.lock ? ' is-locked' : ''}"><div><div>${escapeHtml(u.where)}</div><div><strong>${escapeHtml(u.what)}</strong></div>`
       + (u.lock ? `<div class="upg-note">🔒 ${escapeHtml(u.lock)}</div>` : '') + (u.note ? `<div class="upg-note">${escapeHtml(u.note)}</div>` : '')
-      + `</div><div class="upg-gain">${gain}</div></div>`;
+      + `</div><div class="upg-side"><div class="upg-gain">${gain}</div>`
+      + `<button type="button" class="upg-try" data-i="${res.list.indexOf(u)}"${trial ? ' disabled' : ''}>${u.lock || u.trial.estimate ? 'Preview' : 'Try'}</button></div></div>`;
   };
   const group = (title, items) => items.length ? `<div class="prefix-sug-group">${title}</div>` + items.map(row).join('') : '';
   box.innerHTML = `<div class="dps-hint">Average basic hit now: <strong>${round(res.now)}</strong>. Each line changes one thing and ignores cost. Ascension rerolls the stats, so it shows worst to best roll. It also assumes stars, Evolve, prefix and enchants carry over (untested in game).</div>`
     + group('You can do now', res.list.filter(u => !u.lock)) + group('Locked', res.list.filter(u => u.lock))
     + (res.list.length ? '' : '<div class="dps-hint">No single change raises your average hit.</div>')
     + (res.noData ? `<div class="dps-hint">${escapeHtml(res.noData)}</div>` : '');
+  box.querySelectorAll('.upg-try').forEach(btn => btn.addEventListener('click', () => startTrial(res.list[btn.dataset.i])));
+}
+
+/* ---------- Try an upgrade, then keep or undo it ---------- */
+// While a trial is open nothing is saved, so closing the page can't leave a tried change behind.
+let trial = null;
+
+function currentAvgHit(){ return currentTotals && state.weapon ? computeDpsForLoadout(state.weapon, computeLoadoutTotals(state.weaponRolls || {}, state.weaponPrefix, state.weaponStarred, state.weaponEnchants, state.artifacts)) : 0; }
+
+function startTrial(u){
+  if(trialBlocks()) return;
+  const before = { ...snapshotCurrentBuildData(), weaponBagId: state.weaponBagId };
+  const after = JSON.parse(JSON.stringify(before));
+  const change = JSON.parse(JSON.stringify(u.trial.change));
+  if(u.trial.slot){
+    Object.assign(after.artifacts[u.trial.slot], change);
+  } else {
+    if('rolls' in change) after.weaponRolls = change.rolls;
+    if('prefix' in change) after.weaponPrefix = change.prefix;
+    if('starred' in change) after.weaponStarred = change.starred;
+    if('enchants' in change) after.weaponEnchants = change.enchants;
+  }
+  const hitBefore = currentAvgHit();
+  trial = { before, keepable: !u.lock && !u.trial.estimate };
+  applyBuildData(after);
+  const why = u.lock ? 'Preview only: ' + u.lock : u.trial.estimate ? 'Estimate from middle rolls, preview only' : '';
+  document.getElementById('tryText').innerHTML = `<strong>Trying: ${escapeHtml(u.what)}</strong><div>${escapeHtml(u.where)}</div>`
+    + `<div>Avg hit ${round(hitBefore)} → <strong>${round(currentAvgHit())}</strong></div>${why ? `<div class="upg-note">${escapeHtml(why)}</div>` : ''}`;
+  document.getElementById('tryKeepBtn').hidden = !trial.keepable;
+  document.getElementById('tryBar').hidden = false;
+}
+
+function endTrial(keep){
+  if(!trial) return;
+  const { before, keepable } = trial;
+  trial = null;
+  document.getElementById('tryBar').hidden = true;
+  if(keep && keepable){ renderTotals(); scheduleAutosave(); setStatus('Change kept.'); }
+  else { applyBuildData(before); setStatus('Change undone.'); }
+  renderUpgrades();
+}
+
+// True (with a message) if a trial is open, for actions that would save or replace the gear.
+function trialBlocks(){
+  if(!trial) return false;
+  showToast(trial.keepable ? 'Keep or Undo the upgrade you are trying first' : 'Undo the preview first');
+  return true;
 }
 
 /* ---------- Set browser ---------- */
@@ -3502,6 +3572,7 @@ function snapshotCurrentBuildData(){
 }
 
 function saveCurrentAsBuildSlot(){
+  if(trialBlocks()) return;
   openNicknameModal('Name this build', (name) => {
     builds.push({
       id: 's' + Date.now() + Math.random().toString(36).slice(2, 7),
@@ -3541,6 +3612,7 @@ function applyBuildData(d){
 }
 
 function loadBuildSlot(id){
+  if(trialBlocks()) return;
   const b = builds.find(x => x.id === id);
   if(!b) return;
   const before = { ...snapshotCurrentBuildData(), weaponBagId: state.weaponBagId };
@@ -3554,6 +3626,7 @@ function loadBuildSlot(id){
 }
 
 function updateBuildSlot(id){
+  if(trialBlocks()) return;
   const b = builds.find(x => x.id === id);
   if(!b) return;
   openConfirmModal('Update build?', `Replace "${b.name}" with what you have equipped now? You can undo this right after.`, 'Update', () => {
@@ -3695,7 +3768,8 @@ function statsForBuildData(d){
     const t = computeLoadoutTotals(state.weaponRolls || {}, state.weaponPrefix, state.weaponStarred, state.weaponEnchants, state.artifacts);
     t.dr = capDef(t.dr);
     const hit = weapons.some(w => w.name === state.weapon) ? computeDpsForLoadout(state.weapon, t) : null;
-    return { t, hit, weapon: state.weapon || 'No weapon' };
+    return { t, hit, weapon: state.weapon || 'No weapon', ar: state.ar, wl: worldLevelForAR(state.ar),
+      trees: { 'Frost tree': state.frostTreeLevel || 0, 'Sacred Sakura': state.sakuraTreeLevel || 0, 'Dream tree': state.dreamTreeLevel || 0 } };
   } finally {
     Object.assign(state, keep);
   }
@@ -3716,11 +3790,17 @@ function renderCompare(){
   const row = (label, x, y, show) => `<tr><th>${label}</th><td>${show ? show(a) : round(x)}</td><td>${show ? show(b) : round(y)}</td><td>${diff(x, y)}</td></tr>`;
   const atk = r => r.t.atkLow === r.t.atkHigh ? round(r.t.atkLow) : `${round(r.t.atkLow)}–${round(r.t.atkHigh)}`;
   let rows = `<tr><th>Weapon</th><td>${esc(a.weapon)}</td><td>${esc(b.weapon)}</td><td></td></tr>`;
+  // Each build is worked out at the AR (which sets WL) and tree levels it was saved with, so show them.
+  const info = (label, x, y) => `<tr><th>${label}</th><td>${x}</td><td>${y}</td><td>${x === y ? '–' : 'differs'}</td></tr>`;
+  rows += info('AR (WL)', `${a.ar} (WL ${a.wl})`, `${b.ar} (WL ${b.wl})`);
+  Object.keys(a.trees).forEach(k => { if(a.trees[k] !== b.trees[k]) rows += info(k, a.trees[k], b.trees[k]); });
+  const levelsDiffer = a.ar !== b.ar || Object.keys(a.trees).some(k => a.trees[k] !== b.trees[k]);
   rows += row('Max HP', a.t.hp, b.t.hp);
   rows += row('ATK', (a.t.atkLow + a.t.atkHigh) / 2, (b.t.atkLow + b.t.atkHigh) / 2, atk);
   [['Crit Rate %','cr'], ['Crit Value','cv'], ['Def Rate %','dr'], ['Def Value','dv'], ['DEX','dodge']].forEach(([label, k]) => rows += row(label, a.t[k], b.t[k]));
   if(a.hit !== null && b.hit !== null) rows += row('Avg basic hit', a.hit, b.hit);
-  document.getElementById('cmpResult').innerHTML = `<table class="cmp-table"><thead><tr><th></th><th>A</th><th>B</th><th>B vs A</th></tr></thead><tbody>${rows}</tbody></table>`;
+  document.getElementById('cmpResult').innerHTML = `<table class="cmp-table"><thead><tr><th></th><th>A</th><th>B</th><th>B vs A</th></tr></thead><tbody>${rows}</tbody></table>`
+    + (levelsDiffer ? '<div class="upg-note">These two were saved at different AR or tree levels, so part of the difference comes from that, not from gear.</div>' : '');
 }
 
 const cmpDropdowns = {};
@@ -4197,6 +4277,7 @@ function weaponBagChips(item){
 }
 
 function saveWeaponToBag(){
+  if(trialBlocks()) return;
   if(!state.weapon) return;
   const w = weapons.find(x => x.name === state.weapon);
   if(!w) return;
@@ -4225,6 +4306,7 @@ function saveWeaponToBag(){
 }
 
 function equipWeaponFromBag(id){
+  if(trialBlocks()) return;
   const item = (state.weaponBag || []).find(b => b.id === id);
   if(!item) return;
   state.weapon = item.weaponName;
@@ -4647,6 +4729,7 @@ function artifactBagChips(item){
 }
 
 function saveToBag(slot){
+  if(trialBlocks()) return;
   const current = state.artifacts[slot];
   if(!current) return;
   openNicknameModal('Nickname for this piece', (nickname) => {
@@ -4676,6 +4759,7 @@ function saveToBag(slot){
 }
 
 function equipFromBag(slot, id){
+  if(trialBlocks()) return;
   const item = (state.bag[slot] || []).find(b => b.id === id);
   if(!item) return;
   state.artifacts[slot] = {
@@ -6034,6 +6118,7 @@ function initBagBulkPaste(){
 let hasUnsavedChanges = false;
 
 function saveBuild(silent){
+  if(trial) return;
   try{
     localStorage.setItem('buildCalculator.state', JSON.stringify(state, function(k, v){ return (this === state && (k === 'bag' || k === 'weaponBag')) ? undefined : v; }));
     hasUnsavedChanges = false;
@@ -6102,6 +6187,7 @@ function loadBuild(){
 }
 
 function resetBuild(){
+  if(trialBlocks()) return;
   const prevGear = {
     weapon: state.weapon, weaponRolls: {...state.weaponRolls}, weaponPrefix: state.weaponPrefix,
     weaponStarred: state.weaponStarred, weaponEnchants: {...(state.weaponEnchants || {})}, skillChoices: JSON.parse(JSON.stringify(state.skillChoices || {})),
@@ -8346,6 +8432,7 @@ function runDpsOptimizer(){
 }
 
 function startDpsOptimizerRun(info){
+  if(trialBlocks()) return;
   const resultDiv = document.getElementById('dpsOptimizeResult');
   const btn = document.getElementById('dpsOptimizeBtn');
   if(btn) btn.disabled = true;
@@ -8572,6 +8659,7 @@ function runPrefixSuggester(){
 }
 
 function applyPrefixSuggestion(e, prefix, refresh){
+  if(trialBlocks()) return;
   if(e.kind === 'weapon'){
     if(e.equipped){
       state.weaponPrefix = prefix;
@@ -10267,6 +10355,9 @@ async function init(){
   initQuickAddModal();
   initBuildsModal();
   initSetBrowser();
+  document.getElementById('appVersion').textContent = 'Version ' + APP_VERSION;
+  document.getElementById('tryUndoBtn').addEventListener('click', () => endTrial(false));
+  document.getElementById('tryKeepBtn').addEventListener('click', () => endTrial(true));
   initBagBulkPaste();
   initArInput();
   initFrostTreeInput();
