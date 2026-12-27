@@ -1,5 +1,5 @@
 {
-  "_note": "Activating a sub-skill branch replaces the main skill for as long as it's active. You can switch back to the main skill at any time in the Cathedral. A skill must be upgraded to 50% (rounded down) of its max level before you can learn the branch(es) beneath it. Spell-based skills are only activatable with a catalyst equipped.",
+  "_note": "Activating a sub-skill branch replaces the main skill for as long as it's active. You can switch back to the main skill at any time in the Cathedral. A skill must be upgraded to about half its max level (Lv 2 for both 3- and 5-level skills) before you can learn the branch(es) beneath it. Spell-based skills are only activatable with a catalyst equipped.",
   "skills": {
     "backstab": {
       "category": "normal",

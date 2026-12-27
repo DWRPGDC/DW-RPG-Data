@@ -1238,7 +1238,7 @@
           <h2>Skills Learned</h2>
           <span class="count">tap a level to mark it learned</span>
         </div>
-        <div class="panel-sub">Mark every level you already have. A branch unlocks once its parent skill is at half its max level.</div>
+        <div class="panel-sub">Mark every level you already have. A branch unlocks once its parent skill is at about half its max level.</div>
         <div class="search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input type="text" id="skillSearch" placeholder="Search skills, e.g. &quot;fire&quot;">
@@ -3045,9 +3045,11 @@
     return (learned[s.parent] || 0) >= branchLevel(s.parent);
   }
 
-  // A branch opens once its parent is at half its max level (rounded down).
+  // Level the parent needs before its branches open: about half its max,
+  // but a 3-level skill needs Lv 2.
   function branchLevel(parentId){
-    return Math.max(1, Math.floor(skillsData[parentId].levels.length / 2));
+    var max = skillsData[parentId].levels.length;
+    return max === 3 ? 2 : Math.max(1, Math.floor(max / 2));
   }
 
   function setLearnedLevel(skillId, newLevel){
