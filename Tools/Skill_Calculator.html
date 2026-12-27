@@ -338,6 +338,7 @@
   .skill-tabs{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:12px; }
   .skill-tabs button{ padding:9px 2px; font-size:12px; font-weight:600; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--ink-dim); cursor:pointer; }
   .skill-tabs button.is-active{ background:var(--ink); border-color:var(--ink); color:var(--bg); }
+  .recipe-tabs{ padding:8px 12px 0; flex-shrink:0; margin-bottom:8px; }
   .skill-section-title{ font-size:13px; margin:14px 0 8px; }
   .skill-effect{ font-size:12px; line-height:1.45; color:var(--ink-dim); padding:0 14px 10px; }
   .skill-locked-line{ font-size:12px; padding:9px 14px; }
@@ -1052,6 +1053,12 @@
       </div>
     </div>
   </div>
+  <div class="skill-tabs recipe-tabs" id="recipeTabs">
+    <button type="button" data-tab="normal">Normal</button>
+    <button type="button" data-tab="spell">Spells</button>
+    <button type="button" data-tab="mastery">Masteries</button>
+    <button type="button" data-tab="alignment">Alignment</button>
+  </div>
   <div class="recipe-toolbar-list" id="recipeToolbarList"></div>
   <div class="recipe-undo-toast" id="recipeUndoToast" role="status" aria-live="polite">
     <span id="recipeUndoToastText">Removed from grind list.</span>
@@ -1356,6 +1363,8 @@
   var LS_THEME     = "skillLedger_theme";
   var LS_HIDE_LOCKED = "skillLedger_hideLocked";
   var LS_SKILL_TAB = "skillLedger_skillTab";
+  var LS_RECIPE_TAB = "skillLedger_recipeTab";
+  var SKILL_SECTIONS = [["normal", ""], ["spell", ""], ["mastery", ""], ["good", "Good alignment"], ["evil", "Evil alignment"]];
   var LS_CRAFTING_ENABLED = "skillLedger_craftingEnabled";
   var LS_CRAFT_DETAILED = "skillLedger_craftDetailedBreakdown";
   var LS_BULK_PASTE_DRAFT = "skillLedger_bulkPasteDraft";
@@ -1791,14 +1800,16 @@
       return;
     }
 
-    // Mirrors stage 2's ordering: top-level skills A-Z, each immediately
-    // followed by its own branches (also A-Z), instead of one flat
-    // alphabetical list that scatters branches away from their parent.
-    list.innerHTML = topLevelIds
-      .slice()
-      .sort(function(a, b){ return skillsData[a].name.localeCompare(skillsData[b].name); })
-      .map(function(id){ return recipeSkillCardHtml(id, false); })
-      .join("");
+    // Same tabs, sections and order as stage 2 (and the wiki's Skills page),
+    // each parent immediately followed by its branches.
+    list.innerHTML = SKILL_SECTIONS.map(function(section){
+      var ids = topLevelIds.filter(function(id){ return (skillsData[id].category || "normal") === section[0]; });
+      if(!ids.length) return "";
+      return '<div class="recipe-section" data-tab="' + (section[1] ? "alignment" : section[0]) + '">' +
+        (section[1] ? '<h3 class="skill-section-title">' + section[1] + '</h3>' : "") +
+        ids.map(function(id){ return recipeSkillCardHtml(id, false); }).join("") + '</div>';
+    }).join("");
+    if(window.applyRecipeTabs) window.applyRecipeTabs();
 
     renderGrindList();
   }
@@ -2045,7 +2056,35 @@
           card.style.display = "";
         }
       });
+      showRecipeSections(terms.length > 0);
     }
+
+    // A search looks through every tab; otherwise only the chosen one shows.
+    function showRecipeSections(searching){
+      var current = lsGet(LS_RECIPE_TAB) || "normal";
+      panel.querySelectorAll(".recipe-section").forEach(function(section){
+        var any = Array.prototype.some.call(section.querySelectorAll(".recipe-skill-card"), function(card){
+          return card.style.display !== "none";
+        });
+        section.style.display = (searching ? any : section.dataset.tab === current) ? "" : "none";
+      });
+      panel.querySelectorAll("#recipeTabs button").forEach(function(btn){
+        var on = !searching && btn.dataset.tab === current;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-pressed", on);
+      });
+    }
+    window.applyRecipeTabs = function(){ filterRecipeCards(search.value.trim().toLowerCase(), false); };
+    panel.querySelectorAll("#recipeTabs button").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        lsSet(LS_RECIPE_TAB, btn.dataset.tab);
+        search.value = "";
+        lsSet(LS_RECIPE_SEARCH, "");
+        updateSearchClearVisibility();
+        filterRecipeCards("", false);
+        document.getElementById("recipeToolbarList").scrollTop = 0;
+      });
+    });
 
     search.addEventListener("input", function(e){
       filterRecipeCards(e.target.value.trim().toLowerCase(), false);
@@ -3067,7 +3106,7 @@
     var container = document.getElementById("skillTree");
     // Same sections and order as the wiki's Skills page.
     var tab = lsGet(LS_SKILL_TAB) || "normal";
-    container.innerHTML = [["normal", ""], ["spell", ""], ["mastery", ""], ["good", "Good alignment"], ["evil", "Evil alignment"]]
+    container.innerHTML = SKILL_SECTIONS
       .map(function(section){
         var ids = topLevelIds.filter(function(id){ return (skillsData[id].category || "normal") === section[0]; });
         if(!ids.length) return "";
