@@ -80,6 +80,17 @@
     #artifactPanel{ grid-area:artifacts; }
     #skillsPanel{ grid-area:skills; }
   }
+  /* ---------- Gear strip: weapon and artifacts at a glance, tap to change ---------- */
+  .gear-strip{ display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:6px; margin-bottom:14px; }
+  .gear-strip button{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    height:60px; min-width:0; padding:3px 0; overflow:hidden;
+    border:1.5px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink);
+  }
+  .gear-strip button.is-empty{ border-style:dashed; color:var(--ink-dim); }
+  .gear-strip img{ width:34px; height:34px; object-fit:contain; }
+  .gear-strip .gear-plus{ font-size:20px; line-height:34px; }
+  .gear-strip .gear-label{ font-size:10px; line-height:1.2; white-space:nowrap; }
   .panel{
     background:var(--panel); border:1.5px solid var(--line); border-radius:var(--radius);
     padding:16px; box-shadow:0 1px 3px var(--shadow); min-width:0;
@@ -1043,6 +1054,7 @@
 
 <main>
   <section class="panel" id="totalsPanel">
+    <div class="gear-strip" id="gearStrip"></div>
     <h2>Final Stats</h2>
     <div class="ar-row">
       <label for="arInput">AR</label>
@@ -5127,7 +5139,46 @@ function renderTotals(){
 }
 
 let currentTotals = null;
+// The row of gear above Final Stats. Redrawn with the totals, so it follows every change.
+function renderGearStrip(){
+  const strip = document.getElementById('gearStrip');
+  const weapon = weapons.find(x => x.name === state.weapon);
+  const slots = [{
+    label: 'Weapon', name: weapon && weapon.name, icon: weapon && weapon.icon, path: WEAPON_ICON_PATH,
+    open: openWeaponPicker
+  }].concat(SLOTS.map(slot => {
+    const piece = state.artifacts[slot];
+    return {
+      label: SLOT_LABELS[slot], name: piece && piece.pieceName, icon: piece && piece.icon, path: ARTIFACT_ICON_PATH,
+      open: () => openArtifactPicker(slot)
+    };
+  }));
+  strip.replaceChildren(...slots.map(s => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = s.name ? '' : 'is-empty';
+    btn.title = s.name || `${s.label}: empty`;
+    btn.setAttribute('aria-label', `${s.label}: ${s.name || 'empty'}. Change`);
+    const plus = document.createElement('span');
+    plus.className = 'gear-plus';
+    plus.textContent = '+';
+    if(s.name){
+      const img = iconImg(s.icon, s.path, '');
+      img.loading = 'eager';
+      img.onerror = () => img.replaceWith(plus);
+      btn.appendChild(img);
+    } else btn.appendChild(plus);
+    const label = document.createElement('span');
+    label.className = 'gear-label';
+    label.textContent = s.label;
+    btn.appendChild(label);
+    btn.addEventListener('click', s.open);
+    return btn;
+  }));
+}
+
 function computeAndRenderTotals(){
+  renderGearStrip();
   const info = { specials: [], activeBonuses: [] };
   const totals = computeLoadoutTotals(state.weaponRolls, state.weaponPrefix, state.weaponStarred, state.weaponEnchants, state.artifacts, info);
   const { specials, activeBonuses, skillBonuses } = info;

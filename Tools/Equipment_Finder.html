@@ -4592,5 +4592,11 @@
   });
 })();
 </script>
+<script>
+// Offline support: sw.js keeps a copy of the page, game data and icons. Only works from a web address.
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('Offline mode unavailable', e)));
+}
+</script>
 </body>
 </html>
