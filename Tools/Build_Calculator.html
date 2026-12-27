@@ -89,7 +89,8 @@
   }
   .gear-strip button.is-empty{ border-style:dashed; color:var(--ink-dim); }
   .gear-strip img{ width:34px; height:34px; object-fit:contain; }
-  .gear-strip .gear-plus{ font-size:20px; line-height:34px; }
+  .gear-strip .gear-blank{ font-size:20px; line-height:34px; }
+  .gear-strip img.ui-emo{ width:22px; height:22px; vertical-align:middle; }
   .gear-strip .gear-label{ font-size:10px; line-height:1.2; white-space:nowrap; }
   .panel{
     background:var(--panel); border:1.5px solid var(--line); border-radius:var(--radius);
@@ -2134,8 +2135,8 @@ const CHANGELOG = [
     'Damage': ['Next Upgrades ranking, with try and preview', 'Damage by HP chart', 'Stat breakdown', 'Lock slots in the Bag Optimizer'],
     'Bag': ['Select several items', 'Sort, filter and Equipped tag', 'Backup import is safer and skips items you already have'],
     'Builds': ['Share codes and links', 'Compare and pin builds', 'Update a saved build, undo after loading one'],
-    'Gear': ['Fold weapon and artifact cards', 'Browse every artifact set', 'Fixed squashed stat sliders'],
-    'App': ['Works offline and can be installed', 'Changelog and version number']
+    'Gear': ['Gear strip above Final Stats', 'Fold weapon and artifact cards', 'Browse every artifact set', 'Fixed squashed stat sliders'],
+    'App': ['Menu to switch between tools', 'Works offline and can be installed', 'Changelog and version number']
   }],
   ['4.0', '9–15 Dec 2026', {
     'Gear': ['Enchants', 'Ascension and Souls'],
@@ -5139,17 +5140,20 @@ function renderTotals(){
 }
 
 let currentTotals = null;
+// Shown in empty slots; the Icons setting swaps these for the SVGs.
+const GEAR_EMOJI = {flower:'🌸', plume:'🪶', sands:'⏳', goblet:'🍷', circlet:'👑'};
+
 // The row of gear above Final Stats. Redrawn with the totals, so it follows every change.
 function renderGearStrip(){
   const strip = document.getElementById('gearStrip');
   const weapon = weapons.find(x => x.name === state.weapon);
   const slots = [{
-    label: 'Weapon', name: weapon && weapon.name, icon: weapon && weapon.icon, path: WEAPON_ICON_PATH,
+    label: 'Weapon', emoji: '⚔️', name: weapon && weapon.name, icon: weapon && weapon.icon, path: WEAPON_ICON_PATH,
     open: openWeaponPicker
   }].concat(SLOTS.map(slot => {
     const piece = state.artifacts[slot];
     return {
-      label: SLOT_LABELS[slot], name: piece && piece.pieceName, icon: piece && piece.icon, path: ARTIFACT_ICON_PATH,
+      label: SLOT_LABELS[slot], emoji: GEAR_EMOJI[slot], name: piece && piece.pieceName, icon: piece && piece.icon, path: ARTIFACT_ICON_PATH,
       open: () => openArtifactPicker(slot)
     };
   }));
@@ -5159,15 +5163,15 @@ function renderGearStrip(){
     btn.className = s.name ? '' : 'is-empty';
     btn.title = s.name || `${s.label}: empty`;
     btn.setAttribute('aria-label', `${s.label}: ${s.name || 'empty'}. Change`);
-    const plus = document.createElement('span');
-    plus.className = 'gear-plus';
-    plus.textContent = '+';
+    const blank = document.createElement('span');
+    blank.className = 'gear-blank';
+    blank.textContent = s.emoji;
     if(s.name){
       const img = iconImg(s.icon, s.path, '');
       img.loading = 'eager';
-      img.onerror = () => img.replaceWith(plus);
+      img.onerror = () => img.replaceWith(blank);
       btn.appendChild(img);
-    } else btn.appendChild(plus);
+    } else btn.appendChild(blank);
     const label = document.createElement('span');
     label.className = 'gear-label';
     label.textContent = s.label;
@@ -10719,7 +10723,7 @@ init();
 <script>
 // ---------- Emoji <-> custom SVG icons ----------
 (() => {
-  const ICONS = {"🥊": "boxing-glove", "🕯": "candle", "🌶": "chili", "🧊": "snowflake", "🗡": "swords", "🍀": "clover", "👁": "eye", "💤": "zzz", "💋": "lips", "🎁": "gift", "🏹": "move-up-right", "⚔": "swords", "🎒": "backpack", "📋": "clipboard-list", "🛡": "shield", "🎯": "target", "💥": "zap", "⭐": "star", "📊": "chart-column", "⚡": "zap", "❤": "heart", "💧": "droplet", "💨": "wind", "💾": "save", "➕": "plus", "🔰": "shield-half", "🌸": "flower", "🩸": "droplet", "🪶": "feather", "⏳": "hourglass", "🏆": "trophy", "👑": "crown", "☠": "skull", "🐌": "snail", "😨": "frown", "💜": "heart", "🌑": "moon", "🔮": "orbit", "🔥": "flame", "⚖": "scale", "⧉": "copy", "⚠": "triangle-alert", "💠": "diamond", "🔶": "diamond", "🌀": "tornado", "⚙": "settings", "🌲": "tree-pine", "🌳": "tree", "📤": "share", "🌊": "waves", "🍷": "wine", "✨": "sparkles", "🗑": "trash-2", "🔺": "triangle", "📈": "trending-up", "🔒": "lock", "🔍": "search", "🌙": "moon-star", "⬇": "download", "❓": "circle-help", "🖼": "image", "✅": "circle-check", "🌋": "mountain", "😇": "smile-plus", "😈": "angry", "❄": "snowflake", "⏱": "timer", "🌬": "wind", "📖": "book-open", "🌫": "cloud-fog", "🍃": "leaf", "🎶": "music", "🤝": "handshake", "😡": "angry", "🛢": "cylinder", "🧪": "flask-conical", "🔪": "utensils", "🎚": "sliders-vertical", "🧮": "calculator", "🎨": "palette", "📍": "map-pin", "🗺": "map", "🧿": "eye", "📲": "smartphone", "🔗": "link", "📦": "package", "☀": "sun", "🪓": "axe", "🌿": "sprout", "⬆": "chevrons-up", "🔤": "tag"};
+  const ICONS = {"🥊": "boxing-glove", "🕯": "candle", "🌶": "chili", "🧊": "snowflake", "🗡": "swords", "🍀": "clover", "👁": "eye", "💤": "zzz", "💋": "lips", "🎁": "gift", "🏹": "move-up-right", "⚔": "swords", "🎒": "backpack", "📋": "clipboard-list", "🛡": "shield", "🎯": "target", "💥": "zap", "⭐": "star", "📊": "chart-column", "⚡": "zap", "❤": "heart", "💧": "droplet", "💨": "wind", "💾": "save", "➕": "plus", "🔰": "shield-half", "🌸": "flower", "🩸": "droplet", "🪶": "feather", "⏳": "hourglass", "🏆": "trophy", "👑": "crown", "☠": "skull", "🐌": "snail", "😨": "frown", "💜": "heart", "🌑": "moon", "🔮": "orbit", "🔥": "flame", "⚖": "scale", "⧉": "copy", "⚠": "triangle-alert", "💠": "diamond", "🔶": "diamond", "🌀": "tornado", "⚙": "settings", "🌲": "tree-pine", "🌳": "tree", "📤": "share", "🌊": "waves", "🍷": "wine", "✨": "sparkles", "🗑": "trash-2", "🔺": "triangle", "📈": "trending-up", "🔒": "lock", "🔍": "search", "🌙": "moon-star", "⬇": "download", "❓": "circle-help", "🖼": "image", "✅": "circle-check", "🌋": "mountain", "😇": "smile-plus", "😈": "angry", "❄": "snowflake", "⏱": "timer", "🌬": "wind", "📖": "book-open", "🌫": "cloud-fog", "🍃": "leaf", "🎶": "music", "🤝": "handshake", "😡": "angry", "🛢": "cylinder", "🧪": "flask-conical", "🔪": "utensils", "🎚": "sliders-vertical", "🧮": "calculator", "🎨": "palette", "📍": "map-pin", "🗺": "map", "🧿": "eye", "📲": "smartphone", "🔗": "link", "📦": "package", "☀": "sun", "🪓": "axe", "🌿": "sprout", "⬆": "chevrons-up", "🔤": "tag", "📜": "clipboard-list", "📌": "map-pin", "📚": "book-open"};
   const KEY = 'buildCalculator.customIcons';
   const RE = new RegExp('(?:' + Object.keys(ICONS).join('|') + ')\uFE0F?', 'gu');
   const btn = document.getElementById('iconToggle');
