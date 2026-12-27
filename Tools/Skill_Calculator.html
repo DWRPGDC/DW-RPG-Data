@@ -313,7 +313,7 @@
   .currency-list .item-row{ border-bottom:none; padding:6px 0; }
   .currency-list .item-row:not(:last-child){ border-bottom:1px solid var(--line); }
 
-  .item-list{ max-height:440px; overflow-y:auto; padding-right:4px; }
+  .item-list{ padding-right:4px; }
   .item-list::-webkit-scrollbar{ width:8px; }
   .item-list::-webkit-scrollbar-thumb{ background:var(--line); border-radius:8px; }
   .item-list::-webkit-scrollbar-track{ background:transparent; }
@@ -324,7 +324,24 @@
     border-bottom:1px solid rgba(255,255,255,0.04);
   }
   .item-row.is-hidden{ display:none; }
-  .skill-group.is-hidden{ display:none; }
+  /* ---------- My items / All items ---------- */
+  .inv-mode{ display:flex; gap:4px; margin:10px 0; }
+  .inv-mode button{ flex:1 1 0; padding:8px; border:1px solid var(--line); border-radius:8px; background:none; color:var(--ink-dim); font:inherit; font-size:.85rem; cursor:pointer; }
+  .inv-mode button.is-active{ background:var(--ink); border-color:var(--ink); color:var(--panel); }
+  .inv-group{ border:1px solid var(--line); border-radius:8px; margin-bottom:6px; }
+  .inv-group.is-hidden{ display:none; }
+  .inv-group summary{ padding:10px 12px; cursor:pointer; font-size:.9rem; }
+  .inv-group summary span{ float:right; color:var(--ink-dim); font-size:.75rem; }
+  .inv-group .item-row{ padding-left:8px; padding-right:8px; }
+  .inv-empty{ text-align:center; color:var(--ink-dim); font-size:.85rem; padding:18px 8px; margin:0; }
+  .skill-group.is-hidden, .skill-section.is-hidden{ display:none; }
+  .skill-tabs{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:12px; }
+  .skill-tabs button{ padding:9px 2px; font-size:12px; font-weight:600; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--ink-dim); cursor:pointer; }
+  .skill-tabs button.is-active{ background:var(--ink); border-color:var(--ink); color:var(--bg); }
+  .recipe-tabs{ padding:8px 12px 0; flex-shrink:0; margin-bottom:8px; }
+  .skill-section-title{ font-size:13px; margin:14px 0 8px; }
+  .skill-effect{ font-size:12px; line-height:1.45; color:var(--ink-dim); padding:0 14px 10px; }
+  .skill-locked-line{ font-size:12px; padding:9px 14px; }
   .item-icon{
     width:34px; height:34px; border-radius:7px;
     background:var(--panel-2); border:1px solid var(--line);
@@ -335,7 +352,7 @@
   .item-icon .fallback{ font-family:'Cinzel', serif; font-size:14px; color:var(--gold-dim); }
   .item-name{
     flex:1 1 auto; font-size:13.5px; color:var(--ink);
-    min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    min-width:0; overflow-wrap:anywhere;
   }
   .item-name-link{ cursor:pointer; }
   .item-name-link:hover{ color:var(--teal); text-decoration:underline; }
@@ -365,7 +382,7 @@
     overflow:hidden;
   }
   .skill-group.is-branch{ margin-left:22px; margin-top:6px; border-left:2px solid var(--teal-dim); }
-  .skill-group.is-locked{ opacity:0.45; }
+  .skill-group.is-locked{ opacity:0.55; }
   body.hide-locked-branches .skill-group.is-locked{ display:none; }
   .skill-head{ display:flex; align-items:center; gap:10px; padding:11px 14px; flex-wrap:wrap; }
   .skill-emoji{ font-size:17px; }
@@ -385,7 +402,7 @@
     display:flex; align-items:center; justify-content:center;
     cursor:pointer; transition: all 0.12s ease; user-select:none;
   }
-  .pip:hover:not(.is-disabled){ border-color:var(--teal); color:var(--ink); }
+  .pip:hover:not(.is-filled){ border-color:var(--teal); color:var(--ink); }
   .pip.is-filled{
     background:linear-gradient(155deg, var(--gold), var(--gold-dim));
     border-color:var(--gold); color:#ffffff; font-weight:700;
@@ -1036,6 +1053,12 @@
       </div>
     </div>
   </div>
+  <div class="skill-tabs recipe-tabs" id="recipeTabs">
+    <button type="button" data-tab="normal">Normal</button>
+    <button type="button" data-tab="spell">Spells</button>
+    <button type="button" data-tab="mastery">Masteries</button>
+    <button type="button" data-tab="alignment">Alignment</button>
+  </div>
   <div class="recipe-toolbar-list" id="recipeToolbarList"></div>
   <div class="recipe-undo-toast" id="recipeUndoToast" role="status" aria-live="polite">
     <span id="recipeUndoToastText">Removed from grind list.</span>
@@ -1055,7 +1078,7 @@
       <div class="help-panel" id="helpPanel">
         <h3>How to use</h3>
         <ol>
-          <li><b>Stage 1 – Inventory:</b> Enter how many of each material you're carrying. You can also expand <b>Paste inventory from text</b> and drop in your Discord inventory embed directly — it strips out the custom emoji tags, bold markers, and bracketed weights, and just reads the item names and quantities.</li>
+          <li><b>Stage 1 – Inventory:</b> Enter how many of each material you're carrying. <b>My items</b> shows only what you have; <b>All items</b> lists everything in folders. You can also expand <b>Paste inventory from text</b> and drop in your Discord inventory embed directly — it strips out the custom emoji tags, bold markers, and bracketed weights, and just reads the item names and quantities.</li>
           <li><b>Stage 2 – Skills:</b> Mark which skills you've already learned so they're excluded from results.</li>
           <li><b>Stage 3 – Results:</b> See exactly which skills you can afford to learn right now with what you have on hand.</li>
           <li>Click any material's name in your Inventory to jump straight to the Recipes panel filtered to just the skill levels that use it.</li>
@@ -1195,11 +1218,11 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
-        <div class="search-hint">Type to filter. Quantities you enter are kept even when hidden by search.</div>
-        <label class="haveonly-toggle" id="haveOnlyToggleWrap">
-          <input type="checkbox" id="haveOnlyToggle">
-          <span>Only show items I have</span>
-        </label>
+        <div class="search-hint">Search finds any item, so you can add it from either view.</div>
+        <div class="inv-mode" id="invMode" role="group" aria-label="Which items to show">
+          <button type="button" data-mode="mine">My items</button>
+          <button type="button" data-mode="all">All items</button>
+        </div>
         <div class="sort-toggles" id="sortToggles">
           <span class="sort-toggles-label">Sort by:</span>
           <button type="button" class="sort-toggle-btn is-active" id="sortAbcBtn" data-sort="abc">ABC <span class="sort-arrow" id="sortAbcArrow">&#8595;</span></button>
@@ -1222,13 +1245,19 @@
           <h2>Skills Learned</h2>
           <span class="count">tap a level to mark it learned</span>
         </div>
-        <div class="panel-sub">Mark every level you already have. Branches unlock once their parent skill is fully maxed.</div>
+        <div class="panel-sub">Mark every level you already have. A branch unlocks once its parent skill is at about half its max level.</div>
         <div class="search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input type="text" id="skillSearch" placeholder="Search skills, e.g. &quot;fire&quot;">
           <button type="button" class="search-clear" id="skillSearchClear" title="Clear search" aria-label="Clear search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
+        </div>
+        <div class="skill-tabs" id="skillTabs">
+          <button type="button" data-tab="normal">Normal</button>
+          <button type="button" data-tab="spell">Spells</button>
+          <button type="button" data-tab="mastery">Masteries</button>
+          <button type="button" data-tab="alignment">Alignment</button>
         </div>
         <div id="skillTree"></div>
       </div>
@@ -1333,12 +1362,17 @@
   var LS_LEARNED   = "skillLedger_learned";
   var LS_THEME     = "skillLedger_theme";
   var LS_HIDE_LOCKED = "skillLedger_hideLocked";
+  var LS_SKILL_TAB = "skillLedger_skillTab";
+  var LS_RECIPE_TAB = "skillLedger_recipeTab";
+  var SKILL_SECTIONS = [["normal", ""], ["spell", ""], ["mastery", ""], ["good", "Good alignment"], ["evil", "Evil alignment"]];
   var LS_CRAFTING_ENABLED = "skillLedger_craftingEnabled";
   var LS_CRAFT_DETAILED = "skillLedger_craftDetailedBreakdown";
   var LS_BULK_PASTE_DRAFT = "skillLedger_bulkPasteDraft";
   var LS_LAST_EXPORT = "skillLedger_lastExportAt";
   var LS_EXPORT_REMINDER_DISMISSED = "skillLedger_exportReminderDismissedAt";
   var LS_FAVORITES = "skillLedger_favorites";
+  var LS_INV_MODE = "skillLedger_inventoryView";
+  var openInvGroups = {};   // folders left open in All items
   var LS_RECIPE_SEARCH = "skillLedger_recipeSearch";
 
   function lsGet(key){
@@ -1766,14 +1800,16 @@
       return;
     }
 
-    // Mirrors stage 2's ordering: top-level skills A-Z, each immediately
-    // followed by its own branches (also A-Z), instead of one flat
-    // alphabetical list that scatters branches away from their parent.
-    list.innerHTML = topLevelIds
-      .slice()
-      .sort(function(a, b){ return skillsData[a].name.localeCompare(skillsData[b].name); })
-      .map(function(id){ return recipeSkillCardHtml(id, false); })
-      .join("");
+    // Same tabs, sections and order as stage 2 (and the wiki's Skills page),
+    // each parent immediately followed by its branches.
+    list.innerHTML = SKILL_SECTIONS.map(function(section){
+      var ids = topLevelIds.filter(function(id){ return (skillsData[id].category || "normal") === section[0]; });
+      if(!ids.length) return "";
+      return '<div class="recipe-section" data-tab="' + (section[1] ? "alignment" : section[0]) + '">' +
+        (section[1] ? '<h3 class="skill-section-title">' + section[1] + '</h3>' : "") +
+        ids.map(function(id){ return recipeSkillCardHtml(id, false); }).join("") + '</div>';
+    }).join("");
+    if(window.applyRecipeTabs) window.applyRecipeTabs();
 
     renderGrindList();
   }
@@ -2020,7 +2056,35 @@
           card.style.display = "";
         }
       });
+      showRecipeSections(terms.length > 0);
     }
+
+    // A search looks through every tab; otherwise only the chosen one shows.
+    function showRecipeSections(searching){
+      var current = lsGet(LS_RECIPE_TAB) || "normal";
+      panel.querySelectorAll(".recipe-section").forEach(function(section){
+        var any = Array.prototype.some.call(section.querySelectorAll(".recipe-skill-card"), function(card){
+          return card.style.display !== "none";
+        });
+        section.style.display = (searching ? any : section.dataset.tab === current) ? "" : "none";
+      });
+      panel.querySelectorAll("#recipeTabs button").forEach(function(btn){
+        var on = !searching && btn.dataset.tab === current;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-pressed", on);
+      });
+    }
+    window.applyRecipeTabs = function(){ filterRecipeCards(search.value.trim().toLowerCase(), false); };
+    panel.querySelectorAll("#recipeTabs button").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        lsSet(LS_RECIPE_TAB, btn.dataset.tab);
+        search.value = "";
+        lsSet(LS_RECIPE_SEARCH, "");
+        updateSearchClearVisibility();
+        filterRecipeCards("", false);
+        document.getElementById("recipeToolbarList").scrollTop = 0;
+      });
+    });
 
     search.addEventListener("input", function(e){
       filterRecipeCards(e.target.value.trim().toLowerCase(), false);
@@ -2922,10 +2986,42 @@
       currencyList.innerHTML = "";
     }
 
-    var html = ids.map(function(id){
-      return itemRowHtml(id, itemsData[id]);
-    }).join("");
-    list.innerHTML = html;
+    var mode = lsGet(LS_INV_MODE) === "all" ? "all" : "mine";
+    var rowsHtml = function(groupIds){
+      return groupIds.map(function(id){ return itemRowHtml(id, itemsData[id]); }).join("");
+    };
+    if(mode === "mine"){
+      list.innerHTML = rowsHtml(ids) + '<p class="inv-empty" hidden></p>';
+    } else {
+      // One folder per section of the wiki's Project:Icon list, in the same order.
+      var folderOrder = ["Slime drops", "Hilichurl drops", "Treasure Hoarder drops", "Machine drops", "Fatui drops", "Whopperflower drops", "Vishap drops", "Fungus drops", "Nobushi drops", "Eremite drops", "Specter drops", "Boss drops", "Cooking plants", "Cooking meats", "Cooking spices", "Plants", "Seeds", "Ores", "Consumables / food", "Essential oils", "Fish", "Bait", "Billet", "Other items"];
+      var folders = {};
+      ids.forEach(function(id){
+        var key = itemsData[id].folder || "Other items";
+        (folders[key] = folders[key] || []).push(id);
+      });
+      var rank = function(key){
+        var i = folderOrder.indexOf(key);
+        return i === -1 ? folderOrder.length : i;
+      };
+      list.innerHTML = Object.keys(folders).sort(function(a, b){
+        return rank(a) - rank(b) || a.localeCompare(b);
+      }).map(function(key){
+        return '<details class="inv-group" data-group="' + key + '"><summary>' + key +
+          '<span>' + folders[key].length + '</span></summary>' + rowsHtml(folders[key]) + '</details>';
+      }).join("") + '<p class="inv-empty" hidden></p>';
+    }
+    document.querySelectorAll("#invMode button").forEach(function(btn){
+      var on = btn.dataset.mode === mode;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", on);
+      btn.onclick = function(){ lsSet(LS_INV_MODE, btn.dataset.mode); renderItemList(); };
+    });
+    list.querySelectorAll(".inv-group").forEach(function(group){
+      group.querySelector("summary").addEventListener("click", function(){
+        openInvGroups[group.dataset.group] = !group.open;
+      });
+    });
 
     bindQtyInputs(list, {
       onLast: function(){ document.getElementById("toStep2Btn").click(); },
@@ -2941,21 +3037,29 @@
 
     var searchInput = document.getElementById("itemSearch");
     var searchClear = document.getElementById("itemSearchClear");
-    var haveOnlyToggle = document.getElementById("haveOnlyToggle");
-
     function filterRows(){
       var q = searchInput.value.trim().toLowerCase();
-      var haveOnly = haveOnlyToggle.checked;
-      var rows = list.querySelectorAll(".item-row");
-      rows.forEach(function(row){
+      // Read the view live: listeners from earlier renders call this too.
+      var mine = lsGet(LS_INV_MODE) !== "all";
+      var shown = 0;
+      list.querySelectorAll(".item-row").forEach(function(row){
         var match = !q || row.dataset.search.indexOf(q) !== -1;
-        if(match && haveOnly){
-          var qtyInput = row.querySelector(".item-qty");
-          var val = qtyInput ? parseInt(qtyInput.value, 10) : 0;
-          if(isNaN(val) || val <= 0) match = false;
-        }
+        // My items lists what you hold; a search looks through everything.
+        // The row being typed in stays put, even while its box is empty.
+        if(!q && mine && !(inventory[row.dataset.id] > 0) && !row.contains(document.activeElement)) match = false;
         row.classList.toggle("is-hidden", !match);
+        if(match) shown++;
       });
+      list.querySelectorAll(".inv-group").forEach(function(group){
+        var any = !!group.querySelector(".item-row:not(.is-hidden)");
+        group.classList.toggle("is-hidden", !any);
+        group.open = q ? any : !!openInvGroups[group.dataset.group];
+      });
+      var empty = list.querySelector(".inv-empty");
+      if(empty){
+        empty.hidden = shown > 0;
+        empty.textContent = q ? "No item matches that search." : "Nothing yet. Paste your inventory, search for an item, or open All items.";
+      }
       searchClear.classList.toggle("is-visible", searchInput.value.length > 0);
     }
 
@@ -2965,7 +3069,6 @@
       filterRows();
       searchInput.focus();
     });
-    haveOnlyToggle.addEventListener("change", filterRows);
     filterRows();
   }
 
@@ -2978,7 +3081,14 @@
   function isUnlocked(skillId){
     var s = skillsData[skillId];
     if(!s.parent) return true;
-    return isMaxed(s.parent);
+    return (learned[s.parent] || 0) >= branchLevel(s.parent);
+  }
+
+  // Level the parent needs before its branches open: about half its max,
+  // but a 3-level skill needs Lv 2.
+  function branchLevel(parentId){
+    var max = skillsData[parentId].levels.length;
+    return max === 3 ? 2 : Math.max(1, Math.floor(max / 2));
   }
 
   function setLearnedLevel(skillId, newLevel){
@@ -2994,12 +3104,24 @@
 
   function renderSkillTree(){
     var container = document.getElementById("skillTree");
-    var html = topLevelIds
-      .slice()
-      .sort(function(a,b){ return skillsData[a].name.localeCompare(skillsData[b].name); })
-      .map(function(id){ return renderSkillGroup(id, false); })
-      .join("");
-    container.innerHTML = html;
+    // Same sections and order as the wiki's Skills page.
+    var tab = lsGet(LS_SKILL_TAB) || "normal";
+    container.innerHTML = SKILL_SECTIONS
+      .map(function(section){
+        var ids = topLevelIds.filter(function(id){ return (skillsData[id].category || "normal") === section[0]; });
+        if(!ids.length) return "";
+        return '<div class="skill-section" data-tab="' + (section[1] ? "alignment" : section[0]) + '">' +
+          (section[1] ? '<h3 class="skill-section-title">' + section[1] + '</h3>' : "") +
+          ids.map(function(id){ return renderSkillGroup(id, false); }).join("") + '</div>';
+      }).join("");
+    document.querySelectorAll("#skillTabs button").forEach(function(btn){
+      btn.onclick = function(){
+        lsSet(LS_SKILL_TAB, btn.dataset.tab);
+        document.getElementById("skillSearch").value = "";
+        applySkillFilter();
+      };
+      btn.classList.toggle("is-active", btn.dataset.tab === tab);
+    });
 
     container.querySelectorAll(".pip").forEach(function(pip){
       pip.addEventListener("click", function(){
@@ -3025,6 +3147,17 @@
       var match = !q || (group.dataset.search || "").indexOf(q) !== -1;
       group.classList.toggle("is-hidden", !match);
     });
+    // A search looks through every tab; otherwise only the chosen one shows.
+    var tab = lsGet(LS_SKILL_TAB) || "normal";
+    document.querySelectorAll("#skillTree .skill-section").forEach(function(section){
+      var show = q ? !!section.querySelector(".skill-group:not(.is-hidden)") : section.dataset.tab === tab;
+      section.classList.toggle("is-hidden", !show);
+    });
+    document.querySelectorAll("#skillTabs button").forEach(function(btn){
+      var on = !q && btn.dataset.tab === tab;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", on);
+    });
     clearBtn.classList.toggle("is-visible", input.value.length > 0);
   }
 
@@ -3044,12 +3177,25 @@
     var unlocked = isUnlocked(id);
     var lvl = learned[id] || 0;
 
+    var kids = childrenOf[id] || [];
+    var childHtml = kids.map(function(childId){ return renderSkillGroup(childId, true); }).join("");
+
+    // A locked branch is one line: its name and what opens it.
+    if(!unlocked){
+      return '<div class="skill-group is-branch is-locked" data-search="' + s.name.toLowerCase() + '">' +
+        '<div class="skill-locked-line">&#128274; <b>' + s.name + '</b> needs ' + skillsData[s.parent].name +
+        ' Lv ' + branchLevel(s.parent) + '</div></div>' + childHtml;
+    }
+
+    var shown = s.levels[Math.max(lvl, 1) - 1];
+    var effect = shown && shown.effect
+      ? '<div class="skill-effect"><b>' + (lvl ? "Now" : "Lv 1") + ':</b> ' + shown.effect + '</div>' : "";
+
     var pips = s.levels.map(function(levelData){
       var n = levelData.level;
       var filled = n <= lvl;
       var classes = ["pip"];
       if(filled) classes.push("is-filled");
-      if(!unlocked) classes.push("is-disabled");
       return (
         '<div class="' + classes.join(" ") + '" data-skill="' + id + '" data-level="' + n + '" ' +
         'title="Level ' + n + (levelData.tbd ? " (materials not yet documented)" : "") + '">' + n + '</div>'
@@ -3059,17 +3205,11 @@
       return acc + (i > 0 ? '<div class="pip-connector"></div>' : "") + pipHtml;
     }, "");
 
-    var lockNote = "";
-    if(!unlocked){
-      lockNote = '<div class="skill-lock-note">Max out ' + skillsData[s.parent].name + ' to unlock this branch.</div>';
-    }
-
     var unlockNote = s.unlock ? '<div class="skill-unlock">' + s.unlock + '</div>' : "";
     var arBadge = s.levels[0] && s.levels[0].ar != null ? '<span class="skill-ar">AR ' + s.levels[0].ar + '+</span>' : "";
 
     var groupClasses = ["skill-group"];
     if(isBranch) groupClasses.push("is-branch");
-    if(!unlocked) groupClasses.push("is-locked");
 
     var html =
       '<div class="' + groupClasses.join(" ") + '" data-search="' + s.name.toLowerCase() + '">' +
@@ -3079,17 +3219,11 @@
           arBadge +
         '</div>' +
         unlockNote +
-        lockNote +
+        effect +
         '<div class="pip-row">' + pipRow + '</div>' +
       '</div>';
 
-    var kids = childrenOf[id] || [];
-    kids.slice().sort(function(a,b){ return skillsData[a].name.localeCompare(skillsData[b].name); })
-      .forEach(function(childId){
-        html += renderSkillGroup(childId, true);
-      });
-
-    return html;
+    return html + childHtml;
   }
 
   // ---------- Calculate ----------

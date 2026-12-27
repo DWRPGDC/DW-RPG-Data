@@ -7,12 +7,14 @@
   "domain_reliquary": {
     "name": "Domain Reliquary",
     "icon": "Item Domain Reliquary - Tier III.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Other items"
   },
   "damaged_mask": {
     "name": "Damaged Mask",
     "icon": "Damaged Mask icon.png",
     "category": "drops",
+    "folder": "Hilichurl drops",
     "tier": 1,
     "group": "hilichurl"
   },
@@ -20,6 +22,7 @@
     "name": "Stained Mask",
     "icon": "Stained Mask icon.png",
     "category": "drops",
+    "folder": "Hilichurl drops",
     "tier": 2,
     "group": "hilichurl"
   },
@@ -27,6 +30,7 @@
     "name": "Ominous Mask",
     "icon": "Ominous Mask icon.png",
     "category": "drops",
+    "folder": "Hilichurl drops",
     "tier": 3,
     "group": "hilichurl"
   },
@@ -34,6 +38,7 @@
     "name": "Slime Condensate",
     "icon": "Slime Condensate icon.png",
     "category": "drops",
+    "folder": "Slime drops",
     "tier": 1,
     "group": "slime"
   },
@@ -41,6 +46,7 @@
     "name": "Slime Secretions",
     "icon": "Slime Secretions icon.webp",
     "category": "drops",
+    "folder": "Slime drops",
     "tier": 2,
     "group": "slime"
   },
@@ -48,6 +54,7 @@
     "name": "Slime Concentrate",
     "icon": "Slime Concentrate icon.webp",
     "category": "drops",
+    "folder": "Slime drops",
     "tier": 3,
     "group": "slime"
   },
@@ -55,6 +62,7 @@
     "name": "Vayuda Turquoise Sliver",
     "icon": "Vayuda Turquoise Sliver icon.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "tier": 1,
     "group": "boss"
   },
@@ -62,6 +70,7 @@
     "name": "Vayuda Turquoise Fragment",
     "icon": "Vayuda Turquoise Fragment icon.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "tier": 2,
     "group": "boss"
   },
@@ -69,6 +78,7 @@
     "name": "Vayuda Turquoise Chunk",
     "icon": "Vayuda Turquoise Chunk icon.png",
     "category": "drops",
+    "folder": "Boss drops",
     "tier": 3,
     "group": "boss"
   },
@@ -76,6 +86,7 @@
     "name": "Divining Scroll",
     "icon": "Divining Scroll icon.webp",
     "category": "drops",
+    "folder": "Hilichurl drops",
     "tier": 1,
     "group": "samachurl"
   },
@@ -83,6 +94,7 @@
     "name": "Sealed Scroll",
     "icon": "Sealed Scroll icon.png",
     "category": "drops",
+    "folder": "Hilichurl drops",
     "tier": 2,
     "group": "samachurl"
   },
@@ -90,6 +102,7 @@
     "name": "Forbidden Curse Scroll",
     "icon": "Forbidden Curse Scroll icon.webp",
     "category": "drops",
+    "folder": "Hilichurl drops",
     "tier": 3,
     "group": "samachurl"
   },
@@ -97,6 +110,7 @@
     "name": "Heavy Horn",
     "icon": "Heavy Horn icon.png",
     "category": "drops",
+    "folder": "Hilichurl drops",
     "tier": 1,
     "group": "lawachurl"
   },
@@ -104,6 +118,7 @@
     "name": "Black Bronze Horn",
     "icon": "Black Bronze Horn icon.webp",
     "category": "drops",
+    "folder": "Hilichurl drops",
     "tier": 2,
     "group": "lawachurl"
   },
@@ -111,6 +126,7 @@
     "name": "Black Crystal Horn",
     "icon": "Black Crystal Horn icon.webp",
     "category": "drops",
+    "folder": "Hilichurl drops",
     "tier": 3,
     "group": "lawachurl"
   },
@@ -118,6 +134,7 @@
     "name": "Treasure Hoarder Insignia",
     "icon": "Treasure Hoarder Insignia icon.webp",
     "category": "drops",
+    "folder": "Treasure Hoarder drops",
     "tier": 1,
     "group": "treasure_hoarder"
   },
@@ -125,6 +142,7 @@
     "name": "Silver Raven Insignia",
     "icon": "Silver Raven Insignia icon.webp",
     "category": "drops",
+    "folder": "Treasure Hoarder drops",
     "tier": 2,
     "group": "treasure_hoarder"
   },
@@ -132,6 +150,7 @@
     "name": "Golden Raven Insignia",
     "icon": "Golden Raven Insignia icon.webp",
     "category": "drops",
+    "folder": "Treasure Hoarder drops",
     "tier": 3,
     "group": "treasure_hoarder"
   },
@@ -139,6 +158,7 @@
     "name": "Chaos Device",
     "icon": "Item Chaos Device.webp",
     "category": "drops",
+    "folder": "Machine drops",
     "tier": 1,
     "group": "ruin_machine_1"
   },
@@ -146,6 +166,7 @@
     "name": "Chaos Circuit",
     "icon": "Item Chaos Circuit.webp",
     "category": "drops",
+    "folder": "Machine drops",
     "tier": 2,
     "group": "ruin_machine_1"
   },
@@ -153,6 +174,7 @@
     "name": "Hunter's Sacrificial Knife",
     "icon": "Hunter's Sacrificial Knife icon.webp",
     "category": "drops",
+    "folder": "Fatui drops",
     "tier": 1,
     "group": "fatui_agent"
   },
@@ -160,6 +182,7 @@
     "name": "Agent's Sacrificial Knife",
     "icon": "Agent's Sacrificial Knife icon.webp",
     "category": "drops",
+    "folder": "Fatui drops",
     "tier": 2,
     "group": "fatui_agent"
   },
@@ -167,6 +190,7 @@
     "name": "Inspector's Sacrificial Knife",
     "icon": "Inspector's Sacrificial Knife icon.webp",
     "category": "drops",
+    "folder": "Fatui drops",
     "tier": 3,
     "group": "fatui_agent"
   },
@@ -174,6 +198,7 @@
     "name": "Dismal Prism",
     "icon": "Dismal Prism icon.webp",
     "category": "drops",
+    "folder": "Fatui drops",
     "tier": 1,
     "group": "mirror_maiden"
   },
@@ -181,6 +206,7 @@
     "name": "Crystal Prism",
     "icon": "Crystal Prism icon.webp",
     "category": "drops",
+    "folder": "Fatui drops",
     "tier": 2,
     "group": "mirror_maiden"
   },
@@ -188,6 +214,7 @@
     "name": "Polarizing Prism",
     "icon": "Polarizing Prism icon.png",
     "category": "drops",
+    "folder": "Fatui drops",
     "tier": 3,
     "group": "mirror_maiden"
   },
@@ -195,12 +222,14 @@
     "name": "Tail of Boreas",
     "icon": "Item Tail of Boreas.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "group": "boss"
   },
   "old_handguard": {
     "name": "Old Handguard",
     "icon": "Item Old Handguard.webp",
     "category": "drops",
+    "folder": "Nobushi drops",
     "tier": 1,
     "group": "nobushi"
   },
@@ -208,6 +237,7 @@
     "name": "Kageuchi Handguard",
     "icon": "Item Kageuchi Handguard.webp",
     "category": "drops",
+    "folder": "Nobushi drops",
     "tier": 2,
     "group": "nobushi"
   },
@@ -215,6 +245,7 @@
     "name": "Famed Handguard",
     "icon": "Item Famed Handguard.webp",
     "category": "drops",
+    "folder": "Nobushi drops",
     "tier": 3,
     "group": "nobushi"
   },
@@ -222,6 +253,7 @@
     "name": "Inactivated Fungal Nucleus",
     "icon": "Item Inactivated Fungal Nucleus.webp",
     "category": "drops",
+    "folder": "Fungus drops",
     "tier": 1,
     "group": "fungus"
   },
@@ -229,6 +261,7 @@
     "name": "Dormant Fungal Nucleus",
     "icon": "Item Dormant Fungal Nucleus.webp",
     "category": "drops",
+    "folder": "Fungus drops",
     "tier": 2,
     "group": "fungus"
   },
@@ -236,6 +269,7 @@
     "name": "Robust Fungal Nucleus",
     "icon": "Item Robust Fungal Nucleus.webp",
     "category": "drops",
+    "folder": "Fungus drops",
     "tier": 3,
     "group": "fungus"
   },
@@ -243,6 +277,7 @@
     "name": "Faded Red Satin",
     "icon": "Item Faded Red Satin.webp",
     "category": "drops",
+    "folder": "Eremite drops",
     "tier": 1,
     "group": "eremite"
   },
@@ -250,6 +285,7 @@
     "name": "Trimmed Red Silk",
     "icon": "Item Trimmed Red Silk.webp",
     "category": "drops",
+    "folder": "Eremite drops",
     "tier": 2,
     "group": "eremite"
   },
@@ -257,6 +293,7 @@
     "name": "Rich Red Brocade",
     "icon": "Item Rich Red Brocade.webp",
     "category": "drops",
+    "folder": "Eremite drops",
     "tier": 3,
     "group": "eremite"
   },
@@ -264,6 +301,7 @@
     "name": "Prithiva Topaz Sliver",
     "icon": "Item Prithiva Topaz Sliver.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "tier": 1,
     "group": "boss"
   },
@@ -271,6 +309,7 @@
     "name": "Prithiva Topaz Fragment",
     "icon": "Item Prithiva Topaz Fragment.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "tier": 2,
     "group": "boss"
   },
@@ -278,6 +317,7 @@
     "name": "Prithiva Topaz Chunk",
     "icon": "Item Prithiva Topaz Chunk.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "tier": 3,
     "group": "boss"
   },
@@ -285,225 +325,267 @@
     "name": "Dvalin's Sigh",
     "icon": "Item Dvalins Sigh.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "group": "boss"
   },
   "dvalins_plume": {
     "name": "Dvalin's Plume",
     "icon": "Item Dvalins Plume.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "group": "boss"
   },
   "berry": {
     "name": "Berry",
     "icon": "Item Berry.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Cooking plants"
   },
   "sweet_flower": {
     "name": "Sweet Flower",
     "icon": "Item Sweet Flower.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Cooking plants"
   },
   "carrot": {
     "name": "Carrot",
     "icon": "Item Carrot.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Cooking plants"
   },
   "raw_meat": {
     "name": "Raw Meat",
     "icon": "Item Raw Meat.webp",
-    "category": "consumables"
+    "category": "consumables",
+    "folder": "Cooking meats"
   },
   "fowl": {
     "name": "Fowl",
     "icon": "Item Fowl.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Cooking meats"
   },
   "sunsettia": {
     "name": "Sunsettia",
     "icon": "Item Sunsettia.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Cooking plants"
   },
   "apple": {
     "name": "Apple",
     "icon": "Item Apple.webp",
-    "category": "consumables"
+    "category": "consumables",
+    "folder": "Cooking plants"
   },
   "calla_lily": {
     "name": "Calla Lily",
     "icon": "Item Calla Lily.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Plants"
   },
   "bird_egg": {
     "name": "Bird Egg",
     "icon": "Bird Egg icon.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Cooking meats"
   },
   "flour": {
     "name": "Flour",
     "icon": "Item Flour.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Cooking spices"
   },
   "matsutake": {
     "name": "Matsutake",
     "icon": "Item Matsutake.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Cooking plants"
   },
   "mushroom": {
     "name": "Mushroom",
     "icon": "Mushroom icon.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Cooking plants"
   },
   "valberry": {
     "name": "Valberry",
     "icon": "Valberry icon.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Plants"
   },
   "wolfhook": {
     "name": "Wolfhook",
     "icon": "Wolfhook icon.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Plants"
   },
   "windwheel_aster": {
     "name": "Windwheel Aster",
     "icon": "Windwheel Aster icon.png",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Plants"
   },
   "small_lamp_grass": {
     "name": "Small Lamp Grass",
     "icon": "Small Lamp Grass icon.png",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Plants"
   },
   "cecilia": {
     "name": "Cecilia",
     "icon": "Cecilia icon.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Plants"
   },
   "carrot_seed": {
     "name": "Carrot Seed",
     "icon": "Carrot Seed icon.png",
     "category": "misc",
+    "folder": "Seeds",
     "group": "seeds"
   },
   "sweet_flower_seed": {
     "name": "Sweet Flower Seed",
     "icon": "Sweet Flower Seed icon.png",
     "category": "misc",
+    "folder": "Seeds",
     "group": "seeds"
   },
   "windwheel_aster_seed": {
     "name": "Windwheel Aster Seed",
     "icon": "Windwheel Aster Seed icon.png",
     "category": "misc",
+    "folder": "Seeds",
     "group": "seeds"
   },
   "small_lamp_grass_seed": {
     "name": "Small Lamp Grass Seed",
     "icon": "Small Lamp Grass Seed icon.webp",
     "category": "misc",
+    "folder": "Seeds",
     "group": "seeds"
   },
   "valberry_seed": {
     "name": "Valberry Seed",
     "icon": "Item Valberry Seed.webp",
     "category": "misc",
+    "folder": "Seeds",
     "group": "seeds"
   },
   "cecilia_seed": {
     "name": "Cecilia Seed",
     "icon": "Cecilia Seed icon.webp",
     "category": "misc",
+    "folder": "Seeds",
     "group": "seeds"
   },
   "naku_weed_seed": {
     "name": "Naku Weed Seed",
     "icon": "Item Naku Weed Seed.webp",
     "category": "misc",
+    "folder": "Seeds",
     "group": "seeds"
   },
   "silk_flower_seed": {
     "name": "Silk Flower Seed",
     "icon": "Item Silk Flower Seed.webp",
     "category": "misc",
+    "folder": "Seeds",
     "group": "seeds"
   },
   "qingxin_seed": {
     "name": "Qingxin Seed",
     "icon": "Item Qingxin Seed.webp",
     "category": "misc",
+    "folder": "Seeds",
     "group": "seeds"
   },
   "iron_chunk": {
     "name": "Iron Chunk",
     "icon": "Iron Chunk icon.png",
     "category": "misc",
+    "folder": "Ores",
     "group": "ores"
   },
   "crystal_chunk": {
     "name": "Crystal Chunk",
     "icon": "Crystal Chunk icon.png",
     "category": "misc",
+    "folder": "Ores",
     "group": "ores"
   },
   "noctilucous_jade": {
     "name": "Noctilucous Jade",
     "icon": "Noctilucous Jade icon.webp",
     "category": "misc",
+    "folder": "Ores",
     "group": "ores"
   },
   "chilled_meat": {
     "name": "Chilled Meat",
     "icon": "Chilled Meat icon.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Cooking meats"
   },
   "fish": {
     "name": "Fish",
     "icon": "Item Fish.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Cooking meats"
   },
   "crab": {
     "name": "Crab",
     "icon": "Item Crab.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Cooking meats"
   },
   "radish": {
     "name": "Radish",
     "icon": "Item Radish.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Cooking plants"
   },
   "crimson_agate": {
     "name": "Crimson Agate",
     "icon": "Item Crimson Agate.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Other items"
   },
   "butter": {
     "name": "Butter",
     "icon": "Item Butter.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Cooking spices"
   },
   "pepper": {
     "name": "Pepper",
     "icon": "Item Pepper.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Cooking spices"
   },
   "sugar": {
     "name": "Sugar",
     "icon": "Item Sugar.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Cooking spices"
   },
   "almond": {
     "name": "Almond",
     "icon": "Item Almond.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Cooking plants"
   },
   "milk": {
     "name": "Milk",
     "icon": "Item Milk.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Cooking spices"
   },
   "whopperflower_nectar": {
     "name": "Whopperflower Nectar",
     "icon": "Item Whopperflower Nectar.webp",
     "category": "drops",
+    "folder": "Whopperflower drops",
     "tier": 1,
     "group": "whopperflower"
   },
@@ -511,6 +593,7 @@
     "name": "Shimmering Nectar",
     "icon": "Item Shimmering Nectar.webp",
     "category": "drops",
+    "folder": "Whopperflower drops",
     "tier": 2,
     "group": "whopperflower"
   },
@@ -518,6 +601,7 @@
     "name": "Fragile Bone Shard",
     "icon": "Item Fragile Bone Shard.webp",
     "category": "drops",
+    "folder": "Vishap drops",
     "tier": 1,
     "group": "vishap"
   },
@@ -525,6 +609,7 @@
     "name": "Sturdy Bone Shard",
     "icon": "Item Sturdy Bone Shard.webp",
     "category": "drops",
+    "folder": "Vishap drops",
     "tier": 2,
     "group": "vishap"
   },
@@ -532,245 +617,287 @@
     "name": "Bloodjade Branch",
     "icon": "Item Bloodjade Branch.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "group": "boss"
   },
   "fractured_bit": {
     "name": "Fractured Bit",
     "icon": "Item Fractured Fruit Bit.webp",
     "category": "drops",
+    "folder": "Other items",
     "group": "unique"
   },
   "silk_flower": {
     "name": "Silk Flower",
     "icon": "Item Silk Flower.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Plants"
   },
   "qingxin": {
     "name": "Qingxin",
     "icon": "Item Qingxin.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Plants"
   },
   "naku_weed": {
     "name": "Naku Weed",
     "icon": "Item Naku Weed.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Plants"
   },
   "sakura_bloom": {
     "name": "Sakura Bloom",
     "icon": "Item Sakura Bloom.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Plants"
   },
   "kalpalata_lotus": {
     "name": "Kalpalata Lotus",
     "icon": "Item Kalpalata Lotus.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Plants"
   },
   "jueyun_chili": {
     "name": "Jueyun Chili",
     "icon": "Item Jueyun Chili.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Plants"
   },
   "cor_lapis": {
     "name": "Cor Lapis",
     "icon": "Item Cor Lapis.webp",
     "category": "misc",
+    "folder": "Ores",
     "group": "ores"
   },
   "amethyst_lump": {
     "name": "Amethyst Lump",
     "icon": "Item Amethyst Lump.webp",
     "category": "misc",
+    "folder": "Ores",
     "group": "ores"
   },
   "magical_crystal_chunk": {
     "name": "Magical Crystal Chunk",
     "icon": "Item Magical Crystal Chunk.webp",
     "category": "misc",
+    "folder": "Ores",
     "group": "ores"
   },
   "electro_sigil": {
     "name": "Electro Sigil",
     "icon": "Item Electro Sigil.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Other items"
   },
   "adeptus_temptation": {
     "name": "Adeptus' Temptation",
     "icon": "Foods/Item Adeptus Temptation.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "cookable"
   },
   "almond_tofu": {
     "name": "Almond Tofu",
     "icon": "Foods/Item Almond Tofu.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "cookable"
   },
   "berries_and_fried_meat": {
     "name": "Berries and Fried Meat",
     "icon": "Foods/Item Berries and Fried Meat.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "cookable"
   },
   "biryani": {
     "name": "Biryani",
     "icon": "Foods/Item Biryani.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "cookable"
   },
   "borscht": {
     "name": "Borscht",
     "icon": "Foods/Item Borscht.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "cookable"
   },
   "butter_chicken": {
     "name": "Butter Chicken",
     "icon": "Foods/Item Butter Chicken.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "cookable"
   },
   "chicken_mushroom_skewer": {
     "name": "Chicken Mushroom Skewer",
     "icon": "Foods/Item Chicken-Mushroom Skewer.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "cookable"
   },
   "consomme": {
     "name": "Consommé",
     "icon": "Foods/Item Consomme.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "cookable"
   },
   "mondstadt_grilled_fish": {
     "name": "Mondstadt Grilled Fish",
     "icon": "Foods/Item Mondstadt Grilled Fish.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "cookable"
   },
   "radish_veggie_soup": {
     "name": "Radish Veggie Soup",
     "icon": "Foods/Item Radish Veggie Soup.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "cookable"
   },
   "steak": {
     "name": "Steak",
     "icon": "Foods/Item Steak.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "cookable"
   },
   "sticky_honey_roast": {
     "name": "Sticky Honey Roast",
     "icon": "Foods/Item Sticky Honey Roast.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "cookable"
   },
   "sweet_madame": {
     "name": "Sweet Madame",
     "icon": "Foods/Item Sweet Madame.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "cookable"
   },
   "tea_break_pancake": {
     "name": "Tea Break Pancake",
     "icon": "Foods/Item Tea Break Pancake.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "cookable"
   },
   "teyvat_fried_egg": {
     "name": "Teyvat Fried Egg",
     "icon": "Foods/Item Teyvat Fried Egg.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "cookable"
   },
   "a_jug_of_wine": {
     "name": "A Jug of Wine",
     "icon": "Foods/Item A Jug of Wine.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "dawn_winery_menu"
   },
   "barbatos_ratatouille": {
     "name": "Barbatos Ratatouille",
     "icon": "Foods/Item Barbatos Ratatouille.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "dawn_winery_menu"
   },
   "calla_lily_seafood_soup": {
     "name": "Calla Lily Seafood Soup",
     "icon": "Foods/Item Calla Lily Seafood Soup.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "dawn_winery_menu"
   },
   "cream_stew": {
     "name": "Cream Stew",
     "icon": "Foods/Item Cream Stew.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "dawn_winery_menu"
   },
   "moon_pie": {
     "name": "Moon Pie",
     "icon": "Foods/Item Moon Pie.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "dawn_winery_menu"
   },
   "mushroom_pizza": {
     "name": "Mushroom Pizza",
     "icon": "Foods/Item Mushroom Pizza.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "dawn_winery_menu"
   },
   "sunset_berry_tea": {
     "name": "Sunset Berry Tea",
     "icon": "Foods/Item Sunset Berry Tea.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "cookable"
   },
   "unmoving_essential_oil": {
     "name": "Unmoving Essential Oil",
     "icon": "Foods/Item Unmoving Essential Oil.webp",
     "category": "consumables",
+    "folder": "Essential oils",
     "group": "potions"
   },
   "gushing_essential_oil": {
     "name": "Gushing Essential Oil",
     "icon": "Foods/Item Gushing Essential Oil.webp",
     "category": "consumables",
+    "folder": "Essential oils",
     "group": "potions"
   },
   "frosting_essential_oil": {
     "name": "Frosting Essential Oil",
     "icon": "Foods/Item Frosting Essential Oil.webp",
     "category": "consumables",
+    "folder": "Essential oils",
     "group": "potions"
   },
   "streaming_essential_oil": {
     "name": "Streaming Essential Oil",
     "icon": "Foods/Item Streaming Essential Oil.webp",
     "category": "consumables",
+    "folder": "Essential oils",
     "group": "potions"
   },
   "flaming_essential_oil": {
     "name": "Flaming Essential Oil",
     "icon": "Foods/Item Flaming Essential Oil.webp",
     "category": "consumables",
+    "folder": "Essential oils",
     "group": "potions"
   },
   "shocking_essential_oil": {
     "name": "Shocking Essential Oil",
     "icon": "Foods/Item Shocking Essential Oil.webp",
     "category": "consumables",
+    "folder": "Essential oils",
     "group": "potions"
   },
   "forest_essential_oil": {
     "name": "Forest Essential Oil",
     "icon": "Foods/Item Forest Essential Oil.webp",
     "category": "consumables",
+    "folder": "Essential oils",
     "group": "potions"
   },
   "fossilized_bone_shard": {
     "name": "Fossilized Bone Shard",
     "icon": "Item Fossilized Bone Shard.webp",
     "category": "drops",
+    "folder": "Vishap drops",
     "group": "vishap",
     "tier": 3
   },
@@ -778,6 +905,7 @@
     "name": "Spectral Husk",
     "icon": "Item Spectral Husk.webp",
     "category": "drops",
+    "folder": "Specter drops",
     "group": "specter",
     "tier": 1
   },
@@ -785,6 +913,7 @@
     "name": "Spectral Heart",
     "icon": "Item Spectral Heart.webp",
     "category": "drops",
+    "folder": "Specter drops",
     "group": "specter",
     "tier": 2
   },
@@ -792,6 +921,7 @@
     "name": "Spectral Nucleus",
     "icon": "Item Spectral Nucleus.webp",
     "category": "drops",
+    "folder": "Specter drops",
     "group": "specter",
     "tier": 3
   },
@@ -799,6 +929,7 @@
     "name": "Vayuda Turquoise Gemstone",
     "icon": "Item Vayuda Turquoise Gemstone.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "group": "boss",
     "tier": 4
   },
@@ -806,6 +937,7 @@
     "name": "Prithiva Topaz Gemstone",
     "icon": "Item Prithiva Topaz Gemstone.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "group": "boss",
     "tier": 4
   },
@@ -813,360 +945,421 @@
     "name": "Ring of Boreas",
     "icon": "Item Ring of Boreas.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "group": "boss"
   },
   "spirit_locket_of_boreas": {
     "name": "Spirit Locket of Boreas",
     "icon": "Item Spirit Locket of Boreas.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "group": "boss"
   },
   "gilded_scale": {
     "name": "Gilded Scale",
     "icon": "Item Gilded Scale.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "group": "boss"
   },
   "dragon_lords_crown": {
     "name": "Dragon Lord's Crown",
     "icon": "Item Dragon Lords Crown.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "group": "boss"
   },
   "hoarfrost_core": {
     "name": "Hoarfrost Core",
     "icon": "Item Hoarfrost Core.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "group": "boss"
   },
   "everflame_seed": {
     "name": "Everflame Seed",
     "icon": "Item Everflame Seed.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "group": "boss"
   },
   "dvalins_claw": {
     "name": "Dvalin's Claw",
     "icon": "Item Dvalins Claw.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "group": "boss"
   },
   "shadow_of_the_warrior": {
     "name": "Shadow of the Warrior",
     "icon": "Item Shadow of the Warrior.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "group": "boss"
   },
   "tusk_of_monoceros_caeli": {
     "name": "Tusk of Monoceros Caeli",
     "icon": "Item Tusk of Monoceros Caeli.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "group": "boss"
   },
   "shard_of_a_foul_legacy": {
     "name": "Shard of a Foul Legacy",
     "icon": "Item Shard of a Foul Legacy.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "group": "boss"
   },
   "ashen_heart": {
     "name": "Ashen Heart",
     "icon": "Item Ashen Heart.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "group": "boss"
   },
   "hellfire_butterfly": {
     "name": "Hellfire Butterfly",
     "icon": "Item Hellfire Butterfly.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "group": "boss"
   },
   "molten_moment": {
     "name": "Molten Moment",
     "icon": "Item Molten Moment.webp",
     "category": "drops",
+    "folder": "Boss drops",
     "group": "boss"
   },
   "sea_ganoderma": {
     "name": "Sea Ganoderma",
     "icon": "Item Sea Ganoderma.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Plants"
   },
   "rukkhashava_mushrooms": {
     "name": "Rukkhashava Mushrooms",
     "icon": "Item Rukkhashava Mushrooms.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Plants"
   },
   "goulash": {
     "name": "Goulash",
     "icon": "Foods/Item Goulash.webp",
     "category": "consumables",
+    "folder": "Consumables / food",
     "group": "cookable"
   },
   "medaka": {
     "name": "Medaka",
     "icon": "../Misc/Fishes/Item_Medaka.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "aizen_medaka": {
     "name": "Aizen Medaka",
     "icon": "../Misc/Fishes/Item_Aizen_Medaka.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "glaze_medaka": {
     "name": "Glaze Medaka",
     "icon": "../Misc/Fishes/Item_Glaze_Medaka.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "sweet_flower_medaka": {
     "name": "Sweet-Flower Medaka",
     "icon": "../Misc/Fishes/Item_Sweet-Flower_Medaka.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "crystalfish": {
     "name": "Crystalfish",
     "icon": "../Misc/Fishes/Item_Crystalfish.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "dawncatcher": {
     "name": "Dawncatcher",
     "icon": "../Misc/Fishes/Item_Dawncatcher.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "tea_colored_shirakodai": {
     "name": "Tea-Colored Shirakodai",
     "icon": "../Misc/Fishes/Item_Tea-Colored_Shirakodai.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "brown_shirakodai": {
     "name": "Brown Shirakodai",
     "icon": "../Misc/Fishes/Item_Brown_Shirakodai.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "venomspine_fish": {
     "name": "Venomspine Fish",
     "icon": "../Misc/Fishes/Item_Venomspine_Fish.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "betta": {
     "name": "Betta",
     "icon": "../Misc/Fishes/Item_Betta.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "pufferfish": {
     "name": "Pufferfish",
     "icon": "../Misc/Fishes/Item_Pufferfish.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "bitter_pufferfish": {
     "name": "Bitter Pufferfish",
     "icon": "../Misc/Fishes/Item_Bitter_Pufferfish.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "akai_maou": {
     "name": "Akai Maou",
     "icon": "../Misc/Fishes/Item_Akai_Maou.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "snowstrider": {
     "name": "Snowstrider",
     "icon": "../Misc/Fishes/Item_Snowstrider.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "golden_koi": {
     "name": "Golden Koi",
     "icon": "../Misc/Fishes/Item_Golden_Koi.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "rusty_koi": {
     "name": "Rusty Koi",
     "icon": "../Misc/Fishes/Item_Rusty_Koi.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "abiding_angelfish": {
     "name": "Abiding Angelfish",
     "icon": "../Misc/Fishes/Item_Abiding_Angelfish.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "raimei_angelfish": {
     "name": "Raimei Angelfish",
     "icon": "../Misc/Fishes/Item_Raimei_Angelfish.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "purple_shirakodai": {
     "name": "Purple Shirakodai",
     "icon": "../Misc/Fishes/Item_Purple_Shirakodai.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "lunged_stickleback": {
     "name": "Lunged Stickleback",
     "icon": "../Misc/Fishes/Item_Lunged_Stickleback.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "moonfin": {
     "name": "Moonfin",
     "icon": "../Misc/Fishes/Item_Moonfin.webp",
     "category": "misc",
+    "folder": "Fish",
     "group": "fish"
   },
   "fruit_paste_bait": {
     "name": "Fruit Paste Bait",
     "icon": "../Misc/Item_Fruit_Paste_Bait.webp",
     "category": "misc",
+    "folder": "Bait",
     "group": "bait"
   },
   "redrot_bait": {
     "name": "Redrot Bait",
     "icon": "../Misc/Item_Redrot_Bait.webp",
     "category": "misc",
+    "folder": "Bait",
     "group": "bait"
   },
   "sugardew_bait": {
     "name": "Sugardew Bait",
     "icon": "../Misc/Item_Sugardew_Bait.webp",
     "category": "misc",
+    "folder": "Bait",
     "group": "bait"
   },
   "fake_fly_bait": {
     "name": "Fake Fly Bait",
     "icon": "../Misc/Item_Fake_Fly_Bait.webp",
     "category": "misc",
+    "folder": "Bait",
     "group": "bait"
   },
   "false_worm_bait": {
     "name": "False Worm Bait",
     "icon": "../Misc/Item_False_Worm_Bait.webp",
     "category": "misc",
+    "folder": "Bait",
     "group": "bait"
   },
   "northlander_sword_billet": {
     "name": "Northlander Sword Billet",
     "icon": "Item Northlander Sword Billet.webp",
     "category": "misc",
+    "folder": "Billet",
     "group": "billet"
   },
   "northlander_claymore_billet": {
     "name": "Northlander Claymore Billet",
     "icon": "Item Northlander Claymore Billet.webp",
     "category": "misc",
+    "folder": "Billet",
     "group": "billet"
   },
   "northlander_polearm_billet": {
     "name": "Northlander Polearm Billet",
     "icon": "Item Northlander Polearm Billet.webp",
     "category": "misc",
+    "folder": "Billet",
     "group": "billet"
   },
   "northlander_catalyst_billet": {
     "name": "Northlander Catalyst Billet",
     "icon": "Item Northlander Catalyst Billet.webp",
     "category": "misc",
+    "folder": "Billet",
     "group": "billet"
   },
   "northlander_bow_billet": {
     "name": "Northlander Bow Billet",
     "icon": "Item Northlander Bow Billet.webp",
     "category": "misc",
+    "folder": "Billet",
     "group": "billet"
   },
   "midlander_sword_billet": {
     "name": "Midlander Sword Billet",
     "icon": "Item Midlander Sword Billet.webp",
     "category": "misc",
+    "folder": "Billet",
     "group": "billet"
   },
   "midlander_claymore_billet": {
     "name": "Midlander Claymore Billet",
     "icon": "Item Midlander Claymore Billet.webp",
     "category": "misc",
+    "folder": "Billet",
     "group": "billet"
   },
   "midlander_polearm_billet": {
     "name": "Midlander Polearm Billet",
     "icon": "Item Midlander Polearm Billet.webp",
     "category": "misc",
+    "folder": "Billet",
     "group": "billet"
   },
   "midlander_catalyst_billet": {
     "name": "Midlander Catalyst Billet",
     "icon": "Item Midlander Catalyst Billet.webp",
     "category": "misc",
+    "folder": "Billet",
     "group": "billet"
   },
   "midlander_bow_billet": {
     "name": "Midlander Bow Billet",
     "icon": "Item Midlander Bow Billet.webp",
     "category": "misc",
+    "folder": "Billet",
     "group": "billet"
   },
   "borderland_sword_billet": {
     "name": "Borderland Sword Billet",
     "icon": "Item Borderland Sword Billet.webp",
     "category": "misc",
+    "folder": "Billet",
     "group": "billet"
   },
   "borderland_claymore_billet": {
     "name": "Borderland Claymore Billet",
     "icon": "Item Borderland Claymore Billet.webp",
     "category": "misc",
+    "folder": "Billet",
     "group": "billet"
   },
   "borderland_polearm_billet": {
     "name": "Borderland Polearm Billet",
     "icon": "Item Borderland Polearm Billet.webp",
     "category": "misc",
+    "folder": "Billet",
     "group": "billet"
   },
   "borderland_catalyst_billet": {
     "name": "Borderland Catalyst Billet",
     "icon": "Item Borderland Catalyst Billet.webp",
     "category": "misc",
+    "folder": "Billet",
     "group": "billet"
   },
   "borderland_bow_billet": {
     "name": "Borderland Bow Billet",
     "icon": "Item Borderland Bow Billet.webp",
     "category": "misc",
+    "folder": "Billet",
     "group": "billet"
   },
   "little_dried_flower": {
     "name": "Little Dried Flower",
     "icon": "../Misc/Item_Little_Dried_Flower.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Other items"
   },
   "letter": {
     "name": "Letter",
     "icon": "../Misc/Item_Letter.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Other items"
   },
   "glimmering_essence": {
     "name": "Glimmering Essence",
     "icon": "Item Glimmering Essence.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Other items"
   },
   "shiny_flotsam": {
     "name": "Shiny Flotsam",
     "icon": "../Misc/Item_Shiny_Flotsam.webp",
-    "category": "misc"
+    "category": "misc",
+    "folder": "Other items"
   }
 }
