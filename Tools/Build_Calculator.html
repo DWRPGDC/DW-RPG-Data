@@ -10731,5 +10731,10 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('Offline mode unavailable', e)));
 }
 </script>
+<script src="tools-nav.js"></script>
+<script>
+// Phone Back is handled above by initBackButton, so only the menu is needed here.
+if(window.ToolsNav) ToolsNav.addMenu(document.body);
+</script>
 </body>
 </html>

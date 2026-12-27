@@ -3607,5 +3607,27 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('Offline mode unavailable', e)));
 }
 </script>
+<script src="tools-nav.js"></script>
+<script>
+(function(){
+  if(!window.ToolsNav) return;
+  var $ = function(id){ return document.getElementById(id); };
+  ToolsNav.addMenu(document.querySelector(".wrap"));
+  var closeClass = function(el){ return { el: el, close: function(){ el.classList.remove("is-open"); } }; };
+  var closeButton = function(el, id){ return { el: el, close: function(){ $(id).click(); } }; };
+  var stage = function(){ var el = document.querySelector(".stage.is-active"); return el ? parseInt(el.id.slice(5), 10) : 1; };
+  ToolsNav.handleBack({
+    popups: [
+      closeClass($("helpPanel")),
+      closeClass($("settingsPanel")),
+      closeButton($("recipeToolbar"), "recipeToolbarClose"),
+      closeButton($("confirmOverlay"), "confirmCancelBtn")
+    ],
+    steps: function(){ return stage() - 1; },
+    stepBack: function(){ $(stage() === 3 ? "backTo2Btn" : "backTo1Btn").click(); },
+    watch: Array.prototype.slice.call(document.querySelectorAll(".stage"))
+  });
+})();
+</script>
 </body>
 </html>

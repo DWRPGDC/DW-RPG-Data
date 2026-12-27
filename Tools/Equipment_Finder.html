@@ -304,6 +304,12 @@
   .grid.is-list .card-actions{ flex:0 0 auto; gap:4px; margin:0; }
   .grid.is-list .card-compare-btn, .grid.is-list .card-diff-btn{ flex:0 0 auto; align-self:center; padding:6px 7px; font-size:10.5px; }
 
+  .clear-filters-btn{
+    background:none; border:none; padding:4px 0; cursor:pointer; color:var(--ink-dim);
+    font-family:'JetBrains Mono', monospace; font-size:11px; text-decoration:underline;
+  }
+  .clear-filters-btn[hidden]{ display:none; }
+
   .empty-state{
     text-align:center;
     padding:60px 20px;
@@ -1275,6 +1281,7 @@
             <li><b>Finder:</b> Search by name and sort the results. Weapons can also be filtered by type, and both weapons and artifacts can be filtered by world level.</li>
             <li><b>Compare:</b> Add several weapons or artifact sets to see their full stats side by side. Swipe to see more. Drag a card (or column) by its grip handle to reorder, or use Sort to order by a stat.</li>
             <li><b>Differentiator:</b> Pick exactly two weapons or artifact sets to see which one wins on each stat, and by how much. Tap the VS button to swap sides.</li>
+            <li>The Finder remembers your filters and sort. Tap <b>Clear filters</b> to reset them.</li>
             <li>Toggle <b>Dark mode</b> in Settings any time.</li>
             <li>Turn on <b>Remember selections</b> in Settings to keep your Compare and Differentiator picks saved in this browser between visits (off by default).</li>
             <li>Turn on <b>Remember last tab</b> in Settings to reopen the tab you last had open (off by default).</li>
@@ -1349,6 +1356,7 @@
             <option value="dex-asc">DEX (low-high)</option>
           </select>
         </div>
+        <button type="button" class="clear-filters-btn" id="clearFiltersBtn" hidden>Clear filters</button>
       </div>
 
       <div class="star-prefix-bar" id="finderAscBar"></div>
@@ -1476,6 +1484,7 @@
             <option value="dex-asc">DEX (low-high)</option>
           </select>
         </div>
+        <button type="button" class="clear-filters-btn" id="clearArtifactFiltersBtn" hidden>Clear filters</button>
       </div>
       <div class="list-toolbar">
         <div class="result-count" id="artifactResultCount"></div>
@@ -1925,6 +1934,7 @@
     bar.querySelectorAll("[data-asc]").forEach(function(btn){
       btn.addEventListener("click", function(){
         finderAsc = parseInt(btn.dataset.asc, 10);
+        weaponFilters.save();
         renderFinderAscBar();
         render();
       });
@@ -1983,6 +1993,8 @@
   /* ---------- Persistence ---------- */
   var LS_THEME = "weaponFinder_theme";
   var LS_LAYOUT = "weaponFinder_layout";
+  var LS_FILTERS = "weaponFinder_filters";
+  var LS_ARTIFACT_FILTERS = "weaponFinder_artifactFilters";
   var LS_REMEMBER_SELECTIONS = "weaponFinder_rememberSelections";
   var LS_REMEMBER_LAST_TAB = "weaponFinder_rememberLastTab";
   var LS_COMPARE_LIST = "weaponFinder_compareList";
@@ -2133,6 +2145,7 @@
         if(w.dex === undefined) w.dex = "-";
       });
       populateFilters();
+      weaponFilters.restore();
       renderFinderAscBar();
       // The bars were first drawn before the data arrived; redraw so Ascension shows.
       renderStarPrefixBar("compareStarPrefixBar", "compareWeapon", compareWeaponStarPrefix, renderCompare);
@@ -2840,6 +2853,58 @@
     return sorted;
   }
 
+  // Keeps a Finder's filters between visits. The search box is not saved.
+  function rememberFilters(cfg){
+    var selects = cfg.selectIds.map(function(id){ return document.getElementById(id); });
+    var search = document.getElementById(cfg.searchId);
+    var clearBtn = document.getElementById(cfg.buttonId);
+    var defaults = selects.map(function(el){ return el.value; });
+    function changed(){
+      return selects.some(function(el, i){ return el.value !== defaults[i]; }) || !!(cfg.getAsc && cfg.getAsc());
+    }
+    function refreshButton(){ clearBtn.hidden = !changed() && !search.value; }
+    function save(){
+      var data = {};
+      selects.forEach(function(el){ data[el.id] = el.value; });
+      if(cfg.getAsc) data.asc = cfg.getAsc();
+      lsSet(cfg.key, data);
+      refreshButton();
+    }
+    function set(data){
+      selects.forEach(function(el, i){
+        var value = data && data[el.id];
+        var exists = Array.prototype.some.call(el.options, function(o){ return o.value === value; });
+        el.value = exists ? value : defaults[i];
+        cfg.dropdowns[i].sync();
+      });
+      if(cfg.setAsc) cfg.setAsc((data && data.asc) || 0);
+      refreshButton();
+    }
+    selects.forEach(function(el){ el.addEventListener("change", save); });
+    search.addEventListener("input", refreshButton);
+    clearBtn.addEventListener("click", function(){
+      search.value = "";
+      set(null);
+      lsRemove(cfg.key);
+      cfg.render();
+    });
+    return { save: save, restore: function(){ set(lsGet(cfg.key)); } };
+  }
+
+  var weaponFilters = rememberFilters({
+    key: LS_FILTERS,
+    selectIds: ["typeFilter", "wlFilter", "sortSelect", "statSortSelect"],
+    dropdowns: [typeFilterDropdown, wlFilterDropdown, sortSelectDropdown, statSortSelectDropdown],
+    searchId: "searchInput",
+    buttonId: "clearFiltersBtn",
+    getAsc: function(){ return finderAsc; },
+    setAsc: function(value){
+      finderAsc = Math.min(value, topAscensionOfAll());
+      renderFinderAscBar();
+    },
+    render: function(){ render(); }
+  });
+
   function render(){
     var query = elSearchInput.value.trim().toLowerCase();
     var type = elTypeFilter.value;
@@ -3427,6 +3492,7 @@
       });
       document.getElementById("artifactFinderEmpty").style.display = artifactSets.length ? "none" : "";
       populateArtifactFilters();
+      artifactFilters.restore();
       renderArtifactGrid();
 
       if(rememberSelectionsEnabled){
@@ -3546,6 +3612,15 @@
     });
   });
   applyLayout(lsGet(LS_LAYOUT));
+
+  var artifactFilters = rememberFilters({
+    key: LS_ARTIFACT_FILTERS,
+    selectIds: ["artifactWlFilter", "artifactSortSelect", "artifactStatSortSelect"],
+    dropdowns: [artifactWlFilterDropdown, artifactSortSelectDropdown, artifactStatSortSelectDropdown],
+    searchId: "artifactSearchInput",
+    buttonId: "clearArtifactFiltersBtn",
+    render: function(){ renderArtifactGrid(); }
+  });
 
   function renderArtifactGrid(){
     var query = (elArtifactSearchInput.value || "").trim().toLowerCase();
@@ -4495,6 +4570,27 @@
     currentView = null; // force switchView to run even for the same view id
     switchView(savedView);
   })();
+</script>
+<script src="tools-nav.js"></script>
+<script>
+(function(){
+  if(!window.ToolsNav) return;
+  var $ = function(id){ return document.getElementById(id); };
+  ToolsNav.addMenu(document.querySelector(".wrap"));
+  var closeClass = function(el){ return { el: el, close: function(){ el.classList.remove("is-open"); } }; };
+  var shown = function(){ return document.querySelector('section[id^="view-"]:not([hidden])'); };
+  // Compare and Differentiator count as one step in from the Finder.
+  ToolsNav.handleBack({
+    popups: [
+      closeClass($("helpPanel")),
+      closeClass($("settingsPanel")),
+      { el: $("modalOverlay"), close: function(){ $("modalCloseBtn").click(); } }
+    ],
+    steps: function(){ var v = shown(); return !v || /finder$/.test(v.id) ? 0 : 1; },
+    stepBack: function(){ $(shown().dataset.category === "artifacts" ? "navArtifactFinderBtn" : "navFinderBtn").click(); },
+    watch: Array.prototype.slice.call(document.querySelectorAll('section[id^="view-"]'))
+  });
+})();
 </script>
 </body>
 </html>
