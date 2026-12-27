@@ -334,7 +334,13 @@
   .inv-group summary span{ float:right; color:var(--ink-dim); font-size:.75rem; }
   .inv-group .item-row{ padding-left:8px; padding-right:8px; }
   .inv-empty{ text-align:center; color:var(--ink-dim); font-size:.85rem; padding:18px 8px; margin:0; }
-  .skill-group.is-hidden{ display:none; }
+  .skill-group.is-hidden, .skill-section.is-hidden{ display:none; }
+  .skill-tabs{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:12px; }
+  .skill-tabs button{ padding:9px 2px; font-size:12px; font-weight:600; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--ink-dim); cursor:pointer; }
+  .skill-tabs button.is-active{ background:var(--ink); border-color:var(--ink); color:var(--bg); }
+  .skill-section-title{ font-size:13px; margin:14px 0 8px; }
+  .skill-effect{ font-size:12px; line-height:1.45; color:var(--ink-dim); padding:0 14px 10px; }
+  .skill-locked-line{ font-size:12px; padding:9px 14px; }
   .item-icon{
     width:34px; height:34px; border-radius:7px;
     background:var(--panel-2); border:1px solid var(--line);
@@ -375,7 +381,7 @@
     overflow:hidden;
   }
   .skill-group.is-branch{ margin-left:22px; margin-top:6px; border-left:2px solid var(--teal-dim); }
-  .skill-group.is-locked{ opacity:0.45; }
+  .skill-group.is-locked{ opacity:0.55; }
   body.hide-locked-branches .skill-group.is-locked{ display:none; }
   .skill-head{ display:flex; align-items:center; gap:10px; padding:11px 14px; flex-wrap:wrap; }
   .skill-emoji{ font-size:17px; }
@@ -395,7 +401,7 @@
     display:flex; align-items:center; justify-content:center;
     cursor:pointer; transition: all 0.12s ease; user-select:none;
   }
-  .pip:hover:not(.is-disabled){ border-color:var(--teal); color:var(--ink); }
+  .pip:hover:not(.is-filled){ border-color:var(--teal); color:var(--ink); }
   .pip.is-filled{
     background:linear-gradient(155deg, var(--gold), var(--gold-dim));
     border-color:var(--gold); color:#ffffff; font-weight:700;
@@ -1232,13 +1238,19 @@
           <h2>Skills Learned</h2>
           <span class="count">tap a level to mark it learned</span>
         </div>
-        <div class="panel-sub">Mark every level you already have. Branches unlock once their parent skill is fully maxed.</div>
+        <div class="panel-sub">Mark every level you already have. A branch unlocks once its parent skill is at half its max level.</div>
         <div class="search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input type="text" id="skillSearch" placeholder="Search skills, e.g. &quot;fire&quot;">
           <button type="button" class="search-clear" id="skillSearchClear" title="Clear search" aria-label="Clear search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
+        </div>
+        <div class="skill-tabs" id="skillTabs">
+          <button type="button" data-tab="normal">Normal</button>
+          <button type="button" data-tab="spell">Spells</button>
+          <button type="button" data-tab="mastery">Masteries</button>
+          <button type="button" data-tab="alignment">Alignment</button>
         </div>
         <div id="skillTree"></div>
       </div>
@@ -1343,6 +1355,7 @@
   var LS_LEARNED   = "skillLedger_learned";
   var LS_THEME     = "skillLedger_theme";
   var LS_HIDE_LOCKED = "skillLedger_hideLocked";
+  var LS_SKILL_TAB = "skillLedger_skillTab";
   var LS_CRAFTING_ENABLED = "skillLedger_craftingEnabled";
   var LS_CRAFT_DETAILED = "skillLedger_craftDetailedBreakdown";
   var LS_BULK_PASTE_DRAFT = "skillLedger_bulkPasteDraft";
@@ -2941,20 +2954,21 @@
     if(mode === "mine"){
       list.innerHTML = rowsHtml(ids) + '<p class="inv-empty" hidden></p>';
     } else {
-      // One folder per item group; items without a group are filed by category.
+      // One folder per section of the wiki's Project:Icon list, in the same order.
+      var folderOrder = ["Slime drops", "Hilichurl drops", "Treasure Hoarder drops", "Machine drops", "Fatui drops", "Whopperflower drops", "Vishap drops", "Fungus drops", "Nobushi drops", "Eremite drops", "Specter drops", "Boss drops", "Cooking plants", "Cooking meats", "Cooking spices", "Plants", "Seeds", "Ores", "Consumables / food", "Essential oils", "Fish", "Bait", "Billet", "Other items"];
       var folders = {};
       ids.forEach(function(id){
-        var item = itemsData[id];
-        var key = item.group || ("other " + (item.category || "items"));
+        var key = itemsData[id].folder || "Other items";
         (folders[key] = folders[key] || []).push(id);
       });
-      var title = function(key){
-        return key.replace(/_/g, " ").replace(/^./, function(c){ return c.toUpperCase(); });
+      var rank = function(key){
+        var i = folderOrder.indexOf(key);
+        return i === -1 ? folderOrder.length : i;
       };
       list.innerHTML = Object.keys(folders).sort(function(a, b){
-        return (/^other /.test(a) - /^other /.test(b)) || a.localeCompare(b);
+        return rank(a) - rank(b) || a.localeCompare(b);
       }).map(function(key){
-        return '<details class="inv-group" data-group="' + key + '"><summary>' + title(key) +
+        return '<details class="inv-group" data-group="' + key + '"><summary>' + key +
           '<span>' + folders[key].length + '</span></summary>' + rowsHtml(folders[key]) + '</details>';
       }).join("") + '<p class="inv-empty" hidden></p>';
     }
@@ -3028,7 +3042,12 @@
   function isUnlocked(skillId){
     var s = skillsData[skillId];
     if(!s.parent) return true;
-    return isMaxed(s.parent);
+    return (learned[s.parent] || 0) >= branchLevel(s.parent);
+  }
+
+  // A branch opens once its parent is at half its max level (rounded down).
+  function branchLevel(parentId){
+    return Math.max(1, Math.floor(skillsData[parentId].levels.length / 2));
   }
 
   function setLearnedLevel(skillId, newLevel){
@@ -3044,12 +3063,24 @@
 
   function renderSkillTree(){
     var container = document.getElementById("skillTree");
-    var html = topLevelIds
-      .slice()
-      .sort(function(a,b){ return skillsData[a].name.localeCompare(skillsData[b].name); })
-      .map(function(id){ return renderSkillGroup(id, false); })
-      .join("");
-    container.innerHTML = html;
+    // Same sections and order as the wiki's Skills page.
+    var tab = lsGet(LS_SKILL_TAB) || "normal";
+    container.innerHTML = [["normal", ""], ["spell", ""], ["mastery", ""], ["good", "Good alignment"], ["evil", "Evil alignment"]]
+      .map(function(section){
+        var ids = topLevelIds.filter(function(id){ return (skillsData[id].category || "normal") === section[0]; });
+        if(!ids.length) return "";
+        return '<div class="skill-section" data-tab="' + (section[1] ? "alignment" : section[0]) + '">' +
+          (section[1] ? '<h3 class="skill-section-title">' + section[1] + '</h3>' : "") +
+          ids.map(function(id){ return renderSkillGroup(id, false); }).join("") + '</div>';
+      }).join("");
+    document.querySelectorAll("#skillTabs button").forEach(function(btn){
+      btn.onclick = function(){
+        lsSet(LS_SKILL_TAB, btn.dataset.tab);
+        document.getElementById("skillSearch").value = "";
+        applySkillFilter();
+      };
+      btn.classList.toggle("is-active", btn.dataset.tab === tab);
+    });
 
     container.querySelectorAll(".pip").forEach(function(pip){
       pip.addEventListener("click", function(){
@@ -3075,6 +3106,17 @@
       var match = !q || (group.dataset.search || "").indexOf(q) !== -1;
       group.classList.toggle("is-hidden", !match);
     });
+    // A search looks through every tab; otherwise only the chosen one shows.
+    var tab = lsGet(LS_SKILL_TAB) || "normal";
+    document.querySelectorAll("#skillTree .skill-section").forEach(function(section){
+      var show = q ? !!section.querySelector(".skill-group:not(.is-hidden)") : section.dataset.tab === tab;
+      section.classList.toggle("is-hidden", !show);
+    });
+    document.querySelectorAll("#skillTabs button").forEach(function(btn){
+      var on = !q && btn.dataset.tab === tab;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", on);
+    });
     clearBtn.classList.toggle("is-visible", input.value.length > 0);
   }
 
@@ -3094,12 +3136,25 @@
     var unlocked = isUnlocked(id);
     var lvl = learned[id] || 0;
 
+    var kids = childrenOf[id] || [];
+    var childHtml = kids.map(function(childId){ return renderSkillGroup(childId, true); }).join("");
+
+    // A locked branch is one line: its name and what opens it.
+    if(!unlocked){
+      return '<div class="skill-group is-branch is-locked" data-search="' + s.name.toLowerCase() + '">' +
+        '<div class="skill-locked-line">&#128274; <b>' + s.name + '</b> needs ' + skillsData[s.parent].name +
+        ' Lv ' + branchLevel(s.parent) + '</div></div>' + childHtml;
+    }
+
+    var shown = s.levels[Math.max(lvl, 1) - 1];
+    var effect = shown && shown.effect
+      ? '<div class="skill-effect"><b>' + (lvl ? "Now" : "Lv 1") + ':</b> ' + shown.effect + '</div>' : "";
+
     var pips = s.levels.map(function(levelData){
       var n = levelData.level;
       var filled = n <= lvl;
       var classes = ["pip"];
       if(filled) classes.push("is-filled");
-      if(!unlocked) classes.push("is-disabled");
       return (
         '<div class="' + classes.join(" ") + '" data-skill="' + id + '" data-level="' + n + '" ' +
         'title="Level ' + n + (levelData.tbd ? " (materials not yet documented)" : "") + '">' + n + '</div>'
@@ -3109,17 +3164,11 @@
       return acc + (i > 0 ? '<div class="pip-connector"></div>' : "") + pipHtml;
     }, "");
 
-    var lockNote = "";
-    if(!unlocked){
-      lockNote = '<div class="skill-lock-note">Max out ' + skillsData[s.parent].name + ' to unlock this branch.</div>';
-    }
-
     var unlockNote = s.unlock ? '<div class="skill-unlock">' + s.unlock + '</div>' : "";
     var arBadge = s.levels[0] && s.levels[0].ar != null ? '<span class="skill-ar">AR ' + s.levels[0].ar + '+</span>' : "";
 
     var groupClasses = ["skill-group"];
     if(isBranch) groupClasses.push("is-branch");
-    if(!unlocked) groupClasses.push("is-locked");
 
     var html =
       '<div class="' + groupClasses.join(" ") + '" data-search="' + s.name.toLowerCase() + '">' +
@@ -3129,17 +3178,11 @@
           arBadge +
         '</div>' +
         unlockNote +
-        lockNote +
+        effect +
         '<div class="pip-row">' + pipRow + '</div>' +
       '</div>';
 
-    var kids = childrenOf[id] || [];
-    kids.slice().sort(function(a,b){ return skillsData[a].name.localeCompare(skillsData[b].name); })
-      .forEach(function(childId){
-        html += renderSkillGroup(childId, true);
-      });
-
-    return html;
+    return html + childHtml;
   }
 
   // ---------- Calculate ----------

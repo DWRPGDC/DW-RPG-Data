@@ -2,6 +2,7 @@
   "_note": "Activating a sub-skill branch replaces the main skill for as long as it's active. You can switch back to the main skill at any time in the Cathedral. A skill must be upgraded to 50% (rounded down) of its max level before you can learn the branch(es) beneath it. Spell-based skills are only activatable with a catalyst equipped.",
   "skills": {
     "backstab": {
+      "category": "normal",
       "name": "Backstab",
       "emoji": "🔪",
       "parent": null,
@@ -90,6 +91,7 @@
       ]
     },
     "backstep": {
+      "category": "normal",
       "name": "Backstep",
       "emoji": "💨",
       "parent": null,
@@ -178,6 +180,7 @@
       ]
     },
     "parry": {
+      "category": "normal",
       "name": "Parry",
       "emoji": "🗡️",
       "parent": "backstep",
@@ -286,6 +289,7 @@
       ]
     },
     "evasion": {
+      "category": "normal",
       "name": "Evasion",
       "emoji": "💨",
       "parent": "backstep",
@@ -394,6 +398,7 @@
       ]
     },
     "critical_focus": {
+      "category": "normal",
       "name": "Critical Focus",
       "emoji": "🎯",
       "parent": null,
@@ -502,6 +507,7 @@
       ]
     },
     "hyperfocus": {
+      "category": "normal",
       "name": "Hyperfocus",
       "emoji": "🎯",
       "parent": "critical_focus",
@@ -571,6 +577,7 @@
       ]
     },
     "critical_mastery": {
+      "category": "normal",
       "name": "Critical Mastery",
       "emoji": "🎯",
       "parent": "critical_focus",
@@ -679,6 +686,7 @@
       ]
     },
     "focus": {
+      "category": "normal",
       "name": "Focus",
       "emoji": "🍀",
       "parent": "critical_focus",
@@ -728,6 +736,7 @@
       ]
     },
     "effortless_victory": {
+      "category": "normal",
       "name": "Effortless Victory",
       "emoji": "🧘",
       "parent": null,
@@ -784,6 +793,7 @@
       ]
     },
     "salvage": {
+      "category": "normal",
       "name": "Salvage",
       "emoji": "🎒",
       "parent": "effortless_victory",
@@ -892,6 +902,7 @@
       ]
     },
     "fast_travels": {
+      "category": "normal",
       "name": "Fast Travels",
       "emoji": "🗺️",
       "parent": null,
@@ -996,6 +1007,7 @@
       ]
     },
     "fortress": {
+      "category": "normal",
       "name": "Fortress",
       "emoji": "🏰",
       "parent": null,
@@ -1072,6 +1084,7 @@
       ]
     },
     "one_for_all": {
+      "category": "normal",
       "name": "One for All",
       "emoji": "🤝",
       "parent": "fortress",
@@ -1152,6 +1165,7 @@
       ]
     },
     "merciful": {
+      "category": "normal",
       "name": "Merciful",
       "emoji": "🕊",
       "parent": "one_for_all",
@@ -1180,6 +1194,7 @@
       ]
     },
     "all_for_one": {
+      "category": "normal",
       "name": "All for One",
       "emoji": "💥",
       "parent": "fortress",
@@ -1260,6 +1275,7 @@
       ]
     },
     "merciless": {
+      "category": "normal",
       "name": "Merciless",
       "emoji": "⚔️",
       "parent": "all_for_one",
@@ -1288,6 +1304,7 @@
       ]
     },
     "iron_stomach": {
+      "category": "normal",
       "name": "Iron Stomach",
       "emoji": "⚙️",
       "parent": null,
@@ -1356,6 +1373,7 @@
       ]
     },
     "kindle": {
+      "category": "normal",
       "name": "Kindle",
       "emoji": "🕯️",
       "parent": null,
@@ -1464,6 +1482,7 @@
       ]
     },
     "spice": {
+      "category": "normal",
       "name": "Spice",
       "emoji": "🌶️",
       "parent": "kindle",
@@ -1527,6 +1546,7 @@
       ]
     },
     "leech": {
+      "category": "normal",
       "name": "Leech",
       "emoji": "🩸",
       "parent": null,
@@ -1583,6 +1603,7 @@
       ]
     },
     "drain": {
+      "category": "normal",
       "name": "Drain",
       "emoji": "🩸",
       "parent": "leech",
@@ -1652,6 +1673,7 @@
       ]
     },
     "parasite": {
+      "category": "normal",
       "name": "Parasite",
       "emoji": "🩸",
       "parent": "leech",
@@ -1760,6 +1782,7 @@
       ]
     },
     "sting": {
+      "category": "normal",
       "name": "Sting",
       "emoji": "🩸",
       "parent": "parasite",
@@ -1855,6 +1878,7 @@
       ]
     },
     "master_chef": {
+      "category": "normal",
       "name": "Master Chef",
       "emoji": "🍳",
       "parent": null,
@@ -1943,6 +1967,7 @@
       ]
     },
     "divine_chef": {
+      "category": "normal",
       "name": "Divine Chef",
       "emoji": "✨",
       "parent": "master_chef",
@@ -2118,6 +2143,7 @@
       ]
     },
     "paladin": {
+      "category": "normal",
       "name": "Paladin",
       "emoji": "🛡️",
       "parent": null,
@@ -2146,6 +2172,7 @@
       ]
     },
     "retribution": {
+      "category": "normal",
       "name": "Retribution",
       "emoji": "🛡️",
       "parent": null,
@@ -2178,6 +2205,7 @@
       ]
     },
     "sage": {
+      "category": "normal",
       "name": "Sage",
       "emoji": "📜",
       "parent": null,
@@ -2286,6 +2314,7 @@
       ]
     },
     "scrounge": {
+      "category": "normal",
       "name": "Scrounge",
       "emoji": "🪙",
       "parent": null,
@@ -2310,6 +2339,7 @@
       ]
     },
     "sniper": {
+      "category": "normal",
       "name": "Sniper",
       "emoji": "🎯",
       "parent": null,
@@ -2402,6 +2432,7 @@
       ]
     },
     "shock": {
+      "category": "normal",
       "name": "Shock",
       "emoji": "⚡",
       "parent": null,
@@ -2435,6 +2466,7 @@
       ]
     },
     "taunt": {
+      "category": "normal",
       "name": "Taunt",
       "emoji": "📣",
       "parent": null,
@@ -2531,6 +2563,7 @@
       ]
     },
     "teleportation": {
+      "category": "normal",
       "name": "Teleportation",
       "emoji": "💠",
       "parent": null,
@@ -2610,6 +2643,7 @@
       ]
     },
     "vigilance": {
+      "category": "normal",
       "name": "Vigilance",
       "emoji": "⚔️",
       "parent": null,
@@ -2678,6 +2712,7 @@
       ]
     },
     "first_strike": {
+      "category": "normal",
       "name": "First Strike",
       "emoji": "⚔️",
       "parent": "vigilance",
@@ -2786,6 +2821,7 @@
       ]
     },
     "bash": {
+      "category": "normal",
       "name": "Bash",
       "emoji": "⚔️",
       "parent": "vigilance",
@@ -2854,6 +2890,7 @@
       ]
     },
     "bolster": {
+      "category": "normal",
       "name": "Bolster",
       "emoji": "🥊",
       "parent": "vigilance",
@@ -2966,6 +3003,7 @@
       ]
     },
     "chihayaburu": {
+      "category": "spell",
       "name": "Chihayaburu",
       "emoji": "🌀",
       "parent": null,
@@ -2994,6 +3032,7 @@
       ]
     },
     "curse": {
+      "category": "spell",
       "name": "Curse",
       "emoji": "🟣",
       "parent": null,
@@ -3022,6 +3061,7 @@
       ]
     },
     "hex": {
+      "category": "spell",
       "name": "Hex",
       "emoji": "🔮",
       "parent": "curse",
@@ -3130,6 +3170,7 @@
       ]
     },
     "plague": {
+      "category": "spell",
       "name": "Plague",
       "emoji": "🦠",
       "parent": "curse",
@@ -3158,6 +3199,7 @@
       ]
     },
     "fireball": {
+      "category": "spell",
       "name": "Fireball",
       "emoji": "🔥",
       "parent": null,
@@ -3246,6 +3288,7 @@
       ]
     },
     "inferno": {
+      "category": "spell",
       "name": "Inferno",
       "emoji": "🔥",
       "parent": "fireball",
@@ -3354,6 +3397,7 @@
       ]
     },
     "hellflare": {
+      "category": "spell",
       "name": "Hellflare",
       "emoji": "🔥",
       "parent": "inferno",
@@ -3409,6 +3453,7 @@
       ]
     },
     "meteor": {
+      "category": "spell",
       "name": "Meteor",
       "emoji": "🔥",
       "parent": "fireball",
@@ -3517,6 +3562,7 @@
       ]
     },
     "icicle": {
+      "category": "spell",
       "name": "Icicle",
       "emoji": "🧊",
       "parent": null,
@@ -3613,6 +3659,7 @@
       ]
     },
     "cold_snap": {
+      "category": "spell",
       "name": "Cold Snap",
       "emoji": "🧊",
       "parent": "icicle",
@@ -3681,6 +3728,7 @@
       ]
     },
     "frozen_hell": {
+      "category": "spell",
       "name": "Frozen Hell",
       "emoji": "🧊",
       "parent": "icicle",
@@ -3749,6 +3797,7 @@
       ]
     },
     "lesser_heal": {
+      "category": "spell",
       "name": "Lesser Heal",
       "emoji": "💚",
       "parent": null,
@@ -3838,6 +3887,7 @@
       ]
     },
     "prayer": {
+      "category": "spell",
       "name": "Prayer",
       "emoji": "💚",
       "parent": "lesser_heal",
@@ -3947,6 +3997,7 @@
       ]
     },
     "resurrect": {
+      "category": "spell",
       "name": "Resurrect",
       "emoji": "💚",
       "parent": "prayer",
@@ -3975,6 +4026,7 @@
       ]
     },
     "major_heal": {
+      "category": "spell",
       "name": "Major Heal",
       "emoji": "💚",
       "parent": "lesser_heal",
@@ -4083,6 +4135,7 @@
       ]
     },
     "stormeye": {
+      "category": "spell",
       "name": "Stormeye",
       "emoji": "👁️",
       "parent": null,
@@ -4112,6 +4165,7 @@
       ]
     },
     "bow_mastery": {
+      "category": "mastery",
       "name": "Bow Mastery",
       "emoji": "🏹",
       "parent": null,
@@ -4187,6 +4241,7 @@
       ]
     },
     "catalyst_mastery": {
+      "category": "mastery",
       "name": "Catalyst Mastery",
       "emoji": "🔮",
       "parent": null,
@@ -4262,6 +4317,7 @@
       ]
     },
     "claymore_mastery": {
+      "category": "mastery",
       "name": "Claymore Mastery",
       "emoji": "🪓",
       "parent": null,
@@ -4337,6 +4393,7 @@
       ]
     },
     "polearm_mastery": {
+      "category": "mastery",
       "name": "Polearm Mastery",
       "emoji": "🔱",
       "parent": null,
@@ -4412,6 +4469,7 @@
       ]
     },
     "sword_mastery": {
+      "category": "mastery",
       "name": "Sword Mastery",
       "emoji": "⚔️",
       "parent": null,
@@ -4487,6 +4545,7 @@
       ]
     },
     "guashua_arts": {
+      "category": "mastery",
       "name": "Guashua Arts",
       "emoji": "🌫️",
       "parent": "sword_mastery",
@@ -4519,6 +4578,7 @@
       ]
     },
     "favonius_bladework": {
+      "category": "mastery",
       "name": "Favonius Bladework",
       "emoji": "🍃",
       "parent": "sword_mastery",
@@ -4551,6 +4611,7 @@
       ]
     },
     "katzlein_style": {
+      "category": "mastery",
       "name": "Katzlein Style",
       "emoji": "⚡",
       "parent": "sword_mastery",
@@ -4583,6 +4644,7 @@
       ]
     },
     "diligence": {
+      "category": "good",
       "name": "Diligence",
       "emoji": "⚡",
       "parent": null,
@@ -4608,6 +4670,7 @@
       ]
     },
     "charity": {
+      "category": "good",
       "name": "Charity",
       "emoji": "🎁",
       "parent": null,
@@ -4633,6 +4696,7 @@
       ]
     },
     "kindness": {
+      "category": "good",
       "name": "Kindness",
       "emoji": "🤝",
       "parent": null,
@@ -4658,6 +4722,7 @@
       ]
     },
     "humility": {
+      "category": "good",
       "name": "Humility",
       "emoji": "🕊️",
       "parent": null,
@@ -4683,6 +4748,7 @@
       ]
     },
     "patience": {
+      "category": "good",
       "name": "Patience",
       "emoji": "⏳️",
       "parent": null,
@@ -4708,6 +4774,7 @@
       ]
     },
     "chastity": {
+      "category": "good",
       "name": "Chastity",
       "emoji": "🤍",
       "parent": null,
@@ -4733,6 +4800,7 @@
       ]
     },
     "temperance": {
+      "category": "good",
       "name": "Temperance",
       "emoji": "⚖️",
       "parent": null,
@@ -4758,6 +4826,7 @@
       ]
     },
     "sloth": {
+      "category": "evil",
       "name": "Sloth",
       "emoji": "💤",
       "parent": null,
@@ -4783,6 +4852,7 @@
       ]
     },
     "greed": {
+      "category": "evil",
       "name": "Greed",
       "emoji": "🪙",
       "parent": null,
@@ -4808,6 +4878,7 @@
       ]
     },
     "envy": {
+      "category": "evil",
       "name": "Envy",
       "emoji": "👁️",
       "parent": null,
@@ -4833,6 +4904,7 @@
       ]
     },
     "pride": {
+      "category": "evil",
       "name": "Pride",
       "emoji": "👑",
       "parent": null,
@@ -4858,6 +4930,7 @@
       ]
     },
     "wrath": {
+      "category": "evil",
       "name": "Wrath",
       "emoji": "😡",
       "parent": null,
@@ -4883,6 +4956,7 @@
       ]
     },
     "lust": {
+      "category": "evil",
       "name": "Lust",
       "emoji": "💋",
       "parent": null,
@@ -4908,6 +4982,7 @@
       ]
     },
     "gluttony": {
+      "category": "evil",
       "name": "Gluttony",
       "emoji": "🍽️",
       "parent": null,
