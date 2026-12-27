@@ -285,6 +285,25 @@
   }
   .card-compare-btn.is-added:hover, .card-diff-btn.is-added:hover{ background:#c0392b; border-color:#c0392b; }
 
+  /* ---------- Compact list view ---------- */
+  .list-toolbar{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+  .list-toolbar .result-count{ margin:0; }
+  .layout-toggle{ display:flex; gap:4px; flex:0 0 auto; }
+  .layout-toggle button{
+    background:none; border:1px solid var(--line); border-radius:7px; color:var(--ink-dim);
+    font-family:'JetBrains Mono', monospace; font-size:11px; padding:5px 10px; cursor:pointer;
+  }
+  .layout-toggle button.is-active{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .grid.is-list{ grid-template-columns:1fr; gap:6px; }
+  .grid.is-list .card{ flex-direction:row; align-items:center; gap:8px; padding:6px 8px; }
+  .grid.is-list .card:hover{ transform:none; }
+  .grid.is-list .card-top{ flex:1 1 auto; align-items:center; }
+  .grid.is-list .card-icon{ width:36px; height:36px; }
+  .grid.is-list .card-name{ font-size:13px; }
+  .grid.is-list .type-badge, .grid.is-list .card-stats{ display:none; }
+  .grid.is-list .card-actions{ flex:0 0 auto; gap:4px; margin:0; }
+  .grid.is-list .card-compare-btn, .grid.is-list .card-diff-btn{ flex:0 0 auto; align-self:center; padding:6px 7px; font-size:10.5px; }
+
   .empty-state{
     text-align:center;
     padding:60px 20px;
@@ -1333,7 +1352,13 @@
       </div>
 
       <div class="star-prefix-bar" id="finderAscBar"></div>
-      <div class="result-count" id="resultCount"></div>
+      <div class="list-toolbar">
+        <div class="result-count" id="resultCount"></div>
+        <div class="layout-toggle" role="group" aria-label="Layout">
+          <button type="button" data-layout="cards">Cards</button>
+          <button type="button" data-layout="list">List</button>
+        </div>
+      </div>
       <div class="grid" id="weaponGrid"></div>
     </section>
 
@@ -1452,7 +1477,13 @@
           </select>
         </div>
       </div>
-      <div class="result-count" id="artifactResultCount"></div>
+      <div class="list-toolbar">
+        <div class="result-count" id="artifactResultCount"></div>
+        <div class="layout-toggle" role="group" aria-label="Layout">
+          <button type="button" data-layout="cards">Cards</button>
+          <button type="button" data-layout="list">List</button>
+        </div>
+      </div>
       <div class="empty-state" id="artifactFinderEmpty">Artifact data hasn't been loaded yet — send over Artifacts.json to populate this tab.</div>
       <div class="grid" id="artifactGrid"></div>
     </section>
@@ -1951,6 +1982,7 @@
 
   /* ---------- Persistence ---------- */
   var LS_THEME = "weaponFinder_theme";
+  var LS_LAYOUT = "weaponFinder_layout";
   var LS_REMEMBER_SELECTIONS = "weaponFinder_rememberSelections";
   var LS_REMEMBER_LAST_TAB = "weaponFinder_rememberLastTab";
   var LS_COMPARE_LIST = "weaponFinder_compareList";
@@ -3494,6 +3526,26 @@
   var elArtifactStatSortSelect = document.getElementById("artifactStatSortSelect");
   var elArtifactGrid = document.getElementById("artifactGrid");
   var elArtifactResultCount = document.getElementById("artifactResultCount");
+
+  // One Cards / List choice shared by the weapon and artifact finders.
+  function applyLayout(layout){
+    var list = layout === "list";
+    ["weaponGrid", "artifactGrid"].forEach(function(id){
+      document.getElementById(id).classList.toggle("is-list", list);
+    });
+    document.querySelectorAll(".layout-toggle button").forEach(function(btn){
+      var on = (btn.dataset.layout === "list") === list;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", on);
+    });
+  }
+  document.querySelectorAll(".layout-toggle button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      applyLayout(btn.dataset.layout);
+      lsSet(LS_LAYOUT, btn.dataset.layout);
+    });
+  });
+  applyLayout(lsGet(LS_LAYOUT));
 
   function renderArtifactGrid(){
     var query = (elArtifactSearchInput.value || "").trim().toLowerCase();
