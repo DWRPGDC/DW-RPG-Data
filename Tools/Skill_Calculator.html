@@ -1270,6 +1270,7 @@
 
 </div>
 
+<script src="icon-files.js"></script>
 <script>
 (function(){
 
@@ -1564,7 +1565,8 @@
     }
     // try the exact wiki-text spelling first, then all-underscores (the two most
     // common real-world cases), then every other mixed combination.
-    var ordered = [all[0]];
+    var known = (window.ITEM_ICON_FILES || {})[filename];
+    var ordered = known ? [known, all[0]] : [all[0]];
     if(total > 1) ordered.push(all[total - 1]);
     for(var m = 1; m < total - 1; m++) ordered.push(all[m]);
 
@@ -3599,5 +3601,11 @@
 })();
 </script>
 
+<script>
+// Offline support: sw.js keeps a copy of the page, game data and icons. Only works from a web address.
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('Offline mode unavailable', e)));
+}
+</script>
 </body>
 </html>

@@ -1,16 +1,20 @@
-// Offline support for Build_Calculator.html.
+// Offline support for Build_Calculator.html and Skill_Calculator.html.
 // Page and JSON: network first, so updates show up; the saved copy is used offline or on a very slow connection.
 // Icons and fonts: saved copy first, refreshed in the background.
-const CACHE = 'build-calc-v1';
-const CORE = ['Build_Calculator.html', '../JSON/Weapons.json', '../JSON/Artifacts.json', '../JSON/Skills.json'];
+importScripts('icon-files.js');
+
+const CACHE = 'build-calc-v2';
+const CORE = ['Build_Calculator.html', '../JSON/Weapons.json', '../JSON/Artifacts.json', '../JSON/Skills.json',
+  'Skill_Calculator.html', '../JSON/Items.json', 'icon-files.js'];
 const SLOW_MS = 4000;
 
-// Every weapon and artifact icon, read from the game data. A missing one must not stop the install.
+// Every weapon, artifact and item icon, read from the game data. A missing one must not stop the install.
 async function saveIcons(cache){
   const read = async n => (await cache.match(`../JSON/${n}.json`)).json();
-  const [weapons, sets] = await Promise.all([read('Weapons'), read('Artifacts')]);
+  const [weapons, sets, items] = await Promise.all([read('Weapons'), read('Artifacts'), read('Items')]);
   const urls = weapons.map(w => w.icon && `../Textures/Weapons/${w.icon}`)
     .concat(sets.flatMap(s => Object.values(s.pieces || {}).map(p => p.icon && `../Textures/Artifacts/${p.icon}`)))
+    .concat(Object.values(items).map(i => i.icon && `../Textures/Items/${self.ITEM_ICON_FILES[i.icon] || i.icon}`))
     .filter(Boolean);
   await Promise.allSettled(urls.map(u => cache.add(u)));
 }
@@ -57,6 +61,6 @@ async function cacheFirst(e){
 self.addEventListener('fetch', e => {
   if(e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  if(/\/Build_Calculator\.html$|\/JSON\/(Weapons|Artifacts|Skills)\.json$/.test(url.pathname)) e.respondWith(networkFirst(e));
+  if(/\/(Build|Skill)_Calculator\.html$|\/icon-files\.js$|\/JSON\/(Weapons|Artifacts|Skills|Items)\.json$/.test(url.pathname)) e.respondWith(networkFirst(e));
   else if(url.pathname.includes('/Textures/') || /^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) e.respondWith(cacheFirst(e));
 });
