@@ -736,6 +736,19 @@
   .upg-side{ flex-shrink:0; text-align:right; }
   .app-version{ display:block; margin:10px auto 0; padding:4px 10px; border:0; background:none; font-size:.68rem; color:var(--ink-dim); text-decoration:underline; cursor:pointer; }
   #changelogOverlay{ z-index:110; }
+  .bag-select-bar{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding:8px 16px 0; flex-shrink:0; font-size:.74rem; }
+  .bag-select-bar button{ font-size:.72rem; padding:5px 9px; }
+  .bag-item.is-selectable{ cursor:pointer; }
+  .bag-item.is-selectable .bag-actions, .bag-item.is-selectable .bag-fav-corner{ display:none; }
+  .bag-item.is-selected{ outline:2px solid var(--gold); outline-offset:-2px; background:var(--bg-alt); }
+  .fold-btn{ flex-shrink:0; padding:4px 9px; }
+  .slot.is-folded > :not(.slot-head){ display:none !important; }
+  .slot.is-folded > .slot-head{ margin-bottom:0; }
+  .fold-summary{ display:none; font-size:.7rem; margin-top:2px; }
+  .slot.is-folded .fold-summary{ display:block; }
+  .hp-chart{ padding:4px 14px 10px; }
+  .hp-chart svg{ display:block; width:100%; height:auto; touch-action:pan-y; }
+  .hp-chart text{ fill:var(--ink-dim); font-size:10px; font-family:'JetBrains Mono', monospace; }
   .log-entry ul{ margin:6px 0 0; padding-left:18px; font-size:.75rem; }
   .log-entry li{ margin-top:3px; }
 
@@ -1155,6 +1168,7 @@
           </label>
           <div class="val-wrap"><input type="range" id="dpsHomaHpRange" min="0" max="100" step="0.1" style="width:100px;"><input type="number" id="dpsHomaHp" min="0" max="100" step="0.1" style="width:60px;"><span class="val">%</span></div>
         </div>
+        <div class="hp-chart" id="hpChart" hidden></div>
         <div class="dps-toggle-row" id="dpsHomaAbsRow" style="display:none;">
           <label for="dpsHomaHpAbs">🩸 Current HP (value)
             <span class="dps-term-def">Same as above, but type your actual HP number instead of a percent — it will be converted for you automatically.</span>
@@ -1524,6 +1538,7 @@
   <div class="bag-search-row">
     <input type="text" id="bagSearchInput" placeholder="🔍 Search bag...">
   </div>
+  <div class="bag-select-bar" id="bagSelectBar"></div>
   <div class="bag-sort-row">
     <div><select id="bagSortSelect" aria-label="Sort bag"></select></div>
     <div><select id="bagFilterSelect" aria-label="Filter bag"></select></div>
@@ -2101,7 +2116,7 @@
 
 // Newest first. Add an entry here with each update; the first one is the version shown in Settings.
 const CHANGELOG = [
-  ['4.7', '27 Dec 2026', ['Changelog: tap the version number in Settings']],
+  ['4.7', '27 Dec 2026', ['Select several Bag items to delete or favorite', 'Fold weapon and artifact cards', 'Damage by HP chart', 'Changelog: tap the version number in Settings']],
   ['4.6', '27 Dec 2026', ['Try or preview an upgrade from Next Upgrades, then keep or undo it', 'Compare shows AR, WL and tree levels', 'Typed roll values have a box', 'Version number in Settings']],
   ['4.5.1', '26 Dec 2026', ['Fixed squashed stat sliders']],
   ['4.5', '26 Dec 2026', ['Works offline and can be installed', 'Lock slots in the Bag Optimizer', 'Browse every artifact set', 'Next Upgrades ranking']],
@@ -4200,6 +4215,7 @@ function renderWeaponSlot(){
   });
   head.appendChild(removeBtn);
   slotDiv.appendChild(head);
+  addFold(slotDiv, head, 'weapon', () => ({ slot: null, item: { rolls: state.weaponRolls, prefix: state.weaponPrefix, starred: state.weaponStarred, enchants: state.weaponEnchants } }));
 
   slotDiv.appendChild(makePrefixSelect(state.weaponPrefix, (val) => {
     state.weaponPrefix = val;
@@ -4690,6 +4706,7 @@ function renderArtifactSlotDetail(slot, options){
     });
     head.appendChild(removeBtn);
     slotDiv.appendChild(head);
+    addFold(slotDiv, head, slot, () => ({ slot, item: state.artifacts[slot] }));
 
     slotDiv.appendChild(makePrefixSelect(current.prefix, (val) => {
       current.prefix = val;
@@ -5188,7 +5205,7 @@ function round(n){ return Math.round(n * 100) / 100; }
 function escapeHtml(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 // ---------- Bag sidebar ----------
-const bagUI = { open:false, tab:'all', search:'', sort:'default', filter:'' };
+const bagUI = { open:false, tab:'all', search:'', sort:'default', filter:'', select:false, selected:new Set() };
 try{ bagUI.sort = localStorage.getItem('buildCalculator.bagSort') || 'default'; }catch(e){}
 let bagViewMode = 'list';
 try{ bagViewMode = localStorage.getItem('buildCalculator.bagView') || 'list'; }catch(e){}
@@ -5298,6 +5315,7 @@ function renderBagSidebar(){
   const total = list.length;
 
   syncBagControls(list);
+  renderSelectBar([]);
   if(searching) list = list.filter(m => (m.slot ? artifactSearchText(m.item) : weaponSearchText(m.item)).includes(bagUI.search));
   if(bagUI.filter) list = list.filter(m => bagGroupOf(m) === bagUI.filter);
 
@@ -5314,8 +5332,96 @@ function renderBagSidebar(){
   list.forEach(m => {
     const row = m.slot ? buildArtifactBagRow(m.slot, m.item, showTag) : buildWeaponBagRow(m.item, showTag);
     if(equipped.has(m.item.id)) row.querySelector('.bag-meta').insertAdjacentHTML('afterbegin', '<span class="bag-equipped-tag">✔ Equipped</span>');
+    if(bagUI.select) makeSelectable(row, m.item.id);
     content.appendChild(row);
   });
+  renderSelectBar(list);
+}
+
+// ---------- Selecting several items ----------
+function makeSelectable(row, id){
+  row.classList.add('is-selectable');
+  row.classList.toggle('is-selected', bagUI.selected.has(id));
+  row.setAttribute('role', 'checkbox');
+  row.setAttribute('aria-checked', bagUI.selected.has(id));
+  row.tabIndex = 0;
+  const toggle = () => {
+    bagUI.selected.has(id) ? bagUI.selected.delete(id) : bagUI.selected.add(id);
+    renderBagSidebar();
+  };
+  row.addEventListener('click', toggle);
+  row.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); } });
+}
+
+function renderSelectBar(visible){
+  const bar = document.getElementById('bagSelectBar');
+  bar.innerHTML = '';
+  const button = (label, onClick, disabled) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label; b.disabled = !!disabled;
+    b.addEventListener('click', onClick);
+    bar.appendChild(b);
+  };
+  if(!bagUI.select){
+    button('☑ Select', () => { bagUI.select = true; bagUI.selected = new Set(); renderBagSidebar(); }, !visible.length);
+    return;
+  }
+  // Only what you can see is ever acted on.
+  const chosen = visible.filter(m => bagUI.selected.has(m.item.id));
+  const count = document.createElement('strong');
+  count.textContent = `${chosen.length} selected`;
+  bar.appendChild(count);
+  const all = chosen.length === visible.length && visible.length > 0;
+  button(all ? 'None' : 'All', () => { bagUI.selected = new Set(all ? [] : visible.map(m => m.item.id)); renderBagSidebar(); }, !visible.length);
+  const allFav = chosen.length && chosen.every(m => m.item.favorite);
+  button(allFav ? '☆ Unfavorite' : '★ Favorite', () => {
+    chosen.forEach(m => m.item.favorite = !allFav);
+    saveBagToStorage(); saveWeaponBagToStorage(); refreshBagUI();
+  }, !chosen.length);
+  button('✕ Delete', () => openConfirmModal('Remove items?', `Remove ${chosen.length} item${chosen.length === 1 ? '' : 's'} from your bag? You can undo this right after.`, 'Remove', () => deleteBagSelection(chosen)), !chosen.length);
+  button('Done', () => { bagUI.select = false; renderBagSidebar(); });
+}
+
+function deleteBagSelection(chosen){
+  const arrayFor = slot => slot ? state.bag[slot] : state.weaponBag;
+  // Remember where each one was, so undo puts it back without touching anything added since.
+  const removed = chosen.map(m => ({ slot: m.slot, item: m.item, at: arrayFor(m.slot).indexOf(m.item) }))
+    .filter(r => r.at >= 0).sort((a, b) => a.at - b.at);
+  const save = () => { saveBagToStorage(); saveWeaponBagToStorage(); refreshBagUI(); };
+  removed.slice().reverse().forEach(r => arrayFor(r.slot).splice(r.at, 1));
+  bagUI.selected = new Set();
+  save();
+  offerUndo(`Removed ${removed.length} item${removed.length === 1 ? '' : 's'}.`, () => {
+    removed.forEach(r => arrayFor(r.slot).splice(r.at, 0, r.item));
+    save();
+  });
+}
+
+// ---------- Folding the gear cards ----------
+function addFold(slotDiv, head, key, getItem){
+  if(!state.foldedCards) state.foldedCards = {};
+  const summary = document.createElement('div');
+  summary.className = 'fold-summary';
+  head.querySelector('.slot-head-name').appendChild(summary);
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'fold-btn';
+  const apply = () => {
+    const folded = !!state.foldedCards[key];
+    slotDiv.classList.toggle('is-folded', folded);
+    btn.textContent = folded ? '▸' : '▾';
+    btn.title = folded ? 'Show details' : 'Fold card';
+    btn.setAttribute('aria-expanded', !folded);
+    if(!folded) return;
+    const m = getItem(), r = n => Math.round(n);
+    const atk = [bagItemStat(m, 'atk')];
+    summary.textContent = [['ATK', atk[0], ''], ['HP', bagItemStat(m, 'hp'), ''], ['CR', bagItemStat(m, 'cr'), '%'], ['CV', bagItemStat(m, 'cv'), ''],
+      ['DR', bagItemStat(m, 'dr'), '%'], ['DV', bagItemStat(m, 'dv'), ''], ['DEX', bagItemStat(m, 'dodge'), '']]
+      .filter(x => x[1]).map(([label, v, unit]) => `${label} ${r(v)}${unit}`).join(' · ');
+  };
+  btn.addEventListener('click', () => { state.foldedCards[key] = !state.foldedCards[key]; apply(); scheduleAutosave(); });
+  head.insertBefore(btn, head.lastElementChild);
+  apply();
 }
 
 // ---------- Bag sort, filter and "equipped" tag ----------
@@ -6904,6 +7010,7 @@ function renderDpsPanel(){
   renderDpsFx();
   renderDmgBar();
   setupDpsLeech();
+  renderHpChart();
   const showRow = (id, on) => { const el = document.getElementById(id + 'Row'); if(el) el.style.display = on ? 'flex' : 'none'; };
   showRow('dpsPatienceSkips', state.dpsUniqueUltimate === 'patience');
   ['dpsEnvyLow','dpsEnvyHigh'].forEach(id => showRow(id, state.dpsUniqueUltimate === 'envy'));
@@ -7807,6 +7914,51 @@ function renderDpsPanel(){
 // ---------- Best-DPS-from-Bag optimizer ----------
 // Pure version of the stat-totals half of computeAndRenderTotals — takes a candidate
 // weapon+artifact loadout instead of reading it off `state`, and does no DOM work.
+// Average basic hit at every HP %, using the same maths as everywhere else.
+function renderHpChart(){
+  const box = document.getElementById('hpChart');
+  if(!box || !currentTotals || !weapons.some(w => w.name === state.weapon)){ if(box) box.hidden = true; return; }
+  const totals = computeLoadoutTotals(state.weaponRolls || {}, state.weaponPrefix, state.weaponStarred, state.weaponEnchants, state.artifacts);
+  const keep = state.dpsHomaHpPct;
+  const now = keep != null ? keep : 100;
+  const at = pct => { state.dpsHomaHpPct = pct; return computeDpsForLoadout(state.weapon, totals); };
+  let values, current;
+  try{ values = Array.from({length: 100}, (_, i) => at(i + 1)); current = at(now); }
+  finally{ state.dpsHomaHpPct = keep; }
+  const max = Math.max(...values), min = Math.min(...values);
+  box.hidden = max - min < 0.5; // nothing to show if HP doesn't change the damage
+  if(box.hidden) return;
+  const x = pct => 8 + (pct - 1) / 99 * 304, y = v => 100 - v / max * 80;
+  const path = values.map((v, i) => `${i ? 'L' : 'M'}${x(i + 1).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+  const ticks = [5, 20, 50, 100];
+  box.innerHTML = `<div class="upg-note">Average basic hit by current HP. Tap the chart to read a point.</div>
+    <svg viewBox="0 0 320 118" role="img" aria-label="Average basic hit by current HP percent">
+      <line x1="8" y1="100" x2="312" y2="100" stroke="var(--divider)"/>
+      <path d="${path}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+      <line class="hp-cursor" y1="16" y2="100" stroke="var(--gold)" stroke-width="1.5"/>
+      <circle class="hp-dot" r="4.5" fill="var(--gold)" stroke="var(--panel)" stroke-width="2"/>
+      <text class="hp-read" x="160" y="11" text-anchor="middle"></text>
+      ${[1, 50, 100].map(p => `<text x="${x(p)}" y="114" text-anchor="${p === 1 ? 'start' : p === 100 ? 'end' : 'middle'}">${p}%</text>`).join('')}
+    </svg>
+    <div class="upg-note">${ticks.map(p => `${p}% HP: <strong>${round(values[p - 1])}</strong>`).join(' · ')}</div>`;
+  const svg = box.querySelector('svg');
+  const show = (pct, v, label) => {
+    svg.querySelector('.hp-cursor').setAttribute('x1', x(pct)); svg.querySelector('.hp-cursor').setAttribute('x2', x(pct));
+    svg.querySelector('.hp-dot').setAttribute('cx', x(pct)); svg.querySelector('.hp-dot').setAttribute('cy', y(v));
+    svg.querySelector('.hp-read').textContent = `${label}${round(pct)}% HP → ${round(v)}`;
+  };
+  const home = () => show(Math.max(1, now), current, 'Now: ');
+  const point = e => {
+    const r = svg.getBoundingClientRect();
+    const pct = Math.max(1, Math.min(100, Math.round(((e.clientX - r.left) / r.width * 320 - 8) / 304 * 99 + 1)));
+    show(pct, values[pct - 1], '');
+  };
+  svg.addEventListener('pointerdown', point);
+  svg.addEventListener('pointermove', point);
+  svg.addEventListener('pointerleave', e => { if(e.pointerType === 'mouse') home(); });
+  home();
+}
+
 function computeDpsForLoadout(weaponName, totals){
   // Plain average basic hit (no one-turn effects), used by the share card.
   return computeDpsFast(precomputeWeaponDpsContext(weaponName), totals, steadyDpsConstants(precomputeDpsSearchConstants()));
