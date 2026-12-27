@@ -3768,7 +3768,8 @@ function statsForBuildData(d){
     const t = computeLoadoutTotals(state.weaponRolls || {}, state.weaponPrefix, state.weaponStarred, state.weaponEnchants, state.artifacts);
     t.dr = capDef(t.dr);
     const hit = weapons.some(w => w.name === state.weapon) ? computeDpsForLoadout(state.weapon, t) : null;
-    return { t, hit, weapon: state.weapon || 'No weapon' };
+    return { t, hit, weapon: state.weapon || 'No weapon', ar: state.ar, wl: worldLevelForAR(state.ar),
+      trees: { 'Frost tree': state.frostTreeLevel || 0, 'Sacred Sakura': state.sakuraTreeLevel || 0, 'Dream tree': state.dreamTreeLevel || 0 } };
   } finally {
     Object.assign(state, keep);
   }
@@ -3789,11 +3790,17 @@ function renderCompare(){
   const row = (label, x, y, show) => `<tr><th>${label}</th><td>${show ? show(a) : round(x)}</td><td>${show ? show(b) : round(y)}</td><td>${diff(x, y)}</td></tr>`;
   const atk = r => r.t.atkLow === r.t.atkHigh ? round(r.t.atkLow) : `${round(r.t.atkLow)}–${round(r.t.atkHigh)}`;
   let rows = `<tr><th>Weapon</th><td>${esc(a.weapon)}</td><td>${esc(b.weapon)}</td><td></td></tr>`;
+  // Each build is worked out at the AR (which sets WL) and tree levels it was saved with, so show them.
+  const info = (label, x, y) => `<tr><th>${label}</th><td>${x}</td><td>${y}</td><td>${x === y ? '–' : 'differs'}</td></tr>`;
+  rows += info('AR (WL)', `${a.ar} (WL ${a.wl})`, `${b.ar} (WL ${b.wl})`);
+  Object.keys(a.trees).forEach(k => { if(a.trees[k] !== b.trees[k]) rows += info(k, a.trees[k], b.trees[k]); });
+  const levelsDiffer = a.ar !== b.ar || Object.keys(a.trees).some(k => a.trees[k] !== b.trees[k]);
   rows += row('Max HP', a.t.hp, b.t.hp);
   rows += row('ATK', (a.t.atkLow + a.t.atkHigh) / 2, (b.t.atkLow + b.t.atkHigh) / 2, atk);
   [['Crit Rate %','cr'], ['Crit Value','cv'], ['Def Rate %','dr'], ['Def Value','dv'], ['DEX','dodge']].forEach(([label, k]) => rows += row(label, a.t[k], b.t[k]));
   if(a.hit !== null && b.hit !== null) rows += row('Avg basic hit', a.hit, b.hit);
-  document.getElementById('cmpResult').innerHTML = `<table class="cmp-table"><thead><tr><th></th><th>A</th><th>B</th><th>B vs A</th></tr></thead><tbody>${rows}</tbody></table>`;
+  document.getElementById('cmpResult').innerHTML = `<table class="cmp-table"><thead><tr><th></th><th>A</th><th>B</th><th>B vs A</th></tr></thead><tbody>${rows}</tbody></table>`
+    + (levelsDiffer ? '<div class="upg-note">These two were saved at different AR or tree levels, so part of the difference comes from that, not from gear.</div>' : '');
 }
 
 const cmpDropdowns = {};
