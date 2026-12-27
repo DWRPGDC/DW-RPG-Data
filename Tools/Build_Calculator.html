@@ -751,6 +751,7 @@
   .hp-chart text{ fill:var(--ink-dim); font-size:10px; font-family:'JetBrains Mono', monospace; }
   .log-entry ul{ margin:6px 0 0; padding-left:18px; font-size:.75rem; }
   .log-entry li{ margin-top:3px; }
+  .log-feature{ margin-top:8px; font-size:.75rem; font-weight:700; }
 
   /* ---------- Build Slots modal ---------- */
   .builds-modal{ max-width:480px; width:100%; max-height:88vh; }
@@ -2116,14 +2117,24 @@
 
 // Newest first. Add an entry here with each update; the first one is the version shown in Settings.
 const CHANGELOG = [
-  // One version per week of updates.
-  ['5.0', '22–27 Dec 2026', ['Share codes and links, compare builds, pin a build, stat breakdown', 'Next Upgrades ranking, with try and preview', 'Damage by HP chart', 'Select several Bag items, sort and filter, Equipped tag', 'Fold weapon and artifact cards', 'Update a saved build, undo after loading one', 'Lock slots in the Bag Optimizer', 'Browse every artifact set', 'Works offline and can be installed', 'Safer backup import that skips items you already have', 'Changelog and version number', 'Fixed squashed stat sliders']],
-  ['4.0', '9–15 Dec 2026', ['Enchants', 'Share your build as an image or text', 'Ascension and Souls', 'Prefix suggestions', 'More battle effects']],
-  ['3.2', '7 Nov 2026', ['Sacred Sakura tree']],
-  ['3.1', '15 Oct 2026', ['Evolve']],
-  ['3.0', '8–10 Sep 2026', ['Bag Optimizer', 'Paste items from text']],
-  ['2.0', '8 Aug 2026', ['Average DPS']],
-  ['1.0', '29 Jul 2026', ['Gear, stats and Bag', 'Saved builds, backup and quick add']]
+  // One version per week of updates, grouped by feature.
+  ['5.0', '22–27 Dec 2026', {
+    'Damage': ['Next Upgrades ranking, with try and preview', 'Damage by HP chart', 'Stat breakdown', 'Lock slots in the Bag Optimizer'],
+    'Bag': ['Select several items', 'Sort, filter and Equipped tag', 'Backup import is safer and skips items you already have'],
+    'Builds': ['Share codes and links', 'Compare and pin builds', 'Update a saved build, undo after loading one'],
+    'Gear': ['Fold weapon and artifact cards', 'Browse every artifact set', 'Fixed squashed stat sliders'],
+    'App': ['Works offline and can be installed', 'Changelog and version number']
+  }],
+  ['4.0', '9–15 Dec 2026', {
+    'Gear': ['Enchants', 'Ascension and Souls'],
+    'Damage': ['Prefix suggestions', 'More battle effects'],
+    'Sharing': ['Share your build as an image or text']
+  }],
+  ['3.2', '7 Nov 2026', { 'Gear': ['Sacred Sakura tree'] }],
+  ['3.1', '15 Oct 2026', { 'Gear': ['Evolve'] }],
+  ['3.0', '8–10 Sep 2026', { 'Bag': ['Bag Optimizer', 'Paste items from text'] }],
+  ['2.0', '8 Aug 2026', { 'Damage': ['Average DPS'] }],
+  ['1.0', '29 Jul 2026', { 'Gear': ['Gear and stats'], 'Bag': ['Bag', 'Backup and quick add'], 'Builds': ['Saved builds'] }]
 ];
 const APP_VERSION = CHANGELOG[0][0];
 const WEAPON_ICON_PATH = '../Textures/Weapons/';
@@ -10536,7 +10547,7 @@ async function init(){
   versionBtn.textContent = 'Version ' + APP_VERSION;
   versionBtn.addEventListener('click', () => {
     document.getElementById('changelogList').innerHTML = CHANGELOG.map(([v, date, items]) =>
-      `<div class="set-card log-entry"><div class="set-name"><span>v${v}</span><span>${date}</span></div><ul>${items.map(t => `<li>${t}</li>`).join('')}</ul></div>`).join('');
+      `<div class="set-card log-entry"><div class="set-name"><span>v${v}</span><span>${date}</span></div>${Object.entries(items).map(([feature, list]) => `<div class="log-feature">${feature}</div><ul>${list.map(t => `<li>${t}</li>`).join('')}</ul>`).join('')}</div>`).join('');
     changelog.open();
   });
   document.getElementById('tryUndoBtn').addEventListener('click', () => endTrial(false));
