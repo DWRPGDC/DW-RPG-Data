@@ -313,7 +313,7 @@
   .currency-list .item-row{ border-bottom:none; padding:6px 0; }
   .currency-list .item-row:not(:last-child){ border-bottom:1px solid var(--line); }
 
-  .item-list{ max-height:440px; overflow-y:auto; padding-right:4px; }
+  .item-list{ padding-right:4px; }
   .item-list::-webkit-scrollbar{ width:8px; }
   .item-list::-webkit-scrollbar-thumb{ background:var(--line); border-radius:8px; }
   .item-list::-webkit-scrollbar-track{ background:transparent; }
@@ -324,6 +324,16 @@
     border-bottom:1px solid rgba(255,255,255,0.04);
   }
   .item-row.is-hidden{ display:none; }
+  /* ---------- My items / All items ---------- */
+  .inv-mode{ display:flex; gap:4px; margin:10px 0; }
+  .inv-mode button{ flex:1 1 0; padding:8px; border:1px solid var(--line); border-radius:8px; background:none; color:var(--ink-dim); font:inherit; font-size:.85rem; cursor:pointer; }
+  .inv-mode button.is-active{ background:var(--ink); border-color:var(--ink); color:var(--panel); }
+  .inv-group{ border:1px solid var(--line); border-radius:8px; margin-bottom:6px; }
+  .inv-group.is-hidden{ display:none; }
+  .inv-group summary{ padding:10px 12px; cursor:pointer; font-size:.9rem; }
+  .inv-group summary span{ float:right; color:var(--ink-dim); font-size:.75rem; }
+  .inv-group .item-row{ padding-left:8px; padding-right:8px; }
+  .inv-empty{ text-align:center; color:var(--ink-dim); font-size:.85rem; padding:18px 8px; margin:0; }
   .skill-group.is-hidden{ display:none; }
   .item-icon{
     width:34px; height:34px; border-radius:7px;
@@ -335,7 +345,7 @@
   .item-icon .fallback{ font-family:'Cinzel', serif; font-size:14px; color:var(--gold-dim); }
   .item-name{
     flex:1 1 auto; font-size:13.5px; color:var(--ink);
-    min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    min-width:0; overflow-wrap:anywhere;
   }
   .item-name-link{ cursor:pointer; }
   .item-name-link:hover{ color:var(--teal); text-decoration:underline; }
@@ -1055,7 +1065,7 @@
       <div class="help-panel" id="helpPanel">
         <h3>How to use</h3>
         <ol>
-          <li><b>Stage 1 – Inventory:</b> Enter how many of each material you're carrying. You can also expand <b>Paste inventory from text</b> and drop in your Discord inventory embed directly — it strips out the custom emoji tags, bold markers, and bracketed weights, and just reads the item names and quantities.</li>
+          <li><b>Stage 1 – Inventory:</b> Enter how many of each material you're carrying. <b>My items</b> shows only what you have; <b>All items</b> lists everything in folders. You can also expand <b>Paste inventory from text</b> and drop in your Discord inventory embed directly — it strips out the custom emoji tags, bold markers, and bracketed weights, and just reads the item names and quantities.</li>
           <li><b>Stage 2 – Skills:</b> Mark which skills you've already learned so they're excluded from results.</li>
           <li><b>Stage 3 – Results:</b> See exactly which skills you can afford to learn right now with what you have on hand.</li>
           <li>Click any material's name in your Inventory to jump straight to the Recipes panel filtered to just the skill levels that use it.</li>
@@ -1195,11 +1205,11 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
-        <div class="search-hint">Type to filter. Quantities you enter are kept even when hidden by search.</div>
-        <label class="haveonly-toggle" id="haveOnlyToggleWrap">
-          <input type="checkbox" id="haveOnlyToggle">
-          <span>Only show items I have</span>
-        </label>
+        <div class="search-hint">Search finds any item, so you can add it from either view.</div>
+        <div class="inv-mode" id="invMode" role="group" aria-label="Which items to show">
+          <button type="button" data-mode="mine">My items</button>
+          <button type="button" data-mode="all">All items</button>
+        </div>
         <div class="sort-toggles" id="sortToggles">
           <span class="sort-toggles-label">Sort by:</span>
           <button type="button" class="sort-toggle-btn is-active" id="sortAbcBtn" data-sort="abc">ABC <span class="sort-arrow" id="sortAbcArrow">&#8595;</span></button>
@@ -1339,6 +1349,8 @@
   var LS_LAST_EXPORT = "skillLedger_lastExportAt";
   var LS_EXPORT_REMINDER_DISMISSED = "skillLedger_exportReminderDismissedAt";
   var LS_FAVORITES = "skillLedger_favorites";
+  var LS_INV_MODE = "skillLedger_inventoryView";
+  var openInvGroups = {};   // folders left open in All items
   var LS_RECIPE_SEARCH = "skillLedger_recipeSearch";
 
   function lsGet(key){
@@ -2922,10 +2934,41 @@
       currencyList.innerHTML = "";
     }
 
-    var html = ids.map(function(id){
-      return itemRowHtml(id, itemsData[id]);
-    }).join("");
-    list.innerHTML = html;
+    var mode = lsGet(LS_INV_MODE) === "all" ? "all" : "mine";
+    var rowsHtml = function(groupIds){
+      return groupIds.map(function(id){ return itemRowHtml(id, itemsData[id]); }).join("");
+    };
+    if(mode === "mine"){
+      list.innerHTML = rowsHtml(ids) + '<p class="inv-empty" hidden></p>';
+    } else {
+      // One folder per item group; items without a group are filed by category.
+      var folders = {};
+      ids.forEach(function(id){
+        var item = itemsData[id];
+        var key = item.group || ("other " + (item.category || "items"));
+        (folders[key] = folders[key] || []).push(id);
+      });
+      var title = function(key){
+        return key.replace(/_/g, " ").replace(/^./, function(c){ return c.toUpperCase(); });
+      };
+      list.innerHTML = Object.keys(folders).sort(function(a, b){
+        return (/^other /.test(a) - /^other /.test(b)) || a.localeCompare(b);
+      }).map(function(key){
+        return '<details class="inv-group" data-group="' + key + '"><summary>' + title(key) +
+          '<span>' + folders[key].length + '</span></summary>' + rowsHtml(folders[key]) + '</details>';
+      }).join("") + '<p class="inv-empty" hidden></p>';
+    }
+    document.querySelectorAll("#invMode button").forEach(function(btn){
+      var on = btn.dataset.mode === mode;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", on);
+      btn.onclick = function(){ lsSet(LS_INV_MODE, btn.dataset.mode); renderItemList(); };
+    });
+    list.querySelectorAll(".inv-group").forEach(function(group){
+      group.querySelector("summary").addEventListener("click", function(){
+        openInvGroups[group.dataset.group] = !group.open;
+      });
+    });
 
     bindQtyInputs(list, {
       onLast: function(){ document.getElementById("toStep2Btn").click(); },
@@ -2941,21 +2984,29 @@
 
     var searchInput = document.getElementById("itemSearch");
     var searchClear = document.getElementById("itemSearchClear");
-    var haveOnlyToggle = document.getElementById("haveOnlyToggle");
-
     function filterRows(){
       var q = searchInput.value.trim().toLowerCase();
-      var haveOnly = haveOnlyToggle.checked;
-      var rows = list.querySelectorAll(".item-row");
-      rows.forEach(function(row){
+      // Read the view live: listeners from earlier renders call this too.
+      var mine = lsGet(LS_INV_MODE) !== "all";
+      var shown = 0;
+      list.querySelectorAll(".item-row").forEach(function(row){
         var match = !q || row.dataset.search.indexOf(q) !== -1;
-        if(match && haveOnly){
-          var qtyInput = row.querySelector(".item-qty");
-          var val = qtyInput ? parseInt(qtyInput.value, 10) : 0;
-          if(isNaN(val) || val <= 0) match = false;
-        }
+        // My items lists what you hold; a search looks through everything.
+        // The row being typed in stays put, even while its box is empty.
+        if(!q && mine && !(inventory[row.dataset.id] > 0) && !row.contains(document.activeElement)) match = false;
         row.classList.toggle("is-hidden", !match);
+        if(match) shown++;
       });
+      list.querySelectorAll(".inv-group").forEach(function(group){
+        var any = !!group.querySelector(".item-row:not(.is-hidden)");
+        group.classList.toggle("is-hidden", !any);
+        group.open = q ? any : !!openInvGroups[group.dataset.group];
+      });
+      var empty = list.querySelector(".inv-empty");
+      if(empty){
+        empty.hidden = shown > 0;
+        empty.textContent = q ? "No item matches that search." : "Nothing yet. Paste your inventory, search for an item, or open All items.";
+      }
       searchClear.classList.toggle("is-visible", searchInput.value.length > 0);
     }
 
@@ -2965,7 +3016,6 @@
       filterRows();
       searchInput.focus();
     });
-    haveOnlyToggle.addEventListener("change", filterRows);
     filterRows();
   }
 
