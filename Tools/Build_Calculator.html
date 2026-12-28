@@ -3,7 +3,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Adventurer's Build Calculator</title>
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="../App/manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10730,16 +10730,16 @@ async function init(){
 
 init();
 </script>
-<script src="tools-icons.js"></script>
+<script src="../App/tools-icons.js"></script>
 <script>
 if(window.ToolsIcons) ToolsIcons.init(document.getElementById('iconToggle'));
 
 // Offline support: sw.js keeps a copy of the page, game data and icons. Only works from a web address.
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('Offline mode unavailable', e)));
+  window.addEventListener('load', () => navigator.serviceWorker.register('../sw.js', {scope: './'}).catch(e => console.warn('Offline mode unavailable', e)));
 }
 </script>
-<script src="tools-nav.js"></script>
+<script src="../App/tools-nav.js"></script>
 <script>
 // Phone Back is handled above by initBackButton, so only the menu is needed here.
 if(window.ToolsNav) ToolsNav.addMenu(document.body);
