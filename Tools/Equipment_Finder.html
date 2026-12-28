@@ -1314,6 +1314,13 @@
             </label>
           </div>
           <div class="settings-row">
+            <span title="Swaps emoji for drawn icons. Applies to all the tools.">Custom icons</span>
+            <label class="switch">
+              <input type="checkbox" id="customIconsToggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="settings-row">
             <span title="Keeps your Compare and Differentiator selections saved in this browser between visits.">Remember selections</span>
             <label class="switch">
               <input type="checkbox" id="rememberSelectionsToggle">
@@ -4614,5 +4621,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('Offline mode unavailable', e)));
 }
 </script>
+<script src="tools-icons.js"></script>
+<script>if(window.ToolsIcons) ToolsIcons.init(document.getElementById('customIconsToggle'));</script>
 </body>
 </html>

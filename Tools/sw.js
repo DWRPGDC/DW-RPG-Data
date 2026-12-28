@@ -3,9 +3,9 @@
 // Icons and fonts: saved copy first, refreshed in the background.
 importScripts('icon-files.js');
 
-const CACHE = 'build-calc-v4';
+const CACHE = 'build-calc-v5';
 const CORE = ['Build_Calculator.html', '../JSON/Weapons.json', '../JSON/Artifacts.json', '../JSON/Skills.json',
-  'Skill_Calculator.html', '../JSON/Items.json', 'icon-files.js', 'tools-nav.js',
+  'Skill_Calculator.html', '../JSON/Items.json', 'icon-files.js', 'tools-nav.js', 'tools-icons.js',
   'Equipment_Finder.html'];
 const SLOW_MS = 4000;
 
@@ -62,6 +62,6 @@ async function cacheFirst(e){
 self.addEventListener('fetch', e => {
   if(e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  if(/\/((Build|Skill)_Calculator|Equipment_Finder)\.html$|\/(icon-files|tools-nav)\.js$|\/JSON\/(Weapons|Artifacts|Skills|Items)\.json$/.test(url.pathname)) e.respondWith(networkFirst(e));
+  if(/\/((Build|Skill)_Calculator|Equipment_Finder)\.html$|\/(icon-files|tools-nav|tools-icons)\.js$|\/JSON\/(Weapons|Artifacts|Skills|Items)\.json$/.test(url.pathname)) e.respondWith(networkFirst(e));
   else if(url.pathname.includes('/Textures/') || /^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) e.respondWith(cacheFirst(e));
 });

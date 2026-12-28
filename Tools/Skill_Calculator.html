@@ -1098,6 +1098,13 @@
         </label>
       </div>
       <div class="settings-row">
+        <span title="Swaps emoji for drawn icons. Applies to all the tools.">Custom icons</span>
+        <label class="switch">
+          <input type="checkbox" id="customIconsToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="settings-row">
         <span>Hide locked branches</span>
         <label class="switch">
           <input type="checkbox" id="hideLockedToggle">
@@ -3763,5 +3770,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   });
 })();
 </script>
+<script src="tools-icons.js"></script>
+<script>if(window.ToolsIcons) ToolsIcons.init(document.getElementById('customIconsToggle'));</script>
 </body>
 </html>
