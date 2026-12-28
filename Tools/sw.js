@@ -4,20 +4,27 @@
 // Icons and fonts: saved copy first, refreshed in the background.
 importScripts('icon-files.js');
 
-const CACHE = 'build-calc-v6';
+const CACHE = 'build-calc-v7';
+// Pictures live in their own cache, which updates don't throw away, so they are only downloaded once.
+const PICTURES = 'tool-pictures';
 const CORE = ['Build_Calculator.html', '../JSON/Weapons.json', '../JSON/Artifacts.json', '../JSON/Skills.json',
   'Skill_Calculator.html', '../JSON/Items.json', 'icon-files.js', 'tools-nav.js', 'tools-icons.js',
   'Equipment_Finder.html'];
 
+// Emoji used on the Build Calculator's share card.
+const SHARE_EMOJI = ['1f300', '1f30b', '1f311', '1f3af', '1f40c', '1f49c', '1f4a0', '1f4a5', '1f4a7', '1f4a8', '1f530', '1f536', '1f607', '1f608', '1f628', '1f6e1', '23f1', '2620', '2694', '26a1', '2744'];
+
 // Every weapon, artifact and item icon, read from the game data. A missing one must not stop the install.
-async function saveIcons(cache){
-  const read = async n => (await cache.match(`../JSON/${n}.json`)).json();
+async function saveIcons(data){
+  const cache = await caches.open(PICTURES);
+  const read = async n => (await data.match(`../JSON/${n}.json`)).json();
   const [weapons, sets, items] = await Promise.all([read('Weapons'), read('Artifacts'), read('Items')]);
   const urls = weapons.map(w => w.icon && `../Textures/Weapons/${w.icon}`)
     .concat(sets.flatMap(s => Object.values(s.pieces || {}).map(p => p.icon && `../Textures/Artifacts/${p.icon}`)))
     .concat(Object.values(items).map(i => i.icon && `../Textures/Items/${self.ITEM_ICON_FILES[i.icon] || i.icon}`))
+    .concat(SHARE_EMOJI.map(n => `../Textures/Emoji/${n}.png`))
     .filter(Boolean);
-  await Promise.allSettled(urls.map(u => cache.add(u)));
+  await Promise.allSettled(urls.map(async u => { if(!await caches.match(u)) await cache.add(u); }));
 }
 
 self.addEventListener('install', e => {
@@ -35,9 +42,9 @@ self.addEventListener('activate', e => {
     .then(() => self.clients.claim()));
 });
 
-async function save(request, response){
+async function save(request, response, name = CACHE){
   if(response.ok || response.type === 'opaque'){
-    const cache = await caches.open(CACHE);
+    const cache = await caches.open(name);
     await cache.put(request, response.clone());
   }
   return response;
@@ -76,8 +83,9 @@ self.addEventListener('message', e => {
 });
 
 async function cacheFirst(e){
-  const cached = await caches.match(e.request);
-  const network = fetch(e.request).then(r => save(e.request, r));
+  const pictures = await caches.open(PICTURES);
+  const cached = await pictures.match(e.request) || await caches.match(e.request);
+  const network = fetch(e.request).then(r => save(e.request, r, PICTURES));
   e.waitUntil(network.catch(() => {}));
   return cached || network;
 }

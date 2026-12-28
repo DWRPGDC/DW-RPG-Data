@@ -6,7 +6,8 @@
 <title>Adventurer's Skill Ledger</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
 <style>
   :root{
     --bg:            #ffffff;
@@ -61,7 +62,7 @@
   .wrap{
     max-width:900px;
     margin:0 auto;
-    padding:36px 20px 80px;
+    padding:4px 20px 80px;
   }
 
   /* ---------- Header ---------- */
@@ -1653,14 +1654,14 @@
     var letter = fallbackLetter(item.name);
 
     if(resolvedIconUrl[item.icon]){
-      return '<img src="' + resolvedIconUrl[item.icon] + '" alt="">' +
+      return '<img loading="lazy" decoding="async" src="' + resolvedIconUrl[item.icon] + '" alt="">' +
              '<div class="fallback" style="display:none;">' + letter + '</div>';
     }
 
     var candidates = iconCandidates(item.icon).map(iconPath);
     // data-i tracks which candidate index is currently loaded; tryNextIcon(img) advances it.
     // data-icon carries the original filename so a success can be cached for next time.
-    return '<img src="' + candidates[0] + '" alt="" data-i="0" data-icon="' + encodeURIComponent(item.icon) + '" ' +
+    return '<img loading="lazy" decoding="async" src="' + candidates[0] + '" alt="" data-i="0" data-icon="' + encodeURIComponent(item.icon) + '" ' +
            'data-candidates=\'' + JSON.stringify(candidates).replace(/'/g, "&#39;") + '\' ' +
            'onerror="window.__tryNextIcon(this)" onload="window.__cacheIconSuccess(this)">' +
            '<div class="fallback" style="display:none;">' + letter + '</div>';
