@@ -1279,6 +1279,17 @@
     :is(#view-finder, #view-artifact-finder) .controls > .sort-group{ grid-column:span 1; }
   }
 </style>
+<style>
+/* Smooth fade between pages. Browsers without it just switch as before. */
+@media (prefers-reduced-motion: no-preference){
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root){ animation: page-out .12s ease-in both; }
+  ::view-transition-new(root){ animation: page-in .24s .06s ease-out both; }
+  @keyframes page-out { to { opacity: 0; } }
+  @keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
+  .tools-nav { view-transition-name: tools-nav; }
+}
+</style>
 </head>
 <body>
   <div class="wrap">
