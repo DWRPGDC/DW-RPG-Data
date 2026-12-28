@@ -4,6 +4,21 @@
     "icon": "Item Iron Coin.webp",
     "category": "currency"
   },
+  "anemo_resonance": {
+    "name": "Anemo Resonance",
+    "icon": "../Elements/Element_Anemo.webp",
+    "category": "resonance"
+  },
+  "geo_resonance": {
+    "name": "Geo Resonance",
+    "icon": "../Elements/Element_Geo.webp",
+    "category": "resonance"
+  },
+  "electro_resonance": {
+    "name": "Electro Resonance",
+    "icon": "../Elements/Element_Electro.webp",
+    "category": "resonance"
+  },
   "domain_reliquary": {
     "name": "Domain Reliquary",
     "icon": "Item Domain Reliquary - Tier III.webp",

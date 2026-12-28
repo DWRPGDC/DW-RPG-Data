@@ -1215,7 +1215,7 @@
           </div>
         </div>
         <div class="currency-box" id="currencyBox" style="display:none;">
-          <div class="currency-title">Currency</div>
+          <div class="currency-title">Silver &amp; Resonance</div>
           <div class="currency-list" id="currencyList"></div>
         </div>
         <div class="search-box">
@@ -1905,7 +1905,7 @@
         ? mats.map(function(m){
             var have = effectiveHave(m.item);
             totals[m.item] = totals[m.item] || { need: 0, have: have };
-            totals[m.item].need += m.qty;
+            totals[m.item].need = addNeed(totals[m.item].need, m.item, m.qty);
             return grindMatRowHtml(m.item, m.qty, have);
           }).join("")
         : '<div class="recipe-level-tbd">Materials not yet documented.</div>';
@@ -2614,8 +2614,17 @@
   })();
 
   // ---------- Inventory panel ----------
+  // Silver and resonance get their own box above the material list.
   function isCurrencyItem(item){
-    return !!(item && item.category && String(item.category).toLowerCase() === "currency");
+    var cat = item && item.category ? String(item.category).toLowerCase() : "";
+    return cat === "currency" || cat === "resonance";
+  }
+
+  // Resonance is a level you reach, not something a skill spends, so several
+  // starred levels need the highest amount rather than the sum.
+  function addNeed(total, itemId, qty){
+    var item = itemsData[itemId];
+    return item && item.category === "resonance" ? Math.max(total, qty) : total + qty;
   }
 
   function itemRowHtml(id, item){
@@ -3531,7 +3540,7 @@
           var name = item ? item.name : m.item;
           var have = effectiveHave(m.item);
           totals[m.item] = totals[m.item] || { name: name, need: 0, have: have };
-          totals[m.item].need += m.qty;
+          totals[m.item].need = addNeed(totals[m.item].need, m.item, m.qty);
           var craftText = craftNotePlain(m.item);
           var craftSuffix = craftText ? " (" + craftText + ")" : "";
           lines.push("  " + name + " " + have + "/" + m.qty + craftSuffix);
