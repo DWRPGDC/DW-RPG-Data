@@ -330,15 +330,18 @@
   .inv-mode button{ flex:1 1 0; padding:8px; border:1px solid var(--line); border-radius:8px; background:none; color:var(--ink-dim); font:inherit; font-size:.85rem; cursor:pointer; }
   .inv-mode button.is-active{ background:var(--ink); border-color:var(--ink); color:var(--panel); }
   /* Material tiles. Currency keeps its rows above. */
-  #itemList{ display:grid; grid-template-columns:repeat(auto-fill, minmax(92px, 1fr)); gap:6px; padding-right:0; }
-  #itemList .item-row{ flex-direction:column; justify-content:flex-start; gap:6px; padding:8px 3px; border:1px solid var(--line); border-radius:8px; min-width:0; }
-  #itemList .item-row.is-hidden{ display:none; }
-  #itemList .item-icon{ width:44px; height:44px; }
-  #itemList .item-name{ flex:1 0 auto; width:100%; text-align:center; font-size:12px; line-height:1.25; }
-  #itemList .item-qty-group{ gap:2px; }
-  #itemList .qty-step{ width:24px; height:30px; padding:0; }
-  #itemList .item-qty{ width:36px; height:30px; padding:0 2px; text-align:center; }
-  #itemList .inv-empty{ grid-column:1 / -1; }
+  #itemList.is-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(92px, 1fr)); gap:6px; padding-right:0; }
+  #itemList.is-grid .item-row{ flex-direction:column; justify-content:flex-start; gap:6px; padding:8px 3px; border:1px solid var(--line); border-radius:8px; min-width:0; }
+  #itemList.is-grid .item-row.is-hidden{ display:none; }
+  #itemList.is-grid .item-icon{ width:44px; height:44px; }
+  #itemList.is-grid .item-name{ flex:1 0 auto; width:100%; text-align:center; font-size:12px; line-height:1.25; }
+  #itemList.is-grid .item-qty-group{ gap:2px; }
+  #itemList.is-grid .qty-step{ width:24px; height:30px; padding:0; }
+  #itemList.is-grid .item-qty{ width:36px; height:30px; padding:0 2px; text-align:center; }
+  #itemList.is-grid .inv-empty{ grid-column:1 / -1; }
+  .inv-view{ display:flex; justify-content:flex-end; gap:4px; margin:0 0 8px; }
+  .inv-view button{ padding:4px 12px; font-size:12px; border:1px solid var(--line); border-radius:6px; background:none; color:var(--ink-dim); cursor:pointer; }
+  .inv-view button.is-active{ background:var(--ink); border-color:var(--ink); color:var(--panel); }
   .inv-empty{ text-align:center; color:var(--ink-dim); font-size:.85rem; padding:18px 8px; margin:0; }
   .skill-group.is-hidden, .skill-section.is-hidden{ display:none; }
   .skill-tabs{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:12px; }
@@ -1254,6 +1257,10 @@
           <button type="button" class="sort-toggle-btn" id="sortTypeBtn" data-sort="type">Type <span class="sort-arrow" id="sortTypeArrow"></span></button>
           <button type="button" class="sort-toggle-btn" id="sortTierBtn" data-sort="tier">Tier <span class="sort-arrow" id="sortTierArrow"></span></button>
         </div>
+        <div class="inv-view" id="invView" role="group" aria-label="How to show materials">
+          <button type="button" data-view="grid">Grid</button>
+          <button type="button" data-view="list">List</button>
+        </div>
         <div class="item-list" id="itemList"></div>
       </div>
       <div class="stage-nav">
@@ -1396,6 +1403,7 @@
   var LS_EXPORT_REMINDER_DISMISSED = "skillLedger_exportReminderDismissedAt";
   var LS_FAVORITES = "skillLedger_favorites";
   var LS_INV_MODE = "skillLedger_inventoryView";
+  var LS_INV_LAYOUT = "skillLedger_inventoryLayout";
   var LS_RECIPE_SEARCH = "skillLedger_recipeSearch";
 
   function lsGet(key){
@@ -3030,6 +3038,21 @@
       btn.setAttribute("aria-pressed", on);
       btn.onclick = function(){ lsSet(LS_INV_MODE, btn.dataset.mode); renderItemList(); };
     });
+    // Grid tiles or the plain list, remembered. Only the styling differs.
+    var showLayout = function(){
+      var layout = lsGet(LS_INV_LAYOUT) === "list" ? "list" : "grid";
+      list.classList.toggle("is-grid", layout === "grid");
+      document.querySelectorAll("#invView button").forEach(function(btn){
+        var on = btn.dataset.view === layout;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-pressed", on);
+      });
+    };
+    document.querySelectorAll("#invView button").forEach(function(btn){
+      btn.onclick = function(){ lsSet(LS_INV_LAYOUT, btn.dataset.view); showLayout(); };
+    });
+    showLayout();
+
     bindQtyInputs(list, {
       onLast: function(){ document.getElementById("toStep2Btn").click(); },
       onChange: function(){ filterRows(); }
