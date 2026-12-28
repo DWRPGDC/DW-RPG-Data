@@ -871,6 +871,7 @@ document.getElementById('scene-id-display').textContent = s.id;
 const badge = document.getElementById('type-badge');
 badge.textContent = s.type; badge.className = 'type-badge '+s.type;
 let html = '';
+if (s.type !== 'ending') html += '<div class="field-group"><textarea id="discord-paste" placeholder="Paste Discord text here (with the You chose: line) and the option is added for you" style="min-height:60px;font-size:13px;margin-bottom:10px" onbeforeinput="this.dataset.prev=this.value" oninput="onDiscordInput(this,false)"></textarea></div>';
 html += '<div class="field-group"><label class="field-label">Scene ID <button class="info-btn" onclick="showInfo(\'sceneId\')" title="About Scene IDs">ⓘ</button></label>';
 if (s.type !== 'start') {
 html += '<input type="text" id="f-id" value="'+esc(s.id)+'" placeholder="unique_id" oninput="updateSceneId(this.value)"><p class="field-hint">Letters, numbers, underscores only.</p>';
@@ -879,7 +880,7 @@ html += '<div style="font-family:var(--font-mono);font-size:13px;color:var(--gol
 }
 html += '</div>';
 html += '<div class="field-group"><label class="field-label">Title <button class="info-btn" onclick="showInfo(\'title\')" title="About titles">ⓘ</button></label><input type="text" id="f-title" value="'+esc(s.title)+'" placeholder="Scene title" oninput="updateField(\'title\',this.value)"></div>';
-html += '<div class="field-group"><label class="field-label">Scene text <button class="info-btn" onclick="showInfo(\'sceneText\')" title="Formatting help">ⓘ</button></label><textarea id="f-scenetext" class="scene-text" oninput="updateField(\'text\',this.value)">'+esc(s.text)+'</textarea></div>';
+html += '<div class="field-group"><label class="field-label">Scene text <button class="info-btn" onclick="showInfo(\'sceneText\')" title="Formatting help">ⓘ</button></label><textarea id="f-scenetext" class="scene-text" onbeforeinput="this.dataset.prev=this.value" oninput="updateField(\'text\',this.value);onDiscordInput(this,true)">'+esc(s.text)+'</textarea></div>';
 html += '<div class="field-group"><label class="field-label">🧩 Embed URL <button class="info-btn" onclick="showInfo(\'embedUrl\')" title="About embeds">ⓘ</button></label><input type="text" id="f-embedurl" value="'+esc(s.embedUrl||'')+'" placeholder="https://example.com/lightsout_solver.html" oninput="updateField(\'embedUrl\',this.value)"><p class="field-hint">Paste a link to an HTML page (e.g. a puzzle solver). It renders as a collapsible box below the scene text, in both Live Preview and the exported game.</p></div>';
 html += '<div class="field-group"><label class="field-label">Embed box label</label><input type="text" id="f-embedlabel" value="'+esc(s.embedLabel||'')+'" placeholder="Puzzle Solver" oninput="updateField(\'embedLabel\',this.value)"><p class="field-hint">Text shown on the collapsed box. Leave blank to use "Embed".</p></div>';
 if (s.type !== 'ending') {
@@ -1082,7 +1083,7 @@ chHtml += '<div style="color:var(--text3);font-size:12px;padding:2px 0 4px">No c
 } else {
 node.choices.forEach((ch,ci)=>{
 const t = ch.targetType||'scene';
-chHtml += '<div class="choice-block'+(ch.best?' best-route':'')+'" style="margin-bottom:8px"><div class="row-between" style="margin-bottom:6px"><span class="choice-num">Choice '+(ci+1)+'</span><button class="best-route-btn'+(ch.best?' active':'')+'" onclick="event.stopPropagation();toggleSubSceneChoiceBest('+i+','+ni+','+ci+')" title="Mark as Best Route">⭐ Best Route</button><button class="choice-del" onclick="event.stopPropagation();removeSubSceneChoice('+i+','+ni+','+ci+')">✕</button></div>'
+chHtml += '<div class="choice-block'+(ch.best?' best-route':'')+'" style="margin-bottom:8px"><div class="row-between" style="margin-bottom:6px"><span class="choice-num">Choice '+(ci+1)+'</span><button class="best-route-btn'+(ch.best?' active':'')+'" onclick="event.stopPropagation();toggleSubSceneChoiceBest('+i+','+ni+','+ci+')" title="Mark as Best Route">⭐ Best Route</button>'+objMoveBtns('moveSubSceneChoice('+i+','+ni+','+ci+',-1)','moveSubSceneChoice('+i+','+ni+','+ci+',1)',ci===0,ci===node.choices.length-1)+'<button class="choice-del" onclick="event.stopPropagation();removeSubSceneChoice('+i+','+ni+','+ci+')">✕</button></div>'
 +'<input type="text" value="'+esc(ch.label||'')+'" placeholder="Text shown to player" oninput="updateSubSceneChoice('+i+','+ni+','+ci+',\'label\',this.value)">'
 +'<select style="margin-top:6px" onchange="updateSubSceneChoiceType('+i+','+ni+','+ci+',this.value)">'
 +'<option value="node" '+(t==='node'?'selected':'')+'>→ Leads to another Node (branch, same sub-scene)</option>'
@@ -1391,7 +1392,9 @@ itemReqHtml = '<div class="dialogue-block open" id="choice-itemreq-block-'+i+'">
 +'</div>'
 +'</div>';
 }
-div.innerHTML = '<div class="row-between"><span class="choice-num">Choice '+(i+1)+'</span><button class="best-route-btn'+(c.best?' active':'')+'" onclick="toggleBestRoute('+i+')" title="Mark as Best Route">⭐ Best Route</button><button class="choice-del" onclick="removeChoice('+i+')">✕</button></div>'
+div.innerHTML = '<div class="row-between"><span class="choice-num">Choice '+(i+1)+'</span><button class="best-route-btn'+(c.best?' active':'')+'" onclick="toggleBestRoute('+i+')" title="Mark as Best Route">⭐ Best Route</button>'
++objMoveBtns('moveChoice('+i+',-1)','moveChoice('+i+',1)',i===0,i===s.choices.length-1)
++'<button class="choice-del" onclick="removeChoice('+i+')">✕</button></div>'
 +'<input type="text" value="'+esc(c.label)+'" placeholder="Text shown to player" oninput="updateChoice('+i+',\'label\',this.value)">'
 +itemReqHtml
 +'<select onchange="updateChoice('+i+',\'next\',this.value);toggleChoiceResp('+i+')">'
@@ -1632,11 +1635,119 @@ open.forEach((o,k)=>{const b=document.getElementById('choice-obj-block-'+ci+'-'+
 refreshPreview();
 }
 function removeDialogue(e,i){e.stopPropagation();scenes[currentSceneId].dialogues.splice(i,1);renderEditor();refreshPreview()}
+function swapItems(list,i,dir){
+const j=i+dir;
+if(!list||j<0||j>=list.length)return false;
+pushUndoSnapshot();
+[list[i],list[j]]=[list[j],list[i]];
+return true;
+}
+function moveChoice(i,dir){
+if(swapItems(scenes[currentSceneId].choices,i,dir)){renderEditor();refreshPreview();}
+}
+function moveSubSceneChoice(i,ni,ci,dir){
+const sub=scenes[currentSceneId].subScenes[i];
+const node=getSubNodes(sub)[ni];
+if(node&&swapItems(node.choices,ci,dir)){sub._open=true;renderEditor();refreshPreview();}
+}
+// Discord markdown -> wiki markup
+function discordToWiki(t){
+return String(t)
+.replace(/\*\*\*(?=\S)([^\n]*?\S)\*\*\*/g,"'''''$1'''''")
+.replace(/\*\*(?=\S)([^\n]*?\S)\*\*/g,"'''$1'''")
+.replace(/\*(?=[^\s*])([^*\n]*?[^\s*])\*/g,"''$1''");
+}
+const PASTE_ICONS={"agentssacrificialknife":"../Textures/Items/Agent's Sacrificial Knife_icon.webp","birdegg":"../Textures/Items/Bird_Egg_icon.webp","blackbronzehorn":"../Textures/Items/Black Bronze Horn_icon.webp","blackcrystalhorn":"../Textures/Items/Black Crystal Horn_icon.webp","carrotseed":"../Textures/Items/Carrot Seed_icon.png","ceciliaseed":"../Textures/Items/Cecilia Seed_icon.webp","cecilia":"../Textures/Items/Cecilia_icon.webp","chilledmeat":"../Textures/Items/Chilled Meat_icon.webp","crystalchunk":"../Textures/Items/Crystal Chunk_icon.png","crystalprism":"../Textures/Items/Crystal Prism_icon.webp","damagedmask":"../Textures/Items/Damaged_Mask_icon.png","dismalprism":"../Textures/Items/Dismal Prism_icon.webp","diviningscroll":"../Textures/Items/Divining Scroll_icon.webp","ajugofwine":"../Textures/Items/Foods/Item_A_Jug_of_Wine.webp","adeptustemptation":"../Textures/Items/Foods/Item_Adeptus_Temptation.webp","almondtofu":"../Textures/Items/Foods/Item_Almond_Tofu.webp","barbatosratatouille":"../Textures/Items/Foods/Item_Barbatos_Ratatouille.webp","berriesandfriedmeat":"../Textures/Items/Foods/Item_Berries_and_Fried_Meat.webp","biryani":"../Textures/Items/Foods/Item_Biryani.webp","borscht":"../Textures/Items/Foods/Item_Borscht.webp","butterchicken":"../Textures/Items/Foods/Item_Butter_Chicken.webp","callalilyseafoodsoup":"../Textures/Items/Foods/Item_Calla_Lily_Seafood_Soup.webp","chickenmushroomskewer":"../Textures/Items/Foods/Item_Chicken-Mushroom_Skewer.webp","consomme":"../Textures/Items/Foods/Item_Consomme.webp","creamstew":"../Textures/Items/Foods/Item_Cream_Stew.webp","flamingessentialoil":"../Textures/Items/Foods/Item_Flaming_Essential_Oil.webp","forestessentialoil":"../Textures/Items/Foods/Item_Forest_Essential_Oil.webp","frostingessentialoil":"../Textures/Items/Foods/Item_Frosting_Essential_Oil.webp","goulash":"../Textures/Items/Foods/Item_Goulash.webp","gushingessentialoil":"../Textures/Items/Foods/Item_Gushing_Essential_Oil.webp","mondstadtgrilledfish":"../Textures/Items/Foods/Item_Mondstadt_Grilled_Fish.webp","moonpie":"../Textures/Items/Foods/Item_Moon_Pie.webp","mushroompizza":"../Textures/Items/Foods/Item_Mushroom_Pizza.webp","northernapplestew":"../Textures/Items/Foods/Item_Northern_Apple_Stew.webp","radishveggiesoup":"../Textures/Items/Foods/Item_Radish_Veggie_Soup.webp","shockingessentialoil":"../Textures/Items/Foods/Item_Shocking_Essential_Oil.webp","steak":"../Textures/Items/Foods/Item_Steak.webp","stickyhoneyroast":"../Textures/Items/Foods/Item_Sticky_Honey_Roast.webp","streamingessentialoil":"../Textures/Items/Foods/Item_Streaming_Essential_Oil.webp","sunsetberrytea":"../Textures/Items/Foods/Item_Sunset_Berry_Tea.webp","sweetmadame":"../Textures/Items/Foods/Item_Sweet_Madame.webp","teabreakpancake":"../Textures/Items/Foods/Item_Tea_Break_Pancake.webp","teyvatfriedegg":"../Textures/Items/Foods/Item_Teyvat_Fried_Egg.webp","unmovingessentialoil":"../Textures/Items/Foods/Item_Unmoving_Essential_Oil.webp","forbiddencursescroll":"../Textures/Items/Forbidden Curse Scroll_icon.webp","goldenraveninsignia":"../Textures/Items/Golden Raven Insignia_icon.webp","heavyhorn":"../Textures/Items/Heavy Horn_icon.png","hunterssacrificialknife":"../Textures/Items/Hunter's Sacrificial Knife_icon.webp","inspectorssacrificialknife":"../Textures/Items/Inspector's Sacrificial Knife_icon.webp","ironchunk":"../Textures/Items/Iron Chunk_icon.png","almond":"../Textures/Items/Item_Almond.webp","amethystlump":"../Textures/Items/Item_Amethyst_Lump.webp","apple":"../Textures/Items/Item_Apple.webp","ashenheart":"../Textures/Items/Item_Ashen_Heart.webp","berry":"../Textures/Items/Item_Berry.webp","bloodjadebranch":"../Textures/Items/Item_Bloodjade_Branch.webp","borderlandbowbillet":"../Textures/Items/Item_Borderland_Bow_Billet.webp","borderlandcatalystbillet":"../Textures/Items/Item_Borderland_Catalyst_Billet.webp","borderlandclaymorebillet":"../Textures/Items/Item_Borderland_Claymore_Billet.webp","borderlandpolearmbillet":"../Textures/Items/Item_Borderland_Polearm_Billet.webp","borderlandswordbillet":"../Textures/Items/Item_Borderland_Sword_Billet.webp","butter":"../Textures/Items/Item_Butter.webp","callalily":"../Textures/Items/Item_Calla_Lily.webp","carrot":"../Textures/Items/Item_Carrot.webp","chaoscircuit":"../Textures/Items/Item_Chaos_Circuit.webp","chaosdevice":"../Textures/Items/Item_Chaos_Device.webp","corlapis":"../Textures/Items/Item_Cor_Lapis.webp","crab":"../Textures/Items/Item_Crab.webp","crimsonagate":"../Textures/Items/Item_Crimson_Agate.webp","domainreliquarytieriii":"../Textures/Items/Item_Domain_Reliquary_-_Tier_III.webp","dormantfungalnucleus":"../Textures/Items/Item_Dormant_Fungal_Nucleus.webp","dragonlordscrown":"../Textures/Items/Item_Dragon_Lords_Crown.webp","dvalinsclaw":"../Textures/Items/Item_Dvalins_Claw.webp","dvalinsplume":"../Textures/Items/Item_Dvalins_Plume.webp","dvalinssigh":"../Textures/Items/Item_Dvalins_Sigh.webp","electrosigil":"../Textures/Items/Item_Electro_Sigil.webp","everflameseed":"../Textures/Items/Item_Everflame_Seed.webp","fadedredsatin":"../Textures/Items/Item_Faded_Red_Satin.webp","famedhandguard":"../Textures/Items/Item_Famed_Handguard.webp","fish":"../Textures/Items/Item_Fish.webp","flour":"../Textures/Items/Item_Flour.webp","fossilizedboneshard":"../Textures/Items/Item_Fossilized_Bone_Shard.webp","fowl":"../Textures/Items/Item_Fowl.webp","fracturedfruitbit":"../Textures/Items/Item_Fractured_Fruit_Bit.webp","fragileboneshard":"../Textures/Items/Item_Fragile_Bone_Shard.webp","gildedscale":"../Textures/Items/Item_Gilded_Scale.webp","glimmeringessence":"../Textures/Items/Item_Glimmering_Essence.webp","hellfirebutterfly":"../Textures/Items/Item_Hellfire_Butterfly.webp","hoarfrostcore":"../Textures/Items/Item_Hoarfrost_Core.webp","inactivatedfungalnucleus":"../Textures/Items/Item_Inactivated_Fungal_Nucleus.webp","ironcoin":"../Textures/Items/Item_Iron_Coin.webp","jueyunchili":"../Textures/Items/Item_Jueyun_Chili.webp","kageuchihandguard":"../Textures/Items/Item_Kageuchi_Handguard.webp","kalpalatalotus":"../Textures/Items/Item_Kalpalata_Lotus.webp","magicalcrystalchunk":"../Textures/Items/Item_Magical_Crystal_Chunk.webp","matsutake":"../Textures/Items/Item_Matsutake.webp","midlanderbowbillet":"../Textures/Items/Item_Midlander_Bow_Billet.webp","midlandercatalystbillet":"../Textures/Items/Item_Midlander_Catalyst_Billet.webp","midlanderclaymorebillet":"../Textures/Items/Item_Midlander_Claymore_Billet.webp","midlanderpolearmbillet":"../Textures/Items/Item_Midlander_Polearm_Billet.webp","midlanderswordbillet":"../Textures/Items/Item_Midlander_Sword_Billet.webp","milk":"../Textures/Items/Item_Milk.webp","moltenmoment":"../Textures/Items/Item_Molten_Moment.webp","nakuweed":"../Textures/Items/Item_Naku_Weed.webp","nakuweedseed":"../Textures/Items/Item_Naku_Weed_Seed.webp","northlanderbowbillet":"../Textures/Items/Item_Northlander_Bow_Billet.webp","northlandercatalystbillet":"../Textures/Items/Item_Northlander_Catalyst_Billet.webp","northlanderclaymorebillet":"../Textures/Items/Item_Northlander_Claymore_Billet.webp","northlanderpolearmbillet":"../Textures/Items/Item_Northlander_Polearm_Billet.webp","northlanderswordbillet":"../Textures/Items/Item_Northlander_Sword_Billet.webp","oldhandguard":"../Textures/Items/Item_Old_Handguard.webp","pepper":"../Textures/Items/Item_Pepper.webp","prithivatopazchunk":"../Textures/Items/Item_Prithiva_Topaz_Chunk.webp","prithivatopazfragment":"../Textures/Items/Item_Prithiva_Topaz_Fragment.webp","prithivatopazgemstone":"../Textures/Items/Item_Prithiva_Topaz_Gemstone.webp","prithivatopazsliver":"../Textures/Items/Item_Prithiva_Topaz_Sliver.webp","qingxin":"../Textures/Items/Item_Qingxin.webp","qingxinseed":"../Textures/Items/Item_Qingxin_Seed.webp","radish":"../Textures/Items/Item_Radish.webp","rawmeat":"../Textures/Items/Item_Raw_Meat.webp","richredbrocade":"../Textures/Items/Item_Rich_Red_Brocade.webp","ringofboreas":"../Textures/Items/Item_Ring_of_Boreas.webp","robustfungalnucleus":"../Textures/Items/Item_Robust_Fungal_Nucleus.webp","rukkhashavamushrooms":"../Textures/Items/Item_Rukkhashava_Mushrooms.webp","sakurabloom":"../Textures/Items/Item_Sakura_Bloom.webp","seaganoderma":"../Textures/Items/Item_Sea_Ganoderma.webp","shadowofthewarrior":"../Textures/Items/Item_Shadow_of_the_Warrior.webp","shardofafoullegacy":"../Textures/Items/Item_Shard_of_a_Foul_Legacy.webp","shimmeringnectar":"../Textures/Items/Item_Shimmering_Nectar.webp","silkflower":"../Textures/Items/Item_Silk_Flower.webp","silkflowerseed":"../Textures/Items/Item_Silk_Flower_Seed.webp","spectralheart":"../Textures/Items/Item_Spectral_Heart.webp","spectralhusk":"../Textures/Items/Item_Spectral_Husk.webp","spectralnucleus":"../Textures/Items/Item_Spectral_Nucleus.webp","spiritlocketofboreas":"../Textures/Items/Item_Spirit_Locket_of_Boreas.webp","sturdyboneshard":"../Textures/Items/Item_Sturdy_Bone_Shard.webp","sugar":"../Textures/Items/Item_Sugar.webp","sunsettia":"../Textures/Items/Item_Sunsettia.webp","sweetflower":"../Textures/Items/Item_Sweet_Flower.webp","tailofboreas":"../Textures/Items/Item_Tail_of_Boreas.webp","trimmedredsilk":"../Textures/Items/Item_Trimmed_Red_Silk.webp","tuskofmonoceroscaeli":"../Textures/Items/Item_Tusk_of_Monoceros_Caeli.webp","valberryseed":"../Textures/Items/Item_Valberry_Seed.webp","vayudaturquoisegemstone":"../Textures/Items/Item_Vayuda_Turquoise_Gemstone.webp","whopperflowernectar":"../Textures/Items/Item_Whopperflower_Nectar.webp","mushroom":"../Textures/Items/Mushroom_icon.webp","noctilucousjade":"../Textures/Items/Noctilucous Jade_icon.webp","ominousmask":"../Textures/Items/Ominous Mask_icon.png","polarizingprism":"../Textures/Items/Polarizing Prism_icon.png","sealedscroll":"../Textures/Items/Sealed Scroll_icon.png","silverraveninsignia":"../Textures/Items/Silver Raven Insignia_icon.webp","slimeconcentrate":"../Textures/Items/Slime Concentrate_icon.webp","slimecondensate":"../Textures/Items/Slime Condensate_icon.png","slimesecretions":"../Textures/Items/Slime Secretions_icon.webp","smalllampgrassseed":"../Textures/Items/Small Lamp Grass Seed_icon.webp","smalllampgrass":"../Textures/Items/Small Lamp Grass_icon.png","stainedmask":"../Textures/Items/Stained_Mask_icon.png","sweetflowerseed":"../Textures/Items/Sweet Flower Seed_icon.png","treasurehoarderinsignia":"../Textures/Items/Treasure Hoarder Insignia_icon.webp","valberry":"../Textures/Items/Valberry_icon.webp","vayudaturquoisechunk":"../Textures/Items/Vayuda_Turquoise_Chunk_icon.png","vayudaturquoisefragment":"../Textures/Items/Vayuda_Turquoise_Fragment_icon.webp","vayudaturquoisesliver":"../Textures/Items/Vayuda_Turquoise_Sliver_icon.webp","windwheelasterseed":"../Textures/Items/Windwheel Aster Seed_icon.png","windwheelaster":"../Textures/Items/Windwheel Aster_icon.png","wolfhook":"../Textures/Items/Wolfhook_icon.webp","dragonspineemblemnight":"../Textures/Misc/Dragonspine_Emblem_Night.webp","abidingangelfish":"../Textures/Misc/Fishes/Item_Abiding_Angelfish.webp","aizenmedaka":"../Textures/Misc/Fishes/Item_Aizen_Medaka.webp","akaimaou":"../Textures/Misc/Fishes/Item_Akai_Maou.webp","betta":"../Textures/Misc/Fishes/Item_Betta.webp","bitterpufferfish":"../Textures/Misc/Fishes/Item_Bitter_Pufferfish.webp","brownshirakodai":"../Textures/Misc/Fishes/Item_Brown_Shirakodai.webp","crystalfish":"../Textures/Misc/Fishes/Item_Crystalfish.webp","dawncatcher":"../Textures/Misc/Fishes/Item_Dawncatcher.webp","glazemedaka":"../Textures/Misc/Fishes/Item_Glaze_Medaka.webp","goldenkoi":"../Textures/Misc/Fishes/Item_Golden_Koi.webp","lungedstickleback":"../Textures/Misc/Fishes/Item_Lunged_Stickleback.webp","medaka":"../Textures/Misc/Fishes/Item_Medaka.webp","moonfin":"../Textures/Misc/Fishes/Item_Moonfin.webp","pufferfish":"../Textures/Misc/Fishes/Item_Pufferfish.webp","purpleshirakodai":"../Textures/Misc/Fishes/Item_Purple_Shirakodai.webp","raimeiangelfish":"../Textures/Misc/Fishes/Item_Raimei_Angelfish.webp","rustykoi":"../Textures/Misc/Fishes/Item_Rusty_Koi.webp","snowstrider":"../Textures/Misc/Fishes/Item_Snowstrider.webp","sweetflowermedaka":"../Textures/Misc/Fishes/Item_Sweet-Flower_Medaka.webp","teacoloredshirakodai":"../Textures/Misc/Fishes/Item_Tea-Colored_Shirakodai.webp","venomspinefish":"../Textures/Misc/Fishes/Item_Venomspine_Fish.webp","iconbow":"../Textures/Misc/Icon_Bow.webp","iconcatalyst":"../Textures/Misc/Icon_Catalyst.webp","iconclaymore":"../Textures/Misc/Icon_Claymore.webp","iconpolearm":"../Textures/Misc/Icon_Polearm.webp","iconsword":"../Textures/Misc/Icon_Sword.webp","inazumaemblemnight":"../Textures/Misc/Inazuma_Emblem_Night.webp","cynosintroductionletter":"../Textures/Misc/Item_Cynos_Introduction_Letter.webp","fakeflybait":"../Textures/Misc/Item_Fake_Fly_Bait.webp","falsewormbait":"../Textures/Misc/Item_False_Worm_Bait.webp","fruitpastebait":"../Textures/Misc/Item_Fruit_Paste_Bait.webp","letter":"../Textures/Misc/Item_Letter.webp","littledriedflower":"../Textures/Misc/Item_Little_Dried_Flower.webp","redrotbait":"../Textures/Misc/Item_Redrot_Bait.webp","shinyflotsam":"../Textures/Misc/Item_Shiny_Flotsam.webp","sugardewbait":"../Textures/Misc/Item_Sugardew_Bait.webp","liyueemblemnight":"../Textures/Misc/Liyue_Emblem_Night.webp","mondstadtemblemnight":"../Textures/Misc/Mondstadt_Emblem_Night.webp","questionmark":"../Textures/Misc/Question Mark.webp","sumeruemblemnight":"../Textures/Misc/Sumeru_Emblem_Night.webp","thechasmemblemnight":"../Textures/Misc/The_Chasm_Emblem_Night.webp","aexp":"../Textures/aexp.png","mora":"../Textures/mora.png","silver":"../Textures/silver.png","mingyusletter":"../Textures/Misc/Item_Cynos_Introduction_Letter.webp","perfectsteak":"../Textures/Items/Foods/Item_Steak.webp","goldenpoppy":"../Textures/Items/Item_Little_Dried_Flower.webp"};
+function pasteItemLine(raw){
+const emoji=(raw.match(/<a?:(\w+):\d+>/)||[])[1]||'';
+let t=raw.replace(/<a?:\w+:\d+>/g,'').replace(/\*+|__/g,'').replace(/\s+/g,' ').trim();
+let qty='1', name=t, m;
+if((m=t.match(/^([\d,]+)\s*[×x]\s*(.+)$/i))){qty=m[1];name=m[2];}
+else if((m=t.match(/^(.+?)\s*×\s*([\d,]+)$/))){name=m[1];qty=m[2];}
+const key=n=>n.replace(/%20/g,' ').replace(/%27/g,"'").replace(/^Item_/,'').replace(/_icon$/,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+// item name first, then the Discord emoji's own name (27 = apostrophe)
+// icons found by the Textures folder scan, then the built-in list
+  const scanned={};
+  if(typeof QIP!=='undefined'&&QIP.loaded){
+    const prefix=qipCfg().prefix;
+    QIP.items.forEach(it=>{const k=key(it.name.replace(/\.[^.]+$/,''));if(!scanned[k])scanned[k]=prefix+it.rel.replace(/%/g,'%25').replace(/#/g,'%23');});
+  }
+  const find=k=>k?(scanned[k]||PASTE_ICONS[k]):'';
+  const icon=find(key(name))||(emoji&&find(key(emoji.replace(/27s_/g,'s_'))))||'';
+return qty+'x '+(icon?'[img:'+icon+']':'')+(/^(silver|mora|aexp)$/i.test(name)?"'''"+name+"'''":"'''[["+name+"]]'''");
+}
+// scan the Textures folder when the page opens, so it is ready before the first paste
+window.addEventListener('load',()=>{ if(!QIP.loaded&&!QIP.loading) qipLoad(false,true); });
+function parseDiscordPaste(raw){
+const chose=/^\s*(?:>\s*)?[*_]*You chose\s*:[*_]*\s*(.+?)\s*$/i;
+const goal=/^\s*(?:>\s*)?(?:`[^`]*`|📌)?\s*[*_]*Objective\s*:[*_]*\s*(.+?)\s*$/i;
+const item=/^\s*(?:>\s*)?(?:(?:`[^`]*`|📦|<a?:\w+:\d+>)\s*)?[*_]*(Gave|Obtained)\b[*_]*\s*:?\s*(.*×.*?)\s*$/i;
+const top={lines:[],objectives:[],items:[]}, choices=[];
+let cur=top;
+String(raw).replace(/\r/g,'').split('\n').forEach(line=>{
+let m=line.match(chose);
+if(m){cur={label:m[1].replace(/\*+|__|~~|\|\|/g,'').trim(),lines:[],objectives:[],items:[]};choices.push(cur);return;}
+m=line.match(goal);
+if(m){cur.objectives.push(discordToWiki(m[1]));return;}
+m=line.match(item);
+if(m){
+const speaker=m[1].toLowerCase()==='gave'?'📦 Gave':'📦 Obtained';
+const text=pasteItemLine(m[2]);
+const same=cur.items.find(x=>x.speaker===speaker);
+if(same) same.text+='\n'+text; else cur.items.push({speaker,text});
+return;
+}
+cur.lines.push(line);
+});
+const clean=a=>discordToWiki(a.join('\n').replace(/\n{3,}/g,'\n\n').trim());
+return {text:clean(top.lines),objectives:top.objectives,items:top.items,
+choices:choices.map(c=>({label:c.label,response:clean(c.lines.filter(l=>!(l.trim().length>40&&top.lines.some(t=>t.trim()===l.trim())))),objectives:c.objectives,items:c.items}))};
+}
+function addPastedObjectives(list,texts){
+texts.forEach(t=>{ if(!list.some(o=>o.text===t)) list.push({speaker:'Objective',text:t,collapsed:false}); });
+}
+function addPastedItems(list,items){
+items.forEach(i=>{ if(!list.some(o=>o.speaker===i.speaker&&o.text===i.text)) list.push({speaker:i.speaker,text:i.text,collapsed:false}); });
+}
+function onDiscordInput(el,isScene){
+const prev=el.dataset.prev||'', now=el.value;
+let a=0; while(a<prev.length&&a<now.length&&prev[a]===now[a])a++;
+let b=0; while(b<prev.length-a&&b<now.length-a&&prev[prev.length-1-b]===now[now.length-1-b])b++;
+const added=now.slice(a,now.length-b);
+el.dataset.prev=now;
+// only react to a pasted block, not to typing
+if(added.length<15)return;
+const r=parseDiscordPaste(added);
+if(!r.choices.length&&!r.objectives.length&&!r.items.length)return;
+const s=scenes[currentSceneId];
+if(s.type==='ending'&&r.choices.length){toast('Ending scenes have no options',2500);return;}
+if(isScene)s.text=prev; else el.value='';
+applyDiscordPaste(added);
+}
+function applyDiscordPaste(raw){
+const s=scenes[currentSceneId];
+const r=parseDiscordPaste(raw);
+pushUndoSnapshot();
+if(r.text && !(s.text||'').includes(r.text)) s.text=s.text?s.text.replace(/\s+$/,'')+'\n\n'+r.text:r.text;
+if(!s.dialogues)s.dialogues=[];
+addPastedItems(s.dialogues,r.items);
+addPastedObjectives(s.dialogues,r.objectives);
+r.choices.forEach(p=>{
+let c=s.choices.find(x=>(x.label||'').trim().toLowerCase()===p.label.toLowerCase());
+if(!c){c={label:p.label,next:'',best:false,responseText:'',objectives:[],itemReq:''};s.choices.push(c);}
+if(p.response && !c.responseText) c.responseText=p.response;
+if(!c.objectives)c.objectives=[];
+addPastedItems(c.objectives,p.items);
+addPastedObjectives(c.objectives,p.objectives);
+});
+renderEditor();refreshPreview();
+toast('Pasted into the scene',2500);
+}
 function addChoice(){scenes[currentSceneId].choices.push({label:'',next:'',best:false,responseText:'',objectives:[],itemReq:''});renderChoices()}
 function removeChoice(i){scenes[currentSceneId].choices.splice(i,1);renderChoices();refreshPreview()}
 function addScene(type){
 const id=type+'_'+Date.now().toString(36);
-scenes[id]={id,type,title:type==='ending'?'New Ending':'New Scene',text:'',embedUrl:'',embedLabel:'',dialogues:[],choices:[],rewards:[],unlocks:'',requirement:'',continues:[],subScenes:[],gateSubScenes:false};
+scenes[id]={id,type,title:'',text:'',embedUrl:'',embedLabel:'',dialogues:[],choices:[],rewards:[],unlocks:'',requirement:'',continues:[],subScenes:[],gateSubScenes:false};
 renderSidebar();selectScene(id);switchTab('editor');toast('Scene created',1200);
 }
 function duplicateScene(e,id){
