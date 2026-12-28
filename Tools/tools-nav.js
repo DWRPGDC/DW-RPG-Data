@@ -73,5 +73,36 @@
     });
   }
 
+  // sw.js opens pages from the saved copy. If it then finds a newer version, offer a reload.
+  function watchForUpdates(){
+    var sw = navigator.serviceWorker;
+    if(!sw) return;
+    sw.addEventListener("message", function(e){
+      if(!e.data || e.data.type !== "updated" || document.getElementById("updateBar")) return;
+      var bar = document.createElement("div");
+      bar.id = "updateBar";
+      bar.setAttribute("role", "status");
+      bar.style.cssText = "position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:10000;display:flex;" +
+        "align-items:center;gap:10px;white-space:nowrap;padding:8px 8px 8px 14px;border-radius:999px;font-size:13px;" +
+        "background:var(--ink);color:var(--panel);box-shadow:0 4px 14px rgba(0,0,0,.3);";
+      bar.textContent = "New version ready";
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Reload";
+      button.style.cssText = "border:0;border-radius:999px;padding:6px 12px;font-weight:600;cursor:pointer;background:var(--panel);color:var(--ink);";
+      button.onclick = function(){ location.reload(); };
+      bar.appendChild(button);
+      document.body.appendChild(bar);
+    });
+    sw.startMessages();
+    window.addEventListener("load", function(){
+      // A short wait lets the page's own data requests start first.
+      setTimeout(function(){
+        if(sw.controller) sw.controller.postMessage({type: "check-updates"});
+      }, 1500);
+    });
+  }
+  watchForUpdates();
+
   window.ToolsNav = { addMenu: addMenu, handleBack: handleBack };
 })();
