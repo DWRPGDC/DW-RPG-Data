@@ -6,7 +6,8 @@
 <title>Equipment Finder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
 <style>
   :root{
     --bg:            #ffffff;
@@ -50,7 +51,7 @@
   .wrap{
     max-width:1000px;
     margin:0 auto;
-    padding:36px 20px 100px;
+    padding:12px 20px 100px;
   }
 
   /* ---------- Custom dropdown (replaces plain <select> where used) ---------- */
@@ -492,7 +493,7 @@
   }
 
   @media (max-width:600px){
-    .wrap{ padding:24px 14px 100px; }
+    .wrap{ padding:10px 14px 100px; }
     .grid{ grid-template-columns:1fr; }
     .card-name{ font-size:15px; }
     .nav-btn{ padding:6px 10px; font-size:10.5px; }
@@ -2367,7 +2368,7 @@
             '<div class="compare-drag-handle" title="Drag to reorder" aria-label="Drag to reorder">' +
               '<svg viewBox="0 0 24 24" width="15" height="18" fill="currentColor"><circle cx="8" cy="5" r="1.7"/><circle cx="16" cy="5" r="1.7"/><circle cx="8" cy="12" r="1.7"/><circle cx="16" cy="12" r="1.7"/><circle cx="8" cy="19" r="1.7"/><circle cx="16" cy="19" r="1.7"/></svg>' +
             '</div>' +
-            '<div class="compare-card-icon"><img src="' + iconPath(w.icon) + '" alt="" onerror="this.style.display=\'none\'"></div>' +
+            '<div class="compare-card-icon"><img loading="lazy" decoding="async" src="' + iconPath(w.icon) + '" alt="" onerror="this.style.display=\'none\'"></div>' +
             '<div class="compare-card-name">' + w.name + '</div>' +
           '</div>' +
           '<button class="compare-remove" data-idx="' + idx + '">Remove</button>' +
@@ -2964,7 +2965,7 @@
       return (
         '<div class="card" data-idx="' + baseIdx + '">' +
           '<div class="card-top">' +
-            '<div class="card-icon"><img src="' + iconPath(w.icon) + '" alt="" onerror="this.style.display=\'none\'"></div>' +
+            '<div class="card-icon"><img loading="lazy" decoding="async" src="' + iconPath(w.icon) + '" alt="" onerror="this.style.display=\'none\'"></div>' +
             '<div class="card-top-text">' +
               '<div class="card-name">' + w.name + '</div>' +
               '<div class="card-meta">WL ' + wlText(w) + '</div>' +
@@ -3048,7 +3049,7 @@
     modal.innerHTML =
       '<button class="modal-close" id="modalCloseBtn">&times;</button>' +
       '<div class="modal-header">' +
-        '<div class="modal-icon"><img src="' + iconPath(w.icon) + '" alt="" onerror="this.style.display=\'none\'"></div>' +
+        '<div class="modal-icon"><img loading="lazy" decoding="async" src="' + iconPath(w.icon) + '" alt="" onerror="this.style.display=\'none\'"></div>' +
         '<div>' +
           '<div class="modal-title">' + w.name + '</div>' +
           '<span class="type-badge">' + w.type + '</span>' +
@@ -3403,9 +3404,9 @@
     resultEl.innerHTML =
       '<div class="diff-card">' +
         '<div class="diff-header">' +
-          '<div class="diff-header-weapon"><div class="diff-header-icon"><img src="' + iconPath(a.icon) + '" alt="" onerror="this.style.display=\'none\'"></div><div class="diff-header-name">' + escapeHtml(a.name) + '</div></div>' +
+          '<div class="diff-header-weapon"><div class="diff-header-icon"><img loading="lazy" decoding="async" src="' + iconPath(a.icon) + '" alt="" onerror="this.style.display=\'none\'"></div><div class="diff-header-name">' + escapeHtml(a.name) + '</div></div>' +
           '<div class="diff-header-vs">VS</div>' +
-          '<div class="diff-header-weapon side-b"><div class="diff-header-icon"><img src="' + iconPath(b.icon) + '" alt="" onerror="this.style.display=\'none\'"></div><div class="diff-header-name">' + escapeHtml(b.name) + '</div></div>' +
+          '<div class="diff-header-weapon side-b"><div class="diff-header-icon"><img loading="lazy" decoding="async" src="' + iconPath(b.icon) + '" alt="" onerror="this.style.display=\'none\'"></div><div class="diff-header-name">' + escapeHtml(b.name) + '</div></div>' +
         '</div>' +
         rows.join("") +
       '</div>';
@@ -3677,7 +3678,7 @@
       return (
         '<div class="card artifact-card" data-set="' + escapeHtml(s.setName) + '">' +
           '<div class="card-top">' +
-            '<div class="card-icon"><img src="' + artifactIconPath(cardIcon) + '" alt="" onerror="this.style.display=\'none\'"></div>' +
+            '<div class="card-icon"><img loading="lazy" decoding="async" src="' + artifactIconPath(cardIcon) + '" alt="" onerror="this.style.display=\'none\'"></div>' +
             '<div class="card-top-text">' +
               '<div class="card-name">' + escapeHtml(s.setName) + '</div>' +
             '</div>' +
@@ -3770,7 +3771,7 @@
       return (
         '<div class="artifact-piece' + (openPieces[key] ? ' is-open' : '') + '" data-piece="' + key + '">' +
           '<button type="button" class="artifact-piece-head">' +
-            '<img class="artifact-piece-icon" src="' + artifactIconPath(p.icon) + '" alt="" onerror="this.style.display=\'none\'">' +
+            '<img class="artifact-piece-icon" loading="lazy" decoding="async" src="' + artifactIconPath(p.icon) + '" alt="" onerror="this.style.display=\'none\'">' +
             '<span class="artifact-piece-titles">' +
               '<span class="artifact-piece-slot">' + PIECE_LABEL[key] + '</span>' +
               '<span class="artifact-piece-name">' + escapeHtml(p.name || "-") + '</span>' +
@@ -3785,7 +3786,7 @@
     modal.innerHTML =
       '<button class="modal-close" id="modalCloseBtn">&times;</button>' +
       '<div class="modal-header">' +
-        '<div class="modal-icon"><img src="' + artifactIconPath((artifactPrimaryPiece(s) || {}).icon || "") + '" alt="" onerror="this.style.display=\'none\'"></div>' +
+        '<div class="modal-icon"><img loading="lazy" decoding="async" src="' + artifactIconPath((artifactPrimaryPiece(s) || {}).icon || "") + '" alt="" onerror="this.style.display=\'none\'"></div>' +
         '<div class="modal-title">' + escapeHtml(s.setName) + '</div>' +
       '</div>' +
       (meta.length ? '<div class="modal-note">' + meta.join(" &middot; ") + '</div>' : '') +
@@ -3957,7 +3958,7 @@
         '<div class="compare-drag-handle compare-table-drag-handle" title="Drag to reorder" aria-label="Drag to reorder">' +
           '<svg viewBox="0 0 24 24" width="15" height="18" fill="currentColor"><circle cx="8" cy="5" r="1.7"/><circle cx="16" cy="5" r="1.7"/><circle cx="8" cy="12" r="1.7"/><circle cx="16" cy="12" r="1.7"/><circle cx="8" cy="19" r="1.7"/><circle cx="16" cy="19" r="1.7"/></svg>' +
         '</div>' +
-        '<div class="compare-table-header-icon"><img src="' + artifactIconPath((artifactPrimaryPiece(item.s) || {}).icon || "") + '" alt="" onerror="this.style.display=\'none\'"></div>' +
+        '<div class="compare-table-header-icon"><img loading="lazy" decoding="async" src="' + artifactIconPath((artifactPrimaryPiece(item.s) || {}).icon || "") + '" alt="" onerror="this.style.display=\'none\'"></div>' +
         '<div class="compare-table-header-name">' + escapeHtml(item.s.setName) + '</div>' +
         '<button class="compare-remove" data-idx="' + item.idx + '">Remove</button>',
         'compare-table-header',
@@ -4423,9 +4424,9 @@
 
     var header =
       '<div class="diff-header">' +
-        '<div class="diff-header-weapon"><div class="diff-header-icon"><img src="' + artifactIconPath((artifactPrimaryPiece(a) || {}).icon || "") + '" alt="" onerror="this.style.display=\'none\'"></div><div class="diff-header-name">' + escapeHtml(a.setName) + '</div></div>' +
+        '<div class="diff-header-weapon"><div class="diff-header-icon"><img loading="lazy" decoding="async" src="' + artifactIconPath((artifactPrimaryPiece(a) || {}).icon || "") + '" alt="" onerror="this.style.display=\'none\'"></div><div class="diff-header-name">' + escapeHtml(a.setName) + '</div></div>' +
         '<div class="diff-header-vs">VS</div>' +
-        '<div class="diff-header-weapon side-b"><div class="diff-header-icon"><img src="' + artifactIconPath((artifactPrimaryPiece(b) || {}).icon || "") + '" alt="" onerror="this.style.display=\'none\'"></div><div class="diff-header-name">' + escapeHtml(b.setName) + '</div></div>' +
+        '<div class="diff-header-weapon side-b"><div class="diff-header-icon"><img loading="lazy" decoding="async" src="' + artifactIconPath((artifactPrimaryPiece(b) || {}).icon || "") + '" alt="" onerror="this.style.display=\'none\'"></div><div class="diff-header-name">' + escapeHtml(b.setName) + '</div></div>' +
       '</div>';
 
     var rows = [];
