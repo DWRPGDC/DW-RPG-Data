@@ -3773,7 +3773,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
 (function(){
   if(!window.ToolsNav) return;
   var $ = function(id){ return document.getElementById(id); };
-  ToolsNav.addMenu(document.querySelector(".wrap"));
+  ToolsNav.addMenu();
   var closeClass = function(el){ return { el: el, close: function(){ el.classList.remove("is-open"); } }; };
   var closeButton = function(el, id){ return { el: el, close: function(){ $(id).click(); } }; };
   var stage = function(){ var el = document.querySelector(".stage.is-active"); return el ? parseInt(el.id.slice(5), 10) : 1; };
