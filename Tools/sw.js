@@ -24,7 +24,12 @@ async function saveIcons(data){
     .concat(Object.values(items).map(i => i.icon && `../Textures/Items/${self.ITEM_ICON_FILES[i.icon] || i.icon}`))
     .concat(SHARE_EMOJI.map(n => `../Textures/Emoji/${n}.png`))
     .filter(Boolean);
-  await Promise.allSettled(urls.map(async u => { if(!await caches.match(u)) await cache.add(u); }));
+  // A picture an older version already saved is copied over rather than downloaded again.
+  await Promise.allSettled(urls.map(async u => {
+    if(await cache.match(u)) return;
+    const old = await caches.match(u);
+    if(old) await cache.put(u, old); else await cache.add(u);
+  }));
 }
 
 self.addEventListener('install', e => {
