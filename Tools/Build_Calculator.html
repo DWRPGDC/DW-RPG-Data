@@ -877,7 +877,6 @@
   .upg-picks{ display:flex; gap:6px; margin:8px 0; }
   .upg-picks button{ flex:1; padding:6px; cursor:pointer; font:inherit; font-size:.8rem; }
   .upg-picks button[aria-pressed="true"]{ outline:2px solid currentColor; font-weight:700; }
-  .ui-emo{ width:1.15em; height:1.15em; vertical-align:-.2em; }
   .cmp-picks{ display:flex; gap:6px; margin:8px 0; }
   .cmp-picks .custom-select{ flex:1; min-width:0; }
   .cmp-picks .custom-select-trigger{ width:100%; }
@@ -10720,66 +10719,9 @@ async function init(){
 
 init();
 </script>
+<script src="tools-icons.js"></script>
 <script>
-// ---------- Emoji <-> custom SVG icons ----------
-(() => {
-  const ICONS = {"🥊": "boxing-glove", "🕯": "candle", "🌶": "chili", "🧊": "snowflake", "🗡": "swords", "🍀": "clover", "👁": "eye", "💤": "zzz", "💋": "lips", "🎁": "gift", "🏹": "move-up-right", "⚔": "swords", "🎒": "backpack", "📋": "clipboard-list", "🛡": "shield", "🎯": "target", "💥": "zap", "⭐": "star", "📊": "chart-column", "⚡": "zap", "❤": "heart", "💧": "droplet", "💨": "wind", "💾": "save", "➕": "plus", "🔰": "shield-half", "🌸": "flower", "🩸": "droplet", "🪶": "feather", "⏳": "hourglass", "🏆": "trophy", "👑": "crown", "☠": "skull", "🐌": "snail", "😨": "frown", "💜": "heart", "🌑": "moon", "🔮": "orbit", "🔥": "flame", "⚖": "scale", "⧉": "copy", "⚠": "triangle-alert", "💠": "diamond", "🔶": "diamond", "🌀": "tornado", "⚙": "settings", "🌲": "tree-pine", "🌳": "tree", "📤": "share", "🌊": "waves", "🍷": "wine", "✨": "sparkles", "🗑": "trash-2", "🔺": "triangle", "📈": "trending-up", "🔒": "lock", "🔍": "search", "🌙": "moon-star", "⬇": "download", "❓": "circle-help", "🖼": "image", "✅": "circle-check", "🌋": "mountain", "😇": "smile-plus", "😈": "angry", "❄": "snowflake", "⏱": "timer", "🌬": "wind", "📖": "book-open", "🌫": "cloud-fog", "🍃": "leaf", "🎶": "music", "🤝": "handshake", "😡": "angry", "🛢": "cylinder", "🧪": "flask-conical", "🔪": "utensils", "🎚": "sliders-vertical", "🧮": "calculator", "🎨": "palette", "📍": "map-pin", "🗺": "map", "🧿": "eye", "📲": "smartphone", "🔗": "link", "📦": "package", "☀": "sun", "🪓": "axe", "🌿": "sprout", "⬆": "chevrons-up", "🔤": "tag", "📜": "clipboard-list", "📌": "map-pin", "📚": "book-open"};
-  const KEY = 'buildCalculator.customIcons';
-  const RE = new RegExp('(?:' + Object.keys(ICONS).join('|') + ')\uFE0F?', 'gu');
-  const btn = document.getElementById('iconToggle');
-  let on = false;
-  try{ on = localStorage.getItem(KEY) === '1'; }catch(e){}
-
-  function swap(node){
-    const parent = node.parentNode;
-    if(!parent || parent.closest('script,style,textarea,option,svg')) return;
-    const text = node.nodeValue;
-    const hits = [...text.matchAll(RE)];
-    if(!hits.length) return;
-    const frag = document.createDocumentFragment();
-    let at = 0;
-    hits.forEach(h => {
-      frag.append(text.slice(at, h.index));
-      const img = document.createElement('img');
-      img.className = 'ui-emo';
-      img.alt = h[0];
-      img.onerror = () => img.replaceWith(h[0]);
-      img.src = `../Textures/UI%20Svg/${ICONS[h[0].replace('\uFE0F','')]}.svg`;
-      frag.append(img);
-      at = h.index + h[0].length;
-    });
-    frag.append(text.slice(at));
-    node.replaceWith(frag);
-  }
-  function walk(root){
-    if(root.nodeType === 3){ swap(root); return; }
-    if(root.nodeType !== 1) return;
-    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
-    while(w.nextNode()) nodes.push(w.currentNode);
-    nodes.forEach(swap);
-  }
-  const watcher = new MutationObserver(list => list.forEach(r => {
-    if(r.type === 'characterData') swap(r.target); else r.addedNodes.forEach(walk);
-  }));
-  function apply(){
-    btn.textContent = on ? 'Icons: Custom' : 'Icons: Emoji';
-    btn.setAttribute('aria-checked', on);
-    btn.classList.toggle('is-active', on);
-    watcher.disconnect();
-    if(on){
-      walk(document.body);
-      watcher.observe(document.body, { childList:true, subtree:true, characterData:true });
-    } else {
-      document.querySelectorAll('img.ui-emo').forEach(i => i.replaceWith(i.alt));
-    }
-  }
-  btn.addEventListener('click', () => {
-    on = !on;
-    try{ localStorage.setItem(KEY, on ? '1' : '0'); }catch(e){}
-    apply();
-  });
-  apply();
-})();
+if(window.ToolsIcons) ToolsIcons.init(document.getElementById('iconToggle'));
 
 // Offline support: sw.js keeps a copy of the page, game data and icons. Only works from a web address.
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
