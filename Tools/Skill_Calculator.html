@@ -1330,7 +1330,7 @@
 
 </div>
 
-<script src="icon-files.js"></script>
+<script src="../App/icon-files.js"></script>
 <script>
 (function(){
 
@@ -3763,10 +3763,10 @@
 <script>
 // Offline support: sw.js keeps a copy of the page, game data and icons. Only works from a web address.
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('Offline mode unavailable', e)));
+  window.addEventListener('load', () => navigator.serviceWorker.register('../sw.js', {scope: './'}).catch(e => console.warn('Offline mode unavailable', e)));
 }
 </script>
-<script src="tools-nav.js"></script>
+<script src="../App/tools-nav.js"></script>
 <script>
 (function(){
   if(!window.ToolsNav) return;
@@ -3788,7 +3788,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   });
 })();
 </script>
-<script src="tools-icons.js"></script>
+<script src="../App/tools-icons.js"></script>
 <script>if(window.ToolsIcons) ToolsIcons.init(document.getElementById('customIconsToggle'));</script>
 </body>
 </html>

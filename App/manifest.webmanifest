@@ -1,8 +1,8 @@
 {
   "name": "Adventurer's Build Calculator",
   "short_name": "Build Calc",
-  "start_url": "Build_Calculator.html",
-  "scope": "./",
+  "start_url": "../Tools/Build_Calculator.html",
+  "scope": "../Tools/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",

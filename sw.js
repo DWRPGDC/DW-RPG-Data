@@ -1,15 +1,17 @@
+// Lives at the top of the site because a service worker only reaches files at or below its own folder;
+// the tools register it for Tools/ only.
 // Offline support for Build_Calculator.html, Skill_Calculator.html and Equipment_Finder.html.
 // Page and JSON: saved copy first, so pages open at once. A newer version is fetched in the background,
-// and the page is told so it can offer a reload (see tools-nav.js).
+// and the page is told so it can offer a reload (see App/tools-nav.js).
 // Icons and fonts: saved copy first, refreshed in the background.
-importScripts('icon-files.js');
+importScripts('App/icon-files.js');
 
-const CACHE = 'build-calc-v7';
+const CACHE = 'build-calc-v8';
 // Pictures live in their own cache, which updates don't throw away, so they are only downloaded once.
 const PICTURES = 'tool-pictures';
-const CORE = ['Build_Calculator.html', '../JSON/Weapons.json', '../JSON/Artifacts.json', '../JSON/Skills.json',
-  'Skill_Calculator.html', '../JSON/Items.json', 'icon-files.js', 'tools-nav.js', 'tools-icons.js',
-  'Equipment_Finder.html'];
+const CORE = ['Tools/Build_Calculator.html', 'Tools/Skill_Calculator.html', 'Tools/Equipment_Finder.html',
+  'JSON/Weapons.json', 'JSON/Artifacts.json', 'JSON/Skills.json', 'JSON/Items.json',
+  'App/icon-files.js', 'App/tools-nav.js', 'App/tools-icons.js'];
 
 // Emoji used on the Build Calculator's share card.
 const SHARE_EMOJI = ['1f300', '1f30b', '1f311', '1f3af', '1f40c', '1f49c', '1f4a0', '1f4a5', '1f4a7', '1f4a8', '1f530', '1f536', '1f607', '1f608', '1f628', '1f6e1', '23f1', '2620', '2694', '26a1', '2744'];
@@ -17,12 +19,12 @@ const SHARE_EMOJI = ['1f300', '1f30b', '1f311', '1f3af', '1f40c', '1f49c', '1f4a
 // Every weapon, artifact and item icon, read from the game data. A missing one must not stop the install.
 async function saveIcons(data){
   const cache = await caches.open(PICTURES);
-  const read = async n => (await data.match(`../JSON/${n}.json`)).json();
+  const read = async n => (await data.match(`JSON/${n}.json`)).json();
   const [weapons, sets, items] = await Promise.all([read('Weapons'), read('Artifacts'), read('Items')]);
-  const urls = weapons.map(w => w.icon && `../Textures/Weapons/${w.icon}`)
-    .concat(sets.flatMap(s => Object.values(s.pieces || {}).map(p => p.icon && `../Textures/Artifacts/${p.icon}`)))
-    .concat(Object.values(items).map(i => i.icon && `../Textures/Items/${self.ITEM_ICON_FILES[i.icon] || i.icon}`))
-    .concat(SHARE_EMOJI.map(n => `../Textures/Emoji/${n}.png`))
+  const urls = weapons.map(w => w.icon && `Textures/Weapons/${w.icon}`)
+    .concat(sets.flatMap(s => Object.values(s.pieces || {}).map(p => p.icon && `Textures/Artifacts/${p.icon}`)))
+    .concat(Object.values(items).map(i => i.icon && `Textures/Items/${self.ITEM_ICON_FILES[i.icon] || i.icon}`))
+    .concat(SHARE_EMOJI.map(n => `Textures/Emoji/${n}.png`))
     .filter(Boolean);
   // A picture an older version already saved is copied over rather than downloaded again.
   await Promise.allSettled(urls.map(async u => {
