@@ -6,15 +6,19 @@
     ["Equipment_Finder.html", "🔍 Equipment"]
   ];
 
-  // Puts the menu at the top of `parent`.
-  function addMenu(parent){
+  // Puts the menu in a strip across the top of the page. It sits in exactly the same place on every
+  // tool, whatever that page's own margins are, so the buttons don't jump when switching.
+  function addMenu(){
     var style = document.createElement("style");
     style.textContent =
-      ".tools-nav{display:flex;gap:6px;justify-content:center;margin:0 0 12px;}" +
-      ".tools-nav a{flex:1 1 0;max-width:160px;text-align:center;white-space:nowrap;font-size:12px;padding:6px 4px;" +
+      "html{scrollbar-gutter:stable;}" +
+      "body{padding-top:45px !important;}" +
+      ".tools-nav{position:absolute;top:0;left:0;right:0;box-sizing:border-box;height:45px;margin:0;padding:8px 12px;" +
+      "display:flex;gap:6px;justify-content:center;background:var(--panel);}" +
+      ".tools-nav a{box-sizing:border-box;flex:1 1 0;max-width:160px;height:29px;line-height:15px;text-align:center;" +
+      "white-space:nowrap;font:12px/15px Inter,sans-serif;padding:6px 4px;" +
       "border:1px solid var(--line);border-radius:8px;color:var(--ink-dim);background:var(--panel);text-decoration:none;}" +
-      ".tools-nav a[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--panel);}" +
-      "body>.tools-nav{margin:0;padding:8px 12px;background:var(--panel);}";
+      ".tools-nav a[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--panel);}";
     document.head.appendChild(style);
     var nav = document.createElement("nav");
     nav.className = "tools-nav";
@@ -27,7 +31,7 @@
       if(page[0] === here) a.setAttribute("aria-current", "page");
       nav.appendChild(a);
     });
-    parent.insertBefore(nav, parent.firstChild);
+    document.body.insertBefore(nav, document.body.firstChild);
   }
 
   // Makes phone Back close the newest open popup, then go back a step, before leaving the page.
