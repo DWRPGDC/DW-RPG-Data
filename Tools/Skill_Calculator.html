@@ -329,11 +329,16 @@
   .inv-mode{ display:flex; gap:4px; margin:10px 0; }
   .inv-mode button{ flex:1 1 0; padding:8px; border:1px solid var(--line); border-radius:8px; background:none; color:var(--ink-dim); font:inherit; font-size:.85rem; cursor:pointer; }
   .inv-mode button.is-active{ background:var(--ink); border-color:var(--ink); color:var(--panel); }
-  .inv-group{ border:1px solid var(--line); border-radius:8px; margin-bottom:6px; }
-  .inv-group.is-hidden{ display:none; }
-  .inv-group summary{ padding:10px 12px; cursor:pointer; font-size:.9rem; }
-  .inv-group summary span{ float:right; color:var(--ink-dim); font-size:.75rem; }
-  .inv-group .item-row{ padding-left:8px; padding-right:8px; }
+  /* Material tiles. Currency keeps its rows above. */
+  #itemList{ display:grid; grid-template-columns:repeat(auto-fill, minmax(92px, 1fr)); gap:6px; padding-right:0; }
+  #itemList .item-row{ flex-direction:column; justify-content:flex-start; gap:6px; padding:8px 3px; border:1px solid var(--line); border-radius:8px; min-width:0; }
+  #itemList .item-row.is-hidden{ display:none; }
+  #itemList .item-icon{ width:44px; height:44px; }
+  #itemList .item-name{ flex:1 0 auto; width:100%; text-align:center; font-size:12px; line-height:1.25; }
+  #itemList .item-qty-group{ gap:2px; }
+  #itemList .qty-step{ width:24px; height:30px; padding:0; }
+  #itemList .item-qty{ width:36px; height:30px; padding:0 2px; text-align:center; }
+  #itemList .inv-empty{ grid-column:1 / -1; }
   .inv-empty{ text-align:center; color:var(--ink-dim); font-size:.85rem; padding:18px 8px; margin:0; }
   .skill-group.is-hidden, .skill-section.is-hidden{ display:none; }
   .skill-tabs{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:12px; }
@@ -1391,7 +1396,6 @@
   var LS_EXPORT_REMINDER_DISMISSED = "skillLedger_exportReminderDismissedAt";
   var LS_FAVORITES = "skillLedger_favorites";
   var LS_INV_MODE = "skillLedger_inventoryView";
-  var openInvGroups = {};   // folders left open in All items
   var LS_RECIPE_SEARCH = "skillLedger_recipeSearch";
 
   function lsGet(key){
@@ -3018,39 +3022,14 @@
     var rowsHtml = function(groupIds){
       return groupIds.map(function(id){ return itemRowHtml(id, itemsData[id]); }).join("");
     };
-    if(mode === "mine"){
-      list.innerHTML = rowsHtml(ids) + '<p class="inv-empty" hidden></p>';
-    } else {
-      // One folder per section of the wiki's Project:Icon list, in the same order.
-      var folderOrder = ["Slime drops", "Hilichurl drops", "Treasure Hoarder drops", "Machine drops", "Fatui drops", "Whopperflower drops", "Vishap drops", "Fungus drops", "Nobushi drops", "Eremite drops", "Specter drops", "Boss drops", "Cooking plants", "Cooking meats", "Cooking spices", "Plants", "Seeds", "Ores", "Consumables / food", "Essential oils", "Fish", "Bait", "Billet", "Other items"];
-      var folders = {};
-      ids.forEach(function(id){
-        var key = itemsData[id].folder || "Other items";
-        (folders[key] = folders[key] || []).push(id);
-      });
-      var rank = function(key){
-        var i = folderOrder.indexOf(key);
-        return i === -1 ? folderOrder.length : i;
-      };
-      list.innerHTML = Object.keys(folders).sort(function(a, b){
-        return rank(a) - rank(b) || a.localeCompare(b);
-      }).map(function(key){
-        return '<details class="inv-group" data-group="' + key + '"><summary>' + key +
-          '<span>' + folders[key].length + '</span></summary>' + rowsHtml(folders[key]) + '</details>';
-      }).join("") + '<p class="inv-empty" hidden></p>';
-    }
+    // One flat grid in both views, so the sort buttons order the whole list.
+    list.innerHTML = rowsHtml(ids) + '<p class="inv-empty" hidden></p>';
     document.querySelectorAll("#invMode button").forEach(function(btn){
       var on = btn.dataset.mode === mode;
       btn.classList.toggle("is-active", on);
       btn.setAttribute("aria-pressed", on);
       btn.onclick = function(){ lsSet(LS_INV_MODE, btn.dataset.mode); renderItemList(); };
     });
-    list.querySelectorAll(".inv-group").forEach(function(group){
-      group.querySelector("summary").addEventListener("click", function(){
-        openInvGroups[group.dataset.group] = !group.open;
-      });
-    });
-
     bindQtyInputs(list, {
       onLast: function(){ document.getElementById("toStep2Btn").click(); },
       onChange: function(){ filterRows(); }
@@ -3077,11 +3056,6 @@
         if(!q && mine && !(inventory[row.dataset.id] > 0) && !row.contains(document.activeElement)) match = false;
         row.classList.toggle("is-hidden", !match);
         if(match) shown++;
-      });
-      list.querySelectorAll(".inv-group").forEach(function(group){
-        var any = !!group.querySelector(".item-row:not(.is-hidden)");
-        group.classList.toggle("is-hidden", !any);
-        group.open = q ? any : !!openInvGroups[group.dataset.group];
       });
       var empty = list.querySelector(".inv-empty");
       if(empty){
