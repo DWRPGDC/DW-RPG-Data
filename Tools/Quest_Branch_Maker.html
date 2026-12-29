@@ -1680,7 +1680,7 @@ return qty+'x '+(icon?'[img:'+icon+']':'')+(/^(silver|mora|aexp)$/i.test(name)?"
 window.addEventListener('load',()=>{ if(!QIP.loaded&&!QIP.loading) qipLoad(false,true); });
 function parseDiscordPaste(raw){
 const chose=/^\s*(?:>\s*)?[*_]*You chose\s*:[*_]*\s*(.+?)\s*$/i;
-const goal=/^\s*(?:>\s*)?(?:`[^`]*`|📌)?\s*[*_]*Objective\s*:[*_]*\s*(.+?)\s*$/i;
+const goal=/^\s*(?:>\s*)?(?:(?:`[^`]*`|📌|:pushpin:|<a?:\w+:\d+>)\s*)?[*_]*Objective[*_]*\s*:[*_]*\s*(.+?)\s*$/i;
 const item=/^\s*(?:>\s*)?(?:(?:`[^`]*`|📦|<a?:\w+:\d+>)\s*)?[*_]*(Gave|Obtained)\b[*_]*\s*:?\s*(.*×.*?)\s*$/i;
 const top={lines:[],objectives:[],items:[]}, choices=[];
 let cur=top;
@@ -1704,7 +1704,7 @@ return {text:clean(top.lines),objectives:top.objectives,items:top.items,
 choices:choices.map(c=>({label:c.label,response:clean(c.lines.filter(l=>!(l.trim().length>40&&top.lines.some(t=>t.trim()===l.trim())))),objectives:c.objectives,items:c.items}))};
 }
 function addPastedObjectives(list,texts){
-texts.forEach(t=>{ if(!list.some(o=>o.text===t)) list.push({speaker:'Objective',text:t,collapsed:false}); });
+texts.forEach(t=>{ if(!list.some(o=>o.text===t)) list.push({speaker:'📌 Objective',text:t,collapsed:false}); });
 }
 function addPastedItems(list,items){
 items.forEach(i=>{ if(!list.some(o=>o.speaker===i.speaker&&o.text===i.text)) list.push({speaker:i.speaker,text:i.text,collapsed:false}); });
