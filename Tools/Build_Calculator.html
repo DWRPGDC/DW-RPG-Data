@@ -5197,6 +5197,10 @@ function renderGearStrip(){
   }));
 }
 
+// Paladin swaps ATK and Def Value: DV becomes a flat ATK, the lowest ATK becomes DV.
+// For display only; the damage math does its own swap, so it must be given the unswapped totals.
+function paladinView(t, on){ return on ? { ...t, atkLow: t.dv, atkHigh: t.dv, dv: t.atkLow } : t; }
+
 function computeAndRenderTotals(){
   renderGearStrip();
   const info = { specials: [], activeBonuses: [] };
@@ -5207,20 +5211,22 @@ function computeAndRenderTotals(){
   const rawDr = totals.dr;
   totals.dr = capDef(totals.dr);
   const wlNow = worldLevelForAR(state.ar);
-  const dvCut = dvDamageCutPct(totals.dv, wlNow);
+  const shown = paladinView(totals, state.dpsPaladin);
+  const palTag = state.dpsPaladin ? '<small class="stat-sub">Paladin swap</small>' : '';
+  const dvCut = dvDamageCutPct(shown.dv, wlNow);
   const dodgeRate = Math.min(DODGE_RATE_MAX, dodgeRatePct(totals.dodge));
   const capTag = (raw) => raw > DEFENSE_CAP ? ' (max)' : '';
 
   // Render totals list
   const list = document.getElementById('totalsList');
-  const atkDisplay = totals.atkLow === totals.atkHigh ? `${round(totals.atkLow)}` : `${round(totals.atkLow)} to ${round(totals.atkHigh)}`;
+  const atkDisplay = shown.atkLow === shown.atkHigh ? `${round(shown.atkLow)}` : `${round(shown.atkLow)} to ${round(shown.atkHigh)}`;
   list.innerHTML = `
     <li><span class="stat-name">❤️ Max HP</span><span class="stat-val">${round(totals.hp)}</span></li>
-    <li><span class="stat-name">⚔️ ATK</span><span class="stat-val">${atkDisplay}</span></li>
+    <li><span class="stat-name">⚔️ ATK</span><span class="stat-val">${atkDisplay}${palTag}</span></li>
     <li><span class="stat-name">🎯 Crit Rate</span><span class="stat-val">${round(totals.cr)}%</span></li>
     <li><span class="stat-name">💥 Crit Value</span><span class="stat-val">${round(totals.cv)}<small class="stat-sub">Crit Dmg ${round(critDamagePct(totals.cv))}%</small></span></li>
     <li><span class="stat-name">🛡️ Def Rate</span><span class="stat-val">${round(totals.dr)}%${capTag(rawDr)}</span></li>
-    <li><span class="stat-name">🔰 Def Value</span><span class="stat-val">${round(totals.dv)}<small class="stat-sub">Dmg Cut ${round(dvCut)}%${dvCut >= DV_CUT_MAX ? ' (max)' : ''}</small></span></li>
+    <li><span class="stat-name">🔰 Def Value</span><span class="stat-val">${round(shown.dv)}<small class="stat-sub">${state.dpsPaladin ? 'Paladin swap · ' : ''}Dmg Cut ${round(dvCut)}%${dvCut >= DV_CUT_MAX ? ' (max)' : ''}</small></span></li>
     <li><span class="stat-name">💨 Dexterity</span><span class="stat-val">${round(totals.dodge)}<small class="stat-sub">DEX Rate ${round(dodgeRate)}%${dodgeRate >= DODGE_RATE_MAX ? ' (max)' : ''}</small></span></li>
   `;
 
@@ -7627,6 +7633,7 @@ function renderDpsPanel(){
     paladinToggle.addEventListener('click', () => {
       state.dpsPaladin = !state.dpsPaladin;
       scheduleAutosave();
+      renderTotals();
       renderDpsPanel();
     });
   }
@@ -9382,18 +9389,22 @@ function getShareData(){
     });
   });
 
-  const dvCut = dvDamageCutPct(t.dv, wl);
+  // Stats on the card follow Paladin; the classic card can override the panel's switch with its damage picker.
+  const pick = shareBot.style === 'bot' ? '' : state.shareDpsAction;
+  const paladin = pick === 'paladin' || (pick !== 'basic' && !!state.dpsPaladin);
+  const v = paladinView(t, paladin);
+  const dvCut = dvDamageCutPct(v.dv, wl);
   const dexRate = Math.min(DODGE_RATE_MAX, dodgeRatePct(t.dodge));
   const finalSoulAtk = w ? soulAtk(state.weaponRolls) : 0;
-  const atk = t.atkLow === t.atkHigh ? `${round(t.atkLow)}` : `${round(t.atkLow)}–${round(t.atkHigh)}`;
-  data.totals = { hp: t.hp, atkLow: t.atkLow, atkHigh: t.atkHigh, cr: t.cr, cv: t.cv, dodge: t.dodge, dr: t.dr, dv: t.dv };
+  const atk = v.atkLow === v.atkHigh ? `${round(v.atkLow)}` : `${round(v.atkLow)}–${round(v.atkHigh)}`;
+  data.totals = { hp: t.hp, atkLow: v.atkLow, atkHigh: v.atkHigh, cr: t.cr, cv: t.cv, dodge: t.dodge, dr: t.dr, dv: v.dv };
   data.stats = [
     ['Max HP', `${round(t.hp)}`],
-    ['ATK', atk, finalSoulAtk > 0 ? `incl. +${round(finalSoulAtk)} Soul ATK` : null],
+    ['ATK', atk, paladin ? 'Paladin' : finalSoulAtk > 0 ? `incl. +${round(finalSoulAtk)} Soul ATK` : null],
     ['Crit Rate', `${round(t.cr)}%`],
     ['Crit Value', `${round(t.cv)} (${round(critDamagePct(t.cv))}% dmg)`],
     ['Def Rate', `${round(t.dr)}%`],
-    ['Def Value', `${round(t.dv)} (${round(dvCut)}% cut)`],
+    ['Def Value', `${round(v.dv)} (${round(dvCut)}% cut)`],
     ['Dexterity', `${round(t.dodge)} (${round(dexRate)}% rate)`]
   ];
 
