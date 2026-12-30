@@ -1954,6 +1954,10 @@
         <label for="shareDpsToggle">📊 Show Avg DPS</label>
         <div class="dps-toggle" id="shareDpsToggle"></div>
       </div>
+      <div class="dps-toggle-row" id="shareActionRow" style="flex-wrap:wrap;">
+        <label for="shareActionSelect">⚔️ Damage shown (what does this build use?)</label>
+        <select id="shareActionSelect" style="width:100%;"></select>
+      </div>
       <div class="dps-toggle-row" id="shareRangeRow" style="margin-bottom:0;">
         <label for="shareRangeToggle">🎯 Damage range on card</label>
         <div class="dps-toggle" id="shareRangeToggle"></div>
@@ -9249,6 +9253,61 @@ function botOrderParts(items){
   return out.map(p => p.text);
 }
 
+// ---------- Share card damage: what the build actually uses ----------
+// Choices for the share screen. '' follows the Damage panel's action and Paladin switch.
+function shareActionOptions(){
+  const w = weapons.find(x => x.name === state.weapon);
+  const type = ((w && w.type) || '').toLowerCase();
+  const list = [['', 'Same as Damage panel'], ['basic', 'Basic attack'], ['paladin', 'Basic attack + Paladin']];
+  if(type === 'claymore') list.push(['heavyAttack', 'Heavy Attack']);
+  if(state.weapon === 'Primordial Jade Winged-Spear') list.push(['slash', 'Slash']);
+  if(((skillsData.shock || {}).levels || []).length) list.push(['shock', 'Shock']);
+  if(type === 'catalyst') getSpellOptions().filter(o => computeSpellDamage(o.effect, 100, 100).dmg != null).forEach(o => list.push([`spell:${o.skillId}|${o.level}`, `${o.skillName} Lv${o.level}`]));
+  return list;
+}
+// Average damage of one use of the chosen action, matching the Damage panel (no Vigilance / Bash / Bolster).
+function shareDamage(t){
+  const options = shareActionOptions();
+  let pick = state.shareDpsAction || '';
+  if(!options.some(o => o[0] === pick)) pick = '';
+  const action = pick === 'paladin' ? 'basic' : (pick || (options.some(o => o[0] === state.dpsAction) ? state.dpsAction : 'basic'));
+  const savedFollow = state.dpsFollowUp, savedPaladin = state.dpsPaladin;
+  try{
+    state.dpsFollowUp = '';
+    if(pick === 'paladin') state.dpsPaladin = true;
+    else if(pick === 'basic') state.dpsPaladin = false;
+    const c = battleBuffConstants();
+    const maxHp = battleMaxHp(t.hp + c.hpUp);
+    const finalMult = dpsFinalDamageMult() * c.buffMult;
+    let v = null, name = 'Basic';
+    if(action === 'shock'){
+      const m = skillsData.shock.levels[0].effect.match(/([\d.]+)% of your Defence Value/i);
+      v = (state.dpsPaladin ? t.atkLow : t.dv) * (m ? parseFloat(m[1]) : 0) / 100 * c.nextMult * finalMult;
+      name = 'Shock';
+    } else if(action.startsWith('spell:')){
+      const find = key => { const [id, lv] = (key || '').split('|'); const sk = skillsData[id]; const l = sk && (sk.levels || []).find(x => x.level === parseInt(lv, 10)); return l ? { name: sk.name, effect: l.effect } : null; };
+      const low = state.dpsPaladin ? t.dv : t.atkLow, high = state.dpsPaladin ? t.dv : t.atkHigh;
+      const atk = (avgRoll(low, high) + c.atkFlat) * c.atkPctMult;
+      const spell = find(action.slice(6));
+      v = computeSpellDamage(spell.effect, maxHp, atk).dmg;
+      if(v != null){
+        v *= c.nextMult * finalMult;
+        const extra = state.weapon === 'Lost Prayer to the Sacred Winds' && find(state.dpsLostPrayerSpell);
+        if(extra) v += (computeSpellDamage(extra.effect, maxHp, atk).dmg || 0) * finalMult;
+      }
+      name = spell.name;
+    } else {
+      v = computeDpsForLoadout(state.weapon, t);
+      if(action === 'heavyAttack'){ v *= 1.5; name = 'Heavy'; }
+      if(action === 'slash') name = 'Slash';
+      const k = dpsKindleChoice();
+      if(k && k.kind === 'kindle'){ v += maxHp * k.pct / 100; name += ' + Kindle'; }
+    }
+    if(state.dpsPaladin) name += ' (Paladin)';
+    return { value: v, label: name, isBasic: action === 'basic' };
+  } finally { state.dpsFollowUp = savedFollow; state.dpsPaladin = savedPaladin; }
+}
+
 function getShareData(){
   const sgn = n => (n >= 0 ? '+' : '') + n;
   const t = currentTotals || { hp:0, atkLow:0, atkHigh:0, cr:0, cv:0, dr:0, dv:0, dodge:0 };
@@ -9335,17 +9394,19 @@ function getShareData(){
     ['Dexterity', `${round(t.dodge)} (${round(dexRate)}% rate)`]
   ];
 
-  // Avg DPS: expected basic-attack hit using the DPS panel's current settings, without the
-  // Vigilance/Bash follow-up (temporarily cleared so it isn't included).
+  // Avg DPS: the chosen action's average damage (see shareDamage). The range bar only makes sense for basic attacks.
   if(state.weapon && (state.shareShowDps !== false || state.shareShowRange)){
-    const savedFollow = state.dpsFollowUp;
+    const savedPaladin = state.dpsPaladin;
     try{
-      state.dpsFollowUp = '';
-      const v = computeDpsForLoadout(state.weapon, t);
-      if(isFinite(v) && state.shareShowDps !== false) data.dps = v;
-      if(state.shareShowRange) data.range = damageRange(t);
+      const r = shareDamage(t);
+      if(r.value != null && isFinite(r.value) && state.shareShowDps !== false){ data.dps = r.value; data.dpsLabel = r.label; }
+      if(state.shareShowRange && r.isBasic){
+        if(state.shareDpsAction === 'paladin') state.dpsPaladin = true;
+        else if(state.shareDpsAction === 'basic') state.dpsPaladin = false;
+        data.range = damageRange(t);
+      }
     }catch(e){ /* leave DPS out if it can't be computed */ }
-    finally{ state.dpsFollowUp = savedFollow; }
+    finally{ state.dpsPaladin = savedPaladin; }
   }
 
   const setCounts = {};
@@ -9394,7 +9455,7 @@ function buildShareText(d){
   L.push('');
   L.push('Final Stats');
   d.stats.forEach(([k, v, n]) => L.push(`  ${k}: ${v}${n ? ` (${n})` : ''}`));
-  if(d.dps != null) L.push(`  Avg DPS: ${round(d.dps)}`);
+  if(d.dps != null) L.push(`  Avg DPS (${d.dpsLabel}): ${round(d.dps)}`);
   if(d.sets.length){ L.push(''); L.push('Set Bonuses'); d.sets.forEach(s => L.push(`  ${s}`)); }
   if(d.skills.length){ L.push(''); L.push('Skills'); d.skills.forEach(s => L.push(`  ${s}`)); }
   if(d.trees.length){ L.push(''); L.push('Trees'); d.trees.forEach(s => L.push(`  ${s}`)); }
@@ -9652,7 +9713,7 @@ async function renderShareImage(d, withIcons){
     ctx.fillStyle = C.bg; shareRoundRect(ctx, PAD + 12, dy, LW - 24, 30, 8); ctx.fill();
     ctx.strokeStyle = gold; ctx.lineWidth = 1.5; shareRoundRect(ctx, PAD + 12, dy, LW - 24, 30, 8); ctx.stroke();
     ctx.fillStyle = C.dim; ctx.font = `600 10px ${MONO}`; ctx.textAlign = 'left';
-    ctx.fillText('AVG DPS', PAD + 24, dy + 10);
+    ctx.fillText(`AVG DPS · ${d.dpsLabel}`.toUpperCase(), PAD + 24, dy + 10);
     ctx.fillStyle = C.ink; ctx.font = `700 14px ${MONO}`; ctx.textAlign = 'right';
     ctx.fillText(String(round(d.dps)), PAD + LW - 24, dy + 8);
     ctx.textAlign = 'left';
@@ -10334,6 +10395,7 @@ function initShareModal(){
     document.getElementById('shareBotOptions').style.display = bot ? 'flex' : 'none';
     updateAvatarThumb(); syncManaRow();
     document.getElementById('shareDpsRow').style.display = bot ? 'none' : '';
+    document.getElementById('shareActionRow').style.display = bot ? 'none' : '';
     document.getElementById('shareRangeRow').style.display = bot ? 'none' : '';
   };
   syncShareUI();
@@ -10414,6 +10476,11 @@ function openShareModal(){
   shareModal.open();
   syncShareBuffInputs();
   document.getElementById('shareDpsToggle').classList.toggle('is-active', state.shareShowDps !== false);
+  const actionSel = document.getElementById('shareActionSelect');
+  actionSel.innerHTML = shareActionOptions().map(([v, n]) => `<option value="${v}">${escapeHtml(n)}</option>`).join('');
+  actionSel.value = state.shareDpsAction || '';
+  if(actionSel.selectedIndex < 0) actionSel.value = '';
+  actionSel.onchange = () => { state.shareDpsAction = actionSel.value; scheduleAutosave(); refreshShareImage(); };
   document.getElementById('shareRangeToggle').classList.toggle('is-active', !!state.shareShowRange);
   return refreshShareImage();
 }
