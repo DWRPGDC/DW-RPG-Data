@@ -9571,7 +9571,7 @@ async function renderShareImage(d, withIcons){
   ctx.fillText('Stats', PAD + 16, ly);
 
   const tiles = d.treeCards || [];
-  const TW = 64, TH = 56;
+  const TW = tiles.length > 2 ? 54 : 64, TH = 56; // three tiles must be narrower to clear the "Stats" title
   const tx0 = PAD + LW - 16 - tiles.length * TW - Math.max(0, tiles.length - 1) * 8;
   tiles.forEach((t, i) => {
     const tx = tx0 + i * (TW + 8);
