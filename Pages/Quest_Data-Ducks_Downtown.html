@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/Ducks Downtown – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/Ducks Downtown</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Springvale (5%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Springvale|Springvale]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;normal&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;cmrr1i9n62cvs&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;tip&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;,
+        &amp;quot;collapsible&amp;quot;: true
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Ducks Downtown&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Near the small pond at the edge of Springvale, you spot a boy no older than ten sitting on a rock and sobbing so hard he can barely breathe. An empty wooden coop sits open beside him.''\n\nOliver: ''sniffles'' W-Wadsworth... where are you...?&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Are you alright?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;ruok&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;ruok&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;ruok&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Oliver: ''looks up with red, puffy eyes'' N-no I am NOT alright, stranger! My duck is GONE! Wadsworth has been missing since this morning and nobody cares and I have looked EVERYWHERE.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Who is Wadsworth?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Who_is_Wadsworth&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'm sure he'll turn up&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;turnup&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;turnup&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;turnup&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Oliver stares at you, lip trembling''.\n\nOliver: Turn up? TURN UP?! Wadsworth is not a misplaced sock! He is my best friend and companion of SEVEN YEARS. You are not very helpful, stranger.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Okay. Who is Wadsworth?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Who_is_Wadsworth&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Who_is_Wadsworth&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Who_is_Wadsworth&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Oliver: Wadsworth came to me when I was three years old. My uncle brought him as an egg. I watched him hatch. I named him. I have hand-fed him bread every single morning for seven years. He knows my voice. He follows me to school. ''voice cracks'' He is my BEST FRIEND.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll help you look for him&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;helplook&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;helplook&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;helplook&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Oliver: ''wipes his nose on his sleeve'' You mean it? Oh, thank you, stranger! His feathers are white and brown. He is quite fat because I feed him very well. He makes a sound like -- ''ahem'' -- BWAAAK. Not like other ducks. He is very distinguished. Perhaps ask around town?&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Ask the townspeople of Springvale about Wadsworth the duck&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;askrpsing&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and click ask the townspeople button&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;askrpsing&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;askrpsing&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You begin asking around Springvale. The villagers have mixed opinions about Wadsworth''.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Ask the farmer near the field&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;askfarm&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;askfarm&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;askfarm&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Bram the Farmer: ''looks up from his hoe'' That fat duck? Gone, is he? ''mutters'' About time. Seven years that bird has been waddling into my cabbage patch. I found him in there just yesterday morning, sitting on my best turnip like it was a throne. Good riddance, I say.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Did YOU do something to him?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;didudosmth&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Did you see where he went?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Fine__What_did_you_see_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;didudosmth&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;didudosmth&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Bram: ''splutters'' ME?! I am a farmer, not a duck murderer! I shoo'd him out of my field and went back to work. Now take your suspicions elsewhere before I set my dog on you.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Fine. What did you see?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Fine__What_did_you_see_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;oldwom&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;oldwom&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''An elderly woman named Elsa is knitting by the well. She lights up when you mention the duck''.\n\nElsa: Oh, yes! That dear fat duck! I always give him bread on my morning walk. Lovely creature. This morning I saw those Rook boys, you know the ones, the older lads from the east side. They had a cage. Headed up the main road toward Mondstadt. I did think it strange.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;The Rook boys? Who are they?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;rookboi&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;rookboi&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;rookboi&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Elsa: A handful, those three. Older than young Oliver by a few years, maybe thirteen or fourteen. They call themselves his friends but I have never trusted them. Always looking to make a quick Mora. ''lowers voice'' Word is they have been gambling on marbles again.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Gambling on marbles?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;lesgoogambaaa&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;lesgoogambaaa&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;lesgoogambaaa&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Elsa: ''nods gravely'' Very serious business around here. Lost a fortune in marbles myself back in '92. But I digress. If those boys headed toward Mondstadt with a duck, I would check the market district, dear. Someone may have seen something.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Follow up on the lead in Mondstadt City&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;travmond&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Travel to Mondstadt City (Mondstadt)&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Fine__What_did_you_see_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Fine__What_did_you_see_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Bram: Saw a group of boys over by the old mill road carrying something in a cage. Heard a noise that sounded very much like -- ''he pauses'' -- BWAAAK. Thought nothing of it. Boys will be boys.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Ask the old woman by the well&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;oldwom&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;travmond&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;travmond&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You arrive in Mondstadt City and begin asking around the market district. Most people shrug. Then, near the Good Hunter tavern, you notice a handwritten chalkboard sign by the entrance.''\n\n''It reads: \&amp;quot;Today's Special: Crispy Roasted Duck Confit, served with seasonal herbs. Fresh from Springvale!\&amp;quot;''\n\n''Your stomach drops''.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Go inside the Good Hunter&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;good_hunt&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;good_hunt&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;good_hunt&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Sara, the cook, is beaming with professional pride''.\n\nSara: Welcome! You are just in time. I got the most wonderful duck this morning. Very fresh. Came from some boys out of Springvale. Fat little thing, lovely feathers. I have never heard a duck make that particular sound before. Very distinctive.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What sound?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;whtsnd&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Did the duck have a name?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;namedyck&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;whtsnd&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;whtsnd&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Sara: ''cheerfully imitates'' BWAAAK. Like that! Very unusual. Anyway, he is in the oven now --&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;...His name was Wadsworth&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;His_name_was_Wadsworth&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;namedyck&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;namedyck&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Sara: A name? ''laughs'' I did not ask. I bought him from three boys for fifty Mora. They seemed very eager to sell. Very, very eager. ''she pauses'' Why do you ask?&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;His name was Wadsworth&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;His_name_was_Wadsworth&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;His_name_was_Wadsworth&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;His_name_was_Wadsworth&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Sara: ''expression falls'' Oh. Oh no.\n\n''An awkward silence hangs over the kitchen. The smell of roasting duck drifts in from the back.''\n\nSara: I am so sorry. I did not know. The boys said he belonged to their uncle. ''She hands you a crumpled receipt: \&amp;quot;Springvale Boys x3, 1 live Pekin duck, 50 Mora''.\&amp;quot;\n\n''Fifty Mora. Wadsworth was sold for fifty Mora. They probably spent it on marbles''.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Return to Springvale with what you have learned&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;rtrnwithwhatlrn&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Travel to Springvale (Mondstadt)&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;rtrnwithwhatlrn&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;rtrnwithwhatlrn&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You return to Springvale. Oliver is still by the pond, clutching a piece of bread he saved for Wadsworth's breakfast. A short distance away, three older boys sit on a fence, snickering and counting small coins.''\n\nOliver: ''looks up with hopeful eyes'' Did you find him? Did you find Wadsworth?&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Tell Oliver the truth&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;tellolivtruth&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Tell Oliver that Wadsworth flew away to a beautiful pond&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;wadsflew&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Confront the boys first&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;confrontbois&amp;quot;,
+          &amp;quot;best&amp;quot;: true
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;confrontbois&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;confrontbois&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You walk toward the boys on the fence. They tense up immediately. The oldest one, Thomas, crosses his arms''.\n\nThomas: What do you want, stranger?\n\nYou: I just came from the Good Hunter in Mondstadt. Had a very interesting chat about a duck.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Show them the receipt&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;showrcpt&amp;quot;,
+          &amp;quot;best&amp;quot;: true
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;showrcpt&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;showrcpt&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You hold up the crumpled receipt. Thomas goes pale. The other two boys look anywhere but at you''.\n\nThomas: Look, we just thought... he was always around and we --\n\nYou: Fifty Mora. You sold your friend's duck. His companion of seven years. For fifty Mora.\n\nThomas: ''very small voice'' We already spent it.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;On what?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;onwhatmf&amp;quot;,
+          &amp;quot;best&amp;quot;: true
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;onwhatmf&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;onwhatmf&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Thomas: ...Marbles.\n\n''A long pause.''\n\nThomas: ...And some toffee.\n\n''Another pause.''\n\nYou: You are going to fix this. Springvale market has a livestock stall. You will pool whatever Mora you have left and buy Oliver a new duckling. Right now. I will be watching.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Walk with them to the market&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;buynewduck&amp;quot;,
+          &amp;quot;best&amp;quot;: true
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;buynewduck&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;buynewduck&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Twenty minutes later, the three boys stand before Oliver, holding a small wooden box with air holes poked through the lid. From inside comes a very small, very confident sound: BWAAAK.''\n\nThomas: ''staring at the ground'' ...We're sorry, Oliver. We did something bad.\n\nOliver: ''stares at the box'' ...Is that a duck?&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Open the box, Thomas&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;wadsworth2&amp;quot;,
+          &amp;quot;best&amp;quot;: true
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;wadsworth2&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;wadsworth2&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Wadsworth II&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Thomas opens the box. A tiny duckling blinks up at Oliver with great seriousness.''\n\nOliver: ''whispers'' ...Oh.\n\n''He reaches in and the duckling immediately waddles onto his palm.''\n\nOliver: He makes the same sound. ''looks up at you, eyes wide'' Can I name him Wadsworth?\n\n''You nod. Oliver looks back down.''\n\nOliver: Hello, Wadsworth. I am Oliver. I have been waiting for you.\n\n''Thomas and his friends slink away in quiet shame. The toffee was not worth it.''&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 150
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 100
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;tellolivtruth&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;tellolivtruth&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You crouch down to Oliver's level. There is no good way to say this.''\n\nYou: Oliver... Wadsworth was taken to Mondstadt. Those boys over there sold him to a cook. I am so sorry.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;...&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;dotdotdot&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;dotdotdot&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;dotdotdot&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Oliver stares at you. His face does not move for a very long time.''\n\nOliver: ...Sold him?\n\n''The bread falls from his hand.''\n\nOliver: They SOLD him?\n\n''He turns and looks at the boys on the fence. They notice. One of them starts to whistle innocently.''\n\nOliver: ''very quietly'' ...Those are my friends.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Were your friends&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;ending_mqvri311&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;ending_mqvri311&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;ending_mqvri311&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;The Whole Truth&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Oliver stands up. He is very small. The boys are much bigger. None of that appears to matter to him right now.''\n\nOliver: THOMAS ROOK, YOU SOLD MY DUCK!\n\n''He charges at them like a cannonball. The boys scatter in three different directions, screaming. The whole village turns to watch.''\n\n''You stand by the empty coop, holding a crumpled receipt for fifty Mora, and say nothing.''&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 100
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 100
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;wadsflew&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;wadsflew&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You look at Oliver's tear-streaked face, at the bread in his hand, at the empty coop''.\n\n''You think of Sara's kitchen. Of the chalkboard sign. Of fifty Mora''.\n\nYou: I found out what happened. Wadsworth found the gate to the old mill road on his own. He waddled all the way to a beautiful pond outside Mondstadt. He seemed very happy. Very free.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;...&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;dot3&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;dot3&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;dot3&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Oliver: ''sniffles'' A pond? A real pond?\n\nYou: Big and clear. With lily pads. He was swimming in circles and making that BWAAAK sound at the fish.\n\nOliver: ''small laugh through tears'' He always did that to our fish pond too.\n\n''He stares out toward the fields for a long moment.''\n\nOliver: ...As long as he is happy.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;He is&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;fuckingliar&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;fuckingliar&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;fuckingliar&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;A Merciful Lie&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You walk away. Oliver sets the bread down on top of the empty coop, a small offering to a duck that will never come home''.\n\n''Behind you, the Rook boys have heard everything. The oldest one catches your eye and gives you a slow, smug smile''.\n\n''You keep walking''.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 75
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 100
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/Ducks Downtown";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

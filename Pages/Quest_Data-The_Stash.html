@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/The Stash – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/The Stash</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Wolvendom (1%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Wolvendom|Wolvendom]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;special&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;tip1&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;TIP&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;,
+        &amp;quot;collapsible&amp;quot;: true
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;The Stash&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''A man in a travel-worn coat is pacing a clearing, squinting at a scrap of paper and then at the trees, then back at the paper. He notices you and his face lights up.''\n\nAdventurer: You! You look like someone who can keep a secret. ''lowers his voice to a stage whisper'' There is treasure out here. Real treasure. Buried somewhere in these woods. I have the markings, I just need a second pair of hands.\n\n''He grins.''\n\nAdventurer: Help me dig it up and I will split it with you. Fifty fifty. What do you say?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Fifty percent? I'm in&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Fifty_percent__Im_in&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Lead the way&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Fifty_percent__Im_in&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Fifty_percent__Im_in&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Fifty_percent__Im_in&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Adventurer: ''claps his hands together'' Excellent! Knew I had a good feeling about you.\n\n''He paces along a mossy ridge, comparing his scrap of paper to the rock face, until he stops short in front of a slab of weathered stone.''\n\nAdventurer: Here. This is it. But it is sealed somehow. ''runs a hand over the surface'' There is some kind of old mechanism set into the wall. Crystals. See if you can make sense of it, I am no good with puzzles.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Search Wolvendom for the adventurer's hidden stash&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;ancient_puzzle&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and click on Inspect Ancient Puzzle&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;ancient_puzzle&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;ancient_puzzle&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;🗿 Ancient Puzzle&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Worn glyphs ring seven dim crystals set into the stone. They flicker as your fingers hover over them.''\n\nComplete the lightsout puzzle within 3 minutes to proceed. You can use the solver below to help you finish it&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;../Solver/Lightsout.html&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;Puzzle Solver&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;beat_hydroslimes&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg after you finished the puzzle, then click on Enter the Secret Passage. Defeat 2 [[Hydro Slime]]s&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;beat_hydroslimes&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;beat_hydroslimes&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The slimes burst apart in a spray of water. The passage is quiet again.''\n\nAdventurer: ''breathing hard'' Right. Right. No more surprises. The treasure. It has to be just inside.\n\n''He waves you toward the dark opening.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Claim the stash inside the passage&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;open_stash&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and click on Open the Stash&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;open_stash&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;open_stash&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''A few paces in, your torchlight catches on a small iron lockbox tucked into a niche. The adventurer practically dives for it, prying the lid open with both thumbs.''\n\n''Inside, rattling around the bottom, is a thin scatter of coins.''\n\nAdventurer: ''long pause'' ...Twenty Silver. ''picks one up, turns it over, sets it back down'' The map said treasure. This is a bad night's tips.\n\n''He snaps the lockbox shut and tucks it under his arm.''\n\nAdventurer: I am keeping this. Not for me. I dragged you out here on a bad map and I intend to make that right.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Fine. What now?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;wutnow&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;wutnow&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;wutnow&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The adventurer dusts off his coat and looks at you with something more serious than before.''\n\nAdventurer: Look. I dragged you out here on a bad map and a worse promise. That does not sit right with me. ''he straightens'' Between us, I am not exactly a beginner at this. I have some standing back in the city. People who owe me favours.\n\n''He starts back toward the passage mouth.''\n\nAdventurer: Let me make this right properly. Come with me to Mondstadt. I know exactly who to talk to.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Go with him to Mondstadt City&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;go_le_mond&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;go_le_mond&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;go_le_mond&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Adventurer: Good. Meet me at the city. I will have a word ahead of you.\n\n''He sets off down the trail at a brisk pace, leaving you to make your own way back to Mondstadt City.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Travel to Mondstadt City with the adventurer&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;meet_adv&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Mondstadt City (Mondstadt) and click on Meet the Adventurer's Contact&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;meet_adv&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;meet_adv&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The adventurer is waiting near the city storehouse, and he is not alone. Beside him stands a poised woman in blue and white, the crest of the Knights of Favonius at her shoulder.''\n\nAdventurer: There you are. ''gestures between you'' This is the friend who bailed me out. Friend, this is Jean, Acting Grand Master.\n\nJean: ''inclines her head'' I heard the whole story. I am sorry you were led on a chase through Wolvendom for a box of pocket change. ''a small, genuine smile'' Let me at least make your travels a little easier.\n\nJean: Extra space at the city storehouse is not given out lightly. There is a storage fee of one thousand Silver.\n\nAdventurer: ''steps forward, sheepish but determined'' Wait. I still have the twenty Silver from that wretched lockbox. Put it toward the fee.\n\nJean: ''nods'' That brings what you owe down to nine hundred eighty Silver. Pay thatneed to gather the Silver first, and the extra storage is yours.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Pay the 980 Silver fee&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;pay_silb&amp;quot;,
+          &amp;quot;best&amp;quot;: true,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 980x[img:../Textures/silver.png]'''Silver'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I need to gather the Silver first&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;gather_silv&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;gather_silv&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;gather_silv&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Jean: ''patient'' The offer stands whenever you are ready. Come back with nine hundred eighty Silver and we will sort out your allotment at the storehouse.\n\nAdventurer: ''quietly'' Sorry again about the map. At least the storage is real.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Pay Jean 980 Silver for the storage upgrade in Mondstadt City&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;pay_silb&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;pay_silb&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Jean: ''accepts the Silver'' Consider it done. Your allotment at the storehouse has been expanded. You will be able to keep far more on hand from now on.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;980x [img:../Textures/silver.png]'''Silver'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Thank Jean&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;stash_secured&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;stash_secured&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;stash_secured&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Stash Secured&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Jean: Think nothing of it. ''to the adventurer'' And you. Next time, verify the map before you recruit help.\n\nAdventurer: ''sheepish'' Noted, Acting Grand Master.\n\n''Jean gives you a parting nod and returns to her duties. The adventurer claps you on the shoulder and heads off, already muttering about a better lead he has heard about.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 10,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 100,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Mondstadt Storage upgraded to 100kg&amp;quot;,
+          &amp;quot;qty&amp;quot;: 0,
+          &amp;quot;icon&amp;quot;: &amp;quot;📦&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/The Stash";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

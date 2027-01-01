@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/Valley Remedy – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/Valley Remedy</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Wyrmrest Valley (10%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Wyrmrest_Valley|Wyrmrest Valley]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;special&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;tip1&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;TIP&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Valley Remedy&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Wind scours the shelf where the trail widens into a shallow hollow. A woman in a patched wool coat kneels beside a bundled figure, pressing a cloth to their forehead. Steam rises from a small pot balanced on a flat stone. Three slimes have formed a loose ring around them, pale and patient in the cold.''\n\nElise: ''without looking up'' If you are here to stare, at least do it quietly. If you are here to help, pick a slime and start swinging.\n\n''The injured traveller moans once. One Cryo Slime pulses closer, leaving rime on the gravel.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll handle the slimes&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_handle_the_slimes&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_ll_handle_the_slimes&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_ll_handle_the_slimes&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Elise: ''sharp nod'' Good. Keep them off the pot. The salve is almost reduced and I am not starting over because a blob decided it wanted warmth.\n\n''She ties the cloth tighter and rises just enough to kick a satchel behind the stone. All three slimes turn toward you at once.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Defeat the slimes threatening Elise in Wyrmrest Valley&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Fight_the_Slimes&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and click on Fight the Slimes. Defeat 2 [[Cryo Slime]]s&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Fight_the_Slimes&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Fight_the_Slimes&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The last slime shatters into glittering shards. Elise is already back at the pot, stirring with quick, practiced circles.''\n\nElise: ''breathing out'' Thank you. He would not have lasted another hour in this wind.\n\n''She ladles thick green salve into a clay vial and seals it with wax.''\n\nElise: This needs to reach the Cathedral in Mondstadt tonight. Sister Victoria knows how to finish the blessing on it. I cannot leave him alone long enough to run it myself.\n\n''She presses the vial into your hands. It is warm despite the air.''\n\nElise: Tell her Elise sent you. She will know what to teach you in return.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Deliver Elise's remedy to the Cathedral in Mondstadt&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Fight_the_Slimes&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;If you do /rpg again and click on Talk to Elise&amp;quot;
+        },
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;mond&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Mondstadt City (Mondstadt), do /rpg and then click on Deliver the Remedy to the Cathedral&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;mond&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;mond&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Sister Victoria meets you at the Cathedral steps, as if she were expecting the vial.''\n\nVictoria: Elise's remedy. ''takes it carefully'' Good. The traveller will pull through once this is administered properly.\n\n''She tucks the vial away and looks at you with calm, measuring eyes.''\n\nVictoria: Elise wrote that you held the line while she worked. The Church rewards those who keep others breathing. More than that, she asked me to open a lesson to you.\n\n''She gestures toward the inner hall.''\n\nVictoria: When you are ready, ask the Skill Book for Lesser Heal. A Catalyst focus is required to cast it in battle, but the blessing itself is yours to learn.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll study it&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Valley_Remedy__Remedy_Delivered&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Valley_Remedy__Remedy_Delivered&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Valley_Remedy__Remedy_Delivered&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Remedy Delivered&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Victoria: ''small smile'' Then go carefully. Dragonspine does not forgive wasted strength.\n\n''She counts silver from a side ledger into your palm, more than Elise could spare on her own.''\n\nVictoria: For the road, and for the delivery. Lesser Heal will be waiting whenever you return to Mondstadt with the materials and rank to learn it.\n\n''The Cathedral doors stand open behind her. The wind off the valley feels a little less cruel than it did an hour ago.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 200,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 125,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;[[Skills#💚_Lesser_Heal|Lesser Heal]] skill&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/Valley Remedy";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

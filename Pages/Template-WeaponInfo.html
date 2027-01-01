@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Template:WeaponInfo – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Template:WeaponInfo</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><div class="mw-heading mw-heading2"><h2 id="Usage">Usage</h2></div>
+<p><pre>
+{{WeaponInfo
+| title      = Weapon name
+| color      = red
+| wptype     = {{Icon|Icon Polearm.webp}}[[Polearm]]
+| weight     = 3 kg
+| minwl      = 4
+| crucible   = 100
+| wptag      = special
+| tradeable  = yes
+| chip1label = Quest Item
+| image      = Weapon image.webp
+| obtainways = Exploring
+| hp         = 30 to 50
+| atk        = 30 to 50
+| atkmin     =
+| atkmax     =
+| cr         =
+| cv         = 20 to 30
+| dr         =
+| dv         =
+| dex        =
+| asc1wl     = 5
+| asc1hp     = 100 to 140
+| asc1atk    = 170 to 220
+| asc1atkmin =
+| asc1atkmax =
+| asc1cr     =
+| asc1cv     = 60 to 80
+| asc1dr     = -15% to -10%
+| asc1dv     =
+| asc1dex    =
+| asc1cost   = 5,000 {{Icon|Item Iron Coin.webp}}Silver
+| special    = What the special mechanic does. (leave out if none)
+| spectitle  =
+}}
+</pre>
+Everything is in one card. Stats are optional (empty ones are hidden, do not type "-"). <code>special</code> is optional: leave it out and the box does not appear. <code>spectitle</code> is optional (default "Special Mechanic"). If the special text needs a | character, write <code>|</code> instead.
+<code>atk</code> is for a single ATK value. If the weapon has a minimum and maximum ATK, use <code>atkmin</code> and <code>atkmax</code> instead (for example <code>atkmin = 5 to 9</code> and <code>atkmax = 12 to 18</code>). They show as two lines with a small "Min" and "Max" label, and <code>atk</code> is ignored when either is set.
+Ascensions are optional: set <code>asc1wl</code> to <code>asc6wl</code> (the WL needed) and the matching stats (<code>asc1hp</code>, <code>asc1atk</code>, <code>asc1cr</code>, <code>asc1cv</code>, <code>asc1dr</code>, <code>asc1dv</code>, <code>asc1dex</code>, and so on). Min and max ATK work here too: <code>asc1atkmin</code> and <code>asc1atkmax</code> to <code>asc6atkmin</code> and <code>asc6atkmax</code>. The table only appears when <code>asc1wl</code> is set. Materials to ascend go in <code>asc1cost</code> to <code>asc6cost</code> (separate items with commas); an empty one shows TBD. The Base column uses the normal stats.
+<code>wptag</code> is optional and adds a colored chip: <code>special</code> (Special Weapon), <code>abyss</code> (Abyss Exclusive), <code>quest</code> (Quest Exclusive) or <code>fishing</code> (Fishing Exclusive).
+<code>tradeable</code> is optional: <code>yes</code> shows a green "Tradeable" chip, <code>no</code> shows a red "Untradeable" chip.
+Extra chips: <code>chip1</code> to <code>chip6</code> with the label in <code>chip1label</code> to <code>chip6label</code>. The value is optional, so <code>| chip1label = Quest Item</code> alone makes a plain chip.
+<code>color</code> is optional: green (default), purple, blue, gold, red, orange, pink, gray, or one of the extras: grass, lime, mint, teal, cyan, ice, sky, navy, indigo, violet, lavender, magenta, rose, crimson, coral, peach, yellow, brown, silver, black. Optional: <code>imgsize=</code>.
+The old <code>dodge</code> parameter still works and shows as DEX.</p></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Template:WeaponInfo";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/Diluc's Hobby – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/Diluc's Hobby</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Dawn Winery (5%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Dawn_Winery|Dawn Winery]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;special&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;cmrr1hela34bb&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;tip&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;,
+        &amp;quot;collapsible&amp;quot;: true
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Diluc's Hobby&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You almost walk past him. He is standing at the edge of the winery's east courtyard with a supply ledger open in one hand, reading it the way someone reads bad news they already knew was coming.''\n\n''He glances up when you approach. Not startled. Just noting.''\n\nDiluc: The kitchen has been closed for the past week. Restocking. ''closes the ledger'' The supplier we usually rely on fell through.\n\n''He looks back at the winery. Something about the set of his shoulders suggests this is not the first problem this week and probably will not be the last.''\n\nDiluc: We are behind on the daily store as well. The cellar team has been too short-handed to sort the regular stock.\n\n''A pause. He evaluates you with the same quiet efficiency he applied to the ledger.''\n\nDiluc: You look like someone who moves around. ''not unkindly'' If you have the time, there are a few things I need.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What do you need?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_do_you_need&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I can help&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_do_you_need&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;What_do_you_need&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;What_do_you_need&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Diluc: Five portions of Perfect Chicken Mushroom Skewer. I want to test them against the current menu before we reopen. ''taps the ledger'' And twenty Sweet Flowers. I have been working on a new infusion. The formula is close, but I need the volume to calibrate the ratio properly.\n\n''He says this as if calibrating a wine infusion is ordinary work, which for him it apparently is.''\n\nDiluc: If you can bring those, I can open the kitchen and the store. ''direct'' That is all I am asking.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll get them&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_get_them&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Skewers and Sweet Flowers. Understood&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_get_them&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_will_get_them&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_will_get_them&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Diluc: ''already returning to the ledger'' I will be here.\n\n''He does not say thank you. He does not need to. There is something in the way he goes back to work that reads, without question, as trust.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring Diluc 5x Perfect Chicken Mushroom Skewer and 20x Sweet Flower at Dawn Winery&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;deliver&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg and click Deliver to Diluc&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;deliver&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;deliver&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Diluc looks up from a row of empty infusion bottles he has been lining up on the courtyard table.''\n\nDiluc: Back. ''level, neither impatient nor surprised''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Here. 5 Perfect Chicken Mushroom Skewer and 20 Sweet Flowers&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;winery_open&amp;quot;,
+          &amp;quot;best&amp;quot;: true,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 5x[img:../Textures/Items/Foods/Item_Chicken-Mushroom_Skewer.webp]'''[[Chicken Mushroom Skewer]]''', 20x[img:../Textures/Items/Item_Sweet_Flower.webp]'''[[Sweet Flower]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still working on it&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;wprking_on_it&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;wprking_on_it&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;wprking_on_it&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Diluc: ''nods once, no impatience in it'' Take your time.\n\n''He goes back to the bottles.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring Diluc 5x Perfect Chicken Mushroom Skewer and 20x Sweet Flower at Dawn Winery&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;winery_open&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;winery_open&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Winery Opened&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Diluc sets the infusion bottles aside and takes the skewers first. He does not just look at them. He cuts one in half, checks the interior layer, examines the surface char. He nods once, slowly.''\n\nDiluc: These are good. ''sets them down with care, as if they have earned it''\n\n''He opens the flower bundle. Rolls a petal between his fingers, holds it briefly to his nose.''\n\nDiluc: This will work. ''a short pause, then, straightforwardly'' Thank you.\n\n''He puts the ledger away. Picks up his keys from the courtyard table.''\n\nDiluc: The kitchen opens tonight. The store stock will be sorted by morning. ''a brief, level glance'' You should come by when it does.\n\n''He walks back toward the winery without further ceremony. The keys disappear into his coat. Somewhere inside, a door unlocks.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;5x [img:../Textures/Items/Foods/Item_Chicken-Mushroom_Skewer.webp]'''[[Chicken Mushroom Skewer]]'''\n20x [img:../Textures/Items/Item_Sweet_Flower.webp]'''[[Sweet Flower]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 100,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 150,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;[[Dawn_Winery_Store|Dawn Winery Store]]&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/Diluc's Hobby";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

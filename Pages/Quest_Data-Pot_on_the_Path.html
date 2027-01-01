@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/Pot on the Path – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/Pot on the Path</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Whispering Woods (5%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Whispering_Woods|Whispering Woods]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;special&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;tip1&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;TIP&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;,
+        &amp;quot;collapsible&amp;quot;: true
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Pot on the Path&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''A woman with a baby on her hip is fishing an empty basket out of a stream.''\n\nJutta: Could you hold the handle a second? He's trying to get in there too.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Got it&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Got_it&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Got_it&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Got_it&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Jutta: Thanks. My sister's coming off her woodcutting shift and I brought lunch, or I brought the things for lunch. He pushed the basket in while I was getting the pot ready.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Can I get you something?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Can_I_get_you_something_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Can_I_get_you_something_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Can_I_get_you_something_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Jutta: Two Radish, a Carrot and a Mushroom would do it. I can't go looking with him like this. Would you bring them here?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll find some&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_find_some&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_ll_find_some&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_ll_find_some&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Jutta: That's kind of you. I'll get the water going.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Gather 2 Radish, 1 Carrot and 1 Mushroom and bring them to Jutta in the Whispering Woods&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Talk_to_Jutta&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Talk to Jutta&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Talk_to_Jutta&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Talk_to_Jutta&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Jutta: Have you found anything for the pot?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I've got all of it.&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ve_got_all_of_it_&amp;quot;,
+          &amp;quot;best&amp;quot;: true,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 2x[img:../Textures/Items/Item_Radish.webp]'''[[Radish]]''', 1x[img:../Textures/Items/Item_Carrot.webp]'''[[Carrot]]''', 1x[img:../Textures/Items/Mushroom_icon.webp]'''[[Mushroom]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still looking&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Still_looking&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Still_looking&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Still_looking&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Jutta: No rush, he's finally sitting still.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Gather 2 Radish, 1 Carrot and 1 Mushroom and bring them to Jutta in the Whispering Woods&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_ve_got_all_of_it_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_ve_got_all_of_it_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Jutta catches the baby's hand before it reaches the ladle and moves the ladle to the other side of the pot.''\n\nJutta: Those'll do. If you'd like to learn it, you can cook while I hold him.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;2x [img:../Textures/Items/Item_Radish.webp]'''[[Radish]]'''\n1x [img:../Textures/Items/Item_Carrot.webp]'''[[Carrot]]'''\n1x [img:../Textures/Items/Mushroom_icon.webp]'''[[Mushroom]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        },
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Cook Radish Veggie Soup with Jutta in the Whispering Woods&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Cook_with_Jutta&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Cook with Jutta&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Cook_with_Jutta&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Cook_with_Jutta&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;🍳 Cooking Lesson&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Jutta: Between ten and twelve seconds, then take it off.\n\n[img:../Textures/Items/Foods/Item_Radish_Veggie_Soup.webp]'''Radish Veggie Soup'''\nPerfect: 10-12s\n\n\nFinish the cooking test within 10 minutes to continue. Failing will make you do it again.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Talk_to_Jutta__&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Talk to Jutta&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Talk_to_Jutta__&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Talk_to_Jutta__&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Jutta: This gives you Haste for three hours, so your Hunt, Explore, Forage and Mine cooldowns are half as long. You can use it three times a week. Eating another just refreshes the three hours.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Can I buy it somewhere too?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Can_I_buy_it_somewhere_too_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Thanks, I'll keep the recipe&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;____Pot_on_the_Path__Lunch_Ready&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Can_I_buy_it_somewhere_too_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Can_I_buy_it_somewhere_too_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Jutta: Mm-hm, Dawn Winery has it on the menu. Buying a bowl counts toward the same limit when you eat it.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Thanks&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;____Pot_on_the_Path__Lunch_Ready&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;____Pot_on_the_Path__Lunch_Ready&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;____Pot_on_the_Path__Lunch_Ready&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Lunch Ready&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Jutta: Here's your bowl and a bit for the trouble. My sister should be along soon, so I'll put hers aside.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Obtained&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;[img:../Textures/Items/Foods/Item_Radish_Veggie_Soup.webp]Perfect '''[[Radish Veggie Soup]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        },
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📖 Learned a recipe&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;[img:../Textures/Items/Foods/Item_Radish_Veggie_Soup.webp]'''[[Radish Veggie Soup]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 30,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 60,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/Pot on the Path";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

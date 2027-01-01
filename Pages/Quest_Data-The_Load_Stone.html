@@ -1,0 +1,3069 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/The Load Stone – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/The Load Stone</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Dawn Winery (40%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Dawn_Winery|Dawn Winery]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;special&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;tip1&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;TIP&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;,
+        &amp;quot;collapsible&amp;quot;: true
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;The Load Stone&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''A portable forge leans against Dawn Winery's outer wall. Harness frames hang like stubborn laundry.''\n\n''The smith stops mid-strike. Soot and sweat stripe his forearms.''\n\nCorvin: Traveler. Good. I need someone who does not scare easy.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What's wrong?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_s_wrong_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;You talking to me?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_s_wrong_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;What_s_wrong_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;What_s_wrong_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Corvin: Under this manor sits a Load Stone. Geo crystal. Old temper stock.\n\nCorvin: Slice a shaving, rivet it into a frame, and the pack holds twenty kilograms more without folding.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;So why is it still down there?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;So_why_is_it_still_down_there_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;And you can't just buy plates?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;So_why_is_it_still_down_there_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;So_why_is_it_still_down_there_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;So_why_is_it_still_down_there_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Corvin: Because three Geo seals locked it after a cellar collapse. One worker dead. House called it sealed and holy and done.\n\nCorvin: ''tongs jab the dirt'' I call it wasted steel.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;You want it opened&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;You_want_it_opened&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Sounds dangerous&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;You_want_it_opened&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;You_want_it_opened&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;You_want_it_opened&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Corvin: Help me open it and the first shaving becomes your load plates. Permanent. On your pack.\n\nCorvin: That is the pay. Fair?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Fair. How do we get in?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Fair__How_do_we_get_in_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What's the catch?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Fair__How_do_we_get_in_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Fair__How_do_we_get_in_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Fair__How_do_we_get_in_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Corvin: Two doors. Adelinde holds proper cellar leave. Clean. Slow. Legal.\n\nCorvin: Reed knows a drainage cut from the old accident. Fast. Dirty. He still drinks like he owes the stone blood.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Choose how to open the Load Stone under Dawn Winery&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll ask Adelinde&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_ask_Adelinde&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll find Reed&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_find_Reed&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_ll_ask_Adelinde&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_ll_ask_Adelinde&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Corvin: Good. Tell her I am not stripping the house for scrap. Tell her you will obey wards.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Where is she?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Where_is_she_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll keep it clean&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Where_is_she_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Where_is_she_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Where_is_she_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Corvin: Manor hall. I will keep the forge hot.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Speak with Adelinde at Dawn Winery about cellar access&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Speak_with_Adelinde&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Speak with Adelinde&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;I_ll_find_Reed&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_ll_find_Reed&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Corvin: ''grimace'' Fine. Reed is the man who lived. He knows the cut better than anyone still breathing.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Lived through what?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Lived_through_what_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Where do I find him?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_find_him&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Lived_through_what_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Lived_through_what_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Corvin: The collapse. His partner did not crawl out. Reed did, through the drainage.\n\nCorvin: He will help you. He will also hate himself for knowing how.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll find him&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_find_him&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll be careful&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_find_him&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_ll_find_him&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_ll_find_him&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Corvin: Wolvendom runoff mouth. Look for someone pretending wolves are the problem.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Meet Reed at the drainage mouth in Wolvendom&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Meet_Reed_at_the_Drainage_Mouth&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Wolvendom (Mondstadt), do /rpg and click on Meet Reed at the Drainage Mouth&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Meet_Reed_at_the_Drainage_Mouth&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Meet_Reed_at_the_Drainage_Mouth&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''A wet stone pipe mouths the Wolvendom edge. A wiry man kicks mud and watches trees too hard.''\n\nReed: Corvin's runner. Good. Paper doors make me itch.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;You know a cut to the vault&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;You_know_a_cut_to_the_vault&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Show me the drainage&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;You_know_a_cut_to_the_vault&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;You_know_a_cut_to_the_vault&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;You_know_a_cut_to_the_vault&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: I know it because I ran it while someone called my name behind me.\n\nReed: ''flat'' His name was Orrin. Seal work. I left him. The cut got me out. The house locked the stone so nobody else would \&amp;quot;help\&amp;quot; like I did.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;And now you want back in&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;And_now_you_want_back_in&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Why help Corvin?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Why_help_Corvin_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;And_now_you_want_back_in&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;And_now_you_want_back_in&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Hilichurls nested in the first bend. Clear them.\n\nReed: Then bring me grit and an offering. Same recipe the house would use, just uglier.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What recipe?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_recipe_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Hilichurls first&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Hilichurls_first&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;What_recipe_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;What_recipe_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Twenty Crystal Chunk. Geo grit.\n\nReed: Sixty Silver Raven Insignia, or sixty Black Bronze Horn. Greed or brute force. The seals hate both. We feed them a little so they soften on our schedule.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Then what?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Then_what_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Then_what_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Then_what_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: I mix a primer. You plant it at Windrise under the oak. Old Geo line thinks someone still worships upstream.\n\nReed: Distracts the seals long enough for a chorus later. Silly. Works. When it worked for cowards, anyway.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Hilichurls first&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Hilichurls_first&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Hilichurls_first&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Hilichurls_first&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: I stay at the mouth. If you die in there, I get to say I warned you.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Clear the Hilichurls from the drainage cut in Wolvendom&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Clear_the_Drainage_Cut&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Clear the Drainage Cut. Defeat 2 [[Hilichurl]]s and 1 [[Hilichurl Berserker]]&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Why_help_Corvin_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Why_help_Corvin_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Because Corvin will actually forge something useful. And because if those seals open right, maybe Orrin stops shouting in my sleep.\n\nReed: Or he doesn't. Either way, we do this careful.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What's the plan?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;And_now_you_want_back_in&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Clear_the_Drainage_Cut&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Clear_the_Drainage_Cut&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The cut goes quiet except for drip water. Reed peeks in and nods once.''\n\nReed: Path's clear.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Talk_to_Reed&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Talk to Reed&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Talk_to_Reed&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Talk_to_Reed&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The cut goes quiet except for drip water. Reed peeks in and nods once.''\n\nReed: Path's clear.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What do you need?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_do_you_need_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Kit next?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_do_you_need_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;What_do_you_need_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;What_do_you_need_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Twenty Crystal Chunk. Plus sixty raven marks or sixty bronze horns.\n\nReed: Come back heavy.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I can't carry that much&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_can_t_carry_that_much&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;That's a wagon load&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_can_t_carry_that_much&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_can_t_carry_that_much&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_can_t_carry_that_much&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Then do not. Four trips. Five crystal, fifteen of one offering. Same paste. Just staggered.\n\nReed: Pick greed or horns. Then walk.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll use Silver Raven Insignia&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Silver&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll use Black Bronze Horn&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Horn&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still gathering&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Still_gathering&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Still_gathering&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Still_gathering&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: I am not going anywhere pretty.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring primer kit materials to Reed in four trips&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;I_can_t_carry_that_much&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Talk to Reed about the Kit&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Reed_Silver&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Silver&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Four trips. Five crystal, fifteen raven marks. Same paste. Just staggered.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 1 of 4 to Reed: 5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Silver_1&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Return to Reed&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Reed_Horn&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Horn&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Four trips. Five crystal, fifteen bronze horns. Same paste. Just staggered.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 1 of 4 to Reed: 5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Horn_1&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Return to Reed&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Reed_Silver_1&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Silver_1&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Trip 1 of 4. Kit?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Silver_1d&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 5x[img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]''', 15x[img:../Textures/Items/Silver Raven Insignia_icon.webp]'''[[Silver Raven Insignia]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still short&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_short_1&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_short_1&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_short_1&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Then keep walking. The vault is not getting kinder.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 1 of 4 to Reed: 5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_Silver_1d&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Silver_1d&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: ''scrapes raven marks into the grit'' Trip 1. Keep them coming.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;5x [img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]'''\n15x [img:../Textures/Items/Silver Raven Insignia_icon.webp]'''[[Silver Raven Insignia]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll bring the next load.&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Silver_1dd&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Back soon&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Silver_1dd&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_Silver_1dd&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Silver_1dd&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Trip 2 of 4. I am still here.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 2 of 4 to Reed: 5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Silver_1_copy&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Return to Reed&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Reed_Silver_1_copy&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Silver_1_copy&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Trip 2 of 4. Kit?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Silver_1d_copy&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 5x[img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]''', 15x[img:../Textures/Items/Silver Raven Insignia_icon.webp]'''[[Silver Raven Insignia]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still short&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_short_1_copy&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_short_1_copy&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_short_1_copy&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Then keep walking. The vault is not getting kinder.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 2 of 4 to Reed: 5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_Silver_1d_copy&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Silver_1d_copy&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: ''scrapes raven marks into the grit'' Trip 2. Keep them coming.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;5x [img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]'''\n15x [img:../Textures/Items/Silver Raven Insignia_icon.webp]'''[[Silver Raven Insignia]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll bring the next load.&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Silver_1dd_copy&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Back soon&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Silver_1dd_copy&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_Silver_1dd_copy&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Silver_1dd_copy&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Trip 3 of 4. I am still here.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 3 of 4 to Reed: 5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Silver_1_copy2&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Return to Reed&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Reed_Silver_1_copy2&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Silver_1_copy2&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Trip 3 of 4. Kit?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Silver_1d_copy2&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 5x[img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]''', 15x[img:../Textures/Items/Silver Raven Insignia_icon.webp]'''[[Silver Raven Insignia]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still short&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_short_1_copy2&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_short_1_copy2&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_short_1_copy2&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Then keep walking. The vault is not getting kinder.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 3 of 4 to Reed: 5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_Silver_1d_copy2&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Silver_1d_copy2&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: ''scrapes raven marks into the grit'' Trip 3. Keep them coming.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;5x [img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]'''\n15x [img:../Textures/Items/Silver Raven Insignia_icon.webp]'''[[Silver Raven Insignia]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll bring the next load.&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Silver_1dd_copy2&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Back soon&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Silver_1dd_copy2&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_Silver_1dd_copy2&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Silver_1dd_copy2&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Trip 4 of 4. I am still here.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 4 of 4 to Reed: 5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Silver_1_copy3&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Return to Reed&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Reed_Silver_1_copy3&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Silver_1_copy3&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Trip 4 of 4. Kit?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Silver_done&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 5x[img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]''', 15x[img:../Textures/Items/Silver Raven Insignia_icon.webp]'''[[Silver Raven Insignia]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still short&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_short_1_copy3&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_short_1_copy3&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_short_1_copy3&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Then keep walking. The vault is not getting kinder.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 4 of 4 to Reed: 5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_Silver_done&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Silver_done&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Reed mixes the last measure. Raven marks dissolve into crystal grit. The primer hums once.''\n\nReed: Windrise. West root hollow. Plant it. Leave.\n\nReed: After you plant it, three hours soak. Then Windrise again for three hours of smoke. Two waits. Both matter.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Obtained&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;1x [img:../Textures/Items/Sealed Scroll_icon.png]'''[[Sealed Scroll]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        },
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;5x [img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]'''\n15x [img:../Textures/Items/Silver Raven Insignia_icon.webp]'''[[Silver Raven Insignia]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll plant it&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_plant_it&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Understood&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_plant_it&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_ll_plant_it&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_ll_plant_it&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: If a bard asks, lie badly and walk away.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Place Reed's primed charge under the oak at Windrise&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Place_the_Primed_Charge&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Windrise (Mondstadt), do /rpg and click on Place the Primed Charge&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Reed_Horn_1&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Horn_1&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Trip 1 of 4. Kit?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Horn_1d&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 5x[img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]''', 15x[img:../Textures/Items/Black Bronze Horn_icon.webp]'''[[Black Bronze Horn]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still short&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_hshort_1&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_hshort_1&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_hshort_1&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Then keep walking. The vault is not getting kinder.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 1 of 4 to Reed: 5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_Horn_1d&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Horn_1d&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: ''scrapes horn powder into the grit'' Trip 1. Keep them coming.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;5x [img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]'''\n15x [img:../Textures/Items/Black Bronze Horn_icon.webp]'''[[Black Bronze Horn]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll bring the next load.&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Horn_1dd&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Back soon&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Horn_1dd&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_Horn_1dd&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Horn_1dd&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Trip 2 of 4. I am still here.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 2 of 4 to Reed: 5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Horn_1_copy&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Return to Reed&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Reed_Horn_1_copy&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Horn_1_copy&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Trip 2 of 4. Kit?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Horn_1d_copy&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 5x[img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]''', 15x[img:../Textures/Items/Black Bronze Horn_icon.webp]'''[[Black Bronze Horn]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still short&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_hshort_1_copy&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_hshort_1_copy&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_hshort_1_copy&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Then keep walking. The vault is not getting kinder.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 2 of 4 to Reed: 5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_Horn_1d_copy&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Horn_1d_copy&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: ''scrapes horn powder into the grit'' Trip 2. Keep them coming.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;5x [img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]'''\n15x [img:../Textures/Items/Black Bronze Horn_icon.webp]'''[[Black Bronze Horn]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll bring the next load.&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Horn_1dd_copy&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Back soon&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Horn_1dd_copy&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_Horn_1dd_copy&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Horn_1dd_copy&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Trip 3 of 4. I am still here.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 3 of 4 to Reed: 5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Horn_1_copy2&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Return to Reed&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Reed_Horn_1_copy2&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Horn_1_copy2&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Trip 3 of 4. Kit?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Horn_1d_copy2&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 5x[img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]''', 15x[img:../Textures/Items/Black Bronze Horn_icon.webp]'''[[Black Bronze Horn]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still short&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_hshort_1_copy&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_hshort_1_copy2&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_hshort_1_copy2&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Then keep walking. The vault is not getting kinder.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 3 of 4 to Reed: 5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_Horn_1d_copy2&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Horn_1d_copy2&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: ''scrapes horn powder into the grit'' Trip 3. Keep them coming.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;5x [img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]'''\n15x [img:../Textures/Items/Black Bronze Horn_icon.webp]'''[[Black Bronze Horn]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll bring the next load.&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Horn_1dd_copy2&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Back soon&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Horn_1dd_copy2&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_Horn_1dd_copy2&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Horn_1dd_copy2&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Trip 4 of 4. I am still here.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 4 of 4 to Reed: 5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Horn_1_copy3&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Return to Reed&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Reed_Horn_1_copy3&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Horn_1_copy3&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Trip 4 of 4. Kit?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_Horn_done&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 5x[img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]''', 15x[img:../Textures/Items/Black Bronze Horn_icon.webp]'''[[Black Bronze Horn]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still short&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Reed_hshort_1_copy3&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_hshort_1_copy3&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_hshort_1_copy3&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Then keep walking. The vault is not getting kinder.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 4 of 4 to Reed: 5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Reed_Horn_done&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Reed_Horn_done&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Reed mixes the last measure. Horn powder bites the grit. The primer hums once.''\n\nReed: Windrise. West root hollow. Plant it. Leave.\n\nReed: After you plant it, three hours soak. Then Windrise again for three hours of smoke. Two waits. Both matter.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Obtained&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;1x [img:../Textures/Items/Sealed Scroll_icon.png]'''[[Sealed Scroll]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        },
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;5x [img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]'''\n15x [img:../Textures/Items/Black Bronze Horn_icon.webp]'''[[Black Bronze Horn]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll plant it&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_plant_it&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Understood&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_plant_it&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Speak_with_Adelinde&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Speak_with_Adelinde&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Adelinde meets you with a ledger and a look that already counted your boots.''\n\nAdelinde: Corvin's traveler. He warned me in three sentences.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;We need the Load Stone opened&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;We_need_the_Load_Stone_opened&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;He offered me load plates&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;We_need_the_Load_Stone_opened&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;We_need_the_Load_Stone_opened&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;We_need_the_Load_Stone_opened&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Adelinde: Then we open it as the house. Not as thieves in our own cellar.\n\nAdelinde: The seals were set so greed and panic could not dig again. I will not break them with either.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What's the proper way?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_s_the_proper_way_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What do you need from me?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_s_the_proper_way_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;What_s_the_proper_way_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;What_s_the_proper_way_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Adelinde: First, clear scavengers off the east service path. They have been sniffing the sealed cellar like dogs at a locked pantry.\n\nAdelinde: Then I give you a Guild request. Stamp in Mondstadt. After that, Springvale salts.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll clear the path&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_clear_the_path&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Why salts?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;why_salts&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_ll_clear_the_path&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_ll_clear_the_path&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Adelinde: East service path. When it is quiet, come back.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Drive Treasure Hoarders off the service path at Dawn Winery&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Clear_the_Service_Path&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Clear the Service Path. Defeat 1 [[Treasure Hoarder Crusher]] and 1 [[Treasure Hoarder Marksman]]&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;why_salts&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;why_salts&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Adelinde: Crystal Chunk is the grit. The seals drink Geo.\n\nAdelinde: Sixty Silver Raven Insignia, or sixty Black Bronze Horn. Stolen greed, or brute force. The ward was built to swallow both. We feed it a measured dose so it softens instead of snaps.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Path first, then&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_clear_the_path&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Clear_the_Service_Path&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Clear_the_Service_Path&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The last Treasure Hoarder drops. Wine air returns to the path.''\n\n''Adelinde is already waiting with a waxed packet.''\n\nAdelinde: Acceptable.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Talk_to_Adelinde&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Talk to Adelinde&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Talk_to_Adelinde&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Talk_to_Adelinde&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The last Treasure Hoarder drops. Wine air returns to the path.''\n\n''Adelinde is already waiting with a waxed packet.''\n\nAdelinde: Acceptable.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Is that the Guild request?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Is_that_the_Guild_request_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What's next?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Is_that_the_Guild_request_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Is_that_the_Guild_request_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Is_that_the_Guild_request_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Adelinde: Sealed. Guild desk in Mondstadt. Ask for a stamp under Adelinde of Dawn Winery.\n\nAdelinde: Do not open it. Do not \&amp;quot;improve\&amp;quot; my wording.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Obtained&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;1x [img:../Textures/Items/Sealed Scroll_icon.png]'''[[Sealed Scroll]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Mondstadt. Got it&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Mondstadt__Got_it_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;And after the stamp?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;And_after_the_stamp_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Mondstadt__Got_it_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Mondstadt__Got_it_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Adelinde: Go. Look competent. It helps.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Deliver Adelinde's sealed request to the Adventurers' Guild in Mondstadt&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Deliver_Adelinde_s_Request&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Mondstadt City (Mondstadt), do /rpg and click on Deliver Adelinde's Request&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;And_after_the_stamp_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;And_after_the_stamp_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Adelinde: Springvale well. Twenty Crystal Chunk, plus sixty raven marks or sixty bronze horns.\n\nAdelinde: Mix. Wait. Soften. Cure. Then the vault.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll start at the Guild&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Mondstadt__Got_it_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Remind me why those offerings?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Remind_me_why_those_offerings_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Remind_me_why_those_offerings_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Remind_me_why_those_offerings_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Adelinde: Because the seals were written against theft and blunt force. We apologize to them in their own language. Measured. Not panicked.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Guild first&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Mondstadt__Got_it_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Deliver_Adelinde_s_Request&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Deliver_Adelinde_s_Request&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The Guild desk smells of wet cloaks and ink.''\n\nClerk: Dawn Winery cellar leave?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Stamp for Adelinde, please&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Stamp_for_Adelinde__please&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 1x[img:../Textures/Items/Sealed Scroll_icon.png]'''[[Sealed Scroll]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Here. Sealed request&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Stamp_for_Adelinde__please&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 1x[img:../Textures/Items/Sealed Scroll_icon.png]'''[[Sealed Scroll]]'''&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Stamp_for_Adelinde__please&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Stamp_for_Adelinde__please&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Clerk: ''stamp'' Outer ward softening authorized.\n\nClerk: Try not to die under somebody else's wine.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;1x [img:../Textures/Items/Sealed Scroll_icon.png]'''[[Sealed Scroll]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Springvale next&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Springvale_next_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;That was fast&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Springvale_next_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Springvale_next_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Springvale_next_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Adelinde's list is simple now: twenty Crystal Chunk, and either sixty Silver Raven Insignia or sixty Black Bronze Horn, at the Springvale well.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring ward salt materials to Springvale in four trips&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Talk_at_the_Springvale_Well&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Springvale (Mondstadt), do /rpg and click on Talk at the Springvale Well&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Talk_at_the_Springvale_Well&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Talk_at_the_Springvale_Well&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Chalk circles ring an old basin by the Springvale well. A strip of paper names the grit and the two allowed offerings. Twenty crystal. Sixty of one.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I can't carry this much&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_can_t_carry_this_much_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;That's more than my pack holds&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_can_t_carry_this_much_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still gathering&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Still_gatheringajaja&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Why either of those?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Why_either_of_those_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Why_either_of_those_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Why_either_of_those_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Adelinde's note, smaller hand:'' Crystal feeds Geo. Raven marks are greed the ward already knows. Bronze horns are force it already fears. Either completes the salt. Not both. Not less.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Back to the basin&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Talk_at_the_Springvale_Well&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still gathering&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Still_gatheringajaja&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Still_gatheringajaja&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Still_gatheringajaja&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The chalk waits. The Load Stone will not forever.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring ward salt materials to Springvale in four trips&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_can_t_carry_this_much_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_can_t_carry_this_much_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Adelinde's note, cramped in the margin:'' You will not carry that in one trip. Nobody does.\n\n''Four trips. Five Crystal Chunk and fifteen of one offering each time. Mix as you go. Same salt. Just staggered.''\n\n''Choose raven greed or bronze force. Then start walking.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll use Silver Raven Insignia&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_use_Silver_Raven_Insignia_ade&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll use Black Bronze Horn&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_use_Black_Bronze_Horn_ade&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still gathering materials&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Still_gatheringajaja&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_ll_use_Silver_Raven_Insignia_ade&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_ll_use_Silver_Raven_Insignia_ade&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Four trips. Five crystal and fifteen raven marks each time.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 1 of 4 to Springvale: 5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripSilv_1&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Return to the Springvale Well&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;I_ll_use_Black_Bronze_Horn_ade&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_ll_use_Black_Bronze_Horn_ade&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Four trips. Five crystal and fifteen bronze horns each time.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 1 of 4 to Springvale: 5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripHorn_1&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Return to the Springvale Well&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Adelinde_TripSilv_1&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_TripSilv_1&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The basin waits. Chalk marks trip 1 of 4 beside the raven column.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripSilv_Submit_1&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 5x[img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]''', 15x[img:../Textures/Items/Silver Raven Insignia_icon.webp]'''[[Silver Raven Insignia]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still gathering&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_GatheringSilv_1&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_GatheringSilv_1&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_GatheringSilv_1&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The chalk waits. Four trips. No shortcuts.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 1 of 4 to Springvale: 5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_TripSilv_Submit_1&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_TripSilv_Submit_1&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Crystal grit and raven marks cloud the water. The salt thickens. Trip 1 of 4.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;5x [img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]'''\n15x [img:../Textures/Items/Silver Raven Insignia_icon.webp]'''[[Silver Raven Insignia]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll bring the next load&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripSilv_Done_1&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Back soon&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripSilv_Done_1&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_TripSilv_Done_1&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_TripSilv_Done_1&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Trip 2 of 4 waits at the Springvale well.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 2 of 4 to Springvale: 5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripSilv_2&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Return to the Springvale Well&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Adelinde_TripSilv_2&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_TripSilv_2&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The basin waits. Chalk marks trip 2 of 4 beside the raven column.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripSilv_Submit_2&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 5x[img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]''', 15x[img:../Textures/Items/Silver Raven Insignia_icon.webp]'''[[Silver Raven Insignia]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still gathering&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_GatheringSilv_2&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_GatheringSilv_2&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_GatheringSilv_2&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The chalk waits. Four trips. No shortcuts.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 2 of 4 to Springvale: 5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_TripSilv_Submit_2&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_TripSilv_Submit_2&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Crystal grit and raven marks cloud the water. The salt thickens. Trip 2 of 4.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;5x [img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]'''\n15x [img:../Textures/Items/Silver Raven Insignia_icon.webp]'''[[Silver Raven Insignia]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll bring the next load&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripSilv_Done_2&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Back soon&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripSilv_Done_2&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_TripSilv_Done_2&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_TripSilv_Done_2&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Trip 3 of 4 waits at the Springvale well.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 3 of 4 to Springvale: 5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripSilv_3&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Return to the Springvale Well&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Adelinde_TripSilv_3&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_TripSilv_3&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The basin waits. Chalk marks trip 3 of 4 beside the raven column.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripSilv_Submit_3&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 5x[img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]''', 15x[img:../Textures/Items/Silver Raven Insignia_icon.webp]'''[[Silver Raven Insignia]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still gathering&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_GatheringSilv_3&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_GatheringSilv_3&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_GatheringSilv_3&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The chalk waits. Four trips. No shortcuts.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 3 of 4 to Springvale: 5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_TripSilv_Submit_3&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_TripSilv_Submit_3&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Crystal grit and raven marks cloud the water. The salt thickens. Trip 3 of 4.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;5x [img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]'''\n15x [img:../Textures/Items/Silver Raven Insignia_icon.webp]'''[[Silver Raven Insignia]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll bring the next load&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripSilv_Done_3&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Back soon&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripSilv_Done_3&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_TripSilv_Done_3&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_TripSilv_Done_3&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Trip 4 of 4 waits at the Springvale well.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 4 of 4 to Springvale: 5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripSilv_4&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Return to the Springvale Well&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Adelinde_TripSilv_4&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_TripSilv_4&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The basin waits. Chalk marks trip 4 of 4 beside the raven column.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_Silv_Done&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 5x[img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]''', 15x[img:../Textures/Items/Silver Raven Insignia_icon.webp]'''[[Silver Raven Insignia]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still gathering&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_GatheringSilv_4&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_GatheringSilv_4&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_GatheringSilv_4&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The chalk waits. Four trips. No shortcuts.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 4 of 4 to Springvale: 5 Crystal Chunk and 15 Silver Raven Insignia&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_Silv_Done&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_Silv_Done&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The last grit settles. Pale salt fills the jar.''\n\n''Note: Return to Adelinde at Dawn Winery in three hours. Softening has a clock. First wait softens the outer ward. Second cures the salts. Skip either, dig a grave.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;5x [img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]'''\n15x [img:../Textures/Items/Silver Raven Insignia_icon.webp]'''[[Silver Raven Insignia]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Back to the winery&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Back_to_the_winery&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Back_to_the_winery&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Back_to_the_winery&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The jar on the basin rim is stoppered. Three hours for softening. No sooner.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Return to Adelinde at Dawn Winery in 3 hours. The outer ward is softening&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Check_the_Outer_Ward_with_Adelinde&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Wait for 3 hours, and after that go to Dawn Winery (Mondstadt), do /rpg and click on Check the Outer Ward with Adelinde&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Adelinde_TripHorn_1&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_TripHorn_1&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The basin waits. Chalk marks trip 1 of 4 beside the horn column.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripHorn_Submit_1&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 5x[img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]''', 15x[img:../Textures/Items/Black Bronze Horn_icon.webp]'''[[Black Bronze Horn]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still gathering&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_GatheringHorn_1&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_GatheringHorn_1&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_GatheringHorn_1&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The chalk waits. Four trips. No shortcuts.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 1 of 4 to Springvale: 5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_TripHorn_Submit_1&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_TripHorn_Submit_1&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Crystal grit and bronze horn powder cloud the water. The salt thickens. Trip 1 of 4.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;5x [img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]'''\n15x [img:../Textures/Items/Black Bronze Horn_icon.webp]'''[[Black Bronze Horn]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll bring the next load&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripHorn_Done_1&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Back soon&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripHorn_Done_1&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_TripHorn_Done_1&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_TripHorn_Done_1&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Trip 2 of 4 waits at the Springvale well.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 2 of 4 to Springvale: 5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripHorn_2&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Return to the Springvale Well&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Adelinde_TripHorn_2&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_TripHorn_2&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The basin waits. Chalk marks trip 2 of 4 beside the horn column.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripHorn_Submit_2&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 5x[img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]''', 15x[img:../Textures/Items/Black Bronze Horn_icon.webp]'''[[Black Bronze Horn]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still gathering&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_GatheringHorn_2&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_GatheringHorn_2&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_GatheringHorn_2&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The chalk waits. Four trips. No shortcuts.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 2 of 4 to Springvale: 5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_TripHorn_Submit_2&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_TripHorn_Submit_2&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Crystal grit and bronze horn powder cloud the water. The salt thickens. Trip 2 of 4.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;5x [img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]'''\n15x [img:../Textures/Items/Black Bronze Horn_icon.webp]'''[[Black Bronze Horn]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll bring the next load&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripHorn_Done_2&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Back soon&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripHorn_Done_2&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_TripHorn_Done_2&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_TripHorn_Done_2&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Trip 3 of 4 waits at the Springvale well.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 3 of 4 to Springvale: 5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripHorn_3&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Return to the Springvale Well&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Adelinde_TripHorn_3&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_TripHorn_3&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The basin waits. Chalk marks trip 3 of 4 beside the horn column.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripHorn_Submit_3&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 5x[img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]''', 15x[img:../Textures/Items/Black Bronze Horn_icon.webp]'''[[Black Bronze Horn]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still gathering&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_GatheringHorn_3&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_GatheringHorn_3&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_GatheringHorn_3&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The chalk waits. Four trips. No shortcuts.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 3 of 4 to Springvale: 5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_TripHorn_Submit_3&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_TripHorn_Submit_3&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Crystal grit and bronze horn powder cloud the water. The salt thickens. Trip 3 of 4.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;5x [img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]'''\n15x [img:../Textures/Items/Black Bronze Horn_icon.webp]'''[[Black Bronze Horn]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll bring the next load&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripHorn_Done_3&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Back soon&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripHorn_Done_3&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_TripHorn_Done_3&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_TripHorn_Done_3&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Trip 4 of 4 waits at the Springvale well.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 4 of 4 to Springvale: 5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_TripHorn_4&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Return to the Springvale Well&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Adelinde_TripHorn_4&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_TripHorn_4&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The basin waits. Chalk marks trip 4 of 4 beside the horn column.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_Horn_Done&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 5x[img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]''', 15x[img:../Textures/Items/Black Bronze Horn_icon.webp]'''[[Black Bronze Horn]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still gathering&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Adelinde_GatheringHorn_4&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_GatheringHorn_4&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_GatheringHorn_4&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The chalk waits. Four trips. No shortcuts.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring trip 4 of 4 to Springvale: 5 Crystal Chunk and 15 Black Bronze Horn&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Adelinde_Horn_Done&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Adelinde_Horn_Done&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The last grit settles. Pale salt fills the jar.''\n\n''Note: Return to Adelinde at Dawn Winery in three hours. Softening has a clock. First wait softens the outer ward. Second cures the salts. Skip either, dig a grave.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;5x [img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]'''\n15x [img:../Textures/Items/Black Bronze Horn_icon.webp]'''[[Black Bronze Horn]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Back to the winery&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Back_to_the_winery&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Check_the_Outer_Ward_with_Adelinde&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Check_the_Outer_Ward_with_Adelinde&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Adelinde checks a pocket watch.''\n\nAdelinde: Outer ward is soft enough.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Vault now?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Vault_now_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What about the salts?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Vault_now_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Vault_now_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Vault_now_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Adelinde: Not yet. Take the jar back to Springvale. Three more hours to cure.\n\nAdelinde: Soft is not safe. Cured is safe.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll wait it out&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_wait_it_out_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Springvale again&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_wait_it_out_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_ll_wait_it_out_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_ll_wait_it_out_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Adelinde: Do not rush curing. That is how cellars eat people.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Return to the Springvale well in 3 hours. The ward salts must finish curing&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Check_the_Curing_Salts&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Wait for 3 hours, and after that go to Springvale (Mondstadt), do /rpg and click on Check the Curing Salts&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Check_the_Curing_Salts&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Check_the_Curing_Salts&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''At the well the grit has gone pale to amber. Ready.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;To the vault&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;To_the_vault&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Anything else first?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Anything_else_first_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;To_the_vault&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;To_the_vault&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Dawn Winery's cellar stairs breathe cold. Geo light pulses past wreckage and old chalk.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Defeat the Geo guardians at the Load Stone vault under Dawn Winery&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Enter_the_Load_Stone_Vault&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Dawn Winery (Mondstadt), do /rpg and click on Enter the Load Stone Vault. Defeat 2 [[Geo Slime]]s and 1 [[Geo Samachurl]]&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Anything_else_first_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Anything_else_first_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Adelinde's last scrap:'' Guardians first. Then three Geo seals. Then Corvin takes one shaving. Only one.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;To the vault&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;To_the_vault&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Enter_the_Load_Stone_Vault&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Enter_the_Load_Stone_Vault&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The Geo guardians crack and go quiet. Three seal pillars wake around the Load Stone.''\n\nCorvin: ''from the stair'' Good.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Talk_to_Corvin&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Talk to Corvin&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Talk_to_Corvin&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Talk_to_Corvin&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The Geo guardians crack and go quiet. Three seal pillars wake around the Load Stone.''\n\nCorvin: ''from the stair'' Good.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Now the seals?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Now_the_seals_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What next?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Now_the_seals_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Now_the_seals_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Now_the_seals_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Corvin: Three seals. Three Geo travelers. Same breath. I can hold one. You find two more who are not cowards.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;We'll wake them together&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;We_ll_wake_them_together&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Why three?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;why_three&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;We_ll_wake_them_together&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;We_ll_wake_them_together&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Corvin: When they open, one shaving. Only one. Greed gets people sealed in dirt.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Resonate the three Geo seals at the Load Stone vault with two other travelers&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;triple_geo_seals&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Resonate the Geo Seals&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;why_three&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;why_three&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Corvin: Because panic digging killed Orrin. The lock demands company so nobody opens this alone again.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll gather travelers&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_gather_travelers&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_ll_gather_travelers&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_ll_gather_travelers&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Corvin: One shaving. Only one. Reed already paid the price of taking more than the stone allowed.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Resonate the three Geo seals at the Load Stone vault with two other travelers&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;triple_geo_seals&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Resonate the Geo Seals&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;triple_geo_seals&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;triple_geo_seals&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;🪨 Triple Geo Seals&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Three seals. Three Geo marks. They will only wake if three travelers answer together.''\n\nNeed 3 players with [img:../Textures/Elements/Element_Geo.webp]Geo element in Dawn Winery (Mondstadt)\n\nEach player must imbue each seals at the same time (within a ~3-second window of each other). Complete within 1 minute&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Talk_to_Corvin_&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again after successfully imbued Geo to the seals, and then click on Talk to Corvin&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Talk_to_Corvin_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Talk_to_Corvin_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Three Geo answers meet. The Load Stone sheds a clean plane of crystal.''\n\nCorvin: ''wrapping it'' Upstairs. Forge. Now.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Forge the plates&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Forge_the_plates&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Right behind you&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Forge_the_plates&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Forge_the_plates&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Forge_the_plates&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Corvin: Outer wall. Same crooked forge.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Return to Corvin at Dawn Winery for the load plates&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Collect_Your_Load_Plates&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Collect Your Load Plates&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Collect_Your_Load_Plates&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Collect_Your_Load_Plates&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Heat drinks the shaving. Corvin rivets plates into your frame.''\n\nCorvin: Twenty kilograms more. Permanent.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Thank you&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;____The_Load_Stone__Opened_by_Leave&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Worth the paperwork&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;____The_Load_Stone__Opened_by_Leave&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;____The_Load_Stone__Opened_by_Leave&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;____The_Load_Stone__Opened_by_Leave&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Opened by Leave&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Adelinde: ''from the path, dry'' I approved competence. Do not waste either.\n\nCorvin: ''almost smiling'' Go carry something heavy on purpose.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 250,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 280,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Carry Capacity upgraded to 60kg&amp;quot;,
+          &amp;quot;qty&amp;quot;: 0,
+          &amp;quot;icon&amp;quot;: &amp;quot;🎒&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Place_the_Primed_Charge&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Place_the_Primed_Charge&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The Windrise oak holds the sky open. West root hollow. Old Geo dust answers slight pressure.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Place Reed's primed charge&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Place_Reed_s_primed_charge_&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 1x[img:../Textures/Items/Sealed Scroll_icon.png]'''[[Sealed Scroll]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Not yet&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Not_yet&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Not_yet&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Not_yet&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The hollow waits. Reed's timer does not.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Place Reed's primed charge under the oak at Windrise&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Place_Reed_s_primed_charge_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Place_Reed_s_primed_charge_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The primer sinks and stops humming, which somehow feels louder.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;1x [img:../Textures/Items/Sealed Scroll_icon.png]'''[[Sealed Scroll]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Back to Reed&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Back_to_Reed&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Soak time starts now&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Back_to_Reed&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Back_to_Reed&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Back_to_Reed&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Somewhere under Mondstadt stone, a Geo line leans the wrong useful way. Three hours.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Return to Reed in Wolvendom in 3 hours. The charge must soak&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Check_the_Charge_Soak_with_Reed&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Wait for 3 hours, and after that go to Wolvendom (Mondstadt), do /rpg and click on Check the Charge Soak with Reed&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Check_the_Charge_Soak_with_Reed&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Check_the_Charge_Soak_with_Reed&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Soak's done.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Vault?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Vault_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What's left?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Vault_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Vault_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Vault_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: Windrise again. Smoke clears in three hours. After that the vault locks will take a chorus.\n\nReed: ''quieter'' If you get a chance, tell the stone I am sorry. Or don't. I still will be.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll wait out the smoke&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_wait_out_the_smoke_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll tell it&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_wait_out_the_smoke_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_ll_wait_out_the_smoke_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_ll_wait_out_the_smoke_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Reed: When the oak air stops tasting like hot metal, go to the winery cellar. Corvin will be twitching.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Return to the oak at Windrise in 3 hours. The smoke must clear&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Check_the_Primer_Site&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Wait for 3 hours, and after that go to Windrise (Mondstadt), do /rpg and click on Check the Primer Site&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Check_the_Primer_Site&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Check_the_Primer_Site&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The hollow is clean of smoke. Only oak and faint warmth remain.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;To the vault&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;To_the_vault&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Guardians, then seals&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;To_the_vault&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/The Load Stone";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

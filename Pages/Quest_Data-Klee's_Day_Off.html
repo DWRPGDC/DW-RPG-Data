@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/Klee's Day Off – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/Klee's Day Off</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Whispering Woods (20%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Whispering_Woods|Whispering Woods]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;normal&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;tip1&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;TIP&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Klee's Day Off&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You hear it before you see anything: a bright pop, then another, then a third that sends a spray of pine needles raining down from somewhere ahead.''\n\n''You round a bend and stop.''\n\n''A small clearing has been turned into something between a pond and a battlefield. Shallow pools of water glint in the afternoon light. Fish-shaped objects leap from the surface one after another, trailing sparks, and detonate in cheerful orange bursts that leave little scorch marks on the grass.''\n\n''In the middle of it all, a girl in a red coat and oversized hat claps her hands together.''\n\nKlee: ''delighted'' Again! Again!&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What is going on here?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;whats_going_on&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;whats_going_on&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;whats_going_on&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Klee spins around. Her eyes go wide, then wider.''\n\nKlee: Oh! A traveller! ''waves both arms'' You came at the perfect time! I was just testing my new Jumping Fish!\n\n''Another fish launches itself out of the nearest pool and pops midair. A frog that had been sitting on a rock launches itself in the opposite direction.''\n\nKlee: See? They jump ''and'' they go boom! Two whole things at once!&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Should you be doing this out here?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;should_u_be_doin&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Those are... exploding fish?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Exploding_fish_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;should_u_be_doin&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;should_u_be_doin&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Klee: ''tilts her head'' Miss Jean said I could have today off! She said I worked very hard on patrol last week and I deserved a whole day to myself!\n\n''She puffs out her chest a little.''\n\nKlee: So I came to the woods because the water here is nice and the fish are very cooperative. ''beat'' Well. They were. Now they are mostly fish-shaped bombs. But that is even better!&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Exploding fish?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Exploding_fish_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Exploding_fish_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Exploding_fish_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Klee: Mhm! ''holds one up carefully, like a prize'' I put just a tiny little bit of spark powder inside. The fish jumps out of the water because it is surprised, and then ''pop''! It is a surprise for everyone!\n\n''She sets it back down. It twitches once, then launches itself at a stump and leaves a neat black scorch ring.''\n\nKlee: I still have six more! Do you want to try?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Sure. Show me how&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;show_me_how&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I should tell Jean about this&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;tell_jean&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;tell_jean&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;tell_jean&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Klee's smile falters for just a moment.''\n\nKlee: ...Tell Miss Jean? ''she looks down at the fish in her hands'' But I am on my day off. She said I could!\n\n''She chews her lip, then shrugs with the total confidence of someone who has already decided the outcome.''\n\nKlee: Fine! But tell her the fish were very successful! And that I cleaned up after! ''glances at the scorch marks'' ...Mostly!\n\n''You turn back toward the road to Mondstadt. Behind you, another fish pops, softly, like a punctuation mark.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Report Klee to Jean in Mondstadt&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;report_to_jean&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Mondstadt City (Mondstadt), do /rpg and click on Report Klee to Jean&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;show_me_how&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;show_me_how&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Klee: Yay! Okay, okay, watch closely! ''she crouches by the pool and whispers something encouraging to a fish bomb'' You throw them like this!\n\n''She hurls one in a high arc. It lands in a puddle, pauses, then rockets upward and detonates with a sound like a cork popping inside a drum.''\n\nKlee: Your turn! Aim for the big flat rock! It makes the best sound!&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Throw a Jumping Fish&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;throw_1_fish&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;throw_1_fish&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;throw_1_fish&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You throw. The fish clears the rock by a generous margin, hangs in the air for one perfect second, and explodes directly above a bush. A squirrel abandons its dignity and sprints up a tree.''\n\nKlee: ''absolutely thrilled'' That was even better than mine! The squirrel looked so surprised!\n\n''She presses another fish into your hands.''\n\nKlee: One more! Then we can do the double throw! That is when two fish go at the same time and you have to guess which one pops first!&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Double throw it is&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;double_throw&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;double_throw&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;double_throw&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You and Klee throw at the same time. Two arcs. Two splashes. Two pops, one beat apart, and a shower of harmless sparks that drift down like confetti.''\n\nKlee: ''spinning in a circle'' That was the best double throw I have ever seen! And I have seen a lot of double throws!\n\n''She digs through her bag and produces a small cloth pouch, heavy with coins.''\n\nKlee: Here! For being my explosion buddy! Miss Jean gives me allowance and I never spend all of it anyway.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Thanks, Klee&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;boom_boom_bakudan&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;boom_boom_bakudan&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;boom_boom_bakudan&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Explosion Buddy&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Klee: ''beaming'' Come back tomorrow! I am going to try bouncing ones next! They jump off the water ''twice'' before they pop!\n\n''She is already crouched by the pool again, whispering to another fish, as you leave the clearing behind. Somewhere in the trees, the squirrel is still watching from a very high branch, judging everyone involved.''\n\n''The woods smell faintly of gunpowder and pond water. It was, against all reason, a good afternoon.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 180,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 165,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;report_to_jean&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;report_to_jean&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You find Jean at the Knights of Favonius headquarters, halfway through a stack of reports. She looks up when you enter, and something in your expression makes her set the quill down carefully.''\n\nJean: ...Go on.\n\n''You explain. The clearing. The Jumping Fish. The six, then five, then however many were left.''\n\nJean: ''pinches the bridge of her nose, but there is the faintest hint of a smile fighting it'' Klee. Of course. On her day off.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;She said you approved it&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;approved&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;approved&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;approved&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Jean: I approved a day off. I did not approve turning the Whispering Woods into a testing range. ''sighs'' But thank you for telling me. The last person who found her out there simply joined in, and I spent a week filing incident reports.\n\n''She opens a drawer and counts out a stack of silver with practiced efficiency.''\n\nJean: For responsible reporting. And for not encouraging her. The Knights appreciate citizens who understand the difference between a day off and a forest fire hazard.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll leave her to you&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;L&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;L&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;L&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Reported to Jean&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Jean: ''already reaching for another report'' I will send someone to collect the remaining fish. And Klee. ''a beat'' Mostly the fish.\n\n''You step back out into the Mondstadt afternoon. From the direction of the woods, very faintly, you can still hear the occasional pop.''\n\n''Jean will handle it. She always does.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 280,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 130,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/Klee's Day Off";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

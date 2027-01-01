@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Template:QuestArea – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Template:QuestArea</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><p>A table of quests for one location. It replaces the old "Quest Name / Exploration Percentage / Special Unlocks / Unlock Requirement(s)" wikitable with a cleaner one, and quest lines are easier to write. It needs <a href="Template-QuestRow.html" title="Template:QuestRow">Template:QuestRow</a> and <a href="Template-QuestArea-styles.css.html" title="Template:QuestArea/styles.css">Template:QuestArea/styles.css</a>.</p>
+<div class="mw-heading mw-heading2"><h2 id="Usage">Usage</h2></div>
+<p><pre>
+=== Springvale ===
+{{QuestArea
+| rows =
+{{QuestRow|Skills and Prayers|1-5%|Cathedral Skill Book (Unlocks [[Skills]])}}
+{{QuestRow|Ducks Downtown|6-10%}}
+{{QuestRow|Forged in Fire|21-30%|[[Blacksmith#Reforge|Reforge]]|[[A New Blacksmith]]}}
+{{QuestRow|The Examination|10-20%|Inventory Capacity +100kg|[[The Load Stone]]|type=Archon Quest}}
+}}
+</pre></p>
+<ul><li>
+Keep the <code>=== Area ===</code> heading above it as before, so the table of contents still works.
+</li><li>
+<code>rows</code>: the quest lines, one <code>{{QuestRow|...}}</code> per line.
+</li><li>
+<code>title</code>: optional caption above the table (not needed when the heading is above).
+</li><li>
+<code>note</code>: text shown when there are no rows. Default is "This location is empty, and does not have any quests, hints, forages, or domains." Use <code>note=TBD</code> for areas that are not done.
+</li></ul></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Template:QuestArea";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

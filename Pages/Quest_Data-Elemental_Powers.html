@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/Elemental Powers – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/Elemental Powers</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Windrise (1%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Windrise|Windrise]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;special&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;tip1&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;TIP&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;,
+        &amp;quot;collapsible&amp;quot;: true
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Elemental Powers&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''A flash of orange somewhere above you. A zip line deploys with a sharp crack and a girl in a red scarf drops out of the sky, landing in a neat crouch a few paces away. She stands up, dusts off her gloves, and turns to face you with a wide grin like she does this every day.''\n\nAmber: Oh! Didn't expect to run into anyone out here. ''She adjusts her bow strap.'' I'm Amber! Outrider of the Knights of Favonius. You new to the region?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Just arrived, actually&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Just_arrived_actually&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Passing through. Nice landing, by the way&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Just_arrived_actually&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;No_What_is_it_exactly&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;No_What_is_it_exactly&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Amber: ''steps aside proudly'' That is a Statue of Seven! This one was built in honor of Barbatos, the Anemo Archon. God of wind, freedom, all that wonderful stuff. ''She presses her fists to her hips.'' Here's the cool part though: travelers who pray here can actually receive a blessing from the statue. A little piece of Anemo power flows into you, and after that your attacks carry the wind. Pretty amazing, right?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Anemo power? Just from praying?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Anemo_power__Just_from_praying&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;That sounds incredible&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Anemo_power__Just_from_praying&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Just_arrived_actually&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Just_arrived_actually&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Amber: ''beams'' A traveller! Perfect timing. I was just finishing my patrol. ''She tilts her head, following your gaze to the enormous stone statue looming behind her.'' Oh! You noticed the Statue of Seven. Have you ever seen one up close before?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;No. What is it exactly?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;No_What_is_it_exactly&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I've heard about them, but never been this close.&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;No_What_is_it_exactly&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Anemo_power__Just_from_praying&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Anemo_power__Just_from_praying&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Amber: Yep, just from praying! Watch. ''She steps up to the statue, sets her feet, and puts her palms together. For a moment, nothing seems to happen. Then a quiet gust of wind curls up from the ground around her feet, rises to her shoulders, and her scarf flutters even though the air around you is perfectly still.''\n\nAmber: ''opens one eye and grins'' See? Barbatos says hi. ''She waves you toward the statue.'' Come on, let's try it together! I'll show you how.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;All right. I'll give it a shot&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;All_right_I_will_give_it_a_shot&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Together? Why not&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;All_right_I_will_give_it_a_shot&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;All_right_I_will_give_it_a_shot&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;All_right_I_will_give_it_a_shot&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You step up beside Amber in front of the statue. The ancient stone face gazes down in patient silence. Amber clasps her hands together dramatically close to her nose, eyes squeezed shut, clearly giving this her absolute full effort. You do the same.''\n\n''Several seconds pass. The wind stirs around Amber again. She opens one eye and peeks at you hopefully.''\n\nAmber: ''whispering'' It should be tingling by now. Is it tingling?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Nothing. I don't feel anything at all&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;feelnothing&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;feelnothing&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;feelnothing&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The statue remains completely cold and still on your side. No wind, no glow, no tingle of any kind. Amber stares at it, then at you, then at it again. She walks slowly around the base, examining it from every angle.''\n\nAmber: Hmm. ''She knocks on the stone twice with her knuckle.'' That's odd. It works fine for me. Did you do it wrong somehow?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I don't think prayer has a wrong technique&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_dont_think_prayer_has_a_wrong_technique&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I have no idea. It just did nothing&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_dont_think_prayer_has_a_wrong_technique&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_dont_think_prayer_has_a_wrong_technique&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_dont_think_prayer_has_a_wrong_technique&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Amber: ''taps her chin'' You're right, you just... hm. ''She squints at you, then at the statue, then back at you.'' Okay but it definitely should have worked. ''Her expression shifts through about four different stages of thinking.'' Wait.\n\n''A pause. Then she snaps her fingers so loud it echoes off the cliffside.''\n\nAmber: Oh. Oh no. I completely forgot to mention the most important part.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;There's a most important part?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Theres_a_most_important_part&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What did you forget?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Theres_a_most_important_part&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Theres_a_most_important_part&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Theres_a_most_important_part&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Amber: The offering! ''She looks genuinely sheepish.'' If it's your first time praying at a Statue of Seven, you have to bring a gift. It's like introducing yourself to Barbatos properly. You can't just walk up to an Archon and demand a blessing without bringing something nice, right? That would be so rude.\n\n''She holds up one finger.''\n\nAmber: The wind here is especially fond of Calla Lilies. They grow near the water all around Windrise. Bring twenty of them and lay them at the base of the statue, then pray again. Trust me. It absolutely works.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Twenty Calla Lilies?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;20call&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;20call&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;20call&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Amber: Twenty Calla Lilies! ''She holds up both hands and wiggles all ten fingers, then does it again for good measure.'' I know that sounds like a lot, but you can find them growing everywhere near the streams and ponds around here. White flowers, pretty tall, hard to miss once you know what you're looking for.\n\n''She tilts her head.''\n\nAmber: Bring them back and try again. I'll even stick around to watch. Or I'll be on patrol. One of those.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll go find them&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_go_find_them&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Understood. Twenty lilies, then pray&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_go_find_them&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_will_go_find_them&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_will_go_find_them&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Amber: ''double thumbs up'' That's the spirit! ''She fires her zip line back up into the cliffside with a sharp click and grabs the handle.'' I've got to get back to my route, but the statue will be right here when you return. Barbatos is patient. Probably!\n\nAmber: Good luck finding the lilies! And be careful near the water, there are slimes around. Actually, you probably know how to handle slimes. Probably!\n\n''She rockets upward and disappears over the ridge, her scarf trailing behind her.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Gather 20 Calla Lily and return to the Statue of Seven at Windrise&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;getlecalla&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg and click on Pray at the Statue&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;getlecalla&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;getlecalla&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You return to the Statue of Seven. The afternoon light makes the worn stone almost gold, and the air at Windrise carries the faint scent of wildflowers. Amber is here, sitting on a low rock near the base with her legs swinging like she had nowhere else to be.''\n\nAmber: ''jumps to her feet'' You're back! Did you find the lilies?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Yes. I have twenty Calla Lilies&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;blessed&amp;quot;,
+          &amp;quot;best&amp;quot;: true,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 20x[img:../Textures/Items/Item_Calla_Lily.webp]'''[[Calla Lily]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Not yet. Still looking&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;not_yet&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;not_yet&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;not_yet&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Amber: No rush! ''She drops back onto the rock.'' I'll be here. Patrol can wait a little. Probably.\n\nAmber: Remember, white flowers near the water. They're pretty common once you start looking. You've got this!&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Gather 20 Calla Lily and return to the Statue of Seven at Windrise&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;blessed&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;blessed&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Blessed by the Archon&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Amber: ''eyes lighting up'' Yes! Okay okay. ''She steps back to give you the full stage, clearly very excited.''\n\n''You kneel at the base of the statue and carefully arrange the twenty Calla Lilies in a gentle arc around the stone. The white petals settle perfectly, barely moving even in the open air, as if something unseen is holding them in place.''\n\nAmber: ''whispering'' Now close your eyes. Introduce yourself. Tell Barbatos why the wind should know your name.\n\n''You bow your head and pray. For a moment, silence. Then the hum begins, deep and resonant, rising from the stone itself. The Calla Lilies glow faintly. A wave of warm air rises from the statue's base and wraps around you, then sinks into your chest with a feeling that has nothing to do with temperature.''\n\n''You feel lighter. The air seems to lean in, listening.''\n\nAmber: ''barely whispering'' Oh wow.\n\n''The glow fades slowly, but the warmth stays.''\n\nAmber: ''breaking into the biggest grin'' YOU DID IT! Barbatos said yes! The wind is yours now! I knew it would work, I absolutely knew it!&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;20x [img:../Textures/Items/Item_Calla_Lily.webp]'''[[Calla Lily]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 50,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 80,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;[[Statue_of_the_Seven#Anemo|Statue of the Seven (Anemo)]]&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/Elemental Powers";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

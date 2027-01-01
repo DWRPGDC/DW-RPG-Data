@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/Skills and Prayers – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/Skills and Prayers</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Springvale (1%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Springvale|Springvale]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;special&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;cmrr1ggz500pd&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;tip&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;,
+        &amp;quot;collapsible&amp;quot;: true
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Skills and Prayers&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Near one of the farmhouses at the edge of Springvale, you notice a woman in white robes crouching before a Swordsman. Her hands are folded over his, her lips moving in quiet prayer. The Swordsman's eyes are closed. A faint warmth seems to radiate from the two of them, though it may just be the afternoon sun.''\n\n''You slow your pace. Something about the moment feels deliberate. Significant''.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Approach and watch&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;apprch&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;apprch&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;apprch&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The Nun finishes her prayer and rises gracefully. She notices you with a calm smile''.\n\nNun: You are welcome to observe. The blessing is almost complete. ''She turns back and places one hand over the Swordsman's sword hilt, murmuring a final verse''.\n\n''The Swordsman opens his eyes. He looks different somehow. More settled. He bows his head to the Nun, then rises and walks away without a word''.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What did you do to him?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;whtudo&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;whtudo&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;whtudo&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nun: ''tilts her head thoughtfully'' Nothing that was not already inside him. A skill blessing anchors what the body has learned and gives it form. That man has fought for years. He simply did not know how to call on what he already knew. ''she folds her hands'' Now he does.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Skills can be blessed into someone?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Skills_can_be_blessed_into_someone&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;That sounds like magic&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;magik&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;magik&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;magik&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nun: *smiles* It is faith, traveller. Faith in the body, in the wind, in something larger than a single sword arm. The Church does not conjure skills from nothing. It teaches the spirit to listen. *pauses* That is a subtle distinction, I know. Magic is faster to say.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Can anyone receive a skill blessing?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Skills_can_be_blessed_into_someone&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Skills_can_be_blessed_into_someone&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Skills_can_be_blessed_into_someone&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nun: Anyone who is willing, yes. The Cathedral in Mondstadt City offers skill instruction to all who come. The Church asks only that those who wish to learn first make a small offering. Twenty silver pieces, donated to the church fund. It covers the candles, the texts, the time. ''A gentle smile''. The Archon does not charge for blessings. The building, however, does have a roof to maintain.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Twenty silver for access to skills?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;20silv&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;20silv&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;20silv&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nun: That is all. Once the donation is recorded, the Cathedral's doors are open to you whenever you are in Mondstadt. The instructors there can teach you things that no dungeon or battlefield can. ''She studies you with kind eyes''. You look like someone who would benefit from it. Will you go?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I will. Twenty silver to the church&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;silv20ch&amp;quot;,
+          &amp;quot;best&amp;quot;: true
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I will think about it&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;willthnk&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;willthnk&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;willthnk&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nun: There is no rush, traveller. The Cathedral has stood for three hundred years. It will be there when you are ready. ''She begins gathering her things''. Take your time. I will be in the fields awhile longer if you wish to speak again.\n\n''She walks a short way down the path, white robes trailing through the grass''.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Return to the Nun in Springvale in 3 hours. The donation may change&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;rtrnnun3hr&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Wait 3 hours in real life, then travel to Springvale and talk to the nun&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;silv20ch&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;silv20ch&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nun: ''nods warmly'' Good. The Cathedral will be expecting you. Just twenty silver at the entrance, and all of its teachings are yours. ''She glances back toward the fields''. Another blessing waits. Safe travels, traveller.\n\n''She walks away into the tall grass, her white robes catching the wind''.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Donate 20 Silver to the Church of Favonius in Mondstadt&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Donate_20_Silver_to_the_Church_of_Favonius_in_Mondstadt&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Travel to Mondstadt City (Mondstadt)&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;rtrnnun3hr&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;rtrnnun3hr&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You find the Nun again near the same farmhouse. She looks up from a small prayer book tucked under one arm''.\n\nNun: Back already? ''She tilts her head''. While you were deciding, word reached me from Mondstadt. The church council reviewed its costs. Roof tiles, hymnals, winter fuel for the dormitory. The required offering is seventy silver now, not twenty.\n\nNun: ''A sympathetic smile''. I am sorry. The Cathedral and its instructors are unchanged. Only the donation has gone up. Will you still go?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Seventy silver. I will go&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;70slvgo&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I need more time to think&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;mrtimrtothn&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;70slvgo&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;70slvgo&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nun: ''nods warmly'' Good. The Cathedral will be expecting you. Seventy silver at the entrance, and all of its teachings are yours. She'' glances back toward the fields''. Another blessing waits. Safe travels, traveller.\n\n''She walks away into the tall grass, her white robes catching the wind''.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Donate 70 Silver to the Church of Favonius in Mondstadt&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Donate_70_Silver_to_the_Church_of_Favonius_in_Mondstadt&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Travel to Mondstadt City (Mondstadt)&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;mrtimrtothn&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;mrtimrtothn&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nun: ''nods without judgment'' Then take it. The Cathedral is not going anywhere, and neither am I for a little while yet. ''She glances toward the fields''. Come find me when you are ready.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Donate 70 Silver to the Church of Favonius in Mondstadt&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Donate_70_Silver_to_the_Church_of_Favonius_in_Mondstadt&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Travel to Mondstadt City (Mondstadt)&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Donate_70_Silver_to_the_Church_of_Favonius_in_Mondstadt&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Donate_70_Silver_to_the_Church_of_Favonius_in_Mondstadt&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The Cathedral of Favonius rises at the heart of Mondstadt City, pale stone and tall windows catching the afternoon light. At the entrance, Barbara stands beside a donations box with a handwritten notice pinned beside it''.\n\nBarbara: Welcome, traveller. Are you here to make the offering? Seventy silver, as the council set it.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Seventy silver. Fine, for the skill blessing.&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;donet70&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 70x[img:../Textures/silver.png]'''Silver'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I am just looking for now&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;looknarnd70&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll return when I have enough silver&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;rtrnltr70&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;donet70&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;donet70&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Donation Made, 70 Silver&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You count out seventy silver pieces into the donations box. Barbara records each one in her ledger without comment, though her smile when she looks up is genuinely relieved''.\n\nBarbara: Recorded. ''She closes the ledger''. The Cathedral's instructors are available whenever you are in Mondstadt. You can visit any time and learn at your own pace. ''She gestures toward the inner doors''. Welcome, traveller. This place is yours.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;70x [img:../Textures/silver.png]'''Silver'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 50
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;[[Skills|Cathedral]]&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;looknarnd70&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;looknarnd70&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Barbara: ''smiles patiently'' Of course. Take your time. The Cathedral is always open, and the donation box is right here when you are ready. Seventy silver is all we ask now.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Donate_70_Silver_to_the_Church_of_Favonius_in_Mondstadt&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;rtrnltr70&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;rtrnltr70&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Barbara: ''nods warmly'' Of course. The donation box will be right here when you return. Seventy silver is all we ask.\n\n''You step away from the entrance for now. The Cathedral will wait''.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Donate 70 Silver to the Church of Favonius in Mondstadt&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;donet20&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;donet20&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Donation Made, 20 Silver&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You place twenty silver pieces into the donations box. Barbara counts them with a practiced eye and writes your name in a small ledger''.\n\nBarbara: Recorded. ''She looks up with a genuine smile''. The Cathedral's instructors are available whenever you are in Mondstadt. You can visit any time and learn at your own pace. ''She gestures toward the inner doors''. Welcome, traveller. This place is yours.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;20x [img:../Textures/silver.png]'''Silver'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 50
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;[[Skills|Cathedral]]&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;rtrn20&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;rtrn20&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Barbara: ''nods warmly'' Of course. The donation box will be right here when you return. Twenty silver is all we ask.\n\n''You step away from the entrance for now. The Cathedral will wait''.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Donate 20 Silver to the Church of Favonius in Mondstadt&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;lknarn20&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;lknarn20&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Barbara: ''smiles patiently'' Of course. Take your time. The Cathedral is always open, and the donation box is right here when you are ready. Tweenty silver is all we ask.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Donate_20_Silver_to_the_Church_of_Favonius_in_Mondstadt&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Donate_20_Silver_to_the_Church_of_Favonius_in_Mondstadt&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Donate_20_Silver_to_the_Church_of_Favonius_in_Mondstadt&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The Cathedral of Favonius rises at the heart of Mondstadt City, pale stone and tall windows catching the afternoon light. At the entrance, Barbara stands beside a small wooden donations box, hands folded''.\n\nBarbara: Welcome, traveller. Are you here to make an offering?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Yes. Twenty silver, for the skill blessing&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;donet20&amp;quot;,
+          &amp;quot;best&amp;quot;: true,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 20x[img:../Textures/silver.png]'''Silver'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I am just looking for now&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;lknarn20&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll return when I have enough silver&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;rtrn20&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/Skills and Prayers";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

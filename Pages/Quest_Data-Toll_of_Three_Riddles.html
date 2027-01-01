@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/Toll of Three Riddles – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/Toll of Three Riddles</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Lingju Pass (5%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Lingju_Pass|Lingju Pass]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;normal&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;tip1&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;TIP&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Toll of Three Riddles&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''A side path cuts between two leaning pillars, promising to shave an hour off the pass. Halfway through, the air thickens.''\n\n''A shape assembles itself out of dust and old lantern light: vaguely a clerk, vaguely a lion, entirely smug.''\n\nTollkeeper: Halt. This shortcut is tolled. Has been for nine hundred years. Nobody pays anymore, which I take personally.\n\n''It produces a ledger from nowhere and licks a thumb that is also nowhere.''\n\nTollkeeper: Coin is worthless to me. Riddles are the currency here. Three answers, three correct, and the path is yours. Fail and you may keep guessing until your hair goes grey. I have time.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Ask your riddles&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Ask_your_riddles&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Nine hundred years of this?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;900_years&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;900_years&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;900_years&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Tollkeeper: Nine hundred and six, but who is counting. I am. I am counting.\n\n''The ledger snaps shut.''\n\nTollkeeper: The last traveler who passed my toll was a tea merchant with a limp and excellent guesses. You have the look of someone with worse guesses. Shall we find out?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Ask your riddles&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Ask_your_riddles&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Ask_your_riddles&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Ask_your_riddles&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Tollkeeper: First riddle.\n\n''It clears a throat it does not have.''\n\nTollkeeper: \&amp;quot;I have no mouth, yet I answer every shout thrown at me. The deeper the gorge you stand in, the longer I speak. What am I?\&amp;quot;&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;An echo&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Echo&amp;quot;,
+          &amp;quot;best&amp;quot;: true
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;The wind&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;The_wind&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;A ghost&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;The_wind&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Echo&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Echo&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Tollkeeper: ''pauses mid-scribble'' An echo. Yes.\n\n''It looks mildly betrayed by your competence.''\n\nTollkeeper: The pass is full of them. Rude things, echoes. Always getting the last word. One toll paid. Two remain.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Next riddle&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Second_riddle&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;The_wind&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;The_wind&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Tollkeeper: ''makes a slow, delighted noise'' No. No, no, no. Write that down as a no.\n\n''It scribbles in the ledger with theatrical patience.''\n\nTollkeeper: Again. The gorge is waiting, and so am I. One of us enjoys it.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Ask it again&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Ask_your_riddles&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Second_riddle&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Second_riddle&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Tollkeeper: Second riddle. The miners loved this one. Then the mines closed, and it became mine again.\n\nTollkeeper: \&amp;quot;The more you take away from me, the bigger I become. What am I?\&amp;quot;&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;A debt&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;A_debt&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;A hole&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Hole&amp;quot;,
+          &amp;quot;best&amp;quot;: true
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;A shadow&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;A_debt&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;A_debt&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;A_debt&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Tollkeeper: A bold guess. A wrong one, but bold.\n\n''The ledger gains another gleeful stroke.''\n\nTollkeeper: Think like a shovel, traveler. Shovels are not clever, and yet they know this answer.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Ask it again&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Second_riddle&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Hole&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Hole&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Tollkeeper: A hole. Correct.\n\n''It sighs at the ledger.''\n\nTollkeeper: Half this pass is holes. Ore out, emptiness in, and the emptiness always wins on volume. Two tolls paid. One remains, and it is my favorite.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Last riddle&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Last_riddle&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Last_riddle&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Last_riddle&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Tollkeeper: Final riddle.\n\n''It leans in. The dust of it smells faintly of old incense.''\n\nTollkeeper: \&amp;quot;I change hands a thousand times a day, yet no one keeps me long. I have a face, but no eyes. I speak of worth, yet say nothing. What am I?\&amp;quot;&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;A coin&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Coin&amp;quot;,
+          &amp;quot;best&amp;quot;: true
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;A rumor&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;A_rumor&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;A mask&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;A_rumor&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;A_rumor&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;A_rumor&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Tollkeeper: ''the ledger practically purrs'' Incorrect. Deliciously incorrect.\n\nTollkeeper: Think of the thing every merchant in Liyue loves more than sleep. Once more, from the top.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Ask it again&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Last_riddle&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Coin&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Coin&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Tollkeeper: A coin. Three for three.\n\n''For a long moment it says nothing. Then the ledger dissolves into sparks, and the thickness drains out of the air like water out of a cracked pot.''\n\nTollkeeper: Nine hundred and six years, and the toll is finally paid in full. I am... unemployed. How exciting.\n\n''It gestures, and a small pouch thumps onto the path. It is heavy with silver older than most towns.''\n\nTollkeeper: Back pay, from travelers who guessed poorly and bribed generously. I have no pockets. You clearly do.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What will you do now?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_will_you_do_now_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Take the pouch&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Toll_of_Three_Riddles__Toll_Paid_in_Full&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;What_will_you_do_now_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;What_will_you_do_now_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Tollkeeper: Do? ''it considers'' I hear echoes are rude. Perhaps I will argue with them. Perhaps I will find a new shortcut and invent worse riddles.\n\n''It begins to unravel at the edges, dust returning to dust, looking happier for it.''\n\nTollkeeper: Take the pouch, three-for-three. And if anyone asks about the shortcut, tell them the toll is paid forever. I want that on the record.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;On the record&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Toll_of_Three_Riddles__Toll_Paid_in_Full&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Toll_of_Three_Riddles__Toll_Paid_in_Full&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Toll_of_Three_Riddles__Toll_Paid_in_Full&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Toll Paid in Full&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The pouch is real, the silver is real, and the shortcut is suddenly just a path again, no thicker than any other air in the pass.''\n\n''Between the leaning pillars, for a heartbeat, you hear a phrase repeat itself down the gorge like a satisfied echo: paid in full, paid in full, paid in full.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 240,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 230,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/Toll of Three Riddles";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

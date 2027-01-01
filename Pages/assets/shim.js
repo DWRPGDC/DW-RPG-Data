@@ -11,7 +11,7 @@
     var m = title.match(/^Special:(FilePath|Redirect\/file)\/(.+)$/);
     if (m) return fileUrl(m[2]);
     var slug = W.pages[key(title)];
-    return (slug ? encodeURI(slug).replace(/#/g, '%23') : (title ? '#' : '')) + hash;
+    return (slug ? (W.base || '') + encodeURI(slug).replace(/#/g, '%23') : (title ? '#' : '')) + hash;
   }
   var hooks = {};
   function hook(name) {
@@ -41,6 +41,13 @@
     return d.promise();
   };
   Api.prototype.post = Api.prototype.postWithToken = Api.prototype.postWithEditToken = function () { return $.Deferred().reject('This is an offline copy').promise(); };
+  /* files not yet in the repo: try the wiki's copy while it still exists */
+  function fallback(img) {
+    var k = (img.getAttribute('src') || '').replace(/^\.\.\/Pages\/\.\.\//, '../'), r = (W.remote || {})[k.indexOf('../') === 0 ? k : '../' + k];
+    if (r && img.getAttribute('src') !== r) img.src = r;
+  }
+  document.addEventListener('error', function (e) { if (e.target.tagName === 'IMG') fallback(e.target); }, true);
+  [].forEach.call(document.images, function (i) { if (i.complete && !i.naturalWidth) fallback(i); });
   var ready = function () { return $.Deferred().resolve(function () {}).promise(); };
   window.mw = window.mediaWiki = {
     config: config, hook: hook, Api: Api,

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/Forged in Fire – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/Forged in Fire</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Springvale (20%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Springvale|Springvale]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;special&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;tip1&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;TIP&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;,
+        &amp;quot;collapsible&amp;quot;: true
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Forged in Fire&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Near the edge of Springvale, past the last row of farmhouses, an old man is seated beside a low fence with a pickaxe resting in his lap. He is staring at the ground in front of him, worry and stubbornness mixed on his weathered face.''\n\n''He is thin. Frail-looking. But his grip on the pickaxe handle is steady.''\n\nGregory: ''glances up'' Oh. Traveller. Don't mind me. Just thinking about rocks.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What kind of rocks?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;what_kind_of_rocks&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;what_kind_of_rocks&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;what_kind_of_rocks&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Gregory: ''taps the pickaxe against his knee'' Crystal Chunk. ''says it carefully, like a name he has been turning over for years'' Rare ore. Hard, clear, catches the light wrong. Most folk don't bother with it. Takes too long to chip out.\n\n''He looks toward the treeline north of the village.''\n\nGregory: But I'm not looking for most ores.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Why Crystal Chunk specifically?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;y_crys_chunk&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;y_crys_chunk&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;y_crys_chunk&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Gregory: ''a small, private smile''\n\nGregory: Got a friend in Mondstadt. Blacksmith named Emre. He's been wanting a proper batch for years, for something called the reforge oven. Needs the right crystal to burn properly, apparently. ''quietly'' I told him I'd find some. That was... a while ago.\n\n''He shifts on the fence.''\n\nGregory: They say there's an abandoned mine up in Stormbearer Mountains. Old seam. Crystal Chunk runs thick in there, or so I'm told. My legs don't carry me that far anymore, and I haven't been able to get enough on my own.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I can gather some. What do you need?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;can_gather&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;can_gather&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;can_gather&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Gregory: ''looks at you properly now, weighing something''\n\nGregory: Ten Crystal Chunks. You'll know them when you see them, pale and clear, sort of wrong in the light. ''pauses'' If you know how to mine, I've heard Stormbearer Mountains is where folk find them. Abandoned section, deep in the rock. Might be a ways off for you yet.\n\n''He settles back against the fence.''\n\nGregory: Bring me ten when you have them. I'll be here in Springvale.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Gather 10 Crystal Chunks and bring them to Gregory in Springvale&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;u_bring&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and click on Bring Gregory the Crystal Chunks&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;u_bring&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;u_bring&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Gregory is in the same spot, pickaxe across his knees. He looks up as you approach.''\n\nGregory: Back already.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I brought ten Crystal Chunks&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;brought_10&amp;quot;,
+          &amp;quot;best&amp;quot;: true,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 10x[img:../Textures/Items/Crystal%20Chunk_icon.png]'''[[Crystal Chunk]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Not quite yet. Still gathering&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;not_yet&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;not_yet&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;not_yet&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Gregory: ''nods, unhurried''\n\nGregory: No rush. ''rests the pickaxe on the fence'' I'll be here. Stormbearer can wait until you're ready for it.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Gather 10 Crystal Chunks and bring them to Gregory in Springvale&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;brought_10&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;brought_10&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You hold out the crystals. Gregory sets the pickaxe down and takes them one by one, turning each over slowly between his thumb and forefinger.''\n\nGregory: ''quietly'' Yes. Yes, that's them. ''taps a facet with his nail, listening to the tone'' Good ones, too. ''he looks up'' You found a proper seam.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Took a while, but I got them&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;took_a_while&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;took_a_while&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;took_a_while&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Gregory: ''nods, satisfied''\n\n''He wraps the crystals carefully in a worn cloth, handling them with more gentleness than he gave the fence post.''\n\nGregory: These need to get to my friend in Mondstadt. Emre. He runs the forge near the market district. ''pauses'' I'd bring them myself, but my legs have their own opinions about Mondstadt these days. Too many stairs. Too much cobblestone.\n\n''He looks at you sideways.''\n\nGregory: You look like someone who walks a lot.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I know Emre. I can bring them to him&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;ik_emre&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;ik_emre&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;ik_emre&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Gregory is still for a moment. Then he hands the wrapped bundle back to you, slowly, like something he has been carrying a long time.''\n\nGregory: ''quietly'' Tell him old Gregory still comes good. He'll know what that means.\n\n''He picks up the pickaxe. Then sets it down again.''\n\nGregory: He's been waiting on a proper batch to start the reforge oven up properly. Temperamental thing, apparently. Needs the right crystals or it just smoulders.\n\n''He waves you off, not unkindly.''\n\nGregory: Go on. I'll keep an eye on Springvale.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring the Crystal Chunks to Emre at his forge in Mondstadt&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;go_to_emre&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Mondstadt City (Mondstadt), do /rpg and then click on Deliver Crystal Chunks to Emre&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;go_to_emre&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;go_to_emre&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Emre is at his bench, turning a piece of metal stock over in his hands with the studied expression of someone who has already decided what it's going to become. He looks up as you approach.''\n\nEmre: ''sets the stock down'' Something I can do for you?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Gregory asked me to bring you something&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;gregory_asked&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;gregory_asked&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;gregory_asked&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Emre goes still.''\n\nEmre: Gregory.\n\n''It isn't a question. He comes around the bench and takes the wrapped cloth carefully, already unwrapping it before he gets back to his side of the forge.''\n\nEmre: ''turning a crystal in the light'' Ten. ''exhales once, something between a laugh and relief'' The old man actually came through.\n\n''He sets them on the bench and runs a hand across them like he's checking for flaws, but he's not really looking for flaws.''\n\nEmre: How is he?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still sitting by the fence in Springvale with that pickaxe&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;still_sitting&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;still_sitting&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;still_sitting&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Emre shakes his head, but there is something fond in it.''\n\nEmre: Of course he is. ''looks at the crystals'' He told me three years ago he'd find me a proper batch for the reforge oven. I stopped believing him after year two. ''quietly'' I should not have done that.\n\n''He begins sorting the crystals into a small metal tray beside the forge.''\n\nEmre: The oven needs the crystal to hold heat properly. Without a good batch it just smoulders. Ruins the metal. I've been doing plain work while I waited.\n\n''He looks up.''\n\nEmre: Tell him the forge is running.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;\&amp;quot;He said to tell you old Gregory still comes good.\&amp;quot;&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;oven_running&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;oven_running&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;oven_running&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Oven Running&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Emre is quiet. He turns to the oven and opens the grate, checking the coals.''\n\nEmre: ''to himself'' Old Gregory still comes good. ''a short sound, almost a laugh''\n\n''He feeds the crystals into the fire chamber one by one, carefully, and something in the oven changes. The colour of the heat shifts slightly, deepens.''\n\nEmre: ''without looking up'' That's what I've been waiting for.\n\n''He closes the grate and straightens.''\n\nEmre: The reforge oven is yours to use, traveller. Any weapon you want reshaped, bring it here. ''touches the bench'' And if you see Gregory in Springvale again... tell the old man thank you.\n\n''The forge has a different quality now. Something older in it. Something ready.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;10x [img:../Textures/Items/Crystal%20Chunk_icon.png]'''[[Crystal Chunk]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 50,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 100,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;[[Blacksmith#Reforge|Reforge]]&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/Forged in Fire";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

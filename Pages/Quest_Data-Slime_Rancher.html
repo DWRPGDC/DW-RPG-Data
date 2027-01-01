@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/Slime Rancher – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/Slime Rancher</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Whispering Woods (10%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Whispering_Woods|Whispering Woods]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;normal&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;tip1&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;TIP&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Slime Rancher&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''A burst of cold air hits you first, then a wall of heat, then a low whirling sound that makes the leaves spin in tight circles.''\n\n''You round a bend in the path and find a man on one knee in the dirt, arms thrown around a large cloth-wrapped package. Three slimes press in from different angles: a pale blue one trailing frost, a red one flickering with heat, a pale green one that keeps circling in little gusts. The man is clutching the package so tightly his knuckles are white.''\n\nTobias: ''through clenched teeth'' Not the package. Not the package.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Step in&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;step_in&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;step_in&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;step_in&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You draw your weapon. The anemo slime spins toward you first, scattering grit. The pyro one pulses with heat. The cryo one has stopped moving entirely, which somehow feels worse.''\n\n''The man looks up at you. He has a cut above one eye and a burn on his forearm. His expression is something between relief and disbelief.''\n\nTobias: You're going to fight them? ''short pause'' Good. Great. Please.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Get clear. I'll handle this&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Get_clear_I_will_handle_this&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Can you stand?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;can_u_stand&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;can_u_stand&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;can_u_stand&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Tobias: ''tries and doesn't quite manage it'' Mostly. ''winces'' My ankle caught something when I went down. I'm fine, I just can't... ''the cryo slime drifts closer'' Right. Not the time. Go.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Stay back. I've got them&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Get_clear_I_will_handle_this&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Get_clear_I_will_handle_this&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Get_clear_I_will_handle_this&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Tobias: ''drags the package behind the nearest tree trunk, still not letting go of it''\n\n''The three slimes turn to face you fully. The pyro one pops and crackles. The cryo one exhales a fine mist. The anemo one lifts off the ground a little, spinning faster.''\n\n''You grip your weapon. Three at once. Fine.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Defeat the slimes attacking the man in the Whispering Woods&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;kill_slimes&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and click on Fight the Slimes. Defeat 1 [[Cryo Slime]], 1 [[Pyro Slime]], and 1 [[Anemo Slime]]&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;kill_slimes&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;kill_slimes&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The clearing settles. The slimes are gone.''\n\n''Behind you, Tobias peers out from behind the tree with an expression that is clearly trying to look calm.''\n\nTobias: ...They're dead? ''looks around the path carefully'' They're dead.\n\n''He slumps back against the bark. The package is still clamped under his arm.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Talk to the man you just rescued&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;slime_killed_baby&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and click on Check on the Man&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;slime_killed_baby&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;slime_killed_baby&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Tobias lets out a long, slow breath and tips his head back.''\n\nTobias: Right. Okay. ''looks at you'' That was. A lot. I've done this stretch of path thirty times and I have never, not once, had three of them at the same time. ''attempts to stand, catches himself with a grunt'' Ow.\n\n''He looks down at his ankle, then at the burn on his arm.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;How bad are you?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;how_bad&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;how_bad&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;how_bad&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Tobias: The ankle's twisted, not broken. The burn's ugly but I've had worse from a campfire. ''glances at his arm'' And the cut just looks dramatic. I'll live.\n\n''He finally, carefully, sets the package down and flexes his hand. He's been holding it that tight for a while.''\n\nTobias: The package, though. ''exhales'' The package is fine. That's what matters.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What's in it?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;whats_in&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Where are you headed?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Where_are_you_delivering_it&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;whats_in&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;whats_in&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Tobias: ''slightly guilty look'' Glassware. Custom. For a commission. ''he pats the cloth'' Double-wrapped, packed in sawdust, and I have been terrified of dropping it since I left Mondstadt. Sliding down that hill to avoid a slime, that was the worst three seconds of my life.\n\n''He pauses.''\n\nTobias: Don't tell the client.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Where are you delivering it?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Where_are_you_delivering_it&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Where_are_you_delivering_it&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Where_are_you_delivering_it&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Tobias: Springvale. A farm on the east side. They ordered it weeks ago and it's already late. ''he tests his weight on his ankle, hisses'' ...That's not happening. Not today.\n\n''He looks at the package. Then at you. Then back at the package.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;You're going to ask me to carry it, aren't you?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;You_are_going_to_ask_me_to_carry_it_arent_you&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I could help you get there&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;You_are_going_to_ask_me_to_carry_it_arent_you&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;You_are_going_to_ask_me_to_carry_it_arent_you&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;You_are_going_to_ask_me_to_carry_it_arent_you&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Tobias: ''a little sheepish'' I am. Yeah. I will pay you when you get back, I promise. Two hundred silver. That's a real offer, not desperation money. ''quickly'' I mean, it's also desperation, a little. But the rate is fair.\n\n''He holds out the package with both hands.''\n\nTobias: Ask for Marta at the east farm. She'll know what it is. You can't miss the house, it's the one with the big water wheel.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Two hundred silver. I'll do it&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Two_hundred_silver__I_will_do_it&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;You don't have to pay me&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;dont_have_to_pay&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Two_hundred_silver__I_will_do_it&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Two_hundred_silver__I_will_do_it&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Tobias: ''leans back against the tree, already looking exhausted'' I'll wait here. Or... ''glances at the path'' Maybe a bit closer to the road. ''to himself'' Yeah. Closer to the road is better.\n\n''He gathers himself carefully, favoring the good ankle.''\n\nTobias: Thank you. I mean it.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Deliver Tobias's package to Springvale&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;to_spring&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Springvale (Mondstadt), do /rpg and click on Deliver the Package to Marta&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;dont_have_to_pay&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;dont_have_to_pay&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Tobias: ''shakes his head firmly'' No. You fought off three slimes for a stranger and now you're carrying his glassware across the woods. You are getting paid. ''he puts the package in your hands before you can argue further'' Marta. East farm. Water wheel. Two hundred silver when you're back.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll find her&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Two_hundred_silver__I_will_do_it&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;to_spring&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;to_spring&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The east farm is easy enough to find. The water wheel turns slowly over a narrow stream, and the smell of fresh bread drifts from the windows.''\n\n''At the door, a woman with flour on her apron looks at the package in your arms and her face does something complicated.''\n\nMarta: Oh. Oh, it's here. ''she takes it with both hands, carefully'' He actually managed it. I told Aldwin the man would come through.\n\n''She sets it just inside the door and turns back to you with a smaller parcel.''\n\nMarta: He said someone else might be delivering. Here, for your trouble. And tell him to rest that ankle properly, I know he won't.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I will&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;i_will&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;i_will&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;i_will&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You find Tobias sitting on a fence post near the edge of the Springvale road, very carefully not putting weight on his ankle. He straightens when he sees you.''\n\nTobias: You got it there? ''the relief on his face is genuine'' Marta wasn't furious?\n\n''He reaches into his coat and counts out a small stack of silver.''\n\nTobias: Two hundred. ''holds it out'' You earned every bit of it.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Thanks. Fair work, fair pay&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;delivered&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;You're injured. Keep it&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;keep_it&amp;quot;,
+          &amp;quot;best&amp;quot;: true
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;delivered&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;delivered&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Delivered&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You take the silver. Tobias nods, looking like a man who has just set down something very heavy.''\n\nTobias: Good. ''a beat'' I'm going to sit here for another ten minutes and then very slowly find somewhere to eat.\n\n''He waves a hand in a tired farewell.''\n\n''The silver is in your pocket. The glassware is delivered. In the distance, Springvale carries on like nothing happened.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 200,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 120,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;keep_it&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;keep_it&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You hold the silver back out to him.''\n\nTobias: ''stares at it'' ...No. ''pushes your hand back, gently but firmly'' I fought three slimes today and lost. You fought three slimes today and won. That is a different category of person.\n\n''He counts out another hundred silver from deeper in the same coat pocket.''\n\nTobias: Take the extra hundred too. For the hassle. And because I want to, so don't argue with me about it.\n\n''He puts all three hundred in your hand and closes your fingers around it.''\n\nTobias: There. ''satisfied'' Now we're both happy.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;...Thank you, Tobias&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Delivered_Generously&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Delivered_Generously&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Delivered_Generously&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Delivered, Generously&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Tobias: ''waves it off, already settling back onto the fence post'' Don't mention it. Seriously, I'd like to never mention any part of today again.\n\n''He tilts his face up toward the afternoon sun, visibly decompressing.''\n\nTobias: Come back through Springvale some time. I'll probably be here. ''quietly'' I always end up back through Springvale.\n\n''You leave him there, three hundred silver heavier, the fence post creaking faintly in the breeze.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 300,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 150,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/Slime Rancher";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

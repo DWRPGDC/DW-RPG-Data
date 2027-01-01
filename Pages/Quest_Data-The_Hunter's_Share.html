@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/The Hunter's Share – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/The Hunter's Share</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Starfell Lake (30%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Starfell_Lake|Starfell Lake]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;normal&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;tip1&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;TIP&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;The Hunter's Share&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Smoke thins above a rough camp on the eastern shore. Wooden racks lean toward the water, hung with strips of meat still darkening in the breeze. A man in a Springvale hunting cloak stands between the racks and the scrub, bow half-drawn.''\n\n''Three Hilichurls edge closer through the reeds, eyes on the meat, not on him.''\n\nCole: ''without looking away'' Stay back from the racks. I mean it.\n\n''One Hilichurl laughs that broken-throat laugh and takes another step. Cole's bowstring creaks.''\n\nCole: ''spotting you'' Traveller. Either help me keep these thieves off my catch, or stand somewhere they cannot smell you. I am out of patience and nearly out of arrows.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll clear them out&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_clear_them_out&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What happened here?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_happened_here_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;What_happened_here_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;What_happened_here_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Cole: ''jaw tight'' Good hunt. Too good. I took more game than I meant to before the light started going. Hung what I could to dry. Figured I could haul it to Springvale in two trips.\n\n''He jerks his chin at the Hilichurls.''\n\nCole: They smelled it before I finished the first string. Now I cannot leave, and I cannot carry the whole load while they circle. ''beat'' Help me drive them off. After that, we talk about the surplus.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;All right. I'll fight&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_clear_them_out&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_will_clear_them_out&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_will_clear_them_out&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Cole falls back behind the nearest rack, bow up. The Hilichurls surge toward the hanging meat, clubs raised, already arguing over who eats first.''\n\n''The shore is theirs unless you take it back.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Drive the Hilichurls away from Cole's drying racks at Starfell Lake&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Fight_the_Hilichurls&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and click on Fight the Hilichurls. Defeat 3 [[Hilichurl]]s&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Fight_the_Hilichurls&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Fight_the_Hilichurls&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The last Hilichurl breaks and runs into the reeds. Cole lowers his bow and checks the racks with a hunter's quick count: strips still hanging, none torn down.''\n\nCole: ''exhales'' Still here. Good.\n\n''He glances at the sky, then at the stacked wraps of butchered game by his pack.''\n\nCole: I can carry what Springvale needs before dark. The rest will draw every scavenger from here to the Whispering Woods if I leave it. ''looks at you'' You fought for it. You take a share.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Talk to Cole at his shore camp&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;____The_Hunter_s_Share__Hunter_s_Share_Taken&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Talk to Cole&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;____The_Hunter_s_Share__Hunter_s_Share_Taken&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;____The_Hunter_s_Share__Hunter_s_Share_Taken&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Hunter's Share Taken&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Cole wraps fifteen cuts of Raw Meat in clean cloth and presses the bundle into your hands. Heavy. Cold. Honest weight.''\n\nCole: Cook it. Trade it. Feed someone who needs it. Just do not leave it for the birds.\n\n''He slings his lighter pack, checks the remaining racks one last time, and starts the path toward Springvale.''\n\nCole: Safe roads, traveller. And thanks. A full rack is only useful if someone lives to eat from it.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Obtained&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;15x [img:../Textures/Items/Item_Raw_Meat.webp]'''[[Raw Meat]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 80,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 100,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/The Hunter's Share";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

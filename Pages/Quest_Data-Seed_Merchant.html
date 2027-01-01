@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/Seed Merchant – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/Seed Merchant</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Mingyun Village (1%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Mingyun_Village|Mingyun Village]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;special&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;tip1&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;TIP&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Seed Merchant&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Mingyun Village is quieter than most maps admit. Mine carts sit on rotten rails. Houses lean as if listening for footsteps that stopped coming years ago.''\n\n''Near the old square, someone has swept a clear patch of stone and stacked cloth bags against a weathered stall. A woman in practical Liyue travelling clothes is checking a ledger against the bags, muttering numbers under her breath.''\n\nLin: ''without looking up'' If you are looking for a tavern, you took a wrong turn about two ridges ago. If you are looking for ore, the shafts are colder than I am.\n\n''She finally glances up, takes in your pack, and softens half a degree.''\n\nLin: Traveller. Of course. Why else would anyone still walk these streets.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What are you doing out here?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_are_you_doing_out_here&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Is that a market stall?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_are_you_doing_out_here&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;What_are_you_doing_out_here&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;What_are_you_doing_out_here&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Lin: ''taps the stall with her pen'' It will be. Guild papers say Mingyun can still hold a light commerce mark if someone bothers to keep the register honest. Most folk wrote the village off after the mines quieted. ''a short shrug'' I did not.\n\n''She pats one of the cloth bags. Seeds whisper against fabric.''\n\nLin: Carrot. Sweet Flower. A few harder plants for people who stick around. Travelers still pass through on the Harbor road. They gather. They cook. They never seem to have seeds when they need them.\n\nLin: So I am opening a marketplace. Modest. Useful. Mine-dust optional.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What's stopping you?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_s_stopping_you_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Sounds like a good idea&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_s_stopping_you_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;What_s_stopping_you_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;What_s_stopping_you_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Lin: ''snorts'' Money. Always money.\n\n''She flips the ledger toward you just long enough to show a crossed-out shipment line and a circled fee.''\n\nLin: The Harbor supplier will not send the next crates until I cover fifty Silver for carriage and guild duty. I have the stall. I have the permit dust brushed off. I do not have fifty Silver sitting loose while I finish unpacking.\n\n''She looks at you the way merchants look at possible solutions.''\n\nLin: You look like someone who has Silver and nowhere particular to put it this afternoon. Help me stock the first trays and the marketplace stays open to you. Fair trade.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Fifty Silver. I can help&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Fifty_Silver__I_can_help&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Why trust a stranger with your stall?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Why_trust_a_stranger_with_your_stall_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Fifty_Silver__I_can_help&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Fifty_Silver__I_can_help&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Lin: ''already returning to her bags'' Good. I will be here. Someone has to keep the rats out of the Sweet Flower packets.\n\n''She glances toward the empty square, then back at you.''\n\nLin: Fifty Silver. When that shipment arrives, the marketplace opens. Do not keep my plants waiting.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring 50 Silver to Lin at the Mingyun Village marketplace stall&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Talk_to_Lin&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Talk to Lin&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Why_trust_a_stranger_with_your_stall_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Why_trust_a_stranger_with_your_stall_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Lin: ''dry smile'' I am not trusting you with the stall. I am trusting you with fifty Silver that arrives in my hand before anything leaves my shelf.\n\n''She closes the ledger.''\n\nLin: If you walk away, I wait for the next traveller. If you come back with the fee, I open. Simple commerce. No poetry required.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Fair enough. I'll bring it&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Fifty_Silver__I_can_help&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Talk_to_Lin&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Talk_to_Lin&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Lin is arranging empty wooden trays on the stall counter like she is practising for customers who have not arrived yet.''\n\nLin: ''looks up'' Back. Do you have the Silver?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Here. 50 Silver&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;____Seed_Merchant__Marketplace_Opened&amp;quot;,
+          &amp;quot;best&amp;quot;: true,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 50x[img:../Textures/silver.png]'''Silver'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Not yet&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Not_yet&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Not_yet&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Not_yet&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Lin: ''nods once'' Then gather. I will keep sweeping rock dust off the counter.\n\n''She returns to the trays without impatience. Merchants who reopen ghost villages learn to wait.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring 50 Silver to Lin at the Mingyun Village marketplace stall&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;____Seed_Merchant__Marketplace_Opened&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;____Seed_Merchant__Marketplace_Opened&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Marketplace Opened&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Lin counts the Silver carefully, then seals it into a stamped guild pouch with a practised knot.''\n\nLin: Carriage fee covered. ''she allows herself a real smile'' The Harbor wagon should reach the ridge road by evening.\n\n''She slides three small packets across the counter toward you.''\n\nLin: Carrot seeds. Opening stock, for the traveller who made opening possible. When you want more, the trays will be full.\n\n''Behind her, the old stall looks less abandoned and more like a market again.''\n\nLin: Welcome to the Mingyun Village Marketplace. Do not step on the seed bags.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Obtained&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;3x [img:../Textures/Items/Carrot%20Seed_icon.png]'''[[Carrot Seed]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        },
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;50x [img:../Textures/silver.png]'''Silver'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 150,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;[[Mingyun Village Marketplace]]&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/Seed Merchant";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

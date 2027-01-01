@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/Salvage Run – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/Salvage Run</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Stormterror's Lair (5%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Stormterror's_Lair|Stormterror's Lair]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;normal&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;tip1&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;TIP&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Salvage Run&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Near a collapsed archway, someone has spread a canvas tarp over a heap of rusted plates. A man in a guild work coat is bent over the wreckage with a chisel and a patience that looks expensive.''\n\n''Every few seconds he pauses, listens to the wind, then goes back to work.''\n\nRolf: ''without looking up'' If you are here to loot, pick a different pile. This one bites back when you assemble it wrong.\n\n''He taps a dented torso plate. It gives a hollow, unhappy ring.''\n\nRolf: Ruin Guard. Old model. Still had juice in the core when it fell. Guild wants a dampener before the next one wakes up and walks into Mondstadt.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What do you need?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_do_you_need&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;A dampener for what?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;A_dampener_for_what_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;What_do_you_need&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;What_do_you_need&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Rolf: ''straightens, wiping grime from his gloves'' Chaos Devices. The little rotating cores inside their joints. ''holds up two fingers'' Twenty of them.\n\n''He gestures toward the broken tower where metal footsteps sometimes echo.''\n\nRolf: The guards still patrolling this lair drop them when they go down. Hunt enough of them and you will have a pile. Bring the devices here and I can wire a proximity dampener that keeps the big ones sluggish.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Twenty devices. I can do that&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Twenty_devices__I_can_do_that&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Twenty_devices__I_can_do_that&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Twenty_devices__I_can_do_that&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Rolf: ''nods once'' Good. Do not bother with cracked ones. Whole cores only.\n\n''He marks a crate by the tarp with chalk.''\n\nRolf: Drop them in that crate when you have twenty. I will be here sorting plates until the wind changes.\n\n''Somewhere above, something heavy shifts in the ruins. Rolf does not look up. He has heard it before.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Gather 20 Chaos Devices from Ruin Guards and bring them to Rolf at Stormterror's Lair&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Bring_Rolf_the_Chaos_Devices&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Bring Rolf the Chaos Devices&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;A_dampener_for_what_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;A_dampener_for_what_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Rolf: Something that scrambles their wake-up signal. ''taps the wreck again'' These machines share a resonance band. One active guard can pull others out of the walls like bad teeth.\n\n''He folds his arms.''\n\nRolf: Lenora at the guild wants a field dampener before someone reports another Ruin Guard on the road to Springvale. To build it I need twenty Chaos Devices from the ones still walking around up here.\n\n''He nods toward the hunt paths.''\n\nRolf: Hunt them. Strip the cores. Bring them back.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll gather them&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Twenty_devices__I_can_do_that&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Bring_Rolf_the_Chaos_Devices&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Bring_Rolf_the_Chaos_Devices&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Rolf is at the tarp, same crate, same chalk mark. He looks over as you approach.''\n\nRolf: Back with hardware, or back with excuses?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Twenty Chaos Devices, as requested&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Twenty_Chaos_Devices__as_requested&amp;quot;,
+          &amp;quot;best&amp;quot;: true,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 20x[img:../Textures/Items/Item_Chaos_Device.webp]'''[[Chaos Device]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still hunting Ruin Guards&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Still_hunting_Ruin_Guards&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Still_hunting_Ruin_Guards&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Still_hunting_Ruin_Guards&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Rolf: ''shrugs'' The guards are not going anywhere. ''returns to his chisel'' Just do not take all week. Lenora has a timeline and I have a crate with your name on it.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Gather 20 Chaos Devices from Ruin Guards and bring them to Rolf at Stormterror's Lair&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Twenty_Chaos_Devices__as_requested&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Twenty_Chaos_Devices__as_requested&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You pour the cores into the crate. Rolf catches one mid-roll and holds it to his ear like a watchmaker.''\n\nRolf: Clean spin. Good batch.\n\n''He sets to work immediately, wiring devices into a brass frame with quick, sure hands. Within minutes a low hum fills the tarp shelter.''\n\nRolf: Frame is live. Report is written. ''hands you a waxed folio'' Lenora needs this at the guild counter in Mondstadt. She will tell you where the dampener mounts next.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;20x [img:../Textures/Items/Item_Chaos_Device.webp]'''[[Chaos Device]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        },
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Deliver Rolf's salvage report to Lenora at the Adventurers' Guild in Mondstadt City&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Deliver_Rolf_s_Report_to_Lenora&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Mondstadt City (Mondstadt), do /rpg and click on Deliver Rolf's Report to Lenora&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Deliver_Rolf_s_Report_to_Lenora&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Deliver_Rolf_s_Report_to_Lenora&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Lenora is at the guild counter, halfway through stamping a stack of forms.''\n\nLenora: Salvage report from Stormterror's Lair? ''takes the folio, reads the first page'' Rolf actually finished on schedule. That is a first.\n\n''She flips to the last sheet and taps a map sketch.''\n\nLenora: The dampener mounts at the high lookout on Stormbearer Mountains. Ridge path above the main trail, you will see the guild marker post. Bolt it to the post, flip the brass switch, and wait for the green pulse.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Stormbearer Mountains lookout. Got it&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Stormbearer_Mountains_lookout__Got_it&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Stormbearer_Mountains_lookout__Got_it&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Stormbearer_Mountains_lookout__Got_it&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Lenora: ''slides a compact brass assembly across the counter'' Rolf wired this to the cores you brought. Do not drop it. The guild billing for replacement parts is unpleasant.\n\n''She stamps the folio closed and adds it to her done pile.''\n\nLenora: Install it at the lookout, confirm the pulse, and you are finished. Rolf will know the field team did their part when the Ruin Guard patrols slow down.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Install the dampener at the Stormbearer Mountains lookout&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Install_the_Dampener_at_the_Lookout&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Stormbearer Mountains (Mondstadt), do /rpg and click on Install the Dampener at the Lookout&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Install_the_Dampener_at_the_Lookout&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Install_the_Dampener_at_the_Lookout&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The lookout post sits on a wind-scoured shelf above the main trail. Guild marker, bolt holes, and a view of the lair ruins far below.''\n\n''You seat the dampener on the post, tighten the brackets, and flip the brass switch. For a heartbeat nothing happens. Then the frame hums, steadies, and a pale green light pulses once, twice.''\n\n''On the third pulse the regulator plate splits down the middle. Sparks spray across the post. The green light stutters, dies, and the brass assembly goes cold in your hands.''\n\n''Wind rakes the ridge hard enough to rattle the bolts you just tightened. Somewhere below, a heavy footstep answers after all.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;That did not hold&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;That_did_not_hold&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;That_did_not_hold&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;That_did_not_hold&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The broken frame still smells of scorched metal. Guild chalk on the post. Ruin Guard dust on the trail below. And a regulator that was never meant for this much crosswind.''\n\n''Rolf's note on the folio margin said as much, if you squint at his handwriting: ridge mount needs circuit backup. He did not write how many.''\n\n''You wrap the dead dampener in cloth and stow it. Rolf at Stormterror's Lair will know what snapped. He will also know what replaces it.''\n\n''Ten Chaos Circuits from the Ruin Guards in the lair. Whole ones. Then back to this post.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Gather 10 Chaos Circuits from Ruin Guards and bring them to Rolf at Stormterror's Lair&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Bring_Rolf_the_Chaos_Circuits&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Stormterror's Lair (Mondstadt), do /rpg and click on Bring Rolf the Chaos Circuits&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Bring_Rolf_the_Chaos_Circuits&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Bring_Rolf_the_Chaos_Circuits&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Rolf takes one look at the scorched brass in your pack and exhales through his nose.''\n\nRolf: Ridge wind. ''shakes his head'' I told Lenora to mount lower. She never listens.\n\n''He clears space on the tarp and holds out a hand.''\n\nRolf: Circuits. If you have them, I can rebuild the regulator before the next patrol wakes up.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Ten Chaos Circuits, as you need&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Ten_Chaos_Circuits__as_you_need_&amp;quot;,
+          &amp;quot;best&amp;quot;: true,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 10x[img:../Textures/Items/Item_Chaos_Circuit.webp]'''[[Chaos Circuit]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still stripping them from Ruin Guards&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Still_stripping_them_from_Ruin_Guards&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Still_stripping_them_from_Ruin_Guards&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Still_stripping_them_from_Ruin_Guards&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Rolf: ''nods at the broken frame'' The guards drop circuits less often than devices. Hunt more of them. ''already sorting tools'' I will keep the bench clear.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Gather 10 Chaos Circuits from Ruin Guards and bring them to Rolf at Stormterror's Lair&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Ten_Chaos_Circuits__as_you_need_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Ten_Chaos_Circuits__as_you_need_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Rolf slots the circuits into the frame one by one, testing each contact with a small probe. The hum returns, lower and steadier than before.''\n\nRolf: Regulator rebuilt. Wind-rated this time. ''wraps the assembly and ties it off'' Take it back to the lookout. Same post. Flip the switch and wait for three green pulses without flinching.\n\n''He taps the brass case.''\n\nRolf: If it pops again, I am blaming the mountain, not my wiring.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;10x [img:../Textures/Items/Item_Chaos_Circuit.webp]'''[[Chaos Circuit]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        },
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Return to the Stormbearer Mountains lookout and install the repaired dampener&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Install_the_Repaired_Dampener&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Stormbearer Mountains (Mondstadt), do /rpg and click on Install the Repaired Dampener&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Install_the_Repaired_Dampener&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Install_the_Repaired_Dampener&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Same post. Stronger wind. You bolt the rebuilt dampener down, double-check the brackets, and flip the switch.''\n\n''The frame hums. Green light. Once. Twice. Three times. It holds.''\n\n''Below, the heavy footstep fades without a second answer. The ridge feels quieter, like something tense finally unclenched.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;That should hold&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Salvage_Run__Dampener_Mounted&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Salvage_Run__Dampener_Mounted&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Salvage_Run__Dampener_Mounted&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Dampener Mounted&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The dampener settles into a quiet rhythm. The green pulse fades to a soft glow you would miss if you were not looking for it.''\n\n''Wind crosses the ridge. Normal wind. No grinding gears answering from the ruins below.''\n\n''Lenora's stipend is yours to claim when you next pass the guild. Rolf will probably say nothing at all, which is how you know he is pleased. The mountain, for once, says nothing either.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 150,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 100,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/Salvage Run";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

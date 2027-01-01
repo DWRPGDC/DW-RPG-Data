@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/Meditation – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/Meditation</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Starfell Lake (1%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Starfell_Lake|Starfell Lake]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;special&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;cmrr1hela34bb&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;tip&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;,
+        &amp;quot;collapsible&amp;quot;: true
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Meditation&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''A short way along the shore of Starfell Lake, a man sits cross-legged on a flat stone, eyes closed, palms resting on his knees. He is so still that for a moment you mistake him for part of the rock. His breathing is slow and even. The water laps quietly at his feet and he does not seem to notice.''\n\n''He speaks without opening his eyes.''\n\nWanderer: You have been standing there for a while, traveller. You may as well ask.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What are you doing?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;whatudoin&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;whatudoin&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;whatudoin&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Wanderer: ''a faint smile'' Meditating. Sitting with myself, you might say. ''He breathes in, lets it go.'' I came here carrying too much. The road has a way of filling a person up with noise. Out here, by the water, I let some of it drain away.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Does it actually do anything?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Does_it_actually_do_anything&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;That sounds like doing nothing&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;doin_nothn&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Does_it_actually_do_anything&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Does_it_actually_do_anything&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Wanderer: When you win a battle, your body celebrates, but something underneath stays clenched. Held tight, ready for the next blow. ''He taps his own chest.'' Meditation teaches that part to unclench. To let go the moment the danger passes. A spirit that knows how to rest recovers faster than one that never stops bracing.\n\n''He gestures to the stone beside him.''\n\nWanderer: Sit. I will show you. It costs you nothing but a little quiet.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;All right. I'll try it&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;All_right_I_will_try_it&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Why offer this to a stranger?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;why_offer_stengr&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;All_right_I_will_try_it&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;All_right_I_will_try_it&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You lower yourself onto the cool stone beside him and fold your legs as he does. He says nothing for a while.''\n\nWanderer: Close your eyes. Do not chase your thoughts. Let them pass like clouds. ''His voice softens to almost nothing.'' Breathe in. Hold. Breathe out. Again.\n\n''You follow his words. The lake fades to a gentle hush. Somewhere in your chest, a knot you did not know you were holding begins, slowly, to loosen.''&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Keep breathing&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;keepbreth&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;keepbreth&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;keepbreth&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You do not know how long you sit there. When you finally open your eyes the light has shifted on the water. You rise, and your body feels strangely light, as though you set down a pack you had forgotten you were carrying.''\n\nWanderer: ''watching you'' There it is. You feel it.\n\nYou: ...I do.\n\nWanderer: Then you have it now. The knack of letting go after the fighting stops. ''He settles back into his stillness.'' Take it to the Cathedral in Mondstadt when you are ready. The instructors there can shape it into something you can call on. Ask them for Effortless Victory. They will understand.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Thank you&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;inner_calm&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;inner_calm&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;inner_calm&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Inner Calm Found&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Wanderer: ''eyes already closed again'' Do not thank me. Thank the quiet. ''a pause'' And pass it along, some day, to someone all sharp edges and no rest.\n\n''You leave him there on his stone by the water, a little lighter than when you arrived. Whenever you next visit the Cathedral, the path to learning Effortless Victory will be open to you.''&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 50,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;[[Skills#🧘_Effortless_Victory|Effortless Victory]] skill&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;doin_nothn&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;doin_nothn&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Wanderer: ''he chuckles softly'' That is what most think. Doing nothing is harder than it looks. The body knows how to fight, how to run, how to flinch. It rarely learns how to be still. ''He finally opens his eyes and regards you.'' Stillness is its own kind of strength. It heals the inner soul, the part of you that fighting wears thin.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Heals the soul how?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Does_it_actually_do_anything&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;why_offer_stengr&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;why_offer_stengr&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Wanderer: ''he shrugs, unbothered'' Because someone once sat me down and did the same, when I was all sharp edges and no rest. ''He looks out at the lake.'' I am only passing it along. The wind gives freely. So do I. Sit, traveller. Or do not. The lake will be here either way.&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll sit&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;All_right_I_will_try_it&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/Meditation";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>
