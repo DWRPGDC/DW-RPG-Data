@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Template:AbyssInfo/styles.css – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Template:AbyssInfo/styles.css</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">/* Template:AbyssInfo/styles.css. Also reuses Template:ArtifactSet/styles.css.
+   Used by Template:AbyssInfo, Template:AbyssFloor and Template:AbyssFloor/ch */
+
+.aby-set { margin: 10px 0; position: relative; }
+
+/* Hide / Show button, top right of the header */
+.aby-set &amp;gt; .mw-collapsible-toggle {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  float: none;
+  margin: 0;
+  font-size: 0.78em;
+}
+.aby-set &amp;gt; .mw-collapsible-toggle a {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #dbe4ec;
+  color: #4a5668;
+  text-decoration: none;
+}
+/* no [brackets] around Hide / Show */
+.aby-set &amp;gt; .mw-collapsible-toggle::before,
+.aby-set &amp;gt; .mw-collapsible-toggle::after { content: none !important; }
+.aby-set &amp;gt; .mw-collapsible-toggle a {
+  background: #fff !important;
+  border: 1px solid #dbe4ec !important;
+  border-radius: 999px !important;
+  text-decoration: none !important;
+}
+
+/* floors sit inside the mode card */
+.aby-floors { padding: 4px 0 10px; }
+.aby-set .aby-set { margin: 10px 18px; }
+
+/* chips row (no image side on these cards, so it is padded here) */
+.aby-top { padding: 8px 18px 4px; }
+.aby-set .arti-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.aby-set .arti-chip:empty { display: none; }
+.aby-chip-l {
+  color: #7a8594;
+  margin-right: 4px;
+}
+.aby-chip-l:empty { display: none; }
+.aby-set .aby-chip img,
+.aby-set .arti-chip img {
+  max-height: 1.3em;
+  width: auto;
+  vertical-align: middle;
+}
+
+/* boxes inside the card */
+.aby-box {
+  margin: 0 18px;
+  padding: 10px 0 14px;
+  border-top: 1px solid #dbe4ec;
+}
+.aby-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+}
+.aby-text {
+  font-size: 0.95em;
+  line-height: 1.45;
+  color: #2b3440;
+}
+.aby-text p { margin: 0 0 6px; }
+.aby-text p:last-child { margin-bottom: 0; }
+.aby-text ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.aby-text li { margin: 2px 0; }
+.aby-text img {
+  max-height: 1.4em;
+  width: auto;
+  vertical-align: middle;
+}
+
+/* headings: floor title (h3) and chamber title (h4), reset so the skin's heading style does not leak in */
+.aby-set h3.aby-h {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.aby-set h4.aby-ch-title {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 1.3em;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #2b3440;
+}
+.aby-line {
+  font-size: 0.95em;
+  line-height: 1.5;
+  color: #2b3440;
+}
+.aby-ch &amp;gt; .aby-line { margin: 0 0 4px; }
+
+/* one chamber */
+.aby-ch {
+  margin: 0 18px;
+  padding: 10px 0 12px;
+  border-top: 1px solid #dbe4ec;
+}
+.aby-ch-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.aby-ch-head .aby-tag { margin-bottom: 0; }
+.aby-row {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 3px 0;
+}
+.aby-lab {
+  flex: 0 0 5.5em;
+  font-size: 0.66em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b7785;
+}
+.aby-val {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.92em;
+  line-height: 1.5;
+  color: #2b3440;
+}
+.aby-val img {
+  max-height: 1.4em;
+  width: auto;
+  vertical-align: middle;
+}
+
+/* enemy icons: don't shrink them like the small Mora/reward icons */
+.aby-set .aby-val.aby-val-enemies img {
+  max-height: none;
+  max-width: none;
+  width: auto;
+  height: auto;
+  vertical-align: baseline;
+}
+
+/* element badges inside enemy cards: keep them badge-sized (NEW) */
+.aby-set .aby-val.aby-val-enemies .ec-b span,
+.aby-set .aby-val.aby-val-enemies .ec-b img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  vertical-align: top;
+}
+
+/* footer note */
+.aby-footer {
+  margin: 0 18px;
+  padding: 8px 0 12px;
+  border-top: 1px solid #dbe4ec;
+  font-size: 0.85em;
+  line-height: 1.4;
+  color: #6b7785;
+}
+
+@media (max-width: 600px) {
+  .aby-top { padding-left: 16px; padding-right: 16px; }
+  .aby-set .aby-set { margin-left: 10px; margin-right: 10px; }
+  .aby-box, .aby-ch, .aby-footer { margin-left: 16px; margin-right: 16px; }
+}
+@media (max-width: 480px) {
+  .aby-row { flex-direction: column; gap: 2px; }
+  .aby-lab { flex-basis: auto; }
+}
+
+/* Abyssal Pressure / Enemy WL: always plain text, never a pill */
+.aby-set .aby-top .aby-line,
+.aby-set .aby-top .aby-line b,
+.aby-set .aby-set .aby-top .arti-chip {
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  color: #2b3440 !important;
+  font-size: 0.95em !important;
+}
+
+/* floor cards: pressure line on the same left edge, no extra gaps */
+.aby-set .aby-set .aby-top { margin: 0 18px !important; padding: 8px 0 6px !important; }
+.aby-set .aby-set .aby-top .arti-chips { margin: 0 !important; padding: 0 !important; }
+.aby-set .aby-set .aby-top .arti-chip {
+  margin: 0 !important; padding: 0 !important;
+  background: none !important; border: 0 !important; box-shadow: none !important;
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Template:AbyssInfo/styles.css";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

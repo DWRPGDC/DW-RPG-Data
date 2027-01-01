@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Template:FishSpot/styles.css – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Template:FishSpot/styles.css</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">/* Fishing spot cards reuse the look and colors from Template:ArtifactSet/styles.css */
+
+.fishspot-board {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.fishspot-board .fishspot-card {
+  flex: 0 0 calc(50% - 6px);
+  min-width: 0;
+  margin: 0;
+  padding-bottom: 4px;
+}
+@media (max-width: 700px) {
+  .fishspot-board { gap: 10px; }
+  .fishspot-board .fishspot-card { flex: 0 0 100%; }
+}
+
+/* header: thumb, region + name, AR badge */
+.fishspot-card .arti-set-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+}
+.fishspot-thumb {
+  flex: none;
+  width: 55px;
+  height: 55px;
+  line-height: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.7);
+}
+.fishspot-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fishspot-head-text {
+  flex: 1;
+  min-width: 0;
+}
+.fishspot-card .arti-set-sub {
+  font-size: 0.6em;
+  letter-spacing: 1.5px;
+}
+.fishspot-card .arti-set-title {
+  font-size: 1.05em;
+  line-height: 1.2;
+}
+/* the real heading lives inside the title: strip the default heading look and the [edit] link */
+.fishspot-card .arti-set-title .mw-heading,
+.fishspot-card .arti-set-title h3 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: #1f3a3a;
+}
+.fishspot-card .mw-editsection { display: none; }
+
+/* AR badge, right side: small &amp;quot;AR&amp;quot; above a big number; hidden when empty */
+.fishspot-ar {
+  order: 3;
+  flex: none;
+  min-width: 34px;
+  padding-right: 4px;
+  text-align: center;
+  font-size: 1.6em;
+  font-weight: bold;
+  line-height: 1;
+  color: #1f3a3a;
+}
+.fishspot-ar::before {
+  content: &amp;quot;AR&amp;quot;;
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.38em;
+  letter-spacing: 1.5px;
+  color: #5b6b78;
+}
+.fishspot-ar:empty { display: none; }
+
+/* rows */
+.fishspot-row {
+  padding: 6px 12px;
+  border-top: 1px solid #edf1f5;
+}
+.fishspot-label {
+  display: block;
+  margin-bottom: 1px;
+  font-size: 0.66em;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #7b8a98;
+}
+.fishspot-val {
+  font-size: 0.82em;
+  line-height: 1.35;
+  color: #2b3440;
+}
+.fishspot-val p { margin: 0; }
+.fishspot-val img { vertical-align: middle; }
+
+/* fish grid + fish tiles (FishGrid / FishC) */
+.fgw { margin: 0; }
+.fg-l {
+  margin-bottom: 3px;
+  font-size: 0.8em;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #7b8a98;
+}
+.fg-l:empty { display: none; }
+.fg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 8px;
+}
+.fg p { margin: 0; }
+.fc {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: 64px;
+  text-align: center;
+}
+.fc-i {
+  position: relative;
+  display: block;
+  line-height: 0;
+}
+.fc-p {
+  display: block;
+  padding: 1px;
+  border: 2px solid #9aa7b4;
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+.fc-b {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  line-height: 0;
+  background: #fff;
+  border: 1px solid #d5dde5;
+  border-radius: 50%;
+  padding: 1px;
+}
+.fc-b:empty { display: none; }
+.fc-n {
+  margin-top: 4px;
+  font-size: 0.72em;
+  line-height: 1.15;
+}
+.fc-r {
+  font-size: 0.6em;
+  line-height: 1.15;
+  color: #7b8a98;
+}
+.fc-r:empty { display: none; }
+.fc-common .fc-p { border-color: #9aa7b4; }
+.fc-uncommon .fc-p { border-color: #4caf6a; }
+.fc-rare .fc-p { border-color: #4a90d9; }
+.fc-epic .fc-p { border-color: #a063d6; }
+.fc-legendary .fc-p { border-color: #e0a526; }
+
+/* rarity legend at the bottom of each card */
+.fishspot-card {
+  display: flex;
+  flex-direction: column;
+}
+.fleg {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  margin-top: auto;
+  font-size: 0.72em;
+}
+.fleg-i {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.fleg-s {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #9aa7b4;
+}
+.fleg-common .fleg-s { background: #9aa7b4; }
+.fleg-uncommon .fleg-s { background: #4caf6a; }
+.fleg-rare .fleg-s { background: #4a90d9; }
+.fleg-epic .fleg-s { background: #a063d6; }
+.fleg-legendary .fleg-s { background: #e0a526; }</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Template:FishSpot/styles.css";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

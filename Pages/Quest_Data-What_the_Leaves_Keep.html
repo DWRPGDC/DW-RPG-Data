@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/What the Leaves Keep – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/What the Leaves Keep</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Whispering Woods (30%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Whispering_Woods|Whispering Woods]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;normal&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;tip1&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;TIP&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;What the Leaves Keep&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Dusk gathers under the Whispering Woods, and the leaves move even when the path is still.''\n\n''Near a pale ash tree wound with faded ribbon, a woman stands with one palm flat against the bark. Her lips move. You cannot hear the words. She does not notice you at first.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Are you lost?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Are_you_lost&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Who are you talking to?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Are_you_lost&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Are_you_lost&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Are_you_lost&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nara: ''turns, startled, then softens'' Oh. I am sorry. I forget how strange this looks from outside.\n\nNara: I am Nara. A weaver from the city. This is... my husband's tree. Hal's tree.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Your husband lives out here?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Your_husband_lives_out_here&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What happened?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Your_husband_lives_out_here&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Your_husband_lives_out_here&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Your_husband_lives_out_here&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nara: ''fingers the ribbon'' Three years. Hilichurls took his last patrol. The Guild wrote \&amp;quot;missing, presumed.\&amp;quot; They never brought me a body.\n\nNara: So I come here. The wind in these leaves sounds like him when he was thinking. Hal talked like that. Soft. Careful. As if words might bruise.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;You still speak to him&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;You_still_speak_to_him&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;That is a heavy promise to keep&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;You_still_speak_to_him&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;You_still_speak_to_him&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;You_still_speak_to_him&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nara: Every week. I tell him about the cloth on my loom. About the price of dye. About how the city forgot his name faster than I wanted.\n\nNara: ''a small laugh that does not last'' People worry I am broken. Perhaps I am. But I am not finished loving him. That is not the same thing.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;How can I help?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;How_can_I_help&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Do you want company, or answers?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;How_can_I_help&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;How_can_I_help&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;How_can_I_help&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nara: ''studies you'' Travellers do not usually stay for grieving women and ash bark.\n\nNara: If you mean it... I can think of three things. Help me say a real goodbye somewhere the wind is honest. Dig into what the Guild never finished saying about that night. Or stay here and keep the tree safe while I listen. Hilichurls have been tearing the ribbons down.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Choose how to help Nara with her vigil in Whispering Woods&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll help you say goodbye&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_help_you_say_goodbye_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll look into what happened that night&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_look_into_what_happened_that_night&amp;quot;,
+          &amp;quot;best&amp;quot;: true
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll keep your tree safe&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_keep_your_tree_safe&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_ll_help_you_say_goodbye_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_ll_help_you_say_goodbye_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nara: ''eyes shine, then steady'' Goodbye is a hard word. I have been practicing it for three years and still misplace the ending.\n\nNara: Hal used to walk the Windrise trail when he needed to think. He said the oak there heard everything and judged nothing. If I am to stop speaking into these leaves, I should speak under that tree once. Properly.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What do you need?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_do_you_need&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Windrise, then&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_do_you_need&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;What_do_you_need&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;What_do_you_need&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nara: Five Small Lamp Grass. They glow at dusk the way his campfire used to. Gather them in these woods and bring them here. Then we go to Windrise together.\n\nNara: ''quieter'' I will stay with the ash until you return. Do not rush on my account. Grief already rushes enough.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Gather 5 Small Lamp Grass for Nara's farewell&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Bring_Lamp_Grass_to_Nara&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Bring Lamp Grass to Nara&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Bring_Lamp_Grass_to_Nara&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Bring_Lamp_Grass_to_Nara&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Nara is still at the ash, ribbon ends between her fingers. She looks up as if she has been waiting without counting the hours.''\n\nNara: You came back. That already means more than you know. Do you have the lamps?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring 5 Small Lamp Grass to Nara at the ash tree in Whispering Woods&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Here. Five Small Lamp Grass&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Here__Five_Small_Lamp_Grass_&amp;quot;,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 5x[img:../Textures/Items/Small%20Lamp%20Grass_icon.png]'''[[Small Lamp Grass]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still gathering&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Still_gathering&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Still_gathering&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Still_gathering&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nara: Then I will keep the bark warm for you. Small Lamp Grass likes the quieter clearings after noon. Come when you have them.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Gather 5 Small Lamp Grass for Nara's farewell&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Here__Five_Small_Lamp_Grass_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Here__Five_Small_Lamp_Grass_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''She cups the lamps carefully, as if they might bruise. One stem already glows faint green against her sleeve.''\n\nNara: These will do. Hal would have laughed at me for being so formal. He preferred pocket knives and cold tea.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;5x [img:../Textures/Items/Small%20Lamp%20Grass_icon.png]'''[[Small Lamp Grass]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;He would understand&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;He_would_understand&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Ready for Windrise?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;He_would_understand&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;He_would_understand&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;He_would_understand&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nara: Meet me under the great oak at Windrise. West side of the trunk, where the roots make a seat. I will take the long trail. If I arrive first, I will wait. If you do, wait for me.\n\nNara: ''almost smiles'' We finish this somewhere the leaves do not have to carry every word alone.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Meet Nara under the great oak at Windrise&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Meet_Nara_at_the_Oak&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Windrise (Mondstadt), do /rpg and click on Meet Nara at the Oak&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Meet_Nara_at_the_Oak&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Meet_Nara_at_the_Oak&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The oak at Windrise holds the sky the way a hand holds a bird. Nara stands already beneath it, the Small Lamp Grass laid in a careful crescent at the roots.''\n\nNara: I told him everything at the ash for three years. Under this tree, I only need to say one true thing.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'm here&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;____What_the_Leaves_Keep__Goodbye_at_Windrise&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Take your time&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;____What_the_Leaves_Keep__Goodbye_at_Windrise&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;____What_the_Leaves_Keep__Goodbye_at_Windrise&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;____What_the_Leaves_Keep__Goodbye_at_Windrise&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Goodbye at Windrise&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nara: ''kneels, voice low'' Hal. I loved you in Mondstadt alleys and Whispering Woods. I loved you in the silence after. I am going to keep loving you. I am also going to stop waiting for an answer that may not be mine to hear.\n\n''The wind moves through the oak. The lamps stir. Nothing miraculous happens, and somehow that feels right.''\n\nNara: ''stands, eyes wet, posture lighter'' Thank you for walking me here. The ash can rest. So can I. Not finished. Just... differently unfinished.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 175,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 150,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_will_look_into_what_happened_that_night&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_will_look_into_what_happened_that_night&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nara: ''flinches, then nods'' I asked once. The clerk said the file was incomplete. Incomplete became forever.\n\nNara: If you go to the Adventurers' Guild in Mondstadt, ask for Venn. He kept Hal's last ledger page when the rest of them stopped caring. Tell him Nara sent you. Tell him I am tired of presumption.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll find Venn&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_find_Venn&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What was Hal's last known route?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_was_Hal_s_last_known_route_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_will_find_Venn&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_will_find_Venn&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nara: I will stay with the tree. If the truth is worse than missing, bring it gently. If it is kinder... bring it anyway.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Ask at the Adventurers' Guild in Mondstadt about Hal's last patrol&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Ask_Venn_about_Hal&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Mondstadt City (Mondstadt), do /rpg and click on Ask Venn about Hal&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;What_was_Hal_s_last_known_route_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;What_was_Hal_s_last_known_route_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nara: Patrol west of Starfell Lake, then into the woods. They found his partner's bow. Not Hal. Not a body. Only mud and broken reed.\n\nNara: Find Venn. Please.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll find Venn&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_find_Venn&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Ask_Venn_about_Hal&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Ask_Venn_about_Hal&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The Adventurers' Guild smells like ink and wet cloaks. Venn looks up from a stack of commission slips with the patience of a man who has filed tragedy before.''\n\nVenn: Help you?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Nara sent me. About Hal's last patrol&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Nara_sent_me__About_Hals_last_patrol&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I need the ledger on a missing Adventurer named Hal&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Nara_sent_me__About_Hals_last_patrol&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Nara_sent_me__About_Hals_last_patrol&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Nara_sent_me__About_Hals_last_patrol&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Venn: ''opens a drawer without ceremony'' Hal of Mondstadt. Missing three years. Partner Lenne recovered deceased. Hal listed presumed.\n\nVenn: ''slides a weathered page'' Unofficial addendum. A hunter reported a living man matching Hal's build leaving toward Starfell Lake the morning after. Limping. Alone. Guild never followed. Budget. Weather. Cowardice. Take your pick.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Why wasn't this chased?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Why_wasn_t_this_chased_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Starfell Lake, then&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_search_Starfell_Lake&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Why_wasn_t_this_chased_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Why_wasn_t_this_chased_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Venn: Because presumption is cheaper than searching, and a widow's hope does not pay the guildhouse lamp oil.\n\nVenn: ''softer'' I kept the page. That is the most honesty I could afford. If you find something real, Nara deserves it before the filing cabinets do.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll search Starfell Lake&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_search_Starfell_Lake&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_will_search_Starfell_Lake&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_will_search_Starfell_Lake&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Venn: Eastern shore. Old reed camps. Look for a man who does not want to be looked for.\n\n''He taps the page once, then returns it to the drawer like a prayer he is not allowed to say aloud.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Search the eastern shore of Starfell Lake for signs of Hal&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Search_the_Eastern_Shore&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Starfell Lake (Mondstadt), do /rpg and click on Search the Eastern Shore&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Search_the_Eastern_Shore&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Search_the_Eastern_Shore&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Starfell Lake lies flat and bright. On the eastern shore, boot trails cut through reeds toward a rough lean-to half hidden by brush. Smoke thins above it. Someone lives here.''\n\n''Between you and the camp, three Hilichurls dig through a torn satchel, laughing in that broken-throat way.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Clear them out&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Clear_them_out&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;They are between me and answers&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Clear_them_out&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Clear_them_out&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Clear_them_out&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The Hilichurls notice you. Clubs rise. The lean-to's canvas stirs once, as if a person inside is deciding whether to run or freeze.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Defeat the Hilichurls camping near Hal's trail at Starfell Lake&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Fight_the_Hilichurls&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Fight the Hilichurls. Defeat 3 [[Hilichurl]]s&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Fight_the_Hilichurls&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Fight_the_Hilichurls&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The last Hilichurl drops into the reeds. Silence rushes back in. From the lean-to, a man crawls out on a stiff left leg, gray in his beard who does not belong to age alone.''\n\nHal: ''hoarse'' If you are Guild, turn around. If you are bandits, you already lost.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Search the eastern shore of Starfell Lake for signs of Hal&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Nara sent me&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Nara_sent_me&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Your wife still talks to an ash tree for you&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Nara_sent_me&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Nara_sent_me&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Nara_sent_me&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Hal: ''goes still'' Do not say her name like that.\n\nHal: ''sits hard on a crate'' Lenne died because I ran. I told myself I was circling for help. I was circling for an exit. When the Guild wrote presumed, I let them. It was easier than walking home with empty hands.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;She's been waiting three years&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Shes_been_waiting_three_years&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Cowardice is not the same as dying&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Shes_been_waiting_three_years&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Shes_been_waiting_three_years&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Shes_been_waiting_three_years&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Hal: I know what she has been doing. I heard a merchant gossip about a widow who whispers to Whispering Woods. I wanted to go. Every week I wanted to go. Every week I stayed a coward under better weather.\n\nHal: ''looks at you'' If you take me back, I will not ask her to forgive me. I will only stop making her invent my ghost.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Come with me to her tree&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Come_with_me_to_her_tree&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;She deserves your face, not your silence&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Come_with_me_to_her_tree&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Come_with_me_to_her_tree&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Come_with_me_to_her_tree&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Hal: ''packs a small bag with shaking hands'' Whispering Woods. The ash with ribbon. I remember. Archons help me, I remember.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Return to Nara at the ash tree in Whispering Woods&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Return_to_Nara_with_Hal&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Whispering Woods (Mondstadt), do /rpg and click on Return to Nara with Hal&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Return_to_Nara_with_Hal&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Return_to_Nara_with_Hal&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Nara turns at the sound of steps. For a moment she sees only you. Then Hal steps into the shade of the ash, and the ribbon in her fingers goes slack.''\n\nNara: ''whisper'' ...Hal?\n\nHal: ''does not come closer yet'' I am late by three years and a lifetime of excuses.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll give you both the quiet&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;____What_the_Leaves_Keep__A_Living_Ghost&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Stay. Listen&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;____What_the_Leaves_Keep__A_Living_Ghost&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;____What_the_Leaves_Keep__A_Living_Ghost&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;____What_the_Leaves_Keep__A_Living_Ghost&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;A Living Ghost&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nara: ''laughs once, broken and alive'' You let me talk to leaves.\n\nHal: I listened from too far away. I am done with that, if you will let me stand here without deserving it.\n\nNara: ''crosses the space and takes his sleeve, not his hand, as if choosing carefully'' We will argue. For a long time. Do not vanish into presumption again.\n\n''The wind moves through the Whispering Woods. This time, there are two people under the ash to hear it.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 225,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 175,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_will_keep_your_tree_safe&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_will_keep_your_tree_safe&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nara: ''relief, then steel'' Good. The Hilichurls have been ripping ribbons and kicking the stones I leave. They do not understand offerings. They understand soft targets.\n\nNara: Drive them off when they come. Stay near the tree. If you find anything under the roots while you are here... Hal used to hide notes in strange places. I have never dug deep. I was afraid of finding nothing.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll defend the tree&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_defend_the_tree&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll look while I wait&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_defend_the_tree&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_will_defend_the_tree&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_will_defend_the_tree&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nara: I will step back when the fighting starts. I can sew a sleeve. I cannot take a club. Come back to me when the path is quiet again.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Drive the Hilichurls away from Nara's ash tree in Whispering Woods&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Defend_Nara_s_Ash_Tree&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Defend Nara's Ash Tree. Defeat 1 [[Hilichurl]] and 1 [[Hilichurl Berserker]]&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Defend_Nara_s_Ash_Tree&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Defend_Nara_s_Ash_Tree&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The Hilichurls break and scatter into deeper shade. Ribbon scraps settle in the dirt. Under a lifted root, something pale catches the dim light: a strip of bark with knife work still sharp after weather and time.''\n\nNara: ''kneels, reads'' \&amp;quot;If the Guild says I am gone, look by Starfell. If you cannot, keep talking to this tree. I will try to listen.\&amp;quot;\n\nNara: ''voice frays'' He wrote this. Before. Or after. I do not know. He wanted me to keep talking.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;He wanted you to hope&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;He_wanted_you_to_hope&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;That is not nothing&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;He_wanted_you_to_hope&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;He_wanted_you_to_hope&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;He_wanted_you_to_hope&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Nara: I thought I was inventing him. Perhaps I was answering him instead.\n\nNara: Sit with me a moment. Not forever. Just long enough that the tree remembers I am not always alone under it.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll sit&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_sit&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;As long as you need&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_sit&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_will_sit&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_will_sit&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''She settles against the ash with the carved bark resting on her knee. The woods lean close without demanding an ending.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Sit with Nara at the ash tree in Whispering Woods&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;____What_the_Leaves_Keep__Still_Listening&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Sit with Nara&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;____What_the_Leaves_Keep__Still_Listening&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;____What_the_Leaves_Keep__Still_Listening&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Still Listening&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You sit. The Whispering Woods do what they always do. Leaves shift. Wind arrives and leaves without explaining itself.''\n\nNara: ''quiet'' I will keep coming. Not because I refuse goodbye. Because love does not always require a closed door to be honest.\n\nNara: Thank you for not telling me to stop. Thank you for making the stoppers bleed instead.\n\n''She ties a new ribbon onto the pale ash. It holds.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 200,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 150,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/What the Leaves Keep";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

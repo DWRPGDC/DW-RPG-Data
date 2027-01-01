@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cooking – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"><style>/* Template:Cookbook/styles.css */
+.cookbook-board {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.cookbook {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 calc(50% - 7px);
+  min-width: 0;
+  padding: 12px 16px 14px;
+  font-family: "ZhCN", Georgia, "Palatino Linotype", serif;
+  color: #2c1c0e;
+  background: #fbf4e0;
+  border: 1px solid #e2d4b2;
+  box-shadow: 0 2px 6px rgba(80, 60, 30, 0.18);
+}
+
+/* title + double red line */
+.cookbook-head {
+  min-height: 36px;
+  padding-right: 130px;
+}
+.cookbook-title {
+  font-size: 1.7em;
+  font-weight: bold;
+  line-height: 1.15;
+  color: #2c1c0e;
+}
+.cookbook-title a,
+.cookbook-title a:visited { color: #2c1c0e; }
+
+.cookbook-lines {
+  height: 2px;
+  margin-top: 4px;
+  border-top: 2px solid #c23a30;
+  border-bottom: 2px solid #c23a30;
+}
+
+/* red PERFECT stamp, sits over the lines */
+.cookbook-stamp {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 2;
+  padding: 2px 8px 3px;
+  text-align: center;
+  line-height: 1.05;
+  font-weight: bold;
+  color: #b4281f;
+  background: #fbf4e0;
+  border: 2px solid #c23a30;
+  transform: rotate(-3deg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.cookbook-stamp-label {
+  font-size: 0.7em;
+  letter-spacing: 0.5px;
+}
+.cookbook-stamp-time {
+  font-size: 1.5em;
+}
+
+/* icon left, text + ingredients right */
+.cookbook-body {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+.cookbook-icon {
+  flex: none;
+  width: 84px;
+  text-align: center;
+  line-height: 0;
+}
+.cookbook-icon img {
+  max-width: 100%;
+  height: auto;
+}
+.cookbook-info {
+  flex: 1;
+  min-width: 0;
+}
+
+/* the three effects, each with a colored label */
+.cookbook-eff {
+  font-size: 0.8em;
+  font-weight: bold;
+  line-height: 1.3;
+  color: #7a5c3e;
+}
+.cookbook-eff::before { margin-right: 4px; }
+.cookbook-eff-p::before { content: "Perfect:"; color: #b4281f; }
+.cookbook-eff-r::before { content: "Regular:"; color: #a0672a; }
+.cookbook-eff-s::before { content: "Suspicious:"; color: #8a8070; }
+.cookbook-eff:empty { display: none; }
+.cookbook-eff a,
+.cookbook-eff a:visited { color: #8a4a2a; }
+
+/* ingredients: icon + name + amount */
+.cookbook-ings {
+  margin-top: 8px;
+  line-height: 1.2;
+}
+.cookbook-ings p { margin: 0; }
+
+.cookbook-ing {
+  display: inline-block;
+  margin: 0 10px 3px 0;
+  white-space: nowrap;
+  font-size: 0.8em;
+  font-weight: bold;
+  color: #2c1c0e;
+}
+.cookbook-ing img {
+  vertical-align: middle;
+  margin-right: 2px;
+  width: 18px;
+  height: auto;
+}
+.cookbook-ing a,
+.cookbook-ing a:visited { color: #2c1c0e; }
+.cookbook-x { margin-left: 2px; }
+
+/* optional unlock line, hidden when empty */
+.cookbook-unlock {
+  margin-top: 6px;
+  font-size: 0.75em;
+  font-weight: bold;
+  color: #a08a68;
+}
+.cookbook-unlock::before { content: "Unlock: "; }
+.cookbook-unlock:empty { display: none; }
+
+/* phones: one column */
+@media (max-width: 600px) {
+  .cookbook-board { gap: 10px; }
+  .cookbook { flex: 0 0 100%; padding: 10px 10px 12px; }
+  .cookbook-head {
+    min-height: 30px;
+    padding-right: 92px;
+  }
+  .cookbook-title { font-size: 1.25em; }
+  .cookbook-stamp {
+    top: 8px;
+    right: 8px;
+    padding: 1px 5px 2px;
+    border-width: 2px;
+  }
+  .cookbook-stamp-label { font-size: 0.55em; }
+  .cookbook-stamp-time { font-size: 1.1em; }
+  .cookbook-body { gap: 10px; margin-top: 10px; }
+  .cookbook-icon { width: 56px; }
+  .cookbook-eff { font-size: 0.7em; }
+  .cookbook-ing { margin-right: 8px; font-size: 0.7em; }
+  .cookbook-ing img { width: 15px; height: auto; }
+}</style></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Cooking</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><div class="cookbook-board">
+<div class="cookbook">
+<div class="cookbook-head"><div class="cookbook-title"><a href="Adeptus'_Temptation.html" title="Adeptus' Temptation">Adeptus' Temptation</a></div></div>
+<div class="cookbook-lines"></div>
+<div class="cookbook-stamp"><div class="cookbook-stamp-label">PERFECT</div><div class="cookbook-stamp-time">38-40s</div></div>
+<div class="cookbook-body">
+<div class="cookbook-icon"><span typeof="mw:File"><a href="Adeptus'_Temptation.html" title="Adeptus' Temptation"><img src="../Textures/Items/Foods/Item_Adeptus_Temptation.webp" alt="Item Adeptus Temptation.webp" width="72" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="cookbook-info">
+<div class="cookbook-eff cookbook-eff-p">+25% ATK for 60 mins</div>
+<div class="cookbook-eff cookbook-eff-r">+17% ATK for 60 mins</div>
+<div class="cookbook-eff cookbook-eff-s">+8% ATK for 60 mins</div>
+<div class="cookbook-ings"><span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Matsutake.webp" alt="Matsutake" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Matsutake (page does not exist)">Matsutake</a> <span class="cookbook-x">x20</span></span> <span class="cookbook-ing"><span typeof="mw:File"><a href="Raw_Meat.html" title="Raw Meat"><img src="../Textures/Items/Item_Raw_Meat.webp" alt="Raw Meat" width="22" class="mw-file-element" loading="lazy" decoding="async"></a></span> <a href="Raw_Meat.html" title="Raw Meat">Raw Meat</a> <span class="cookbook-x">x12</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Crab.webp" alt="Crab" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Crab (page does not exist)">Crab</a> <span class="cookbook-x">x10</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Fish.webp" alt="Fish" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Fish (page does not exist)">Fish</a> <span class="cookbook-x">x8</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Butter.webp" alt="Butter" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Butter (page does not exist)">Butter</a> <span class="cookbook-x">x6</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Pepper.webp" alt="Pepper" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Pepper (page does not exist)">Pepper</a> <span class="cookbook-x">x4</span></span></div>
+<div class="cookbook-unlock"><a class="new" title="A Pot Worth Climbing For (page does not exist)">A Pot Worth Climbing For</a> quest</div>
+</div>
+</div>
+</div>
+<div class="cookbook">
+<div class="cookbook-head"><div class="cookbook-title"><a href="Almond_Tofu.html" title="Almond Tofu">Almond Tofu</a></div></div>
+<div class="cookbook-lines"></div>
+<div class="cookbook-stamp"><div class="cookbook-stamp-label">PERFECT</div><div class="cookbook-stamp-time">14-16s</div></div>
+<div class="cookbook-body">
+<div class="cookbook-icon"><span typeof="mw:File"><a href="Almond_Tofu.html" title="Almond Tofu"><img src="../Textures/Items/Foods/Item_Almond_Tofu.webp" alt="Item Almond Tofu.webp" width="72" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="cookbook-info">
+<div class="cookbook-eff cookbook-eff-p">+150 Max HP for 120 mins</div>
+<div class="cookbook-eff cookbook-eff-r">+100 Max HP for 120 mins</div>
+<div class="cookbook-eff cookbook-eff-s">+50 Max HP for 60 mins</div>
+<div class="cookbook-ings"><span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Milk.webp" alt="Milk" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Milk (page does not exist)">Milk</a> <span class="cookbook-x">x3</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Sugar.webp" alt="Sugar" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Sugar (page does not exist)">Sugar</a> <span class="cookbook-x">x1</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Almond.webp" alt="Almond" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Almond (page does not exist)">Almond</a> <span class="cookbook-x">x1</span></span></div>
+<div class="cookbook-unlock"></div>
+</div>
+</div>
+</div>
+<div class="cookbook">
+<div class="cookbook-head"><div class="cookbook-title"><a href="Berries_and_Fried_Meat.html" title="Berries and Fried Meat">Berries and Fried Meat</a></div></div>
+<div class="cookbook-lines"></div>
+<div class="cookbook-stamp"><div class="cookbook-stamp-label">PERFECT</div><div class="cookbook-stamp-time">6-7s</div></div>
+<div class="cookbook-body">
+<div class="cookbook-icon"><span typeof="mw:File"><a href="Berries_and_Fried_Meat.html" title="Berries and Fried Meat"><img src="../Textures/Items/Foods/Item_Berries_and_Fried_Meat.webp" alt="Item Berries and Fried Meat.webp" width="72" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="cookbook-info">
+<div class="cookbook-eff cookbook-eff-p">Heals 150 HP</div>
+<div class="cookbook-eff cookbook-eff-r">Heals 100 HP</div>
+<div class="cookbook-eff cookbook-eff-s">Heals 50 HP</div>
+<div class="cookbook-ings"><span class="cookbook-ing"><span typeof="mw:File"><a href="Raw_Meat.html" title="Raw Meat"><img src="../Textures/Items/Item_Raw_Meat.webp" alt="Raw Meat" width="22" class="mw-file-element" loading="lazy" decoding="async"></a></span> <a href="Raw_Meat.html" title="Raw Meat">Raw Meat</a> <span class="cookbook-x">x1</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Berry.webp" alt="Berry" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Berry (page does not exist)">Berry</a> <span class="cookbook-x">x3</span></span></div>
+<div class="cookbook-unlock"><a class="new" title="Shennong (page does not exist)">Shennong</a> quest</div>
+</div>
+</div>
+</div>
+<div class="cookbook">
+<div class="cookbook-head"><div class="cookbook-title"><a class="new" title="Biryani (page does not exist)">Biryani</a></div></div>
+<div class="cookbook-lines"></div>
+<div class="cookbook-stamp"><div class="cookbook-stamp-label">PERFECT</div><div class="cookbook-stamp-time">27s</div></div>
+<div class="cookbook-body">
+<div class="cookbook-icon"><span typeof="mw:File"><img src="../Textures/Items/Foods/Item_Biryani.webp" alt="Item Biryani.webp" width="72" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="cookbook-info">
+<div class="cookbook-eff cookbook-eff-p">+15% Dodge for 60 mins</div>
+<div class="cookbook-eff cookbook-eff-r">+10% Dodge for 60 mins</div>
+<div class="cookbook-eff cookbook-eff-s">+5% Dodge for 60 mins</div>
+<div class="cookbook-ings"><span class="cookbook-ing"><span typeof="mw:File"><a href="Raw_Meat.html" title="Raw Meat"><img src="../Textures/Items/Item_Raw_Meat.webp" alt="Raw Meat" width="22" class="mw-file-element" loading="lazy" decoding="async"></a></span> <a href="Raw_Meat.html" title="Raw Meat">Raw Meat</a> <span class="cookbook-x">x2</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Matsutake.webp" alt="Matsutake" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Matsutake (page does not exist)">Matsutake</a> <span class="cookbook-x">x1</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Jueyun_Chili.webp" alt="Jueyun Chili" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Jueyun Chili (page does not exist)">Jueyun Chili</a> <span class="cookbook-x">x1</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Pepper.webp" alt="Pepper" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Pepper (page does not exist)">Pepper</a> <span class="cookbook-x">x1</span></span></div>
+<div class="cookbook-unlock"><a class="new" title="Shennong (page does not exist)">Shennong</a> quest</div>
+</div>
+</div>
+</div>
+<div class="cookbook">
+<div class="cookbook-head"><div class="cookbook-title"><a class="new" title="Borscht (page does not exist)">Borscht</a></div></div>
+<div class="cookbook-lines"></div>
+<div class="cookbook-stamp"><div class="cookbook-stamp-label">PERFECT</div><div class="cookbook-stamp-time">14-16s</div></div>
+<div class="cookbook-body">
+<div class="cookbook-icon"><span typeof="mw:File"><img src="../Textures/Items/Foods/Item_Borscht.webp" alt="Item Borscht.webp" width="72" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="cookbook-info">
+<div class="cookbook-eff cookbook-eff-p"><a href="Effects.html#%F0%9F%94%A5_Warmth" title="Effects#🔥_Warmth">Warmth</a> for 90 mins</div>
+<div class="cookbook-eff cookbook-eff-r"><a href="Effects.html#%F0%9F%94%A5_Warmth" title="Effects#🔥_Warmth">Warmth</a> for 60 mins</div>
+<div class="cookbook-eff cookbook-eff-s"><a href="Effects.html#%F0%9F%94%A5_Warmth" title="Effects#🔥_Warmth">Warmth</a> for 30 mins</div>
+<div class="cookbook-ings"><span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Radish.webp" alt="Radish" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Radish (page does not exist)">Radish</a> <span class="cookbook-x">x2</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Carrot.webp" alt="Carrot" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Carrot (page does not exist)">Carrot</a> <span class="cookbook-x">x1</span></span> <span class="cookbook-ing"><span typeof="mw:File"><a href="Raw_Meat.html" title="Raw Meat"><img src="../Textures/Items/Item_Raw_Meat.webp" alt="Raw Meat" width="22" class="mw-file-element" loading="lazy" decoding="async"></a></span> <a href="Raw_Meat.html" title="Raw Meat">Raw Meat</a> <span class="cookbook-x">x1</span></span></div>
+<div class="cookbook-unlock"><a class="new" title="Shennong (page does not exist)">Shennong</a> quest</div>
+</div>
+</div>
+</div>
+<div class="cookbook">
+<div class="cookbook-head"><div class="cookbook-title"><a class="new" title="Butter Chicken (page does not exist)">Butter Chicken</a></div></div>
+<div class="cookbook-lines"></div>
+<div class="cookbook-stamp"><div class="cookbook-stamp-label">PERFECT</div><div class="cookbook-stamp-time">9-10s</div></div>
+<div class="cookbook-body">
+<div class="cookbook-icon"><span typeof="mw:File"><img src="../Textures/Items/Foods/Item_Butter_Chicken.webp" alt="Item Butter Chicken.webp" width="72" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="cookbook-info">
+<div class="cookbook-eff cookbook-eff-p">+8% damage for 30 mins</div>
+<div class="cookbook-eff cookbook-eff-r">+5% damage for 30 mins</div>
+<div class="cookbook-eff cookbook-eff-s">+3% damage for 30 mins</div>
+<div class="cookbook-ings"><span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Fowl.webp" alt="Fowl" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Fowl (page does not exist)">Fowl</a> <span class="cookbook-x">x2</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Butter.webp" alt="Butter" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Butter (page does not exist)">Butter</a> <span class="cookbook-x">x1</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Jueyun_Chili.webp" alt="Jueyun Chili" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Jueyun Chili (page does not exist)">Jueyun Chili</a> <span class="cookbook-x">x1</span></span></div>
+<div class="cookbook-unlock"><a class="new" title="Shennong (page does not exist)">Shennong</a> quest</div>
+</div>
+</div>
+</div>
+<div class="cookbook">
+<div class="cookbook-head"><div class="cookbook-title"><a href="Chicken_Mushroom_Skewer.html" title="Chicken Mushroom Skewer">Chicken Mushroom Skewer</a></div></div>
+<div class="cookbook-lines"></div>
+<div class="cookbook-stamp"><div class="cookbook-stamp-label">PERFECT</div><div class="cookbook-stamp-time">6-8s</div></div>
+<div class="cookbook-body">
+<div class="cookbook-icon"><span typeof="mw:File"><a href="Chicken_Mushroom_Skewer.html" title="Chicken Mushroom Skewer"><img src="../Textures/Items/Foods/Item_Chicken-Mushroom_Skewer.webp" alt="Item Chicken-Mushroom Skewer.webp" width="72" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="cookbook-info">
+<div class="cookbook-eff cookbook-eff-p">Heals 20 HP</div>
+<div class="cookbook-eff cookbook-eff-r">Heals 10 HP</div>
+<div class="cookbook-eff cookbook-eff-s">Heals 4 HP</div>
+<div class="cookbook-ings"><span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Mushroom_icon.webp" alt="Mushroom" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Mushroom (page does not exist)">Mushroom</a> <span class="cookbook-x">x1</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Fowl.webp" alt="Fowl" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Fowl (page does not exist)">Fowl</a> <span class="cookbook-x">x1</span></span></div>
+<div class="cookbook-unlock"></div>
+</div>
+</div>
+</div>
+<div class="cookbook">
+<div class="cookbook-head"><div class="cookbook-title"><a class="new" title="Consommé (page does not exist)">Consommé</a></div></div>
+<div class="cookbook-lines"></div>
+<div class="cookbook-stamp"><div class="cookbook-stamp-label">PERFECT</div><div class="cookbook-stamp-time">33s</div></div>
+<div class="cookbook-body">
+<div class="cookbook-icon"><span typeof="mw:File"><img src="../Textures/Items/Foods/Item_Consomme.webp" alt="Item Consomme.webp" width="72" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="cookbook-info">
+<div class="cookbook-eff cookbook-eff-p">Heals 15% of your Max HP</div>
+<div class="cookbook-eff cookbook-eff-r">Heals 10% of your Max HP</div>
+<div class="cookbook-eff cookbook-eff-s">Heals 5% of your Max HP</div>
+<div class="cookbook-ings"><span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Fowl.webp" alt="Fowl" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Fowl (page does not exist)">Fowl</a> <span class="cookbook-x">x1</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Carrot.webp" alt="Carrot" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Carrot (page does not exist)">Carrot</a> <span class="cookbook-x">x1</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Bird_Egg_icon.webp" alt="Bird Egg" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Bird Egg (page does not exist)">Bird Egg</a> <span class="cookbook-x">x2</span></span></div>
+<div class="cookbook-unlock"><a class="new" title="Shennong (page does not exist)">Shennong</a> quest</div>
+</div>
+</div>
+</div>
+<div class="cookbook">
+<div class="cookbook-head"><div class="cookbook-title"><a class="new" title="Mondstadt Grilled Fish (page does not exist)">Mondstadt Grilled Fish</a></div></div>
+<div class="cookbook-lines"></div>
+<div class="cookbook-stamp"><div class="cookbook-stamp-label">PERFECT</div><div class="cookbook-stamp-time">8-9s</div></div>
+<div class="cookbook-body">
+<div class="cookbook-icon"><span typeof="mw:File"><img src="../Textures/Items/Foods/Item_Mondstadt_Grilled_Fish.webp" alt="Item Mondstadt Grilled Fish.webp" width="72" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="cookbook-info">
+<div class="cookbook-eff cookbook-eff-p">Removes <a href="Effects.html#%E2%98%A0%EF%B8%8F_Poisoned" title="Effects#☠️_Poisoned">Poisoned</a>, <a href="Effects.html#%F0%9F%8C%91_Bad_Omen" title="Effects#🌑_Bad_Omen">Bad Omen</a> and <a href="Effects.html#%F0%9F%98%A8_Fear" title="Effects#😨_Fear">Fear</a></div>
+<div class="cookbook-eff cookbook-eff-r">Removes <a href="Effects.html#%E2%98%A0%EF%B8%8F_Poisoned" title="Effects#☠️_Poisoned">Poisoned</a>, <a href="Effects.html#%F0%9F%8C%91_Bad_Omen" title="Effects#🌑_Bad_Omen">Bad Omen</a> and <a href="Effects.html#%F0%9F%98%A8_Fear" title="Effects#😨_Fear">Fear</a></div>
+<div class="cookbook-eff cookbook-eff-s">Removes <a href="Effects.html#%E2%98%A0%EF%B8%8F_Poisoned" title="Effects#☠️_Poisoned">Poisoned</a>, <a href="Effects.html#%F0%9F%8C%91_Bad_Omen" title="Effects#🌑_Bad_Omen">Bad Omen</a> and <a href="Effects.html#%F0%9F%98%A8_Fear" title="Effects#😨_Fear">Fear</a></div>
+<div class="cookbook-ings"><span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Fish.webp" alt="Fish" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Fish (page does not exist)">Fish</a> <span class="cookbook-x">x1</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Pepper.webp" alt="Pepper" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Pepper (page does not exist)">Pepper</a> <span class="cookbook-x">x1</span></span></div>
+<div class="cookbook-unlock"></div>
+</div>
+</div>
+</div>
+<div class="cookbook">
+<div class="cookbook-head"><div class="cookbook-title"><a class="new" title="Radish Veggie Soup (page does not exist)">Radish Veggie Soup</a></div></div>
+<div class="cookbook-lines"></div>
+<div class="cookbook-stamp"><div class="cookbook-stamp-label">PERFECT</div><div class="cookbook-stamp-time">10-12s</div></div>
+<div class="cookbook-body">
+<div class="cookbook-icon"><span typeof="mw:File"><img src="../Textures/Items/Foods/Item_Radish_Veggie_Soup.webp" alt="Item Radish Veggie Soup.webp" width="72" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="cookbook-info">
+<div class="cookbook-eff cookbook-eff-p">+50% <a href="Effects.html#%E2%9A%A1_Haste" title="Effects#⚡ Haste">Haste</a> for 180 mins</div>
+<div class="cookbook-eff cookbook-eff-r">+50% <a href="Effects.html#%E2%9A%A1_Haste" title="Effects#⚡ Haste">Haste</a> for 120 mins</div>
+<div class="cookbook-eff cookbook-eff-s">+50% <a href="Effects.html#%E2%9A%A1_Haste" title="Effects#⚡ Haste">Haste</a> for 60 mins</div>
+<div class="cookbook-ings"><span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Radish.webp" alt="Radish" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Radish (page does not exist)">Radish</a> <span class="cookbook-x">x2</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Carrot.webp" alt="Carrot" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Carrot (page does not exist)">Carrot</a> <span class="cookbook-x">x1</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Mushroom_icon.webp" alt="Mushroom" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Mushroom (page does not exist)">Mushroom</a> <span class="cookbook-x">x1</span></span></div>
+<div class="cookbook-unlock"><a href="../Quests/Pot_on_the_Path.html" title="Pot on the Path">Pot on the Path</a> quest</div>
+</div>
+</div>
+</div>
+<div class="cookbook">
+<div class="cookbook-head"><div class="cookbook-title"><a href="Steak.html" title="Steak">Steak</a></div></div>
+<div class="cookbook-lines"></div>
+<div class="cookbook-stamp"><div class="cookbook-stamp-label">PERFECT</div><div class="cookbook-stamp-time">10s</div></div>
+<div class="cookbook-body">
+<div class="cookbook-icon"><span typeof="mw:File"><a href="Steak.html" title="Steak"><img src="../Textures/Items/Foods/Item_Steak.webp" alt="Item Steak.webp" width="72" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="cookbook-info">
+<div class="cookbook-eff cookbook-eff-p">Heals 15% of your Max HP</div>
+<div class="cookbook-eff cookbook-eff-r">Heals 10% of your Max HP</div>
+<div class="cookbook-eff cookbook-eff-s">Heals 5% of your Max HP</div>
+<div class="cookbook-ings"><span class="cookbook-ing"><span typeof="mw:File"><a href="Raw_Meat.html" title="Raw Meat"><img src="../Textures/Items/Item_Raw_Meat.webp" alt="Raw Meat" width="22" class="mw-file-element" loading="lazy" decoding="async"></a></span> <a href="Raw_Meat.html" title="Raw Meat">Raw Meat</a> <span class="cookbook-x">x2</span></span></div>
+<div class="cookbook-unlock"></div>
+</div>
+</div>
+</div>
+<div class="cookbook">
+<div class="cookbook-head"><div class="cookbook-title"><a href="Sticky_Honey_Roast.html" title="Sticky Honey Roast">Sticky Honey Roast</a></div></div>
+<div class="cookbook-lines"></div>
+<div class="cookbook-stamp"><div class="cookbook-stamp-label">PERFECT</div><div class="cookbook-stamp-time">24s</div></div>
+<div class="cookbook-body">
+<div class="cookbook-icon"><span typeof="mw:File"><a href="Sticky_Honey_Roast.html" title="Sticky Honey Roast"><img src="../Textures/Items/Foods/Item_Sticky_Honey_Roast.webp" alt="Item Sticky Honey Roast.webp" width="72" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="cookbook-info">
+<div class="cookbook-eff cookbook-eff-p">+35 ATK for 30 mins</div>
+<div class="cookbook-eff cookbook-eff-r">+22 ATK for 30 mins</div>
+<div class="cookbook-eff cookbook-eff-s">+12 ATK for 30 mins</div>
+<div class="cookbook-ings"><span class="cookbook-ing"><span typeof="mw:File"><a href="Raw_Meat.html" title="Raw Meat"><img src="../Textures/Items/Item_Raw_Meat.webp" alt="Raw Meat" width="22" class="mw-file-element" loading="lazy" decoding="async"></a></span> <a href="Raw_Meat.html" title="Raw Meat">Raw Meat</a> <span class="cookbook-x">x3</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Carrot.webp" alt="Carrot" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Carrot (page does not exist)">Carrot</a> <span class="cookbook-x">x2</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Sugar.webp" alt="Sugar" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Sugar (page does not exist)">Sugar</a> <span class="cookbook-x">x2</span></span></div>
+<div class="cookbook-unlock"></div>
+</div>
+</div>
+</div>
+<div class="cookbook">
+<div class="cookbook-head"><div class="cookbook-title"><a href="Sweet_Madame.html" title="Sweet Madame">Sweet Madame</a></div></div>
+<div class="cookbook-lines"></div>
+<div class="cookbook-stamp"><div class="cookbook-stamp-label">PERFECT</div><div class="cookbook-stamp-time">18s</div></div>
+<div class="cookbook-body">
+<div class="cookbook-icon"><span typeof="mw:File"><a href="Sweet_Madame.html" title="Sweet Madame"><img src="../Textures/Items/Foods/Item_Sweet_Madame.webp" alt="Item Sweet Madame.webp" width="72" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="cookbook-info">
+<div class="cookbook-eff cookbook-eff-p">Heals 24 HP</div>
+<div class="cookbook-eff cookbook-eff-r">Heals 12 HP</div>
+<div class="cookbook-eff cookbook-eff-s">Heals 6 HP</div>
+<div class="cookbook-ings"><span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Sweet_Flower.webp" alt="Sweet Flower" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Sweet Flower (page does not exist)">Sweet Flower</a> <span class="cookbook-x">x2</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Fowl.webp" alt="Fowl" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Fowl (page does not exist)">Fowl</a> <span class="cookbook-x">x2</span></span></div>
+<div class="cookbook-unlock"></div>
+</div>
+</div>
+</div>
+<div class="cookbook">
+<div class="cookbook-head"><div class="cookbook-title"><a href="Tea_Break_Pancake.html" title="Tea Break Pancake">Tea Break Pancake</a></div></div>
+<div class="cookbook-lines"></div>
+<div class="cookbook-stamp"><div class="cookbook-stamp-label">PERFECT</div><div class="cookbook-stamp-time">20s</div></div>
+<div class="cookbook-body">
+<div class="cookbook-icon"><span typeof="mw:File"><a href="Tea_Break_Pancake.html" title="Tea Break Pancake"><img src="../Textures/Items/Foods/Item_Tea_Break_Pancake.webp" alt="Item Tea Break Pancake.webp" width="72" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="cookbook-info">
+<div class="cookbook-eff cookbook-eff-p">Heals 30% of your Max HP</div>
+<div class="cookbook-eff cookbook-eff-r">Heals 22% of your Max HP</div>
+<div class="cookbook-eff cookbook-eff-s">Heals 15% of your Max HP</div>
+<div class="cookbook-ings"><span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Berry.webp" alt="Berry" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Berry (page does not exist)">Berry</a> <span class="cookbook-x">x3</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Item_Flour.webp" alt="Flour" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Flour (page does not exist)">Flour</a> <span class="cookbook-x">x2</span></span> <span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Bird_Egg_icon.webp" alt="Bird Egg" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Bird Egg (page does not exist)">Bird Egg</a> <span class="cookbook-x">x1</span></span></div>
+<div class="cookbook-unlock"></div>
+</div>
+</div>
+</div>
+<div class="cookbook">
+<div class="cookbook-head"><div class="cookbook-title"><a href="Teyvat_Fried_Egg.html" title="Teyvat Fried Egg">Teyvat Fried Egg</a></div></div>
+<div class="cookbook-lines"></div>
+<div class="cookbook-stamp"><div class="cookbook-stamp-label">PERFECT</div><div class="cookbook-stamp-time">12s</div></div>
+<div class="cookbook-body">
+<div class="cookbook-icon"><span typeof="mw:File"><a href="Teyvat_Fried_Egg.html" title="Teyvat Fried Egg"><img src="../Textures/Items/Foods/Item_Teyvat_Fried_Egg.webp" alt="Item Teyvat Fried Egg.webp" width="72" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="cookbook-info">
+<div class="cookbook-eff cookbook-eff-p">Heals 16 HP</div>
+<div class="cookbook-eff cookbook-eff-r">Heals 8 HP</div>
+<div class="cookbook-eff cookbook-eff-s">Heals 3 HP</div>
+<div class="cookbook-ings"><span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Bird_Egg_icon.webp" alt="Bird Egg" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Bird Egg (page does not exist)">Bird Egg</a> <span class="cookbook-x">x2</span></span></div>
+<div class="cookbook-unlock"></div>
+</div>
+</div>
+</div>
+<div class="cookbook">
+<div class="cookbook-head"><div class="cookbook-title"><a href="Raw_Meat.html" title="Raw Meat">Raw Meat</a></div></div>
+<div class="cookbook-lines"></div>
+<div class="cookbook-stamp"><div class="cookbook-stamp-label">PERFECT</div><div class="cookbook-stamp-time">5-8s</div></div>
+<div class="cookbook-body">
+<div class="cookbook-icon"><span typeof="mw:File"><a href="Raw_Meat.html" title="Raw Meat"><img src="../Textures/Items/Item_Raw_Meat.webp" alt="Item Raw Meat.webp" width="72" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="cookbook-info">
+<div class="cookbook-eff cookbook-eff-p">Heals 15 HP</div>
+<div class="cookbook-eff cookbook-eff-r">Heals 10 HP</div>
+<div class="cookbook-eff cookbook-eff-s">Heals 5 HP</div>
+<div class="cookbook-ings"><span class="cookbook-ing"><span typeof="mw:File"><img src="../Textures/Items/Chilled%20Meat_icon.webp" alt="Chilled Meat" width="22" class="mw-file-element" loading="lazy" decoding="async"></span> <a class="new" title="Chilled Meat (page does not exist)">Chilled Meat</a> <span class="cookbook-x">x1</span></span></div>
+<div class="cookbook-unlock"></div>
+</div>
+</div>
+</div>
+</div></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Cooking";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

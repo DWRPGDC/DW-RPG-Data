@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weapons – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"><style>/* Template:WeaponLevel/styles.css */
+/* Template:WeaponLevel/styles.css - styled to match Template:EnemyInfo */
+
+.weapon-cards {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 8px;
+	margin-top: 6px;
+	align-items: stretch;
+	grid-auto-rows: 1fr;
+}
+
+.weapon-card {
+	box-sizing: border-box;
+	height: 100%;
+	min-height: 62px;
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 10px;
+	min-width: 0;
+	font-size: 90%;
+	line-height: 1.25;
+	color: #2b3440;
+	background: #fff;
+	border: 1px solid #dbe4ec;
+	border-radius: 10px;
+	transition: box-shadow .15s, background-color .15s;
+}
+.weapon-card:hover {
+	background: #f8fafc;
+	box-shadow: 0 1px 4px rgba(43, 52, 64, .12);
+}
+.wc-icon {
+	flex: none;
+	width: 44px;
+	height: 44px;
+	border-radius: 8px;
+	background: #eef2f6;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+.wc-type-icon {
+	position: absolute;
+	top: 5px;
+	right: 6px;
+	line-height: 0;
+	opacity: .85;
+}
+.wc-text {
+	min-width: 0;
+	padding-right: 16px;
+	overflow-wrap: anywhere;
+}
+.wc-name {
+	display: block;
+	font-weight: 600;
+}
+.wc-type {
+	display: block;
+	margin-top: 2px;
+	font-size: 0.7em;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: #6b7785;
+}
+
+/* color themes (same names as EnemyInfo) */
+.wc-theme-green { border-color: #cde5d6; }
+.wc-theme-green:hover { background: #f6fbf7; }
+.wc-theme-green .wc-icon { background: #e8f5ec; }
+.wc-theme-purple { border-color: #ddd1ee; }
+.wc-theme-purple:hover { background: #f9f7fc; }
+.wc-theme-purple .wc-icon { background: #f0eaf8; }
+.wc-theme-blue { border-color: #cfdff0; }
+.wc-theme-blue:hover { background: #f5f9fd; }
+.wc-theme-blue .wc-icon { background: #e7f0fa; }
+.wc-theme-gold { border-color: #eadfbd; }
+.wc-theme-gold:hover { background: #fdfaf3; }
+.wc-theme-gold .wc-icon { background: #faf3e0; }
+.wc-theme-red { border-color: #efd2cf; }
+.wc-theme-red:hover { background: #fdf7f7; }
+.wc-theme-red .wc-icon { background: #faeceb; }
+.wc-theme-orange { border-color: #efdcc4; }
+.wc-theme-orange:hover { background: #fdf8f2; }
+.wc-theme-orange .wc-icon { background: #fbeedf; }
+.wc-theme-pink { border-color: #eed0e0; }
+.wc-theme-pink:hover { background: #fdf6f9; }
+.wc-theme-pink .wc-icon { background: #f9e9f1; }
+
+@media (max-width: 520px) {
+	.weapon-cards {
+		grid-auto-rows: 1fr;
+		gap: 6px;
+	}
+	.weapon-card {
+		flex-direction: column;
+		justify-content: flex-start;
+		text-align: center;
+		gap: 4px;
+		padding: 8px 4px 6px;
+		min-height: 104px;
+		font-size: 80%;
+	}
+	.wc-text {
+		padding-right: 0;
+	}
+	.wc-type {
+		font-size: 0.62em;
+	}
+}
+/* Template:Table top/styles.css */
+/* Template:Table top/styles.css. Loaded automatically by Template:Table top. */
+
+/* optional wrapper so wide tables scroll sideways on phones */
+.nt-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  min-width: 0;
+  margin: 6px 0 16px;
+}
+
+.nice-table {
+  display: table; /* undo skin's display:block so columns stretch to full width */
+  border-collapse: collapse;
+  width: 100%;
+  margin: 6px 0 16px;
+  font-size: 0.92em;
+  background-color: #fff;
+  border: 1px solid #cfd9e3;
+}
+.nt-scroll .nice-table { margin: 0; }
+
+.nice-table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  padding: 4px 2px 6px;
+}
+.nice-table th {
+  background-color: #eef2f6;
+  color: #3a4656;
+  font-size: 0.9em;
+  font-weight: 700;
+  text-align: left;
+  padding: 6px 10px;
+  border: 1px solid #cfd9e3;
+}
+.nice-table td {
+  padding: 6px 10px;
+  border: 1px solid #dde4ec;
+  vertical-align: top;
+  line-height: 1.4;
+}
+.nice-table tr:nth-child(even) td { background-color: #f8fafc; }
+
+/* sortable headers: keep room on the right so the sort arrow never covers the text */
+.nice-table.sortable th.headerSort {
+  cursor: pointer;
+  padding-right: 24px;
+  background-repeat: no-repeat;
+  background-position: center right 6px;
+  background-size: 11px 15px;
+}
+
+/* extras: add these next to nice-table, for example class="nice-table nt-center" */
+.nice-table.nt-center th,
+.nice-table.nt-center td { text-align: center; }
+.nice-table.nt-firstbold td:first-child { font-weight: 700; }
+.nice-table.nt-compact th,
+.nice-table.nt-compact td { padding: 3px 6px; }
+.nice-table.nt-compact.sortable th.headerSort { padding-right: 20px; }
+.nice-table ul {
+  margin: 0;
+  padding-left: 1.1em;
+  text-align: left;
+}
+.nice-table img { vertical-align: middle; }
+
+@media (max-width: 640px) {
+  .nice-table { font-size: 0.85em; }
+  .nice-table th,
+  .nice-table td { padding: 5px 6px; }
+}</style></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Weapons</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><p>You can randomly obtain weapons from <b>Exploring</b>, with every 10% exploration progress (10%, 20%, 30%, etc.) guarantees a weapon. <a href="Category-Special_weapons.html" title="Category:Special weapons">Special weapons</a> (5* weapons) have a 0.5% drop chance. The weapons you can obtain depends on your world level.</p>
+<nav class="toc" id="toc"><details open><summary>Contents</summary><ul><li style="margin-left:0em"><a href="#World_Level_1">World Level 1</a></li><li style="margin-left:0em"><a href="#World_Level_2">World Level 2</a></li><li style="margin-left:0em"><a href="#World_Level_3">World Level 3</a></li><li style="margin-left:0em"><a href="#World_Level_4">World Level 4</a></li><li style="margin-left:0em"><a href="#World_Level_5">World Level 5</a></li><li style="margin-left:0em"><a href="#World_Level_6">World Level 6</a></li><li style="margin-left:0em"><a href="#World_Level_7">World Level 7</a></li><li style="margin-left:0em"><a href="#World_Level_8">World Level 8</a></li><li style="margin-left:0em"><a href="#Weapon_Special_Ability">Weapon Special Ability</a></li><li style="margin-left:0em"><a href="#Notes">Notes</a></li></ul></details></nav><div class="mw-heading mw-heading2"><h2 id="World_Level_1">World Level 1</h2></div>
+<div class="weapon-cards">
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Dull_Blade.html" title="Dull Blade"><img src="../Textures/Weapons/Weapon_Dull_Blade.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Sword.html" title="Sword"><img src="../Textures/Misc/Icon_Sword.webp" alt="Sword" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Dull_Blade.html" title="Dull Blade">Dull Blade</a></span><span class="wc-type">Sword</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Waster_Greatsword.html" title="Waster Greatsword"><img src="../Textures/Weapons/Weapon_Waster_Greatsword.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Claymore.html" title="Claymore"><img src="../Textures/Misc/Icon_Claymore.webp" alt="Claymore" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Waster_Greatsword.html" title="Waster Greatsword">Waster Greatsword</a></span><span class="wc-type">Claymore</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Beginner's_Protector.html" title="Beginner's Protector"><img src="../Textures/Weapons/Weapon_Beginner's_Protector.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Polearm.html" title="Polearm"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Polearm" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Beginner's_Protector.html" title="Beginner's Protector">Beginner's Protector</a></span><span class="wc-type">Polearm</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Apprentice's_Notes.html" title="Apprentice's Notes"><img src="../Textures/Weapons/Weapon_Apprentice's_Notes.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Catalyst.html" title="Catalyst"><img src="../Textures/Misc/Icon_Catalyst.webp" alt="Catalyst" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Apprentice's_Notes.html" title="Apprentice's Notes">Apprentice's Notes</a></span><span class="wc-type">Catalyst</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Hunter's_Bow.html" title="Hunter's Bow"><img src="../Textures/Weapons/Weapon_Hunters_Bow.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Bow.html" title="Bow"><img src="../Textures/Misc/Icon_Bow.webp" alt="Bow" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Hunter's_Bow.html" title="Hunter's Bow">Hunter's Bow</a></span><span class="wc-type">Bow</span></span></div>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="World_Level_2">World Level 2</h2></div>
+<div class="weapon-cards">
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Silver_Sword.html" title="Silver Sword"><img src="../Textures/Weapons/Weapon_Silver_Sword.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Sword.html" title="Sword"><img src="../Textures/Misc/Icon_Sword.webp" alt="Sword" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Silver_Sword.html" title="Silver Sword">Silver Sword</a></span><span class="wc-type">Sword</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Old_Merc's_Pal.html" title="Old Merc's Pal"><img src="../Textures/Weapons/Weapon_Old_Merc's_Pal.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Claymore.html" title="Claymore"><img src="../Textures/Misc/Icon_Claymore.webp" alt="Claymore" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Old_Merc's_Pal.html" title="Old Merc's Pal">Old Merc's Pal</a></span><span class="wc-type">Claymore</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Otherworldly_Story.html" title="Otherworldly Story"><img src="../Textures/Weapons/Weapon_Otherworldly_Story.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Catalyst.html" title="Catalyst"><img src="../Textures/Misc/Icon_Catalyst.webp" alt="Catalyst" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Otherworldly_Story.html" title="Otherworldly Story">Otherworldly Story</a></span><span class="wc-type">Catalyst</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Seasoned_Hunter's_Bow.html" title="Seasoned Hunter's Bow"><img src="../Textures/Weapons/Weapon_Seasoned_Hunter's_Bow.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Bow.html" title="Bow"><img src="../Textures/Misc/Icon_Bow.webp" alt="Bow" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Seasoned_Hunter's_Bow.html" title="Seasoned Hunter's Bow">Seasoned Hunter's Bow</a></span><span class="wc-type">Bow</span></span></div>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="World_Level_3">World Level 3</h2></div>
+<div class="weapon-cards">
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Fillet_Blade.html" title="Fillet Blade"><img src="../Textures/Weapons/Weapon_Fillet_Blade.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Sword.html" title="Sword"><img src="../Textures/Misc/Icon_Sword.webp" alt="Sword" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Fillet_Blade.html" title="Fillet Blade">Fillet Blade</a></span><span class="wc-type">Sword</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Dark_Iron_Sword.html" title="Dark Iron Sword"><img src="../Textures/Weapons/Weapon_Dark_Iron_Sword.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Sword.html" title="Sword"><img src="../Textures/Misc/Icon_Sword.webp" alt="Sword" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Dark_Iron_Sword.html" title="Dark Iron Sword">Dark Iron Sword</a><sup class="reference" id="cite_ref-1-0"><a href="#cite_note-1">[1]</a></sup></span><span class="wc-type">Sword</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Bloodstained_Greatsword.html" title="Bloodstained Greatsword"><img src="../Textures/Weapons/Weapon_Bloodtainted_Greatsword.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Claymore.html" title="Claymore"><img src="../Textures/Misc/Icon_Claymore.webp" alt="Claymore" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Bloodstained_Greatsword.html" title="Bloodstained Greatsword">Bloodstained Greatsword</a></span><span class="wc-type">Claymore</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Ferrous_Shadow.html" title="Ferrous Shadow"><img src="../Textures/Weapons/Weapon_Ferrous_Shadow.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Claymore.html" title="Claymore"><img src="../Textures/Misc/Icon_Claymore.webp" alt="Claymore" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Ferrous_Shadow.html" title="Ferrous Shadow">Ferrous Shadow</a></span><span class="wc-type">Claymore</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Deathmatch.html" title="Deathmatch"><img src="../Textures/Weapons/Weapon_Deathmatch.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Polearm.html" title="Polearm"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Polearm" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Deathmatch.html" title="Deathmatch">Deathmatch</a></span><span class="wc-type">Polearm</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="White_Tassel.html" title="White Tassel"><img src="../Textures/Weapons/Weapon_White_Tassel.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Polearm.html" title="Polearm"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Polearm" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="White_Tassel.html" title="White Tassel">White Tassel</a></span><span class="wc-type">Polearm</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Halberd.html" title="Halberd"><img src="../Textures/Weapons/Weapon_Halberd.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Polearm.html" title="Polearm"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Polearm" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Halberd.html" title="Halberd">Halberd</a><sup class="reference" id="cite_ref-1-1"><a href="#cite_note-1">[1]</a></sup></span><span class="wc-type">Polearm</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Wilderness_Rod.html" title="Wilderness Rod"><img src="../Textures/Weapons/Item_Wilderness_Rod.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Polearm.html" title="Polearm"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Polearm" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Wilderness_Rod.html" title="Wilderness Rod">Wilderness Rod</a><sup class="reference" id="cite_ref-2-0"><a href="#cite_note-2">[2]</a></sup></span><span class="wc-type">Polearm</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Windtangler.html" title="Windtangler"><img src="../Textures/Weapons/Item_Windtangler.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Polearm.html" title="Polearm"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Polearm" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Windtangler.html" title="Windtangler">Windtangler</a><sup class="reference" id="cite_ref-3-0"><a href="#cite_note-3">[3]</a></sup></span><span class="wc-type">Polearm</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Wishmaker.html" title="Wishmaker"><img src="../Textures/Weapons/Item_Wishmaker.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Polearm.html" title="Polearm"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Polearm" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Wishmaker.html" title="Wishmaker">Wishmaker</a><sup class="reference" id="cite_ref-3-1"><a href="#cite_note-3">[3]</a></sup></span><span class="wc-type">Polearm</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><img src="../Textures/Weapons/Item_Narukawa_Ukai.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Polearm.html" title="Polearm"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Polearm" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a class="new" title="Narukawa Ukai (page does not exist)">Narukawa Ukai</a><sup class="reference" id="cite_ref-3-2"><a href="#cite_note-3">[3]</a></sup></span><span class="wc-type">Polearm</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><img src="../Textures/Weapons/Item_Moonstringer.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Polearm.html" title="Polearm"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Polearm" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a class="new" title="Moonstringer (page does not exist)">Moonstringer</a><sup class="reference" id="cite_ref-3-3"><a href="#cite_note-3">[3]</a></sup></span><span class="wc-type">Polearm</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Emerald_Orb.html" title="Emerald Orb"><img src="../Textures/Weapons/Weapon_Emerald_Orb.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Catalyst.html" title="Catalyst"><img src="../Textures/Misc/Icon_Catalyst.webp" alt="Catalyst" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Emerald_Orb.html" title="Emerald Orb">Emerald Orb</a></span><span class="wc-type">Catalyst</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Pocket_Grimoire.html" title="Pocket Grimoire"><img src="../Textures/Weapons/Weapon_Pocket_Grimoire.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Catalyst.html" title="Catalyst"><img src="../Textures/Misc/Icon_Catalyst.webp" alt="Catalyst" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Pocket_Grimoire.html" title="Pocket Grimoire">Pocket Grimoire</a><sup class="reference" id="cite_ref-1-2"><a href="#cite_note-1">[1]</a></sup></span><span class="wc-type">Catalyst</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Alley_Hunter.html" title="Alley Hunter"><img src="../Textures/Weapons/Weapon_Alley_Hunter.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Bow.html" title="Bow"><img src="../Textures/Misc/Icon_Bow.webp" alt="Bow" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Alley_Hunter.html" title="Alley Hunter">Alley Hunter</a><sup class="reference" id="cite_ref-1-3"><a href="#cite_note-1">[1]</a></sup></span><span class="wc-type">Bow</span></span></div>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="World_Level_4">World Level 4</h2></div>
+<div class="weapon-cards">
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Cool_Steel.html" title="Cool Steel"><img src="../Textures/Weapons/Weapon_Cool_Steel.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Sword.html" title="Sword"><img src="../Textures/Misc/Icon_Sword.webp" alt="Sword" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Cool_Steel.html" title="Cool Steel">Cool Steel</a><sup class="reference" id="cite_ref-4-0"><a href="#cite_note-4">[4]</a></sup></span><span class="wc-type">Sword</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Amenoma_Kageuchi.html" title="Amenoma Kageuchi"><img src="../Textures/Weapons/Weapon_Amenoma_Kageuchi.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Sword.html" title="Sword"><img src="../Textures/Misc/Icon_Sword.webp" alt="Sword" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Amenoma_Kageuchi.html" title="Amenoma Kageuchi">Amenoma Kageuchi</a><sup class="reference" id="cite_ref-1-4"><a href="#cite_note-1">[1]</a></sup></span><span class="wc-type">Sword</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Akuoumaru.html" title="Akuoumaru"><img src="../Textures/Weapons/Weapon_Akuoumaru.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Claymore.html" title="Claymore"><img src="../Textures/Misc/Icon_Claymore.webp" alt="Claymore" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Akuoumaru.html" title="Akuoumaru">Akuoumaru</a></span><span class="wc-type">Claymore</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Debate_Club.html" title="Debate Club"><img src="../Textures/Weapons/Weapon_Debate_Club.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Claymore.html" title="Claymore"><img src="../Textures/Misc/Icon_Claymore.webp" alt="Claymore" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Debate_Club.html" title="Debate Club">Debate Club</a></span><span class="wc-type">Claymore</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="The_Bell.html" title="The Bell"><img src="../Textures/Weapons/Weapon_The_Bell.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Claymore.html" title="Claymore"><img src="../Textures/Misc/Icon_Claymore.webp" alt="Claymore" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="The_Bell.html" title="The Bell">The Bell</a></span><span class="wc-type">Claymore</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Blackcliff_Slasher.html" title="Blackcliff Slasher"><img src="../Textures/Weapons/Weapon_Blackcliff_Slasher.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Claymore.html" title="Claymore"><img src="../Textures/Misc/Icon_Claymore.webp" alt="Claymore" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Blackcliff_Slasher.html" title="Blackcliff Slasher">Blackcliff Slasher</a></span><span class="wc-type">Claymore</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Prototype_Starglitter.html" title="Prototype Starglitter"><img src="../Textures/Weapons/Weapon_Prototype_Starglitter.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Polearm.html" title="Polearm"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Polearm" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Prototype_Starglitter.html" title="Prototype Starglitter">Prototype Starglitter</a></span><span class="wc-type">Polearm</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Staff_of_Homa.html" title="Staff of Homa"><img src="../Textures/Weapons/Weapon_Staff_of_Homa.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Polearm.html" title="Polearm"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Polearm" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Staff_of_Homa.html" title="Staff of Homa">Staff of Homa</a></span><span class="wc-type">Polearm</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Twin_Nephrite.html" title="Twin Nephrite"><img src="../Textures/Weapons/Weapon_Twin_Nephrite.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Catalyst.html" title="Catalyst"><img src="../Textures/Misc/Icon_Catalyst.webp" alt="Catalyst" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Twin_Nephrite.html" title="Twin Nephrite">Twin Nephrite</a></span><span class="wc-type">Catalyst</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Wine_and_Song.html" title="Wine and Song"><img src="../Textures/Weapons/Weapon_Wine_and_Song.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Catalyst.html" title="Catalyst"><img src="../Textures/Misc/Icon_Catalyst.webp" alt="Catalyst" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Wine_and_Song.html" title="Wine and Song">Wine and Song</a><sup class="reference" id="cite_ref-5-0"><a href="#cite_note-5">[5]</a></sup></span><span class="wc-type">Catalyst</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Lost_Prayer_to_the_Sacred_Winds.html" title="Lost Prayer to the Sacred Winds"><img src="../Textures/Weapons/Weapon_Lost_Prayer_to_the_Sacred_Winds.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Catalyst.html" title="Catalyst"><img src="../Textures/Misc/Icon_Catalyst.webp" alt="Catalyst" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Lost_Prayer_to_the_Sacred_Winds.html" title="Lost Prayer to the Sacred Winds">Lost Prayer to the Sacred Winds</a></span><span class="wc-type">Catalyst</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Messenger.html" title="Messenger"><img src="../Textures/Weapons/Weapon_Messenger.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Bow.html" title="Bow"><img src="../Textures/Misc/Icon_Bow.webp" alt="Bow" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Messenger.html" title="Messenger">Messenger</a></span><span class="wc-type">Bow</span></span></div>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="World_Level_5">World Level 5</h2></div>
+<div class="weapon-cards">
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="The_Alley_Flash.html" title="The Alley Flash"><img src="../Textures/Weapons/Weapon_The_Alley_Flash.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Sword.html" title="Sword"><img src="../Textures/Misc/Icon_Sword.webp" alt="Sword" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="The_Alley_Flash.html" title="The Alley Flash">The Alley Flash</a></span><span class="wc-type">Sword</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Earth_Shaker.html" title="Earth Shaker"><img src="../Textures/Weapons/Weapon_Earth_Shaker.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Claymore.html" title="Claymore"><img src="../Textures/Misc/Icon_Claymore.webp" alt="Claymore" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Earth_Shaker.html" title="Earth Shaker">Earth Shaker</a></span><span class="wc-type">Claymore</span></span></div><div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Sacrificial_Greatsword.html" title="Sacrificial Greatsword"><img src="../Textures/Weapons/Weapon_Sacrificial_Greatsword.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Claymore.html" title="Claymore"><img src="../Textures/Misc/Icon_Claymore.webp" alt="Claymore" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Sacrificial_Greatsword.html" title="Sacrificial Greatsword">Sacrificial Greatsword</a></span><span class="wc-type">Claymore</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Dragon's_Bane.html" title="Dragon's Bane"><img src="../Textures/Weapons/Weapon_Dragon's_Bane.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Polearm.html" title="Polearm"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Polearm" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Dragon's_Bane.html" title="Dragon's Bane">Dragon's Bane</a></span><span class="wc-type">Polearm</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Primordial_Jade_Winged-Spear.html" title="Primordial Jade Winged-Spear"><img src="../Textures/Weapons/Weapon_Primordial_Jade_Winged-Spear.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Polearm.html" title="Polearm"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Polearm" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Primordial_Jade_Winged-Spear.html" title="Primordial Jade Winged-Spear">Primordial Jade Winged-Spear</a></span><span class="wc-type">Polearm</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Blackcliff_Agate.html" title="Blackcliff Agate"><img src="../Textures/Weapons/Weapon_Blackcliff_Agate.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Catalyst.html" title="Catalyst"><img src="../Textures/Misc/Icon_Catalyst.webp" alt="Catalyst" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Blackcliff_Agate.html" title="Blackcliff Agate">Blackcliff Agate</a></span><span class="wc-type">Catalyst</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Dawning_Frost.html" title="Dawning Frost"><img src="../Textures/Weapons/Weapon_Dawning_Frost.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Catalyst.html" title="Catalyst"><img src="../Textures/Misc/Icon_Catalyst.webp" alt="Catalyst" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Dawning_Frost.html" title="Dawning Frost">Dawning Frost</a></span><span class="wc-type">Catalyst</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Sacrificial_Jade.html" title="Sacrificial Jade"><img src="../Textures/Weapons/Weapon_Sacrificial_Jade.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Catalyst.html" title="Catalyst"><img src="../Textures/Misc/Icon_Catalyst.webp" alt="Catalyst" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Sacrificial_Jade.html" title="Sacrificial Jade">Sacrificial Jade</a></span><span class="wc-type">Catalyst</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Dodoco_Tales.html" title="Dodoco Tales"><img src="../Textures/Weapons/Weapon_Dodoco_Tales.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Catalyst.html" title="Catalyst"><img src="../Textures/Misc/Icon_Catalyst.webp" alt="Catalyst" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Dodoco_Tales.html" title="Dodoco Tales">Dodoco Tales</a><sup class="reference" id="cite_ref-6-0"><a href="#cite_note-6">[6]</a></sup></span><span class="wc-type">Catalyst</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Compound_Bow.html" title="Compound Bow"><img src="../Textures/Weapons/Weapon_Compound_Bow.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Bow.html" title="Bow"><img src="../Textures/Misc/Icon_Bow.webp" alt="Bow" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Compound_Bow.html" title="Compound Bow">Compound Bow</a></span><span class="wc-type">Bow</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Blackcliff_Warbow.html" title="Blackcliff Warbow"><img src="../Textures/Weapons/Weapon_Blackcliff_Warbow.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Bow.html" title="Bow"><img src="../Textures/Misc/Icon_Bow.webp" alt="Bow" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Blackcliff_Warbow.html" title="Blackcliff Warbow">Blackcliff Warbow</a><sup class="reference" id="cite_ref-6-1"><a href="#cite_note-6">[6]</a></sup></span><span class="wc-type">Bow</span></span></div>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="World_Level_6">World Level 6</h2></div>
+<div class="weapon-cards">
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Blackcliff_Longsword.html" title="Blackcliff Longsword"><img src="../Textures/Weapons/Weapon_Blackcliff_Longsword.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Sword.html" title="Sword"><img src="../Textures/Misc/Icon_Sword.webp" alt="Sword" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Blackcliff_Longsword.html" title="Blackcliff Longsword">Blackcliff Longsword</a></span><span class="wc-type">Sword</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Cinnabar_Spindle.html" title="Cinnabar Spindle"><img src="../Textures/Weapons/Weapon_Cinnabar_Spindle.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Sword.html" title="Sword"><img src="../Textures/Misc/Icon_Sword.webp" alt="Sword" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Cinnabar_Spindle.html" title="Cinnabar Spindle">Cinnabar Spindle</a></span><span class="wc-type">Sword</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Iron_Sting.html" title="Iron Sting"><img src="../Textures/Weapons/Weapon_Iron_Sting.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Sword.html" title="Sword"><img src="../Textures/Misc/Icon_Sword.webp" alt="Sword" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Iron_Sting.html" title="Iron Sting">Iron Sting</a></span><span class="wc-type">Sword</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Serpent_Spine.html" title="Serpent Spine"><img src="../Textures/Weapons/Weapon_Serpent_Spine.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Claymore.html" title="Claymore"><img src="../Textures/Misc/Icon_Claymore.webp" alt="Claymore" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Serpent_Spine.html" title="Serpent Spine">Serpent Spine</a></span><span class="wc-type">Claymore</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Song_of_Broken_Pines.html" title="Song of Broken Pines"><img src="../Textures/Weapons/Weapon_Song_of_Broken_Pines.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Claymore.html" title="Claymore"><img src="../Textures/Misc/Icon_Claymore.webp" alt="Claymore" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Song_of_Broken_Pines.html" title="Song of Broken Pines">Song of Broken Pines</a></span><span class="wc-type">Claymore</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Skyrider_Greatsword.html" title="Skyrider Greatsword"><img src="../Textures/Weapons/Weapon_Skyrider_Greatsword.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Claymore.html" title="Claymore"><img src="../Textures/Misc/Icon_Claymore.webp" alt="Claymore" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Skyrider_Greatsword.html" title="Skyrider Greatsword">Skyrider Greatsword</a><sup class="reference" id="cite_ref-6-2"><a href="#cite_note-6">[6]</a></sup></span><span class="wc-type">Claymore</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Luxurious_Sea-Lord.html" title="Luxurious Sea-Lord"><img src="../Textures/Weapons/Weapon_Luxurious_Sea-Lord.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Claymore.html" title="Claymore"><img src="../Textures/Misc/Icon_Claymore.webp" alt="Claymore" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Luxurious_Sea-Lord.html" title="Luxurious Sea-Lord">Luxurious Sea-Lord</a><sup class="reference" id="cite_ref-7-0"><a href="#cite_note-7">[7]</a></sup></span><span class="wc-type">Claymore</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Favonius_Lance.html" title="Favonius Lance"><img src="../Textures/Weapons/Weapon_Favonius_Lance.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Polearm.html" title="Polearm"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Polearm" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Favonius_Lance.html" title="Favonius Lance">Favonius Lance</a></span><span class="wc-type">Polearm</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Dragonspine_Spear.html" title="Dragonspine Spear"><img src="../Textures/Weapons/Weapon_Dragonspine_Spear.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Polearm.html" title="Polearm"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Polearm" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Dragonspine_Spear.html" title="Dragonspine Spear">Dragonspine Spear</a><sup class="reference" id="cite_ref-6-3"><a href="#cite_note-6">[6]</a></sup></span><span class="wc-type">Polearm</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Eye_of_Perception.html" title="Eye of Perception"><img src="../Textures/Weapons/Weapon_Eye_of_Perception.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Catalyst.html" title="Catalyst"><img src="../Textures/Misc/Icon_Catalyst.webp" alt="Catalyst" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Eye_of_Perception.html" title="Eye of Perception">Eye of Perception</a></span><span class="wc-type">Catalyst</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Rust.html" title="Rust"><img src="../Textures/Weapons/Weapon_Rust.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Bow.html" title="Bow"><img src="../Textures/Misc/Icon_Bow.webp" alt="Bow" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Rust.html" title="Rust">Rust</a></span><span class="wc-type">Bow</span></span></div>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="World_Level_7">World Level 7</h2></div>
+<div class="weapon-cards">
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Kagotsurube_Isshin.html" title="Kagotsurube Isshin"><img src="../Textures/Weapons/Weapon_Kagotsurube_Isshin.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Sword.html" title="Sword"><img src="../Textures/Misc/Icon_Sword.webp" alt="Sword" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Kagotsurube_Isshin.html" title="Kagotsurube Isshin">Kagotsurube Isshin</a></span><span class="wc-type">Sword</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Lion's_Roar.html" title="Lion's Roar"><img src="../Textures/Weapons/Weapon_Lions_Roar.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Sword.html" title="Sword"><img src="../Textures/Misc/Icon_Sword.webp" alt="Sword" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Lion's_Roar.html" title="Lion's Roar">Lion's Roar</a><sup class="reference" id="cite_ref-8-0"><a href="#cite_note-8">[8]</a></sup></span><span class="wc-type">Sword</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Katsuragikiri_Nagamasa.html" title="Katsuragikiri Nagamasa"><img src="../Textures/Weapons/Weapon_Katsuragikiri_Nagamasa.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Claymore.html" title="Claymore"><img src="../Textures/Misc/Icon_Claymore.webp" alt="Claymore" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Katsuragikiri_Nagamasa.html" title="Katsuragikiri Nagamasa">Katsuragikiri Nagamasa</a></span><span class="wc-type">Claymore</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Whiteblind.html" title="Whiteblind"><img src="../Textures/Weapons/Weapon_Whiteblind.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Claymore.html" title="Claymore"><img src="../Textures/Misc/Icon_Claymore.webp" alt="Claymore" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Whiteblind.html" title="Whiteblind">Whiteblind</a><sup class="reference" id="cite_ref-8-1"><a href="#cite_note-8">[8]</a></sup></span><span class="wc-type">Claymore</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Kitain_Cross_Spear.html" title="Kitain Cross Spear"><img src="../Textures/Weapons/Weapon_Kitain_Cross_Spear.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Polearm.html" title="Polearm"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Polearm" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Kitain_Cross_Spear.html" title="Kitain Cross Spear">Kitain Cross Spear</a></span><span class="wc-type">Polearm</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="The_Catch.html" title="The Catch"><img src="../Textures/Weapons/Weapon_The_Catch.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Polearm.html" title="Polearm"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Polearm" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="The_Catch.html" title="The Catch">The Catch</a><sup class="reference" id="cite_ref-7-1"><a href="#cite_note-7">[7]</a></sup></span><span class="wc-type">Polearm</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Hakushin_Ring.html" title="Hakushin Ring"><img src="../Textures/Weapons/Weapon_Hakushin_Ring.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Catalyst.html" title="Catalyst"><img src="../Textures/Misc/Icon_Catalyst.webp" alt="Catalyst" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Hakushin_Ring.html" title="Hakushin Ring">Hakushin Ring</a></span><span class="wc-type">Catalyst</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Prototype_Amber.html" title="Prototype Amber"><img src="../Textures/Weapons/Weapon_Prototype_Amber.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Catalyst.html" title="Catalyst"><img src="../Textures/Misc/Icon_Catalyst.webp" alt="Catalyst" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Prototype_Amber.html" title="Prototype Amber">Prototype Amber</a><sup class="reference" id="cite_ref-8-2"><a href="#cite_note-8">[8]</a></sup></span><span class="wc-type">Catalyst</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Tulaytullah's_Remembrance.html" title="Tulaytullah's Remembrance"><img src="../Textures/Weapons/Weapon_Tulaytullahs_Remembrance.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Catalyst.html" title="Catalyst"><img src="../Textures/Misc/Icon_Catalyst.webp" alt="Catalyst" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Tulaytullah's_Remembrance.html" title="Tulaytullah's Remembrance">Tulaytullah's Remembrance</a></span><span class="wc-type">Catalyst</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Hamayumi.html" title="Hamayumi"><img src="../Textures/Weapons/Weapon_Hamayumi.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Bow.html" title="Bow"><img src="../Textures/Misc/Icon_Bow.webp" alt="Bow" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Hamayumi.html" title="Hamayumi">Hamayumi</a></span><span class="wc-type">Bow</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Mouun's_Moon.html" title="Mouun's Moon"><img src="../Textures/Weapons/Weapon_Mouuns_Moon.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Bow.html" title="Bow"><img src="../Textures/Misc/Icon_Bow.webp" alt="Bow" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Mouun's_Moon.html" title="Mouun's Moon">Mouun's Moon</a><sup class="reference" id="cite_ref-8-3"><a href="#cite_note-8">[8]</a></sup></span><span class="wc-type">Bow</span></span></div>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="World_Level_8">World Level 8</h2></div>
+<div class="weapon-cards">
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Sapwood_Blade.html" title="Sapwood Blade"><img src="../Textures/Weapons/Weapon_Sapwood_Blade.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Sword.html" title="Sword"><img src="../Textures/Misc/Icon_Sword.webp" alt="Sword" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Sapwood_Blade.html" title="Sapwood Blade">Sapwood Blade</a></span><span class="wc-type">Sword</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Forest_Regalia.html" title="Forest Regalia"><img src="../Textures/Weapons/Weapon_Forest_Regalia.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Claymore.html" title="Claymore"><img src="../Textures/Misc/Icon_Claymore.webp" alt="Claymore" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Forest_Regalia.html" title="Forest Regalia">Forest Regalia</a></span><span class="wc-type">Claymore</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Moonpiercer.html" title="Moonpiercer"><img src="../Textures/Weapons/Weapon_Moonpiercer.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Polearm.html" title="Polearm"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Polearm" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Moonpiercer.html" title="Moonpiercer">Moonpiercer</a></span><span class="wc-type">Polearm</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Vortex_Vanquisher.html" title="Vortex Vanquisher"><img src="../Textures/Weapons/Weapon_Vortex_Vanquisher.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Polearm.html" title="Polearm"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Polearm" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Vortex_Vanquisher.html" title="Vortex Vanquisher">Vortex Vanquisher</a></span><span class="wc-type">Polearm</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Crimson_Moon's_Semblance.html" title="Crimson Moon's Semblance"><img src="../Textures/Weapons/Weapon_Crimson_Moons_Semblance.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Polearm.html" title="Polearm"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Polearm" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Crimson_Moon's_Semblance.html" title="Crimson Moon's Semblance">Crimson Moon's Semblance</a></span><span class="wc-type">Polearm</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="Fruit_of_Fulfillment.html" title="Fruit of Fulfillment"><img src="../Textures/Weapons/Weapon_Fruit_of_Fulfillment.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Catalyst.html" title="Catalyst"><img src="../Textures/Misc/Icon_Catalyst.webp" alt="Catalyst" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="Fruit_of_Fulfillment.html" title="Fruit of Fulfillment">Fruit of Fulfillment</a></span><span class="wc-type">Catalyst</span></span></div>
+<div class="weapon-card wc-theme-gray"><span class="wc-icon"><span typeof="mw:File"><a href="King's_Squire.html" title="King's Squire"><img src="../Textures/Weapons/Weapon_Kings_Squire.webp" alt="" width="44" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-type-icon"><span typeof="mw:File"><a href="Bow.html" title="Bow"><img src="../Textures/Misc/Icon_Bow.webp" alt="Bow" width="18" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="wc-text"><span class="wc-name"><a href="King's_Squire.html" title="King's Squire">King's Squire</a></span><span class="wc-type">Bow</span></span></div>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="Weapon_Special_Ability">Weapon Special Ability</h2></div>
+<div class="nt-scroll">
+<table class="nice-table ">
+<tr>
+<th>
+<p>Weapon</p>
+</th>
+<th>
+<p>Ability</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Misc/Icon_Sword.webp" class="mw-file-description"><img src="../Textures/Misc/Icon_Sword.webp" alt="Icon Sword.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Sword.html" title="Sword">Sword</a></p>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Misc/Icon_Claymore.webp" class="mw-file-description"><img src="../Textures/Misc/Icon_Claymore.webp" alt="Icon Claymore.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Claymore.html" title="Claymore">Claymore</a></p>
+</td>
+<td>
+<p>Heavy attack</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Misc/Icon_Polearm.webp" class="mw-file-description"><img src="../Textures/Misc/Icon_Polearm.webp" alt="Icon Polearm.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Polearm.html" title="Polearm">Polearm</a></p>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Misc/Icon_Catalyst.webp" class="mw-file-description"><img src="../Textures/Misc/Icon_Catalyst.webp" alt="Icon Catalyst.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Catalyst.html" title="Catalyst">Catalyst</a></p>
+</td>
+<td>
+<p>Use <a href="Skills.html#Spells" title="Skills#Spells">spell-based skills</a></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Misc/Icon_Bow.webp" class="mw-file-description"><img src="../Textures/Misc/Icon_Bow.webp" alt="Icon Bow.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Bow.html" title="Bow">Bow</a></p>
+</td>
+<td>
+<p>Snipe</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<ol class="references"><li id="cite_note-1"><a href="#cite_ref-1-0">↑</a> Only obtainable from <a href="Abyss.html" title="Abyss">Abyss</a> (<a href="Abyss.html#%F0%9F%8C%80_Spiral_Abyss" title="Abyss#🌀_Spiral_Abyss">🌀 Spiral Abyss</a>).</li><li id="cite_note-2"><a href="#cite_ref-2-0">↑</a> Only obtainable from <a href="../Quests/A_Fishermans_Favor.html" title="A Fisherman's Favor">A Fisherman's Favor (Quest)</a>.</li><li id="cite_note-3"><a href="#cite_ref-3-0">↑</a> Only obtainable from <a href="Fishing.html#Fisherman's_Store" title="Fishing#Fisherman's Store">Fisherman's Store</a>.</li><li id="cite_note-4"><a href="#cite_ref-4-0">↑</a> Only obtainable from <a href="../Quests/Waiting_for_Papa.html" title="Waiting for Papa">Waiting for Papa (Quest)</a>.</li><li id="cite_note-5"><a href="#cite_ref-5-0">↑</a> Only obtainable from <a class="new" title="Magic Test (page does not exist)">Magic Test (Quest)</a>.</li><li id="cite_note-6"><a href="#cite_ref-6-0">↑</a> Only obtainable from <a href="Abyss.html" title="Abyss">Abyss</a> (<a href="Abyss.html#%F0%9F%8F%9B%EF%B8%8F_Ancient_Labyrinth" title="Abyss#🏛️_Ancient_Labyrinth">🏛️ Ancient Labyrinth</a>).</li><li id="cite_note-7"><a href="#cite_ref-7-0">↑</a> Only obtainable from <a href="Fishing.html" title="Fishing">Fishing</a> (<a href="Fishing.html#Fisherman's_Store" title="Fishing#Fisherman's Store">Fisherman's Store</a> or caught whilst fishing).</li><li id="cite_note-8"><a href="#cite_ref-8-0">↑</a> Only obtainable from <a href="Abyss.html" title="Abyss">Abyss</a> (<a href="Abyss.html#%F0%9F%AA%9C_Stairway_to_Heaven" title="Abyss#🪜 Stairway to Heaven">🪜 Stairway to Heaven</a>).</li></ol></div></div><div class="catlinks">Categories: <a href="Category-Main.html">Main</a></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Weapons";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

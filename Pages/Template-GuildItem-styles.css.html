@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Template:GuildItem/styles.css – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Template:GuildItem/styles.css</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">/* Optional wooden board: wrap grids in &amp;lt;div class=&amp;quot;guilditem-board&amp;quot;&amp;gt; */
+.guilditem-board {
+  padding: 12px;
+  background: #6a3f20;
+  background: repeating-linear-gradient(180deg, #7a4a28 0px, #7a4a28 70px, #4a2a14 70px, #4a2a14 74px);
+  border: 6px solid #2a160a;
+  border-radius: 10px;
+}
+
+.guilditem-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 8px 0 16px;
+}
+
+.guilditem {
+  position: relative;
+  box-sizing: border-box;
+  width: 108px;
+  padding: 20px 4px 8px;
+  text-align: center;
+  font-family: &amp;quot;ZhCN&amp;quot;, Georgia, &amp;quot;Palatino Linotype&amp;quot;, serif;
+  line-height: 1.2;
+  color: #5a3d22;
+  background: #ecd5a2;
+  background: radial-gradient(ellipse at 50% 35%, #f6e6bd 0%, #e8cf9c 100%);
+  border-radius: 3px 6px 4px 7px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+.guilditem:hover {
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* gold pin */
+.guilditem-pin {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff0a0, #d9a520 55%, #8a6410);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* fixed-height icon area */
+.guilditem-img {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2px 0;
+}
+.guilditem-img img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* fixed 3-line name area, text starts at the top */
+.guilditem-name {
+  height: 3.6em;
+  margin: 3px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  font-size: 0.8em;
+  font-weight: bold;
+  color: #3b2410;
+}
+.guilditem-name a,
+.guilditem-name a:visited { color: #3b2410; }
+
+/* label on its own line so the number and coin always fit */
+.guilditem-price {
+  font-weight: bold;
+  font-size: 0.8em;
+  white-space: nowrap;
+}
+.guilditem-price-label { display: block; }
+.guilditem-price img { vertical-align: middle; }
+
+.guilditem-stock {
+  margin-top: 2px;
+  font-size: 0.7em;
+  font-weight: bold;
+  color: #9b2a1c;
+  white-space: nowrap;
+}
+
+/* phones: exactly 4 cards per row */
+@media (max-width: 600px) {
+  .guilditem-board { padding: 6px; border-width: 3px; }
+  .guilditem-grid { gap: 5px; }
+  .guilditem {
+    width: calc((100% - 15px) / 4);
+    padding: 17px 2px 6px;
+  }
+  .guilditem-pin {
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+  }
+  .guilditem-img { height: 38px; }
+  .guilditem-name { font-size: 0.64em; }
+  .guilditem-price { font-size: 0.66em; }
+  .guilditem-price img {
+    width: 14px;
+    height: auto;
+  }
+  .guilditem-stock { font-size: 0.6em; }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Template:GuildItem/styles.css";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

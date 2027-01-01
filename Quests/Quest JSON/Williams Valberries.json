@@ -112,7 +112,7 @@
           "label": "Here. Ten Valberry",
           "next": "here10",
           "best": true,
-          "itemReq": "Need 10x[img:../Textures/Items/Valberry_icon.webp]'''Valberry'''"
+          "itemReq": "Need 10x[img:../Textures/Items/Valberry_icon.webp]'''[[Valberry]]'''"
         },
         {
           "label": "Not yet. Still searching",
@@ -152,7 +152,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "10x [img:../Textures/Items/Valberry_icon.webp]'''Valberry'''",
+          "text": "10x [img:../Textures/Items/Valberry_icon.webp]'''[[Valberry]]'''",
           "collapsed": false
         }
       ],

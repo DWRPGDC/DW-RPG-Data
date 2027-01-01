@@ -202,6 +202,35 @@ summary::-webkit-details-marker{display:none}
 .tsub summary::before{content:"▸ ";font-size:9px}
 .tsub[open] summary::before{content:"▾ "}
 .tsub-inner{margin-top:4px}
+.sbr-node{margin:0}
+.sbr-inline{margin-top:5px}
+.sbr-group{margin:5px 0 0 8px;padding-left:10px;position:relative}
+.sbr-kid{position:relative;padding-top:6px}
+.sbr-kid:first-child{padding-top:0}
+.sbr-kid::before{z-index:1;content:"";position:absolute;left:-10px;top:0;bottom:0;border-left:3px solid var(--border2);pointer-events:none}
+.sbr-kid:first-child::before{top:-5px}
+.sbr-kid:last-child::before{bottom:auto;height:23px}
+.sbr-kid::after{z-index:0;content:"";position:absolute;left:-10px;top:21px;width:10px;border-top:2px solid var(--border2);pointer-events:none}
+.sbr-kid:first-child::after{top:15px}
+.sbr-kid:first-child:last-child::before{height:17px}
+.sbr-cont>.sbr-kid::before{border-left:2px dashed #1a5a8a}
+.sbr-cont>.sbr-kid::after{border-top:2px dashed #1a5a8a}
+.sbr-lbl{font-size:12px;font-weight:700;color:var(--text);background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:5px 10px;margin-bottom:3px;white-space:normal;word-break:break-word}
+.sbr-lbl-cont{border-style:dashed}
+.sbr-lbl-best{background:#fff0ee;border-color:#e03020}
+.sbr-group>.sbr-kid-red::before{border-left-color:#e03020;border-left-style:solid;border-left-width:3px}
+.sbr-group>.sbr-kid-best::before{border-left:3px solid;border-image:linear-gradient(to bottom,#e03020 23px,var(--border2) 23px) 1}
+.sbr-group>.sbr-kid-best:first-child::before{border-image:linear-gradient(to bottom,#e03020 21px,var(--border2) 21px) 1}
+.sbr-group>.sbr-kid-best:last-child::before{border-image:linear-gradient(#e03020,#e03020) 1}
+.sbr-group>.sbr-kid-best::after{border-top:2px solid #e03020}
+.sbr-visited{font-size:11px;color:var(--text3);font-style:italic;padding:3px 0;cursor:pointer;text-decoration:underline;text-underline-offset:2px;display:block}
+.sbr-visited:hover{color:var(--gold)}
+.sbr-ref{font-size:10px;font-weight:700;color:#7a5a18;text-transform:uppercase;letter-spacing:.04em;background:#fffaf0;border:1px solid #e3d3a8;border-radius:5px;padding:5px 9px}
+.sbr-scard{display:flex;align-items:center;gap:6px;padding:6px 9px;background:var(--bg2);border:1px solid var(--border2);border-radius:5px;cursor:pointer}
+.sbr-scard:hover{border-color:var(--gold)}
+.sbr-missing{font-size:11px;color:var(--red);padding:3px;font-style:italic}
+.sbr-orphans{margin-top:10px;padding-top:8px;border-top:1px dashed #d4b870;display:flex;flex-direction:column;gap:8px}
+.sbr-orphans-label{font-size:10px;font-weight:700;color:#7a5a18;text-transform:uppercase;letter-spacing:.04em}
 .subchoices{display:flex;flex-direction:column;gap:4px;margin-top:5px}
 .subchoice{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:5px 8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px}
 .subchoice-label{flex:1;min-width:100px;color:var(--text);font-weight:700;word-break:break-word}
@@ -320,14 +349,14 @@ summary::-webkit-details-marker{display:none}
   </div>
 </div>
 <script>
-const scenes={"start":{"id":"start","type":"start","title":"Stone Heart","text":"''The salt flats stretch white and endless under a pale sky. Far ahead, the silhouette of a Statue of Seven rises from the crust, half-buried in mineral dust. You are still a good distance away when the ground ahead begins to move.''\n\n''Two Geo Slimes roll in slow, patient circles around the statue's base. Behind them, an Anemo Samachurl beats its staff against the salt, chanting in a language that makes the wind tug at your sleeves even though the air should be still.''\n\n''They have not seen you yet. But they are between you and the stone.''","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Clear them out","next":"Clear_them_out"},{"label":"No point turning back now","next":"Clear_them_out"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Clear_them_out":{"id":"Clear_them_out","type":"scene","title":"","text":"''You step forward. The crust crunches loud enough to carry. The Geo Slimes stop rolling. The Samachurl's chant breaks off mid-syllable, mask turning toward you, staff raised.''\n\n''The nearest slime pulses once, a dull golden thud through the flats. The second shifts to flank you. The Samachurl clicks its teeth and calls up a gust that scatters salt into your eyes.''\n\n''There is no path to the statue except through them.''","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Defeat the Geo Slimes and Anemo Samachurl blocking the Sal Terrae Statue","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"Fight_the_Slimes_and_Samachurl","label":"Do /rpg again and then click on Fight the Slimes and Samachurl. Defeat 2 [[Geo Slime]]s and 1 [[Anemo Samachurl]]","best":false}],"subScenes":[],"gateSubScenes":false},"Fight_the_Slimes_and_Samachurl":{"id":"Fight_the_Slimes_and_Samachurl","type":"scene","title":"","text":"''The last slime crumbles to pale dust. The Samachurl lets out one long, rattling exhale and collapses into the salt. The wind drops. For a moment the flats are perfectly still.''\n\n''Then, from the lee of the statue, a young woman in layered Liyue opera dress steps into view. She has a folding fan in one hand and a pot of tea gone cold on a stool behind her. She does not look surprised. She looks relieved.''\n\nYun Jin: ''fan snapping shut'' Well fought. I was beginning to wonder whether I would have to handle that myself, and this dress is not made for slime-chasing.\n\n''She gestures toward the weathered stone figure with her fan. Its face is turned toward Liyue like it is still listening for a name no one has spoken in years.''\n\nYun Jin: Have you ever stood this close to a Statue of Seven before?","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Once, far to the west","next":"Once_far_to_the_west"},{"label":"Not like this","next":"Once_far_to_the_west"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Once_far_to_the_west":{"id":"Once_far_to_the_west","type":"scene","title":"","text":"Yun Jin: ''a small, knowing smile'' Then you have felt one Archon's blessing and not the other. This statue was raised for Morax, the Geo Archon. Contracts, endurance, the weight of stone made gentle. ''She taps the fan against her palm.'' Travelers who pray here can carry Geo in their strikes, the same way wind answers those who know how to ask at Windrise.\n\n''Her gaze lifts to the statue's closed hands.''\n\nYun Jin: But this one sleeps. The salt has eaten its voice. I have been trying to wake it properly, not with force. With courtesy.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"How do you wake a statue?","next":"How_do_you_wake_a_statue"},{"label":"Geo power, like Anemo?","next":"How_do_you_wake_a_statue"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"How_do_you_wake_a_statue":{"id":"How_do_you_wake_a_statue","type":"scene","title":"","text":"Yun Jin: Geo is not wind. Wind moves you. Geo holds you. ''She steps closer, voice dropping into the rhythm of explanation.'' When Geo meets fire, ice, water, or lightning in battle, the elements crystallize. Stone rises up around what remains, a shield born from the clash. That is Crystallize. Defense from conflict itself.\n\n''She inclines her head toward the statue.''\n\nYun Jin: Morax's blessing works the same way in spirit. You do not demand it. You present yourself. You offer something the earth here recognizes, and the stone remembers you.\n\n''A beat. She studies your face.''\n\nYun Jin: I think you are ready to try. Will you pray with me?","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"I'll try","next":"I_will_try"},{"label":"Together, then","next":"I_will_try"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"I_will_try":{"id":"I_will_try","type":"scene","title":"","text":"''You stand before the statue with Yun Jin at your side. The salt crust crunches softly underfoot. She sets her fan aside and folds her hands with practiced grace. You mirror her.''\n\n''Silence holds. Then, around Yun Jin's boots, a faint golden light threads up from the flats, steady and warm. The dust near her hem lifts and settles again, as if the ground itself has bowed.''\n\nYun Jin: ''eyes still closed'' There. Morax still hears me.\n\n''She opens one eye and looks at you. Nothing has changed on your side. The statue remains cold, gray, and utterly still.''\n\nYun Jin: ''quiet pause'' ...Hm. That is unusual.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Nothing happened for me","next":"Nothing_happened_for_me"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Nothing_happened_for_me":{"id":"Nothing_happened_for_me","type":"scene","title":"","text":"''You feel no warmth, no weight lifting from your shoulders, no answering pulse in the stone. Yun Jin walks a slow circle around the base, fan trailing at her side, studying the statue's worn features with the focus of a director blocking a scene.''\n\nYun Jin: The blessing is real. I have carried Geo from this place before. ''She stops.'' Which means we skipped a step, not that the stone has gone deaf.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"What step?","next":"What_step"},{"label":"I must have done it wrong","next":"What_step"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"What_step":{"id":"What_step","type":"scene","title":"","text":"Yun Jin: The offering. ''She presses her fingertips together, chagrined in a way that is almost theatrical.'' I was so pleased to find another traveler out here that I forgot the first rule of every good introduction. You do not arrive empty-handed before an Archon.\n\n''She lifts two fingers.''\n\nYun Jin: Sal Terrae knows Noctilucous Jade. The flats hide it beneath the crust, green stone that drinks lamplight. Bring twenty pieces. And five Tails of Boreas, the trophy of the wolf who keeps Wolvendom. Even Morax respected that king of beasts.\n\n''She gestures to the statue's base.''\n\nYun Jin: Lay them here. Pray again. The stone will answer.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Twenty jade and five tails","next":"Twenty_jade_and_five_tails"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Twenty_jade_and_five_tails":{"id":"Twenty_jade_and_five_tails","type":"scene","title":"","text":"Yun Jin: Twenty Noctilucous Jade, five Tails of Boreas. ''She recites it like a line she intends to remember.'' Mine the flats for the jade. The tails you will have to earn from Andrius, if you have not already.\n\n''She picks up her fan and snaps it open once, a soft crack in the dry air.''\n\nYun Jin: I will be here when you return. Some performances only work if the audience arrives at the right moment. This is one of them.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"I'll gather what you need","next":"I_will_gather_what_you_need"},{"label":"Understood. I'll be back","next":"I_will_gather_what_you_need"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"I_will_gather_what_you_need":{"id":"I_will_gather_what_you_need","type":"scene","title":"","text":"''Yun Jin settles back onto her stool with the calm of someone who has already seen the ending of the play. The statue looms above you both, patient and mute, waiting for a gift the earth will recognize.''\n\nYun Jin: ''without looking up'' Do not rush the wolf for his tails, traveler. The stone has waited centuries. It can wait a little longer for you.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Gather 20 Noctilucous Jade and 5 Tails of Boreas for the Sal Terrae Statue","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"gather_20_noc","label":"Do /rpg again and click on Pray at the Statue","best":false}],"subScenes":[],"gateSubScenes":false},"gather_20_noc":{"id":"gather_20_noc","type":"scene","title":"","text":"''You return to the Statue of Seven at Sal Terrae. The afternoon light turns the salt to dull gold. Yun Jin is exactly where you left her, fan resting on her knee, tea still untouched.''\n\nYun Jin: ''rising'' You are back. Did yoNot yet. Still gatherinu bring what the stone asked for?","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Yes. The jade and the tails","next":"Stone_Heart__Blessed_by_the_Geo_Archon","best":true,"itemReq":"Need 20x[img:../Textures/Items/Noctilucous%20Jade_icon.webp]'''Noctilucous Jade''', 5x[img:../Textures/Items/Item_Tail_of_Boreas.webp]'''Tail of Boreas'''"},{"label":"Not yet. Still gathering","next":"Not_yet__Still_gathering"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Not_yet__Still_gathering":{"id":"Not_yet__Still_gathering","type":"scene","title":"","text":"Yun Jin: ''sits again, unhurried'' Then the stage is not set. ''She fans herself once.'' Mine the flats for Noctilucous Jade. Face Andrius for the tails. I am in no rush to leave. This statue has been good company.\n\nYun Jin: Return when your hands are full.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Gather 20 Noctilucous Jade and 5 Tails of Boreas for the Sal Terrae Statue","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Stone_Heart__Blessed_by_the_Geo_Archon":{"id":"Stone_Heart__Blessed_by_the_Geo_Archon","type":"ending","title":"Blessed by the Geo Archon","text":"Yun Jin: ''soft intake of breath'' Good. ''She steps back, giving you the center.'' This is your scene.\n\n''You kneel at the statue's base and arrange the twenty pieces of Noctilucous Jade in a ring of green light against the white salt. The five Tails of Boreas you lay at the center, pale fur stark against stone. For a moment, nothing moves.''\n\nYun Jin: ''whispering'' Introduce yourself. Tell Morax why the earth should know your name.\n\n''You bow your head and pray. The hum begins low, deep in the bedrock, rising through the crust into your bones. The jade glows. Golden dust spirals up from the offering and sinks into your chest, heavy and sure, like a hand steadying your shoulder.''\n\n''When you open your eyes, the world feels anchored. The salt flats no longer seem endless. They seem held.''\n\nYun Jin: ''barely above a breath'' There it is.\n\n''The glow fades, but the weight stays, warm rather than burdensome.''\n\nYun Jin: ''smile breaking through'' Morax has answered. Geo is yours to carry now. The statue will serve you as it serves all who keep their contracts with the earth.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📦 Gave","text":"20x [img:../Textures/Items/Noctilucous%20Jade_icon.webp]'''Noctilucous Jade'''\n5x [img:../Textures/Items/Item_Tail_of_Boreas.webp]'''Tail of Boreas'''","collapsed":false}],"choices":[],"rewards":[{"item":"Silver","qty":50,"icon":""},{"item":"AEXP","qty":80,"icon":""}],"unlocks":"[[Statue of the Seven#Geo|Statue of the Seven (Geo)]]","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false}};
+const scenes={"start":{"id":"start","type":"start","title":"Stone Heart","text":"''The salt flats stretch white and endless under a pale sky. Far ahead, the silhouette of a Statue of Seven rises from the crust, half-buried in mineral dust. You are still a good distance away when the ground ahead begins to move.''\n\n''Two Geo Slimes roll in slow, patient circles around the statue's base. Behind them, an Anemo Samachurl beats its staff against the salt, chanting in a language that makes the wind tug at your sleeves even though the air should be still.''\n\n''They have not seen you yet. But they are between you and the stone.''","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Clear them out","next":"Clear_them_out"},{"label":"No point turning back now","next":"Clear_them_out"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Clear_them_out":{"id":"Clear_them_out","type":"scene","title":"","text":"''You step forward. The crust crunches loud enough to carry. The Geo Slimes stop rolling. The Samachurl's chant breaks off mid-syllable, mask turning toward you, staff raised.''\n\n''The nearest slime pulses once, a dull golden thud through the flats. The second shifts to flank you. The Samachurl clicks its teeth and calls up a gust that scatters salt into your eyes.''\n\n''There is no path to the statue except through them.''","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Defeat the Geo Slimes and Anemo Samachurl blocking the Sal Terrae Statue","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"Fight_the_Slimes_and_Samachurl","label":"Do /rpg again and then click on Fight the Slimes and Samachurl. Defeat 2 [[Geo Slime]]s and 1 [[Anemo Samachurl]]","best":false}],"subScenes":[],"gateSubScenes":false},"Fight_the_Slimes_and_Samachurl":{"id":"Fight_the_Slimes_and_Samachurl","type":"scene","title":"","text":"''The last slime crumbles to pale dust. The Samachurl lets out one long, rattling exhale and collapses into the salt. The wind drops. For a moment the flats are perfectly still.''\n\n''Then, from the lee of the statue, a young woman in layered Liyue opera dress steps into view. She has a folding fan in one hand and a pot of tea gone cold on a stool behind her. She does not look surprised. She looks relieved.''\n\nYun Jin: ''fan snapping shut'' Well fought. I was beginning to wonder whether I would have to handle that myself, and this dress is not made for slime-chasing.\n\n''She gestures toward the weathered stone figure with her fan. Its face is turned toward Liyue like it is still listening for a name no one has spoken in years.''\n\nYun Jin: Have you ever stood this close to a Statue of Seven before?","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Once, far to the west","next":"Once_far_to_the_west"},{"label":"Not like this","next":"Once_far_to_the_west"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Once_far_to_the_west":{"id":"Once_far_to_the_west","type":"scene","title":"","text":"Yun Jin: ''a small, knowing smile'' Then you have felt one Archon's blessing and not the other. This statue was raised for Morax, the Geo Archon. Contracts, endurance, the weight of stone made gentle. ''She taps the fan against her palm.'' Travelers who pray here can carry Geo in their strikes, the same way wind answers those who know how to ask at Windrise.\n\n''Her gaze lifts to the statue's closed hands.''\n\nYun Jin: But this one sleeps. The salt has eaten its voice. I have been trying to wake it properly, not with force. With courtesy.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"How do you wake a statue?","next":"How_do_you_wake_a_statue"},{"label":"Geo power, like Anemo?","next":"How_do_you_wake_a_statue"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"How_do_you_wake_a_statue":{"id":"How_do_you_wake_a_statue","type":"scene","title":"","text":"Yun Jin: Geo is not wind. Wind moves you. Geo holds you. ''She steps closer, voice dropping into the rhythm of explanation.'' When Geo meets fire, ice, water, or lightning in battle, the elements crystallize. Stone rises up around what remains, a shield born from the clash. That is Crystallize. Defense from conflict itself.\n\n''She inclines her head toward the statue.''\n\nYun Jin: Morax's blessing works the same way in spirit. You do not demand it. You present yourself. You offer something the earth here recognizes, and the stone remembers you.\n\n''A beat. She studies your face.''\n\nYun Jin: I think you are ready to try. Will you pray with me?","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"I'll try","next":"I_will_try"},{"label":"Together, then","next":"I_will_try"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"I_will_try":{"id":"I_will_try","type":"scene","title":"","text":"''You stand before the statue with Yun Jin at your side. The salt crust crunches softly underfoot. She sets her fan aside and folds her hands with practiced grace. You mirror her.''\n\n''Silence holds. Then, around Yun Jin's boots, a faint golden light threads up from the flats, steady and warm. The dust near her hem lifts and settles again, as if the ground itself has bowed.''\n\nYun Jin: ''eyes still closed'' There. Morax still hears me.\n\n''She opens one eye and looks at you. Nothing has changed on your side. The statue remains cold, gray, and utterly still.''\n\nYun Jin: ''quiet pause'' ...Hm. That is unusual.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Nothing happened for me","next":"Nothing_happened_for_me"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Nothing_happened_for_me":{"id":"Nothing_happened_for_me","type":"scene","title":"","text":"''You feel no warmth, no weight lifting from your shoulders, no answering pulse in the stone. Yun Jin walks a slow circle around the base, fan trailing at her side, studying the statue's worn features with the focus of a director blocking a scene.''\n\nYun Jin: The blessing is real. I have carried Geo from this place before. ''She stops.'' Which means we skipped a step, not that the stone has gone deaf.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"What step?","next":"What_step"},{"label":"I must have done it wrong","next":"What_step"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"What_step":{"id":"What_step","type":"scene","title":"","text":"Yun Jin: The offering. ''She presses her fingertips together, chagrined in a way that is almost theatrical.'' I was so pleased to find another traveler out here that I forgot the first rule of every good introduction. You do not arrive empty-handed before an Archon.\n\n''She lifts two fingers.''\n\nYun Jin: Sal Terrae knows Noctilucous Jade. The flats hide it beneath the crust, green stone that drinks lamplight. Bring twenty pieces. And five Tails of Boreas, the trophy of the wolf who keeps Wolvendom. Even Morax respected that king of beasts.\n\n''She gestures to the statue's base.''\n\nYun Jin: Lay them here. Pray again. The stone will answer.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Twenty jade and five tails","next":"Twenty_jade_and_five_tails"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Twenty_jade_and_five_tails":{"id":"Twenty_jade_and_five_tails","type":"scene","title":"","text":"Yun Jin: Twenty Noctilucous Jade, five Tails of Boreas. ''She recites it like a line she intends to remember.'' Mine the flats for the jade. The tails you will have to earn from Andrius, if you have not already.\n\n''She picks up her fan and snaps it open once, a soft crack in the dry air.''\n\nYun Jin: I will be here when you return. Some performances only work if the audience arrives at the right moment. This is one of them.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"I'll gather what you need","next":"I_will_gather_what_you_need"},{"label":"Understood. I'll be back","next":"I_will_gather_what_you_need"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"I_will_gather_what_you_need":{"id":"I_will_gather_what_you_need","type":"scene","title":"","text":"''Yun Jin settles back onto her stool with the calm of someone who has already seen the ending of the play. The statue looms above you both, patient and mute, waiting for a gift the earth will recognize.''\n\nYun Jin: ''without looking up'' Do not rush the wolf for his tails, traveler. The stone has waited centuries. It can wait a little longer for you.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Gather 20 Noctilucous Jade and 5 Tails of Boreas for the Sal Terrae Statue","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"gather_20_noc","label":"Do /rpg again and click on Pray at the Statue","best":false}],"subScenes":[],"gateSubScenes":false},"gather_20_noc":{"id":"gather_20_noc","type":"scene","title":"","text":"''You return to the Statue of Seven at Sal Terrae. The afternoon light turns the salt to dull gold. Yun Jin is exactly where you left her, fan resting on her knee, tea still untouched.''\n\nYun Jin: ''rising'' You are back. Did yoNot yet. Still gatherinu bring what the stone asked for?","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Yes. The jade and the tails","next":"Stone_Heart__Blessed_by_the_Geo_Archon","best":true,"itemReq":"Need 20x[img:../Textures/Items/Noctilucous%20Jade_icon.webp]'''[[Noctilucous Jade]]''', 5x[img:../Textures/Items/Item_Tail_of_Boreas.webp]'''[[Tail of Boreas]]'''"},{"label":"Not yet. Still gathering","next":"Not_yet__Still_gathering"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Not_yet__Still_gathering":{"id":"Not_yet__Still_gathering","type":"scene","title":"","text":"Yun Jin: ''sits again, unhurried'' Then the stage is not set. ''She fans herself once.'' Mine the flats for Noctilucous Jade. Face Andrius for the tails. I am in no rush to leave. This statue has been good company.\n\nYun Jin: Return when your hands are full.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Gather 20 Noctilucous Jade and 5 Tails of Boreas for the Sal Terrae Statue","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Stone_Heart__Blessed_by_the_Geo_Archon":{"id":"Stone_Heart__Blessed_by_the_Geo_Archon","type":"ending","title":"Blessed by the Geo Archon","text":"Yun Jin: ''soft intake of breath'' Good. ''She steps back, giving you the center.'' This is your scene.\n\n''You kneel at the statue's base and arrange the twenty pieces of Noctilucous Jade in a ring of green light against the white salt. The five Tails of Boreas you lay at the center, pale fur stark against stone. For a moment, nothing moves.''\n\nYun Jin: ''whispering'' Introduce yourself. Tell Morax why the earth should know your name.\n\n''You bow your head and pray. The hum begins low, deep in the bedrock, rising through the crust into your bones. The jade glows. Golden dust spirals up from the offering and sinks into your chest, heavy and sure, like a hand steadying your shoulder.''\n\n''When you open your eyes, the world feels anchored. The salt flats no longer seem endless. They seem held.''\n\nYun Jin: ''barely above a breath'' There it is.\n\n''The glow fades, but the weight stays, warm rather than burdensome.''\n\nYun Jin: ''smile breaking through'' Morax has answered. Geo is yours to carry now. The statue will serve you as it serves all who keep their contracts with the earth.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📦 Gave","text":"20x [img:../Textures/Items/Noctilucous%20Jade_icon.webp]'''[[Noctilucous Jade]]'''\n5x [img:../Textures/Items/Item_Tail_of_Boreas.webp]'''[[Tail of Boreas]]'''","collapsed":false}],"choices":[],"rewards":[{"item":"Silver","qty":50,"icon":""},{"item":"AEXP","qty":80,"icon":""}],"unlocks":"[[Statue of the Seven#Geo|Statue of the Seven (Geo)]]","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false}};
 const questMeta={"requirement":"Explore Sal Terrae (30%+ exploration) to trigger this quest.","locations":["[[Locations#Sal_Terrae|Sal Terrae]]"],"questType":"special","customTabs":[{"id":"tip1","label":"TIP","color":"#ff0000","content":"You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.","collapsible":true}],"tabOrder":[]};
 const ICONS_OBJ={};
-var WIKI_BASE="https://dawnwineryrpg.miraheze.org/wiki/";
+var WIKI_BASE="../Pages/";
 var WIKI_MODE=true;
 function wikiUrlPart(n){return String(n||"").trim().replace(/ /g,"_").split("/").map(encodeURIComponent).join("/");}
-function wikiPageUrl(n){return WIKI_BASE+wikiUrlPart(n);}
-function wikiFileUrl(n){return WIKI_BASE+"Special:FilePath/"+wikiUrlPart(n);}
+function wikiPageUrl(n){var s=String(n||"").trim(),h="",i=s.indexOf("#");if(i>=0){h="#"+encodeURIComponent(s.slice(i+1).trim().split(" ").join("_"));s=s.slice(0,i).trim();}if(!s)return h||"#";s=s.charAt(0).toUpperCase()+s.slice(1);return "../Pages/"+encodeURIComponent(s.split(/[ _]+/).join("_").split("/").join("-").split(/[:?*|%<>]+/).join("-"))+".html"+h;}
+function wikiFileUrl(n){return "../Textures/Wiki/"+wikiUrlPart(n);}
 function isUrlLike(s){s=String(s||"").trim();return /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(s)||/^(\.\.?\/|\/)/.test(s)||/\.(html?|php)(\?.*)?$/i.test(s);}
 let currentPlayId="start";
 let subVisited={};
@@ -347,8 +376,89 @@ function rewardItemsHtml(rewards,imgW){var h="";(rewards||[]).forEach(function(r
 function getSubNodesJs(sub){if(!Array.isArray(sub.nodes)){sub.nodes=[{id:"node_"+Math.random().toString(36).slice(2,8),text:sub.text||"",dialogues:Array.isArray(sub.dialogues)?sub.dialogues:[],choices:Array.isArray(sub.choices)?sub.choices:[]}];}return sub.nodes;}
 function subNodeLabelJs(node,ix){return (node.name&&node.name.trim())?node.name:"Node "+(ix+1);}
 function subChoicesHtml(node){var out="";if(node.choices&&node.choices.length){out+="<div class=\"bchoices\" style=\"margin-top:6px\">";node.choices.forEach(function(ch){out+="<div class=\"bchoice\"><span class=\"bchoice-arrow\">→</span><span class=\"bchoice-label\">"+(wl(ch.label)||"...")+"</span></div>";});out+="</div>";}if(node.continues&&node.continues.length){out+="<div class=\"bchoices\" style=\"margin-top:6px\">";node.continues.forEach(function(cn){out+="<div class=\"bchoice\" style=\"opacity:.8;border-style:dashed\"><span class=\"bchoice-arrow\">→</span><span class=\"bchoice-label\">"+(wl(cn.label)||"Continue")+"</span></div>";});out+="</div>";}return out;}
-function subScenesCardHtml(s){if(!s.subScenes||!s.subScenes.length)return "";var out="<div class=\"bsubs\">";s.subScenes.forEach(function(sub){var nodes=getSubNodesJs(sub);out+="<details class=\"bsub\" onclick=\"event.stopPropagation()\"><summary class=\"bsub-title\">"+eh(sub.title||"Sub-Scene")+"</summary><div class=\"bsub-inner bsub-nodes\">";nodes.forEach(function(node){out+="<div class=\"bsub-node\">";if(node.name&&node.name.trim())out+="<div class=\"bsub-node-name\">"+eh(node.name)+"</div>";if(node.text)out+="<div class=\"bsub-text\">"+wl(node.text)+"</div>";(node.dialogues||[]).forEach(function(d){out+="<div class=\"dlg-visible\" style=\"margin-top:3px\"><span class=\"dlg-vis-spk\">"+eh(d.speaker||"Objective")+"</span><div class=\"dlg-text\" style=\"border-top:none;padding-top:0\">"+wl(d.text||"")+"</div></div>";});out+="</div>";out+=subChoicesHtml(node);});out+="</div></details>";});out+="</div>";return out;}
-function subScenesTreeHtml(s){if(!s.subScenes||!s.subScenes.length)return "";var out="";s.subScenes.forEach(function(sub){var nodes=getSubNodesJs(sub);out+="<details class=\"tsub\" onclick=\"event.stopPropagation()\"><summary class=\"tsub-title\">"+eh(sub.title||"Sub-Scene")+"</summary><div class=\"tsub-inner tsub-nodes\">";nodes.forEach(function(node){out+="<div class=\"tsub-node\">";if(node.name&&node.name.trim())out+="<div class=\"tsub-node-name\">"+eh(node.name)+"</div>";if(node.text)out+="<div class=\"tsub-text\">"+wl(node.text)+"</div>";(node.dialogues||[]).forEach(function(d){out+="<div class=\"tdlg\" style=\"margin-top:3px\"><span class=\"tdlg-spk\">"+eh(d.speaker||"Objective")+"</span><span class=\"tdlg-txt\">"+wl(d.text||"")+"</span></div>";});out+="</div>";out+=subChoicesHtml(node);});out+="</div></details>";});return out;}
+function subBranchHtml(s,sub,nodeFn,vk){
+var nodes=getSubNodesJs(sub),byId={},seenN={},seenS={},seenU={};
+nodes.forEach(function(n){byId[n.id]=n;});
+function uid(k,x){return ("sbr-"+vk+"-"+k+"-"+(s.id||"")+"-"+(sub.id||"")+"-"+x).replace(/[^\w-]/g,"_");}
+function ref(n){return (n.name&&n.name.trim())?n.name:"Node "+(nodes.indexOf(n)+1);}
+function same(first,id){return "<div class='sbr-visited' onclick='event.stopPropagation();subScroll(&quot;"+id+"&quot;)'>↑ Same as: "+first+"</div>";}
+function lbl(label,isCont,best){return "<div class='sbr-lbl"+(isCont?" sbr-lbl-cont":"")+(best?" sbr-lbl-best":"")+"'>"+label+(best?" <span class='best-route-badge'>⭐ Best Route</span>":"")+"</div>";}
+function miss(t){return "<div class='sbr-missing'>"+t+"</div>";}
+function target(ch,label){
+var t=ch.targetType||"scene";
+if(t==="node"){
+var tn=byId[ch.target];
+if(!tn)return miss("(missing node)");
+if(seenN[tn.id]!==undefined)return "<div class='sbr-ref'>"+eh(ref(tn))+"</div>"+same(seenN[tn.id]||eh(ref(tn)),uid("n",tn.id));
+return branch(tn,label);
+}
+if(t==="sub"){
+var ts=(s.subScenes||[]).filter(function(x){return x.id===ch.target;})[0];
+if(!ts)return miss("(missing sub-scene)");
+if(seenU[ts.id]!==undefined)return "<div class='sbr-scard'><span class='bbadge b-scene'>Sub-scene</span><span class='ttitle'>"+eh(ts.title||"Sub-Scene")+"</span></div>"+same(seenU[ts.id]||eh(ts.title||"Sub-Scene"),uid("u",ts.id));
+seenU[ts.id]=label;
+return "<div class='sbr-scard' id='"+uid("u",ts.id)+"'><span class='bbadge b-scene'>Sub-scene</span><span class='ttitle'>"+eh(ts.title||"Sub-Scene")+"</span></div>";
+}
+var d=ch.target&&scenes[ch.target];
+if(!d)return miss("(no destination)");
+var bc=d.type==="start"?"b-start":d.type==="ending"?"b-ending":"b-scene";
+var bl=d.type==="start"?"Start":d.type==="ending"?"Ending":"Scene";
+var card="<div class='sbr-scard'"+(seenS[d.id]===undefined?" id='"+uid("s",d.id)+"'":"")+" "+subLinkAttr(d.id)+"><span class='bbadge "+bc+"'>"+bl+"</span><span class='ttitle'>"+eh(d.title||d.id)+"</span></div>";
+if(seenS[d.id]!==undefined)return card+same(seenS[d.id]||eh(d.title||d.id),uid("s",d.id));
+seenS[d.id]=label;
+return card;
+}
+function group(list,isCont){
+if(!list.length)return "";
+if(bestRouteMode>0&&list.some(function(c){return c.best;}))list=list.filter(function(c){return c.best;});
+var items=list.map(function(c){
+var l=isCont?(c.label?wl(c.label):"Continue"):(wl(c.label)||"...");
+return lbl(l,isCont,c.best)+target(c,l);
+});
+var cls=isCont?" sbr-cont":"";var bi=-1;list.forEach(function(c,i){if(bi<0&&c.best)bi=i;});
+if(items.length===1)return "<div class='sbr-inline"+cls+"'>"+items[0]+"</div>";
+return "<div class='sbr-group"+cls+"'>"+items.map(function(h,i){return "<div class='sbr-kid"+(i<bi?" sbr-kid-red":(i===bi?" sbr-kid-best":""))+"'>"+h+"</div>";}).join("")+"</div>";
+}
+function branch(node,label){
+seenN[node.id]=label||"";
+var inner=nodeFn(node)+group(node.choices||[],false)+group(node.continues||[],true);
+return "<div class='sbr-node' id='"+uid("n",node.id)+"'>"+inner+"</div>";
+}
+var out="";
+if(nodes.length)out+=branch(nodes[0],"");
+var rest="";
+nodes.forEach(function(n){if(seenN[n.id]===undefined)rest+=branch(n,"");});
+if(rest)out+="<div class='sbr-orphans'><div class='sbr-orphans-label'>Not reached from the first node</div>"+rest+"</div>";
+return out;
+}
+function subLinkAttr(id){return "onclick='event.stopPropagation();go(&quot;"+eh(id)+"&quot;)'";}
+function subScroll(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"nearest"});}
+function subNodeBox(node,k){
+var out="<div class='"+k+"sub-node'>";
+if(node.name&&node.name.trim())out+="<div class='"+k+"sub-node-name'>"+eh(node.name)+"</div>";
+if(node.text)out+="<div class='"+k+"sub-text'>"+wl(node.text)+"</div>";
+(node.dialogues||[]).forEach(function(d){
+if(k==="b")out+="<div class='dlg-visible' style='margin-top:3px'><span class='dlg-vis-spk'>"+eh(d.speaker||"Objective")+"</span><div class='dlg-text' style='border-top:none;padding-top:0'>"+wl(d.text||"")+"</div></div>";
+else out+="<div class='tdlg' style='margin-top:3px'><span class='tdlg-spk'>"+eh(d.speaker||"Objective")+"</span><span class='tdlg-txt'>"+wl(d.text||"")+"</span></div>";
+});
+return out+"</div>";
+}
+function subScenesCardHtml(s){
+if(!s.subScenes||!s.subScenes.length)return "";
+var out="<div class='bsubs'>";
+s.subScenes.forEach(function(sub){
+out+="<details class='bsub' onclick='event.stopPropagation()'><summary class='bsub-title'>"+eh(sub.title||"Sub-Scene")+"</summary><div class='bsub-inner bsub-nodes'>"+subBranchHtml(s,sub,function(n){return subNodeBox(n,"b");},"b")+"</div></details>";
+});
+return out+"</div>";
+}
+function subScenesTreeHtml(s){
+if(!s.subScenes||!s.subScenes.length)return "";
+var out="";
+s.subScenes.forEach(function(sub){
+out+="<details class='tsub' onclick='event.stopPropagation()'><summary class='tsub-title'>"+eh(sub.title||"Sub-Scene")+"</summary><div class='tsub-inner tsub-nodes'>"+subBranchHtml(s,sub,function(n){return subNodeBox(n,"t");},"t")+"</div></details>";
+});
+return out;
+}
 function openPlay(){go(currentPlayId);document.getElementById("sim-modal").classList.add("open");}
 function closePlay(){document.getElementById("sim-modal").classList.remove("open");}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closePlay();});
@@ -740,8 +850,10 @@ function openSub(sceneId,i,nodeId){
   document.getElementById("reward-box").style.display="none";
   document.getElementById("unlocks-box").style.display="none";
   var cEl=document.getElementById("choices");cEl.innerHTML="";
-  (node.choices||[]).forEach(function(ch){
-    var chBtn=document.createElement("button");chBtn.className="choice-btn";
+  var _nb=(node.choices||[]).filter(function(c){return c.best;});
+  var _nv=(bestRouteMode>0&&_nb.length>0)?_nb:(node.choices||[]);
+  _nv.forEach(function(ch){
+    var chBtn=document.createElement("button");chBtn.className="choice-btn"+(ch.best?" best":"");
     var t=ch.targetType||"scene";
     if(t==="node"){
       var targetNode=nodes.filter(function(n){return n.id===ch.target;})[0];
@@ -770,28 +882,31 @@ function openSub(sceneId,i,nodeId){
     } else {
       chBtn.innerHTML="<span class=\"choice-btn-label\">"+(wl(ch.label)||"...")+"</span> <span style=\"font-size:11px\">(no destination)</span>";chBtn.disabled=true;chBtn.style.opacity=".4";
     }
+    if(ch.best&&!chBtn.disabled){chBtn.innerHTML+="<span class=\"choice-btn-badge\">⭐ Best Route</span>";}
     cEl.appendChild(chBtn);
   });
-  (node.continues||[]).forEach(function(cn){
+  var _ncb=(node.continues||[]).filter(function(c){return c.best;});
+  var _ncv=(bestRouteMode>0&&_ncb.length>0)?_ncb:(node.continues||[]);
+  _ncv.forEach(function(cn){
     var ct=cn.targetType||"scene";
-    var cntBtn=document.createElement("button");cntBtn.className="choice-btn";cntBtn.style.cssText="background:#f0f0f0;border-style:dashed";
+    var cntBtn=document.createElement("button");cntBtn.className="choice-btn"+(cn.best?" best":"");cntBtn.style.cssText=cn.best?"border-style:dashed":"background:#f0f0f0;border-style:dashed";
     var clbl=cn.label?wl(cn.label):"Continue";
     if(ct==="node"){
       var cTargetNode=nodes.filter(function(n){return n.id===cn.target;})[0];
       if(cTargetNode){
-        cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>";
+        cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>"+(cn.best?"<span class=\"choice-btn-badge\">⭐ Best Route</span>":"");
         cntBtn.onclick=function(){openSub(sceneId,i,cTargetNode.id);};
         cEl.appendChild(cntBtn);
       }
     } else if(ct==="sub"){
       var cSIdx=-1;(s.subScenes||[]).forEach(function(x,xi){if(x.id===cn.target)cSIdx=xi;});
       if(cSIdx>=0){
-        cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>";
+        cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>"+(cn.best?"<span class=\"choice-btn-badge\">⭐ Best Route</span>":"");
         cntBtn.onclick=function(){openSub(sceneId,cSIdx);};
         cEl.appendChild(cntBtn);
       }
     } else if(cn.target&&scenes[cn.target]){
-      cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>";
+      cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>"+(cn.best?"<span class=\"choice-btn-badge\">⭐ Best Route</span>":"");
       cntBtn.onclick=function(){
         if(!subVisited[sceneId])subVisited[sceneId]={};
         subVisited[sceneId][sub.id]=true;
@@ -963,7 +1078,38 @@ function buildTreeNode(id,isLast,isBestDest,incomingLabel){
     if(s.type==="ending"&&s.unlocks){html+="<div class=\"tunlocks-inline\">🔓 Unlocks: "+wl(s.unlocks)+"</div>";}
     html+="</div>";
   }
-  if(s.choices&&s.choices.length){
+var _mxBest=s.choices?s.choices.filter(function(c){return c.best;}):[];
+var _mxVis=(s.choices&&s.choices.length)?((bestRouteMode>0&&_mxBest.length>0)?_mxBest:s.choices):[];
+var _mxCA=(s.continues||[]).filter(function(c){return c.next&&scenes[c.next];});
+var _mxCB=_mxCA.filter(function(c){return c.best;});
+var _mxC=((bestRouteMode>0)&&_mxCB.length>0)?_mxCB:_mxCA;
+var _mixed=_mxVis.length>0&&_mxC.length>0;
+if(_mixed){
+  var _mItems=[];
+  _mxVis.forEach(function(c){_mItems.push({c:c,k:"choice"});});
+  _mxC.forEach(function(c){_mItems.push({c:c,k:"cont"});});
+  var _mBest=-1;
+  _mItems.forEach(function(it,i){if(it.c.best)_mBest=i;});
+  html+="<div class=\"tchoices"+(_mBest>=0?" has-best":"")+"\">";
+  _mItems.forEach(function(it,i){
+    var c=it.c,last=i===_mItems.length-1;
+    html+="<div class=\"tchoice"+(last?" tchoice-last":"")+(c.best?" best-branch":"")+(it.k==="cont"?" tcont-item":"")+"\">";
+    if(it.k==="cont"){
+      html+="<div class=\"tcontinue-label"+(c.best?" tchoice-best":"")+"\"><span class=\"tcontinue-label-text\">"+(c.label?wl(c.label):"Continues to")+"</span>"+(c.best?" <span class=\"best-route-badge\">⭐ Best Route</span>":"")+"</div>";
+      html+=buildTreeNode(c.next,last,isBestDest||c.best,c.label);
+    } else {
+      var mObjs=(c.objectives&&c.objectives.length)?c.objectives.map(function(obj){return obj.collapsed?"<details style=\"background:var(--bg3);border:1px solid var(--border);border-radius:3px;margin-top:4px;overflow:hidden\"><summary style=\"padding:4px 7px;font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.04em;list-style:none\">"+eh(obj.speaker||"Objective")+"</summary><span style=\"display:block;padding:3px 7px 5px;font-size:11px;color:var(--text2)\">"+wl(obj.text||"")+"</span></details>":"<div class=\"tdlg\" style=\"margin-top:4px\"><span class=\"tdlg-spk\">"+eh(obj.speaker||"Objective")+"</span><span class=\"tdlg-txt\">"+wl(obj.text||"")+"</span></div>";}).join(""):"";
+      html+="<div class=\"tchoice-label"+(c.best?" tchoice-best":"")+"\"><span class=\"tchoice-label-text\">"+(wl(c.label)||"...")+"</span>"+(c.best?" <span class=\"best-route-badge\">⭐ Best Route</span>":"")+((c.itemReq&&c.itemReq.trim())?" <span class=\"tchoice-itemreq\">🔒 "+wl(c.itemReq)+"</span>":"")+"</div>";
+      if(mObjs)html+="<div style=\"margin:2px 0 4px\">"+mObjs+"</div>";
+      if(c.next&&scenes[c.next]){html+=buildTreeNode(c.next,last,c.best,c.label);}
+      else if(c.responseText){html+="<div style=\"font-size:13px;color:var(--text2);padding:3px 4px;line-height:1.5\">"+wl(c.responseText)+"</div>";}
+      else{html+="<div class=\"tmissing\">(no destination)</div>";}
+    }
+    html+="</div>";
+  });
+  html+="</div>";
+}
+  if(!_mixed&&s.choices&&s.choices.length){
     var bestChoices=s.choices.filter(function(c){return c.best;});
     var visibleChoices=bestRouteMode>0&&bestChoices.length>0?bestChoices:s.choices;
     if(visibleChoices.length===1){
@@ -997,7 +1143,7 @@ function buildTreeNode(id,isLast,isBestDest,incomingLabel){
   var _visLen=(s.choices&&s.choices.length)?(bestRouteMode>0&&_bestC.length>0?_bestC.length:s.choices.length):0;
   var _contsAll=(s.continues||[]).filter(function(c){return c.next&&scenes[c.next];});
   var _contsBest=_contsAll.filter(function(c){return c.best;});
-  var _conts=(bestRouteMode>0)&&_contsBest.length>0?_contsBest:_contsAll;
+  var _conts=_mixed?[]:((bestRouteMode>0)&&_contsBest.length>0?_contsBest:_contsAll);
   if(_conts.length>1){
     html+="<div class=\"tchoices tcontinues\" style=\"margin-top:8px\">";
     _conts.forEach(function(c,ci){
@@ -1025,7 +1171,7 @@ function drawTreeLines(){
     });
     var choices=Array.from(group.querySelectorAll(":scope>.tchoice"));
     if(!choices.length)return;
-    var isDashed=group.classList.contains("tcontinues");
+    var groupDashed=group.classList.contains("tcontinues");
     var bestIdx=-1;
     choices.forEach(function(ch,i){if(ch.classList.contains("best-branch"))bestIdx=i;});
     var groupRect=group.getBoundingClientRect();
@@ -1033,6 +1179,7 @@ function drawTreeLines(){
     choices.forEach(function(ch,i){
       var chRect=ch.getBoundingClientRect();
       var stubY=chRect.top-groupRect.top+19;
+      var isDashed=groupDashed||ch.classList.contains("tcont-item");
       var vertColor=isDashed?((bestIdx>=0&&i<=bestIdx)?RED:BLUE):((bestIdx>=0&&i<=bestIdx)?RED:GREY);
       var horizColor=isDashed?((i===bestIdx)?RED:BLUE):((i===bestIdx)?RED:GREY);
       var horizH=(i===bestIdx&&!isDashed)?4:2;

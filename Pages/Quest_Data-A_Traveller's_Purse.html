@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/A Traveller's Purse – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/A Traveller's Purse</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Wyrmrest Valley (40%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Wyrmrest_Valley|Wyrmrest Valley]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;special&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;tip1&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;TIP&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;A Traveller's Purse&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The valley wind cuts harder than the map suggested. Farther along the gravel track, someone has stopped beside a weathered stone marker, one gloved hand on the post for balance.''\n\n''She is old. Not fragile exactly, but careful in the way people become after too many winters on the road. A slim pack sits at her feet. A second strap hangs empty from her shoulder, as if something important used to ride there.''\n\nGreta: ''looking up as you approach'' Easy now. I am not a bandit, and I am not lost. I am only catching my breath.\n\n''Her eyes are sharp behind the frost. She studies your pack the way seasoned travellers always do.''\n\nGreta: Still. If you have a moment, I could use a younger pair of legs. Or at least a younger purse.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Are you all right?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Are_you_all_right&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What do you need?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Are_you_all_right&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;What_makes_that_Purse_special_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;What_makes_that_Purse_special_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Greta: ''almost fond'' Craftsman's trick from over the border. The pouch sits apart from your main pack. Silver in it does not drag the same way. Up to twenty kilograms of coin, riding light.\n\n''She shrugs one shoulder.''\n\nGreta: I used it for years. Then my knees started negotiating every hill, and I started travelling lighter. The spare was insurance. Now it is a gift, if you earn it.\n\nGreta: One hundred and fifty Silver. Fair trade for an old woman and a road that never gets shorter.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll get the Silver&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_bring_you_150_Silver&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_will_bring_you_150_Silver&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_will_bring_you_150_Silver&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Greta: ''nodding once'' Good. I will wait here a while. The marker has better manners than most inns.\n\n''She pulls her coat tighter and watches the ridge line.''\n\nGreta: Take your time. Cold makes people hurry, and hurried people leave Silver where they fall.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring 150 Silver to Greta in Wyrmrest Valley&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Talk_to_Greta&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Talk to Greta&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Are_you_all_right&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Are_you_all_right&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Greta: ''a dry little laugh'' Silver. Always Silver.\n\n''She taps the empty strap with two fingers.''\n\nGreta: My spare purse tore open on the last ridge. Half the coins went skittering into the snow before I could swear properly. I have enough to keep walking. I do not have enough to pay the innkeep at the next warm door without looking foolish.\n\n''She settles back against the marker, unhurried.''\n\nGreta: One hundred and fifty Silver would set me right. Bring me that, and I will not send you off empty-handed. I still have one Purse that works the way it should. Strong stitching. Separate pouch for coin. Keeps the weight off your shoulder where it belongs.\n\nGreta: I am too old to carry two of them, and too stubborn to throw a good thing away. Better it go to someone still climbing mountains on purpose.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll bring you 150 Silver&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_bring_you_150_Silver&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What makes that Purse special?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_makes_that_Purse_special_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Talk_to_Greta&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Talk_to_Greta&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Greta is still by the marker, warming her hands against a tin cup. She looks up when your boots crunch on the gravel.''\n\nGreta: Back already. ''a faint smile'' Did you bring the Silver?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Here. 150 Silver&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;____A_Traveller_s_Purse__Purse_Gifted&amp;quot;,
+          &amp;quot;best&amp;quot;: true,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 150x[img:../Textures/silver.png]'''Silver'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Not yet&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Not_yet&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Not_yet&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Not_yet&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Greta: ''unbothered'' Then gather. I am not going anywhere until my knees forgive me.\n\n''She takes another sip from the tin cup and returns to watching the wind tear frost off the stones.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring 150 Silver to Greta in Wyrmrest Valley&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;____A_Traveller_s_Purse__Purse_Gifted&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;____A_Traveller_s_Purse__Purse_Gifted&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Purse Gifted&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Greta counts the Silver with slow, certain fingers. When she is satisfied, she tucks it away and reaches into her pack.''\n\n''What she brings out is a worn but well-kept purse, leather darkened by years of travel, seams doubled, clasp still bright.''\n\nGreta: ''pressing it into your hands'' There. My spare. Put your Silver in it. Up to twenty kilograms will ride light, separate from the rest of your load.\n\n''She stands, testing her balance, and shoulders her slim pack with a practised shrug.''\n\nGreta: You kept an old woman from haggling at a cold doorway. That is worth more than a speech.\n\n''She sets off down the valley path, slower than most travellers, and steadier than most would expect.''\n\nGreta: ''over her shoulder'' Walk carefully. Dragonspine likes pride more than it likes people.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;150x [img:../Textures/silver.png]'''Silver'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 150,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver Purse (holds up to 20kg of Silver)&amp;quot;,
+          &amp;quot;qty&amp;quot;: 0,
+          &amp;quot;icon&amp;quot;: &amp;quot;👛&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/A Traveller's Purse";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

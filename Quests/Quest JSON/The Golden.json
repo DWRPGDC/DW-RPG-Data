@@ -177,7 +177,7 @@
           "label": "Here. 10 Valberry, 10 Wolfhook, 10 Sweet Flower, 10 Mushroom.",
           "next": "here_stage_one",
           "best": true,
-          "itemReq": "Need 10x[img:../Textures/Items/Valberry_icon.webp]'''Valberry''', 10x[img:../Textures/Items/Wolfhook_icon.webp]'''Wolfhook''', 10x[img:../Textures/Items/Item_Sweet_Flower.webp]'''Sweet Flower''', 10x[img:../Textures/Items/Mushroom_icon.webp]'''Mushroom'''"
+          "itemReq": "Need 10x[img:../Textures/Items/Valberry_icon.webp]'''[[Valberry]]''', 10x[img:../Textures/Items/Wolfhook_icon.webp]'''[[Wolfhook]]''', 10x[img:../Textures/Items/Item_Sweet_Flower.webp]'''[[Sweet Flower]]''', 10x[img:../Textures/Items/Mushroom_icon.webp]'''[[Mushroom]]'''"
         },
         {
           "label": "Not yet. Still gathering.",
@@ -217,7 +217,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "10x [img:../Textures/Items/Valberry_icon.webp]'''Valberry'''\n10x [img:../Textures/Items/Wolfhook_icon.webp]'''Wolfhook'''\n10x [img:../Textures/Items/Item_Sweet_Flower.webp]'''Sweet Flower'''\n10x [img:../Textures/Items/Mushroom_icon.webp]'''Mushroom'''",
+          "text": "10x [img:../Textures/Items/Valberry_icon.webp]'''[[Valberry]]'''\n10x [img:../Textures/Items/Wolfhook_icon.webp]'''[[Wolfhook]]'''\n10x [img:../Textures/Items/Item_Sweet_Flower.webp]'''[[Sweet Flower]]'''\n10x [img:../Textures/Items/Mushroom_icon.webp]'''[[Mushroom]]'''",
           "collapsed": false
         }
       ],
@@ -270,7 +270,7 @@
           "label": "Here. 10 Slime Condensate and 10 Damaged Masks.",
           "next": "here_stage_two",
           "best": true,
-          "itemReq": "Need 10x[img:../Textures/Items/Slime%20Condensate_icon.png]'''Slime Condensate''', 10x[img:../Textures/Items/Damaged_Mask_icon.png]'''Damaged Mask'''"
+          "itemReq": "Need 10x[img:../Textures/Items/Slime%20Condensate_icon.png]'''[[Slime Condensate]]''', 10x[img:../Textures/Items/Damaged_Mask_icon.png]'''[[Damaged Mask]]'''"
         },
         {
           "label": "Still working on it.",
@@ -310,7 +310,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "10x [img:../Textures/Items/Slime%20Condensate_icon.png]'''Slime Condensate'''\n10x [img:../Textures/Items/Damaged_Mask_icon.png]'''Damaged Mask'''",
+          "text": "10x [img:../Textures/Items/Slime%20Condensate_icon.png]'''[[Slime Condensate]]'''\n10x [img:../Textures/Items/Damaged_Mask_icon.png]'''[[Damaged Mask]]'''",
           "collapsed": false
         }
       ],
@@ -363,7 +363,7 @@
           "label": "Here. 20 Vayuda Turquoise Sliver and 10 Vayuda Turquoise Fragment.",
           "next": "here_stage_three",
           "best": true,
-          "itemReq": "Need 20x[img:../Textures/Items/Vayuda_Turquoise_Sliver_icon.webp]'''Vayuda Turquoise Sliver''', 10x[img:../Textures/Items/Vayuda_Turquoise_Fragment_icon.webp]'''Vayuda Turquoise Fragment'''"
+          "itemReq": "Need 20x[img:../Textures/Items/Vayuda_Turquoise_Sliver_icon.webp]'''[[Vayuda Turquoise Sliver]]''', 10x[img:../Textures/Items/Vayuda_Turquoise_Fragment_icon.webp]'''[[Vayuda Turquoise Fragment]]'''"
         },
         {
           "label": "Not yet.",
@@ -403,7 +403,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "20x [img:../Textures/Items/Vayuda_Turquoise_Sliver_icon.webp]'''Vayuda Turquoise Sliver'''\n10x [img:../Textures/Items/Vayuda_Turquoise_Fragment_icon.webp]'''Vayuda Turquoise Fragment'''",
+          "text": "20x [img:../Textures/Items/Vayuda_Turquoise_Sliver_icon.webp]'''[[Vayuda Turquoise Sliver]]'''\n10x [img:../Textures/Items/Vayuda_Turquoise_Fragment_icon.webp]'''[[Vayuda Turquoise Fragment]]'''",
           "collapsed": false
         }
       ],

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Template:MenuBox/styles.css – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Template:MenuBox/styles.css</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">/* Template:MenuBox/styles.css - shared by Template:MenuBox and Template:MenuButton */
+
+/* ---------- buttons (Discord style) ---------- */
+.mbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    vertical-align: top;
+    margin: 0 6px 6px 0;
+    padding: 9px 16px;
+    background: #17181a;
+    border: 2px solid #2e2f33;
+    border-radius: 12px;
+    color: #e3e5e8;
+    font-size: 150%;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: background-color .15s, border-color .15s;
+}
+.mbtn a,
+.mbtn a:visited,
+.mbtn a:hover {
+    color: inherit;
+    text-decoration: none;
+}
+/* make the whole button clickable (icon and padding too) */
+.mbtn a::before {
+    content: &amp;quot;&amp;quot;;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: 10px;
+}
+.mw-parser-output .mbtn a.external,
+.mbtn a.external {
+    background-image: none !important;
+    padding-right: 0;
+}
+.mbtn a.external::after {
+    content: none !important;
+    display: none !important;
+}
+.mbtn img {
+    display: block;
+    max-width: none;
+}
+.mbtn-label {
+    display: inline-block;
+}
+.mbtn:hover { background: #232428; border-color: #3c3d42; }
+
+.mbtn-primary { background: #5865f2; border-color: #7983f5; color: #fff; }
+.mbtn-primary:hover { background: #4752c4; border-color: #6571e0; }
+
+.mbtn-light { background: #f2f3f5; border-color: #dbe4ec; color: #2b3440; }
+.mbtn-light:hover { background: #e3e5e8; border-color: #c9d3dc; }
+
+.mbtn-success { background: #248046; border-color: #3ba55d; color: #fff; }
+.mbtn-success:hover { background: #1a6334; border-color: #2d8a4c; }
+
+.mbtn-danger { background: #da373c; border-color: #ed5a5e; color: #fff; }
+.mbtn-danger:hover { background: #a12d2f; border-color: #c24246; }
+
+/* ---------- box that holds the buttons ---------- */
+.mbox {
+    margin: 10px 0;
+    background: #fff;
+    border: 1px solid #dbe4ec;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.mbox-title {
+    padding: 8px 14px;
+    background: #eef2f6;
+    border-bottom: 1px solid #dbe4ec;
+    color: #2b3440;
+    font-weight: 700;
+}
+.mbox-intro {
+    padding: 12px 14px 0;
+    line-height: 1.5;
+}
+.mbox-intro:last-child {
+    padding-bottom: 12px;
+}
+.mbox-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 12px;
+}
+/* MediaWiki wraps the buttons in a paragraph; let them be the grid items */
+.mbox-body p {
+    display: contents;
+}
+.mbox-body br {
+    display: none;
+}
+/* buttons inside a box: all the same size, fill their cell */
+.mbox-body .mbtn {
+    display: flex;
+    box-sizing: border-box;
+    min-height: 52px;
+    margin: 0;
+}
+.mbox-body .mbtn-label {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+/* wide button (|wide=yes): stretches across the whole row, content centered */
+.mbox-body .mbtn-wide {
+    grid-column: 1 / -1;
+    justify-content: center;
+}
+.mbox-body .mbtn-wide .mbtn-label {
+    flex: 0 1 auto;
+}
+/* landscape / PC: 2 columns */
+@media (min-width: 600px) {
+    .mbox-body {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* box colors (same names as EnemyInfo); gray is the default */
+.mbox-theme-green { border-color: #cde5d6; }
+.mbox-theme-green .mbox-title { background: #e8f5ec; border-bottom-color: #cde5d6; }
+.mbox-theme-purple { border-color: #ddd1ee; }
+.mbox-theme-purple .mbox-title { background: #f0eaf8; border-bottom-color: #ddd1ee; }
+.mbox-theme-blue { border-color: #cfdff0; }
+.mbox-theme-blue .mbox-title { background: #e7f0fa; border-bottom-color: #cfdff0; }
+.mbox-theme-gold { border-color: #eadfbd; }
+.mbox-theme-gold .mbox-title { background: #faf3e0; border-bottom-color: #eadfbd; }
+.mbox-theme-red { border-color: #efd2cf; }
+.mbox-theme-red .mbox-title { background: #faeceb; border-bottom-color: #efd2cf; }
+.mbox-theme-orange { border-color: #efdcc4; }
+.mbox-theme-orange .mbox-title { background: #fbeedf; border-bottom-color: #efdcc4; }
+.mbox-theme-pink { border-color: #eed0e0; }
+.mbox-theme-pink .mbox-title { background: #f9e9f1; border-bottom-color: #eed0e0; }</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Template:MenuBox/styles.css";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

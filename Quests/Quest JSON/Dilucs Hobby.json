@@ -98,7 +98,7 @@
           "label": "Here. 5 Perfect Chicken Mushroom Skewer and 20 Sweet Flowers",
           "next": "winery_open",
           "best": true,
-          "itemReq": "Need 5x[img:../Textures/Items/Foods/Item_Chicken-Mushroom_Skewer.webp]'''Chicken Mushroom Skewer''', 20x[img:../Textures/Items/Item_Sweet_Flower.webp]'''Sweet Flower'''"
+          "itemReq": "Need 5x[img:../Textures/Items/Foods/Item_Chicken-Mushroom_Skewer.webp]'''[[Chicken Mushroom Skewer]]''', 20x[img:../Textures/Items/Item_Sweet_Flower.webp]'''[[Sweet Flower]]'''"
         },
         {
           "label": "Still working on it",
@@ -138,7 +138,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "5x [img:../Textures/Items/Foods/Item_Chicken-Mushroom_Skewer.webp]'''Chicken Mushroom Skewer'''\n20x [img:../Textures/Items/Item_Sweet_Flower.webp]'''Sweet Flower'''",
+          "text": "5x [img:../Textures/Items/Foods/Item_Chicken-Mushroom_Skewer.webp]'''[[Chicken Mushroom Skewer]]'''\n20x [img:../Textures/Items/Item_Sweet_Flower.webp]'''[[Sweet Flower]]'''",
           "collapsed": false
         }
       ],

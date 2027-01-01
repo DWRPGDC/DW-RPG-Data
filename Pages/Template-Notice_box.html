@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Template:Notice box – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Template:Notice box</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><p>Base for notice boxes such as <a href="Template-Stub.html" title="Template:Stub">Template:Stub</a> and <a href="Template-Past_cycle.html" title="Template:Past cycle">Template:Past cycle</a>. Normally you don't use this directly.</p>
+<div class="mw-heading mw-heading2"><h2 id="Usage">Usage</h2></div>
+<p><pre>
+{{Notice box|type=info|title=Note|text=Your message here.}}
+{{Notice box|type=warning|title=Heads up|collapsible=yes|text=Starts open, can be folded.}}
+{{Notice box|type=stub|title=Details|collapsed=yes|text=Starts folded, click to open.}}
+</pre></p>
+<ul><li>
+<code>type</code>: <code>info</code> (blue, default), <code>stub</code> (yellow), <code>warning</code> (red) or <code>ended</code> (grey), <code>abandoned</code> (brown), <code>note</code> (purple), <code>tip</code> (teal), <code>success</code> (green), <code>question</code> (cyan), <code>event</code> (pink), <code>spoiler</code> (indigo) or <code>danger</code> (dark red).
+</li><li>
+<code>icon</code>: optional emoji or small image to replace the default icon, e.g. <code>icon=🔥</code>.
+</li><li>
+<code>title</code>: optional bold line above the message. If the box is collapsible and you leave this out, it says "Details".
+</li><li>
+<code>text</code>: the message. Always write <code>text=</code> if the message contains an equals sign.
+</li><li>
+<code>collapsible</code>: put <code>yes</code> to let readers fold the message. It starts open.
+</li><li>
+<code>collapsed</code>: put <code>yes</code> to make it collapsible and start folded. Leave both out for a normal box. Don't write <code>=no</code>, since any value counts as on.
+</li></ul>
+<p>The colors and icons come from <a href="Template-Notice_box-styles.css.html" title="Template:Notice box/styles.css">Template:Notice box/styles.css</a>.</p></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Template:Notice box";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

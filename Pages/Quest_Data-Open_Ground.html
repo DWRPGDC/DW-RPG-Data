@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/Open Ground – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/Open Ground</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Mingyun Village (5%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Mingyun_Village|Mingyun Village]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;special&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;tip1&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;TIP&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;,
+        &amp;quot;collapsible&amp;quot;: true
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Open Ground&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Beyond the square, where Lin's marketplace trays catch what little dust-free sun reaches Mingyun, a narrow path dips behind the last intact wall.''\n\n''There, five small plots sit like stubborn memories. Weeds claim most of them. One corner has been scraped clear by hand. An old man kneels there with a broken hoe, testing the soil as if arguing with it.''\n\nBao: ''without standing'' Traveller. You smelled of fresh seeds a street away. Lin's work, I expect.\n\n''He taps the cracked hoe blade. It rings wrong.''\n\nBao: These plots used to feed the miners. Then the mines quieted, the people left, and the weeds learned patience. I stayed. Patience is cheaper than moving.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;You're still farming out here?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;You_re_still_farming_out_here_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What happened to the tools?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_s_stopping_you_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;You_re_still_farming_out_here_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;You_re_still_farming_out_here_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Bao: ''short laugh'' Farming is a grand word for arguing with dirt. But yes. A little. Enough to remember why the village was more than ore carts.\n\n''He looks across the five plots, measuring what could grow if the ground were open again.''\n\nBao: Lin stocks seeds now. That is half the work. The other half is having somewhere honest to plant them.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What's stopping you?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_s_stopping_you_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;What_s_stopping_you_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;What_s_stopping_you_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Bao: ''lifts the hoe'' This. And the fence braces. And every other tool that spent twenty winters learning to fail.\n\n''He scrapes a line of soil with his palm instead.''\n\nBao: I can clear weeds with my hands. I cannot remake an edge without iron. Eight Iron Chunks would do it. Hoe, braces, one spare spike for the path posts.\n\n''He studies you the way miners study someone who might still care about rock.''\n\nBao: Bring me that iron and we can talk about opening these five plots. Watering, planting, arguing with dirt. One step at a time.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Eight Iron Chunks. I'll get them&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Eight_Iron_Chunks__I_ll_get_them&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Why open the farm to a stranger?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Why_open_the_farm_to_a_stranger_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Eight_Iron_Chunks__I_ll_get_them&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Eight_Iron_Chunks__I_ll_get_them&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Bao: ''nods once'' Good. I will keep the clear corner from growing over while you dig.\n\n''He points toward the ridge path without looking up.''\n\nBao: Iron Chunks. Eight. Do not bring me rust and call it charity.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring 8 Iron Chunks to Bao at the Mingyun Village farm plots&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Talk_to_Bao&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Talk to Bao&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Why_open_the_farm_to_a_stranger_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Why_open_the_farm_to_a_stranger_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Bao: Because strangers leave. Plots do not. ''gestures at the scraped corner'' If you plant here, you tend here. That is the contract. Lin sells the seed. I keep the ground. You do the middle part if you want food that did not come out of a chest.\n\n''He sets the broken hoe aside with surprising gentleness.''\n\nBao: Also, my knees are tired of doing all three jobs alone.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Understood. I'll bring the iron&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Eight_Iron_Chunks__I_ll_get_them&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Talk_to_Bao&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Talk_to_Bao&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Bao is binding a loose fence rail with twine, still kneeling as if standing would waste a full conversation.''\n\nBao: Back already? Or just checking whether the weeds won?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Here. 8 Iron Chunks&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Here__8_Iron_Chunks_&amp;quot;,
+          &amp;quot;best&amp;quot;: true,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 8x[img:../Textures/Items/Iron Chunk_icon.png]'''[[Iron Chunk]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still gathering&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Still_gathering&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Still_gathering&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Still_gathering&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Bao: ''grunts'' Then gather. Dirt waits. Tools do not invent themselves.\n\n''He returns to the twine. The cleared corner stays stubbornly empty for you.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring 8 Iron Chunks to Bao at the Mingyun Village farm plots&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Here__8_Iron_Chunks_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Here__8_Iron_Chunks_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Bao takes the Iron Chunks one by one, weighing each against his palm the way old mine hands still do.''\n\nBao: Enough. ''a quiet satisfaction'' Edge for the hoe. Braces for the fence. Spike for the post that always leans west.\n\n''He sets the chunks beside the broken blade, then presses two fingers into the scraped soil and frowns.''\n\nBao: Tools will open the ground. They will not tell me if the ground is still willing. These plots have slept under weed and dust too long. Before I trust seed to them, I want living flowers in my hands. Proof the soil still remembers softness.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;8x [img:../Textures/Items/Iron Chunk_icon.png]'''[[Iron Chunk]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What do you need?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_do_you_need_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Flowers? From where?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_do_you_need_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;What_do_you_need_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;What_do_you_need_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Bao: Five of each. Sweet Flower. Windwheel Aster. Small Lamp Grass. Valberry. Cecilia.\n\n''He counts them on weathered fingers without apology for the list.''\n\nBao: Gather them wild if you must. Buy seeds from Lin and grow them yourself if you are patient. I do not care how they arrive, only that they arrive fresh.\n\n''He brushes dirt from his palm.''\n\nBao: When I have all five kinds, five apiece, these plots open to you. Until then, the farm stays closed. Bad soil teaches expensive lessons.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Five of each. I'll bring them&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Five_of_each__I_ll_bring_them&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Sweet Flower, Aster, Lamp Grass, Valberry, Cecilia&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Five_of_each__I_ll_bring_them&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Five_of_each__I_ll_bring_them&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Five_of_each__I_ll_bring_them&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Bao: ''already turning back to the hoe edge'' Good. I will finish the braces while you walk.\n\n''He glances once at the five empty plots.''\n\nBao: Do not bruise them into pulp on the road. I need flowers, not confessions.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring Bao 5 Sweet Flower, 5 Windwheel Aster, 5 Small Lamp Grass, 5 Valberry, and 5 Cecilia&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Deliver_flowers_to_Bao&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Deliver flowers to Bao&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Deliver_flowers_to_Bao&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Deliver_flowers_to_Bao&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Bao has fitted a new blade onto the old hoe. The fence rail stands straighter than before. He looks up as you approach.''\n\nBao: Well? Did the hills give you flowers, or only opinions?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Here. 5 of each flower&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;__Open_Ground__Farm_Opened&amp;quot;,
+          &amp;quot;best&amp;quot;: true,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 5x[img:../Textures/Items/Item_Sweet_Flower.webp]'''[[Sweet Flower]]''', 5x[img:../Textures/Items/Windwheel Aster_icon.png]'''[[Windwheel Aster]]''', 5x[img:../Textures/Items/Small Lamp Grass_icon.png]'''[[Small Lamp Grass]]''', 5x[img:../Textures/Items/Valberry_icon.webp]'''[[Valberry]]''', 5x[img:../Textures/Items/Cecilia_icon.webp]'''[[Cecilia]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still gathering&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Still_gathering_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Still_gathering_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Still_gathering_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Bao: ''grunts'' Then keep walking. Lin's stall and the ridges around Mingyun both grow answers if you look long enough.\n\n''He scrapes another weed from the cleared corner and waits.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring Bao 5 Sweet Flower, 5 Windwheel Aster, 5 Small Lamp Grass, 5 Valberry, and 5 Cecilia&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;__Open_Ground__Farm_Opened&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;__Open_Ground__Farm_Opened&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Farm Opened&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Bao lays the flowers in five neat rows along the plot edge, checking colour and stem the way he checked iron.''\n\nBao: Sweet Flower soft. Aster stubborn. Lamp Grass stubborn in a different direction. Valberry sharp. Cecilia proud. ''nods'' The soil will take seed after this.\n\n''He gathers the flowers into a cloth and tucks them beside the repaired tools.''\n\nBao: They are yours to work now. Plant what Lin sells. Water when the soil goes pale. Harvest when the ground is ready, not when you are impatient.\n\n''Somewhere behind him, a length of fence finally stands upright.''\n\nBao: Welcome to the Mingyun Village Farm. Try not to plant shoes.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;5x [img:../Textures/Items/Item_Sweet_Flower.webp]'''[[Sweet Flower]]'''\n5x [img:../Textures/Items/Windwheel Aster_icon.png]'''[[Windwheel Aster]]'''\n5x [img:../Textures/Items/Small Lamp Grass_icon.png]'''[[Small Lamp Grass]]'''\n5x [img:../Textures/Items/Valberry_icon.webp]'''[[Valberry]]'''\n5x [img:../Textures/Items/Cecilia_icon.webp]'''[[Cecilia]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 50,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 200,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;[[Farm]]&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/Open Ground";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

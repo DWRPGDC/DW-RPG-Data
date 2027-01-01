@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Template:ShopCard – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"><style>/* Template:ShopCard/styles.css */
+/* wooden wall + floor: wrap cards in <div class="shopcard-board"> */
+.shopcard-board {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  padding: 18px 12px 14px;
+  background: #4b2f1b;
+  background: repeating-linear-gradient(90deg, #4b2f1b 0px, #5a3a22 38px, #3f2615 38px, #3f2615 41px);
+  border-bottom: 14px solid #3a332e;
+  border-radius: 6px;
+}
+
+.shopcard {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 132px;
+  font-family: "ZhCN", Georgia, "Palatino Linotype", serif;
+  text-align: center;
+}
+
+/* item sits on the roof, drawn above the crate */
+.shopcard-icon {
+  flex: none;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 52px;
+  margin-bottom: -15px;
+  line-height: 0;
+}
+
+/* slanted roof: narrow at the back, full width at the front */
+.shopcard-rim {
+  flex: none;
+  box-sizing: content-box;
+  width: calc(100% - 24px);
+  height: 0;
+  margin: 0 auto;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-bottom: 16px solid #9a6a38;
+}
+
+/* crate front, stretches to match the tallest card in the row */
+.shopcard-box {
+  flex: 1;
+  display: flex;
+  padding: 12px 6px;
+  background: #b3804a;
+  background: linear-gradient(180deg, #b07c46 0%, #c28c52 100%);
+  border-left: 7px solid #8a5a2c;
+  border-right: 7px solid #8a5a2c;
+}
+
+/* chalkboard sign */
+.shopcard-sign {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 3px 7px;
+  background: #343a3a;
+  border: 3px solid #96642f;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px #262b2b;
+  line-height: 1.2;
+}
+
+/* fixed 2-line name area, text starts at the top */
+.shopcard-name {
+  height: 2.4em;
+  overflow: hidden;
+  font-size: 0.85em;
+  font-weight: bold;
+  color: #f3efe4;
+}
+.shopcard-name a,
+.shopcard-name a:visited { color: #f3efe4; }
+
+/* "Price:" label */
+.shopcard-label {
+  margin-top: 2px;
+  font-size: 0.8em;
+  font-weight: bold;
+  color: #f3efe4;
+}
+
+/* price range + coin, always one line */
+.shopcard-price {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 1.6em;
+  margin-top: 2px;
+  font-size: 1em;
+  font-weight: bold;
+  color: #f3efe4;
+  white-space: nowrap;
+}
+.shopcard-price img { flex: none; }
+
+.shopcard-stock {
+  margin-top: 3px;
+  font-size: 0.72em;
+  font-weight: bold;
+  color: #b9bdb5;
+  white-space: nowrap;
+}
+
+/* phones: 4 cards per row */
+@media (max-width: 600px) {
+  .shopcard-board { gap: 6px; padding: 12px 6px 8px; border-bottom-width: 10px; }
+  .shopcard { width: calc((100% - 18px) / 4); }
+  .shopcard-icon { height: 36px; margin-bottom: -10px; }
+  .shopcard-icon img { width: 36px; height: 36px; }
+  .shopcard-rim {
+    width: calc(100% - 12px);
+    border-left-width: 6px;
+    border-right-width: 6px;
+    border-bottom-width: 10px;
+  }
+  .shopcard-box { padding: 6px 2px; border-width: 0 4px; }
+  .shopcard-sign { padding: 4px 1px 5px; border-width: 2px; }
+  .shopcard-name {
+    height: 3.6em;
+    font-size: 0.6em;
+  }
+  .shopcard-label {
+    font-size: 0.55em;
+    letter-spacing: -0.3px;
+  }
+  .shopcard-price {
+    gap: 2px;
+    font-size: 0.6em;
+    letter-spacing: -0.5px;
+  }
+  .shopcard-price img { width: 10px; height: auto; }
+  .shopcard-stock {
+    font-size: 0.5em;
+    letter-spacing: -0.3px;
+  }
+}
+
+/* ===== black market theme =====
+   wrap cards in <div class="shopcard-board shopcard-board-black">
+   and add theme=black to each {{ShopCard}} */
+.shopcard-board-black {
+  background: #1d1c21;
+  background: repeating-linear-gradient(90deg, #1d1c21 0px, #232227 38px, #17161b 38px, #17161b 41px);
+  border-bottom-color: #2b2830;
+}
+
+.shopcard-black .shopcard-rim {
+  border-bottom-color: #221f27;
+}
+
+.shopcard-black .shopcard-box {
+  background: #514c59;
+  background: linear-gradient(180deg, #514c59 0%, #58535f 100%);
+  border-left-color: #433e4b;
+  border-right-color: #433e4b;
+}
+
+.shopcard-black .shopcard-sign {
+  background: #262529;
+  border-color: #6d6077;
+  box-shadow: inset 0 0 0 2px #1b1a1e;
+}
+
+.shopcard-black .shopcard-stock {
+  color: #b3afba;
+}</style></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Template:ShopCard</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><div class="mw-heading mw-heading2"><h2 id="Usage">Usage</h2></div>
+<p><pre>
+{{ShopCard|Item name|min price|max price|min stock|max stock|icon=Icon file.webp}}
+</pre>
+Optional: <code>currency=</code>, <code>imgsize=</code>, <code>theme=black</code> (black market look).</p>
+Wrap cards in <code>&lt;div class="shopcard-board"&gt; ... &lt;/div&gt;</code>, or use <code><div class="shopcard-board">...</div></code>.
+<p>For the black market theme, use <code>&lt;div class="shopcard-board shopcard-board-black"&gt;</code> and add <code>theme=black</code> to each card.</p></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Template:ShopCard";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

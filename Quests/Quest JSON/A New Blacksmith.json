@@ -125,7 +125,7 @@
           "label": "I've got iron for you, from Aldric.",
           "next": "I_ve_got_iron_for_you__from_Aldric_",
           "best": true,
-          "itemReq": "Need 10x[img:../Textures/Items/Iron%20Chunk_icon.png]'''Iron Chunk'''"
+          "itemReq": "Need 10x[img:../Textures/Items/Iron%20Chunk_icon.png]'''[[Iron Chunk]]'''"
         },
         {
           "label": "Sorry to bother you",
@@ -201,7 +201,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "10x [img:../Textures/Items/Iron%20Chunk_icon.png]'''Iron Chunk'''",
+          "text": "10x [img:../Textures/Items/Iron%20Chunk_icon.png]'''[[Iron Chunk]]'''",
           "collapsed": false
         }
       ],
@@ -218,7 +218,7 @@
           "icon": ""
         }
       ],
-      "unlocks": "[[Blacksmith]]",
+      "unlocks": "[[Blacksmith#Mondstadt|Blacksmith]]",
       "requirement": ""
     }
   }

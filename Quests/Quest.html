@@ -1,231 +1,501 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quest</title>
-<script>(function(){var d=localStorage.getItem("wiki-dark");if(d==="1")document.documentElement.setAttribute("data-dark","1");})();</script>
-<style>
-:root{--bg:#ffffff;--bg2:#f5f5f5;--bg3:#ebebeb;--border:#ddd;--border2:#ccc;--text:#1a1a1a;--text2:#444;--text3:#888;--gold:#7a5c10;--gold-bg:#f9f3e3;--gold-border:#d4b870}
-[data-dark="1"]{--bg:#1a1a1a;--bg2:#242424;--bg3:#2e2e2e;--border:#3a3a3a;--border2:#444;--text:#e8e8e8;--text2:#bbb;--text3:#777;--gold:#c9a84c;--gold-bg:#2a2010;--gold-border:#6b5010}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:sans-serif;font-size:14px;min-height:100vh}
-#topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 24px 8px;position:sticky;top:0;z-index:10}
-#topbar-title{font-family:Georgia,serif;font-size:18px;color:var(--gold);letter-spacing:.04em;margin-bottom:8px;text-decoration:none;display:inline-block}
-#topbar-title:hover{opacity:.75}
-#topbar-bottom{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#topbar-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.nav-page-btn{display:inline-block;padding:6px 14px;background:var(--gold-bg);border:1px solid var(--gold-border);border-radius:5px;font-size:12px;font-weight:700;color:var(--gold);text-decoration:none;letter-spacing:.04em;transition:background .12s,box-shadow .12s}.nav-page-btn:hover{background:var(--gold);color:#fff8ee;box-shadow:0 2px 8px rgba(122,92,16,.18)}
-#search-wrap{position:relative;width:220px;margin-left:auto}
-#search{width:100%;border:1px solid var(--border2);border-radius:5px;padding:6px 30px 6px 10px;font-size:13px;background:var(--bg);color:var(--text);outline:none}
-#search:focus{border-color:var(--gold)}
-#search-results{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--bg);border:1px solid var(--border2);border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.12);z-index:200;display:none;max-height:320px;overflow-y:auto}
-#search-results.open{display:block}
-.sr-item{display:flex;align-items:baseline;gap:6px;padding:8px 12px;text-decoration:none;color:var(--text);font-size:13px;border-bottom:1px solid var(--border)}
-.sr-item:last-child{border-bottom:none}
-.sr-item:hover,.sr-item:focus{background:var(--gold-bg);color:var(--gold);outline:none}
-.sr-name{font-weight:600}
-.sr-folder{font-size:10px;color:var(--text3);flex-shrink:0}
-.sr-empty{padding:10px 12px;font-size:12px;color:var(--text3)}
-#search-icon{position:absolute;right:9px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px;pointer-events:none}
-#dark-btn{background:none;border:1px solid var(--border2);border-radius:5px;padding:5px 10px;font-size:13px;cursor:pointer;color:var(--text2);transition:background .12s}
-#dark-btn:hover{background:var(--bg3);border-color:var(--gold)}
-#layout{display:flex;min-height:calc(100vh - 90px);max-width:1300px;margin:0 auto;width:100%}
-#main{flex:1;padding:28px 32px;min-width:0}
-#right-panel{width:190px;min-width:160px;flex-shrink:0;padding:20px 14px;border-left:1px solid var(--border);position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;display:flex;flex-direction:column;gap:14px}
-.rpg-panel{background:var(--gold-bg);border:1px solid var(--gold-border);border-radius:8px;padding:12px 14px}
-.rpg-panel-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:5px}
-.rpg-panel-title span{font-size:14px}
-.rpg-folder-link{display:block;padding:5px 0;font-size:12px;color:var(--text2);text-decoration:none;border-bottom:1px solid var(--gold-border)}
-.rpg-folder-link:last-child{border-bottom:none}
-.rpg-folder-link:hover{color:var(--gold)}
-.rpg-back-top{display:block;text-align:center;padding:7px;font-size:12px;font-weight:700;color:var(--gold);text-decoration:none;border:1px solid var(--gold-border);border-radius:6px;background:var(--bg);transition:background .12s;cursor:pointer}
-.rpg-back-top:hover{background:var(--gold);color:#fff8ee}
-@media(max-width:900px){#right-panel{display:none}}
-@media(max-width:680px){#main{padding:18px 16px}#search-wrap{width:140px}#topbar{padding:8px 16px}}
-h1{font-family:Georgia,serif;font-size:26px;color:var(--gold);margin-bottom:6px;line-height:1.3}
-h1 a{color:var(--gold)}
-.page-divider{border:none;border-top:2px solid var(--border2);margin:10px 0 16px}
-.page-sub{font-size:13px;color:var(--text2);margin-bottom:10px;line-height:1.6}
-.page-sub a{color:var(--gold)}
-.page-body-text{font-size:13px;color:var(--text2);margin-bottom:24px;line-height:1.7}
-.page-body-text a{color:var(--gold)}
-.page-sub img,.page-body-text img,.rte-collapse-body img{max-width:100%;border-radius:3px;height:auto}
-.page-sub ul,.page-sub ol,.page-body-text ul,.page-body-text ol,.rte-collapse-body ul,.rte-collapse-body ol{padding-left:24px;margin:4px 0}
-.page-sub ul ul,.page-sub ul ol,.page-sub ol ul,.page-sub ol ol,.page-body-text ul ul,.page-body-text ul ol,.page-body-text ol ul,.page-body-text ol ol,.rte-collapse-body ul ul,.rte-collapse-body ul ol,.rte-collapse-body ol ul,.rte-collapse-body ol ol{padding-left:24px;margin:2px 0}
-.folder-section{margin-bottom:28px}
-.folder-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text3);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;user-select:none;transition:color .12s}
-.folder-title:hover{color:var(--gold)}
-.folder-section.collapsed .fold-arrow{transform:rotate(-90deg)}
-.folder-section.collapsed .file-list{display:none}
-.file-list{display:flex;flex-direction:column;gap:5px}
-.file-link{display:block;padding:9px 13px;background:var(--bg2);border:1px solid var(--border2);border-radius:6px;text-decoration:none;color:var(--text);font-size:13px;transition:border-color .13s,box-shadow .13s}
-.file-link:hover{border-color:var(--gold);box-shadow:0 0 0 2px rgba(122,92,16,.12);color:var(--gold)}
-.file-link.hidden{display:none}
-.folder-section.hidden{display:none}
-.no-results{font-size:13px;color:var(--text3);padding:16px 0;display:none}
-.wiki-table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px}
-.wiki-table th{border:1px solid var(--border2);padding:7px 10px;background:var(--bg3);font-weight:700;color:var(--text2);text-align:left}
-.wiki-table td{border:1px solid var(--border2);padding:6px 10px;color:var(--text2)}
-.wiki-table tr:nth-child(even) td{background:var(--bg2)}
-.rte-table-wrap{border:1px solid var(--border2);border-radius:6px;margin:10px 0;overflow:hidden}
-.rte-table-head{display:flex;align-items:center;gap:6px;padding:6px 12px;background:var(--bg3);border-bottom:1px solid var(--border);cursor:pointer;user-select:none}
-.rte-table-arrow{font-size:9px;display:inline-block;transition:transform .18s;color:var(--text3);flex-shrink:0}
-.rte-table-title{font-size:12px;font-weight:700;color:var(--text2);flex:1}
-.rte-table-body{overflow-x:auto}
-.rte-table-body table{border-collapse:collapse;width:100%}
-.rte-table-body th{border:1px solid var(--border2);padding:7px 10px;background:var(--bg3);font-weight:700;color:var(--text2);text-align:left;font-size:12px}
-.rte-table-body td{border:1px solid var(--border2);padding:6px 10px;color:var(--text2);font-size:13px}
-.rte-table-body tr:nth-child(even) td{background:var(--bg2)}
-.rte-table-wrap.collapsed .rte-table-body{display:none}
-.rte-table-wrap.collapsed .rte-table-arrow{transform:rotate(-90deg)}
-.rte-infobox{border:1px solid var(--gold-border);border-radius:8px;margin:0 0 14px 16px;overflow:hidden;background:var(--gold-bg);width:220px;float:right}
-.rte-infobox-head{display:flex;align-items:center;gap:6px;padding:7px 10px;background:var(--gold);cursor:pointer;user-select:none}
-.rte-infobox-arrow{font-size:9px;display:inline-block;transition:transform .18s;color:#fff8ee;flex-shrink:0}
-.rte-infobox-title{font-size:13px;font-weight:700;color:#fff8ee;flex:1;font-family:Georgia,serif}
-.rte-infobox-img-slot{text-align:center;padding:8px 10px;border-bottom:1px solid var(--gold-border)}
-.rte-infobox-img-slot img{max-width:100%;border-radius:4px;display:block;margin:0 auto}
-.rte-infobox-body{display:table;width:100%;border-collapse:collapse}
-.rte-infobox-row{display:table-row}
-.rte-infobox-row:nth-child(even) .rte-infobox-label,.rte-infobox-row:nth-child(even) .rte-infobox-val{background:rgba(122,92,16,.06)}
-.rte-infobox-label{display:table-cell;padding:5px 8px;font-size:11px;font-weight:700;color:var(--gold);width:42%;border-bottom:1px solid var(--gold-border);vertical-align:middle}
-.rte-infobox-val{display:table-cell;padding:5px 8px;font-size:12px;color:var(--text2);border-bottom:1px solid var(--gold-border);border-left:1px solid var(--gold-border);vertical-align:middle}
-.rte-infobox.collapsed .rte-infobox-body,.rte-infobox.collapsed .rte-infobox-img-slot{display:none}
-.rte-infobox.collapsed .rte-infobox-arrow{transform:rotate(-90deg)}
-@media(max-width:560px){.rte-infobox{float:none;width:100%;margin:0 0 14px 0}}
-.rte-collapse{border:1px solid var(--gold-border);border-radius:6px;margin:8px 0;background:var(--gold-bg);overflow:hidden}
-.rte-collapse-head{display:flex;align-items:center;gap:6px;padding:7px 12px;cursor:pointer;user-select:none;border-bottom:1px solid var(--gold-border)}
-.rte-collapse-arrow{font-size:9px;display:inline-block;transition:transform .18s;color:var(--gold);flex-shrink:0}
-.rte-collapse-title{font-size:13px;font-weight:700;color:var(--gold)}
-.rte-collapse-body{padding:10px 14px;font-size:13px;color:var(--text2);line-height:1.7}
-.rte-collapse-body a{color:var(--gold)}
-.rte-collapse.collapsed .rte-collapse-body{display:none}
-.rte-collapse.collapsed .rte-collapse-arrow{transform:rotate(-90deg)}
-.rte-callout{border-radius:6px;margin:10px 0;padding:10px 14px;border-left:4px solid #1565c0;background:#e8f0fe}
-.rte-callout[data-type="warning"]{border-left-color:#e8821a;background:#fff3e0}
-.rte-callout[data-type="danger"]{border-left-color:#e53935;background:#fdecea}
-.rte-callout[data-type="success"]{border-left-color:#2e7d32;background:#e8f5e9}
-.rte-callout[data-type="quote"]{border-left-color:#888;background:#f5f5f5;font-style:italic}
-.rte-callout-head{display:flex;align-items:center;gap:6px;margin-bottom:4px}
-.rte-callout-icon{font-size:14px}
-.rte-callout-title{font-size:12px;font-weight:700;flex:1}
-.rte-callout-body{font-size:13px;line-height:1.6}
-.rte-img-figure{display:inline-block;margin:6px 0;max-width:100%}
-.rte-img-figure.align-center{display:block;text-align:center;clear:both}
-.rte-img-figure.align-left{float:left;margin:4px 10px 4px 0}
-.rte-img-figure.align-right{float:right;margin:4px 0 4px 10px}
-.rte-img-figure img{max-width:100%;border-radius:3px;height:auto}
-.rte-img-caption{font-size:11px;color:#888;text-align:center;margin-top:3px;font-style:italic}
-.wiki-section{margin-bottom:20px}.wiki-section-head{cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px}.wiki-section-head:hover .wiki-section-toggle{opacity:1}.wiki-section-arrow{font-size:9px;display:inline-block;transition:transform .18s;color:var(--gold);flex-shrink:0}.wiki-section-toggle{font-size:11px;font-weight:400;color:var(--gold);opacity:.6;margin-left:6px;text-decoration:underline;font-family:sans-serif;letter-spacing:0;transition:opacity .12s}.wiki-section.collapsed .wiki-section-body{display:none}.wiki-section.collapsed .wiki-section-arrow{transform:rotate(-90deg)}.wiki-section.collapsed .wiki-section-toggle{content:"[show]"}.rte-toc{border:1px solid var(--gold-border);border-radius:6px;margin:10px 0;background:var(--gold-bg);overflow:hidden;width:fit-content;min-width:180px;max-width:320px}.rte-toc-head{display:flex;align-items:center;gap:6px;padding:7px 12px;border-bottom:1px solid var(--gold-border)}.rte-toc-title{font-size:13px;font-weight:700;color:var(--gold);flex:1}.rte-toc-hide{font-size:11px;color:var(--gold);cursor:pointer;text-decoration:underline;flex-shrink:0}.rte-toc-body{padding:8px 14px 10px}.rte-toc-body ol{padding-left:18px;margin:0;list-style:decimal}.rte-toc-body li{font-size:12px;color:var(--text2);margin:3px 0}.rte-toc-body li a{color:var(--gold);text-decoration:none}.rte-toc-body li a:hover{text-decoration:underline}.rte-toc-body ol ol{list-style:decimal;padding-left:16px}.rte-toc.collapsed .rte-toc-body{display:none}.rte-cite{font-size:10px;vertical-align:super;color:var(--gold);font-weight:700;text-decoration:none}.rte-cite:hover{text-decoration:underline}.rte-refs{border-top:2px solid var(--border2);margin:16px 0 4px;padding-top:10px}.rte-refs-title{font-size:13px;font-weight:700;color:var(--text2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}.rte-refs-list{list-style:decimal;padding-left:22px}.rte-refs-list li{font-size:12px;color:var(--text2);margin-bottom:5px}.rte-wiki-btn{display:inline-block;padding:7px 16px;border-radius:5px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;transition:opacity .12s}.rte-wiki-btn:hover{opacity:.82}.rte-btnblock{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}.rte-gallery{margin:10px 0}.rte-gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px;background:var(--bg2);border:1px solid var(--border);border-radius:0 0 6px 6px}.rte-gallery-grid[data-cols="2"]{grid-template-columns:repeat(2,1fr)}.rte-gallery-grid[data-cols="4"]{grid-template-columns:repeat(4,1fr)}.rte-gallery-cell{aspect-ratio:1;overflow:hidden;border-radius:4px;background:var(--bg3)}.rte-gallery-cell img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}.rte-gallery-cell:hover img{transform:scale(1.04)}.rte-gallery-head{display:flex;align-items:center;padding:5px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:6px 6px 0 0;border-bottom:none}.rte-gallery-title{font-size:12px;font-weight:700;color:var(--text2);flex:1}.rte-tabs{border:1px solid var(--border2);border-radius:6px;margin:10px 0;overflow:hidden}.rte-tabs-head{display:flex;align-items:center;padding:6px 10px;background:var(--bg3);border-bottom:1px solid var(--border2)}.rte-tabs-title{font-size:12px;font-weight:700;color:var(--text2);flex:1}.rte-tabs-bar{display:flex;flex-wrap:wrap;background:var(--bg2);border-bottom:1px solid var(--border2)}.rte-tab-btn{padding:8px 16px;font-size:12px;font-weight:600;border:none;border-bottom:2px solid transparent;background:none;color:var(--text3);cursor:pointer}.rte-tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);background:var(--bg)}.rte-tab-panel{display:none;padding:12px 14px;font-size:13px;color:var(--text2);line-height:1.7}.rte-tab-panel.active{display:block}.rte-tab-panel a{color:var(--gold)}.rte-tab-panel ul,.rte-tab-panel ol{padding-left:22px;margin:4px 0}.rte-spoiler{display:inline;cursor:pointer}.rte-spoiler-text{background:#2e2e2e;color:transparent;border-radius:3px;padding:1px 4px;transition:background .15s,color .15s;cursor:pointer;user-select:none}.rte-spoiler.revealed .rte-spoiler-text{background:rgba(0,0,0,.12);color:inherit}.rte-stattable{border:1px solid var(--border2);border-radius:6px;margin:8px 0;overflow:hidden}.rte-stattable-head{display:flex;align-items:center;padding:5px 10px;background:var(--bg3);border-bottom:1px solid var(--border2)}.rte-stattable-title{font-size:12px;font-weight:700;color:var(--text2);flex:1}.rte-stattable-body{width:100%;border-collapse:collapse;display:table}.rte-stattable-row{display:table-row}.rte-stattable-row:nth-child(even) .rte-stattable-key,.rte-stattable-row:nth-child(even) .rte-stattable-val{background:var(--bg2)}.rte-stattable-key{display:table-cell;padding:6px 10px;font-size:12px;font-weight:700;color:var(--text2);border-bottom:1px solid var(--border);width:42%;vertical-align:middle}.rte-stattable-val{display:table-cell;padding:6px 10px;font-size:12px;color:var(--text2);border-bottom:1px solid var(--border);border-left:1px solid var(--border);vertical-align:middle}.rte-footnote{font-size:10px;vertical-align:super;color:var(--gold);font-weight:700;cursor:default;position:relative;display:inline-block}.rte-footnote-tip{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:#333;color:#fff;font-size:11px;padding:5px 10px;border-radius:5px;white-space:normal;max-width:240px;display:none;z-index:200;line-height:1.4;font-weight:400;box-shadow:0 2px 10px rgba(0,0,0,.25);pointer-events:none}.rte-footnote:hover .rte-footnote-tip{display:block}.rte-notice{border-radius:6px;margin:10px 0;padding:10px 14px;display:flex;align-items:flex-start;gap:10px;border:1px solid #b0bec5;background:#eceff1}.rte-notice[data-type="stub"]{border-color:#bcaaa4;background:#fbe9e7}.rte-notice[data-type="outdated"]{border-color:#ffe082;background:#fffde7}.rte-notice[data-type="merge"]{border-color:#a5d6a7;background:#e8f5e9}.rte-notice[data-type="delete"]{border-color:#ef9a9a;background:#ffebee}.rte-notice-icon{font-size:18px;flex-shrink:0;line-height:1.2}.rte-notice-body{flex:1;min-width:0}.rte-notice-title{font-size:12px;font-weight:700;color:var(--text2);display:block;margin-bottom:2px}.rte-notice-text{font-size:12px;color:var(--text2);display:block;line-height:1.5}.rte-video{border:1px solid var(--border2);border-radius:6px;margin:10px 0;overflow:hidden}.rte-video-head{display:flex;align-items:center;padding:6px 12px;background:var(--bg3);border-bottom:1px solid var(--border2)}.rte-video-title{font-size:12px;font-weight:700;color:var(--text2);flex:1}.rte-video-body{padding:8px 12px}.rte-video-preview{width:100%;aspect-ratio:16/9;border:none;border-radius:4px;background:#000}.rte-hatnote{border-left:3px solid var(--border2);padding:4px 10px 4px 12px;margin:4px 0 12px;font-size:12px;color:var(--text3);font-style:italic;display:flex;align-items:center;gap:6px;background:var(--bg2);border-radius:0 4px 4px 0}.rte-hatnote-icon{flex-shrink:0;font-size:13px}.rte-hatnote a{color:var(--gold)}.rte-codeblock{border:1px solid #333;border-radius:6px;margin:10px 0;overflow:hidden;background:#1e1e1e}.rte-codeblock-head{display:flex;align-items:center;gap:6px;padding:5px 10px;background:#252526;border-bottom:1px solid #333}.rte-codeblock-lang{font-size:10px;font-weight:700;color:#9cdcfe;text-transform:uppercase;letter-spacing:.06em;flex:1}.rte-codeblock-copy{font-size:11px;color:#888;cursor:pointer;padding:2px 8px;border:1px solid #444;border-radius:3px;background:transparent;transition:color .12s,border-color .12s;flex-shrink:0}.rte-codeblock-copy:hover{color:#ddd;border-color:#888}.rte-codeblock-pre{background:#1e1e1e;padding:12px 14px;margin:0;overflow-x:auto}.rte-codeblock-code{font-family:'Courier New',Consolas,monospace;font-size:12.5px;color:#d4d4d4;white-space:pre;display:block;line-height:1.6}.rte-copysection{border:1px solid var(--border2);border-radius:6px;margin:10px 0;overflow:hidden}.rte-copysection-head{display:flex;align-items:center;padding:5px 10px;background:var(--bg3);border-bottom:1px solid var(--border2)}.rte-copysection-label{font-size:11px;font-weight:700;color:var(--text2);flex:1}.rte-copysection-body{display:flex;align-items:stretch}.rte-copysection-content{flex:1;padding:10px 12px;font-family:'Courier New',Consolas,monospace;font-size:12px;color:var(--text2);background:var(--bg);line-height:1.6;white-space:pre-wrap;word-break:break-all}.rte-copysection-btn{flex-shrink:0;padding:0 14px;background:var(--gold-bg);border:none;border-left:1px solid var(--border2);font-size:12px;font-weight:700;color:var(--gold);cursor:pointer;transition:background .12s}.rte-copysection-btn:hover{background:var(--gold);color:#fff8ee}.rte-kanban{border:1px solid var(--border2);border-radius:6px;margin:10px 0;overflow:hidden}.rte-kanban-head{display:flex;align-items:center;padding:6px 12px;background:var(--bg3);border-bottom:1px solid var(--border2)}.rte-kanban-title{font-size:13px;font-weight:700;color:var(--text2)}.rte-kanban-board{display:flex;overflow-x:auto}.rte-kanban-col{flex:1;min-width:120px;border-right:1px solid var(--border);padding:8px}.rte-kanban-col:last-child{border-right:none}.rte-kanban-col-head{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:7px;padding-bottom:5px;border-bottom:2px solid transparent}.rte-kanban-col[data-state="todo"] .rte-kanban-col-head{color:#888;border-bottom-color:#bbb}.rte-kanban-col[data-state="doing"] .rte-kanban-col-head{color:#e8821a;border-bottom-color:#e8821a}.rte-kanban-col[data-state="done"] .rte-kanban-col-head{color:#2e7d32;border-bottom-color:#2e7d32}.rte-kanban-cards{display:flex;flex-direction:column;gap:5px;min-height:10px}.rte-kanban-card{background:var(--bg);border:1px solid var(--border2);border-radius:4px;padding:7px 10px;font-size:12px;color:var(--text2);cursor:pointer;user-select:none;transition:opacity .15s,border-left-color .15s;border-left:3px solid #bbb}.rte-kanban-card[data-state="todo"]{border-left-color:#bbb}.rte-kanban-card[data-state="doing"]{border-left-color:#e8821a}.rte-kanban-card[data-state="done"]{border-left-color:#2e7d32;opacity:.65;text-decoration:line-through}.rte-kanban-card:hover{border-color:var(--gold)}
-</style>
-</head>
-<body>
-<div id="topbar">
-  <a id="topbar-title" href="https://DWRPGDC.github.io/DW-RPG-Data/">&#9670; Dawn Winery RPG</a>
-  <div id="topbar-bottom">
-    <div id="topbar-nav"><a class="nav-page-btn" href="Quest.html">Quests</a><a class="nav-page-btn" href="https://DWRPGDC.github.io/DW-RPG-Data/Items/Item.html">Items</a></div>
-    <div id="search-wrap">
-      <input id="search" type="text" placeholder="Search files…" autocomplete="off">
-      <span id="search-icon">&#128269;</span>
-    <div id="search-results"></div>
-    </div>
-    <button id="dark-btn" onclick="toggleDark()" title="Toggle dark mode">🌙</button>
-  </div>
-</div>
-<div id="layout">
-  <main id="main">
-    <h1>Quest</h1>
-<div class="page-sub"><div><hr style="border-right: none; border-bottom: none; border-left: none; border-image: initial; border-top: 2px solid rgb(204, 204, 204); margin-top: 8px; margin-bottom: 8px;"></div><b>Normal quest</b><div>Quest that only rewards Silver and Adventurer EXP.<br><div><br></div><div><b>Special quest</b></div></div><div>Quest that rewards feature unlocks or permanent upgrades.</div></div>
-<div class="page-body-text"><hr style="border-right: none; border-bottom: none; border-left: none; border-image: initial; border-top: 2px solid rgb(204, 204, 204); margin-top: 8px; margin-bottom: 8px;"><font size="4"><b>Quests list</b></font><div><div class="rte-collapse" id="cb-1782466952468"><div class="rte-collapse-head"><span class="rte-collapse-arrow">▼</span><span class="rte-collapse-title" data-placeholder="Box title…">Normal quest</span></div><div class="rte-collapse-body"><ul><li><a href="Flowers for Marla.html">Flowers for Marla</a></li><li><a href="Ducks Downtown.html">Ducks Downtown</a></li></ul></div></div><div class="rte-collapse" id="cb-1782466953390"><div class="rte-collapse-head"><span class="rte-collapse-arrow">▼</span><span class="rte-collapse-title" data-placeholder="Box title…">Special quest</span></div><div class="rte-collapse-body"><ul><li><a href="Skills and Prayers.html">Skills and Prayers</a></li></ul></div></div><p><br></p></div></div>
-<div class="page-body-text"><div class="rte-kanban" id="kb-1782664962983" data-quest-tracker="1"><div class="rte-kanban-head"><span class="rte-kanban-title">Quest Tracker</span></div><div class="rte-kanban-board"><div class="rte-kanban-col" data-state="todo"><div class="rte-kanban-col-head">📋 To Do</div><div class="rte-kanban-cards"><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Flowers for Marla</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Skills and Prayers</span></div><div class="rte-kanban-card" contenteditable="false" data-state=""><span class="rte-kanban-card-text">Ducks Downtown</span></div></div></div><div class="rte-kanban-col" data-state="doing"><div class="rte-kanban-col-head">⚔ In Progress</div><div class="rte-kanban-cards"></div></div><div class="rte-kanban-col" data-state="done"><div class="rte-kanban-col-head">✅ Done</div><div class="rte-kanban-cards"></div></div></div></div><p><br></p></div>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quests – Dawn Winery RPG</title><link rel="stylesheet" href="../Pages/assets/site.css"><style>/* Template:Notice box/styles.css */
+/* Template:Notice box/styles.css. Loaded automatically by Template:Notice box. */
 
-    <div id="folders"></div>
-    <div class="no-results" id="no-results">No files match your search.</div>
-  </main>
-  <aside id="right-panel">
-    <div class="rpg-panel">
-      <div class="rpg-panel-title"><span>📑</span> On This Page</div>
-      <div id="jump-to-section"></div>
-    </div>
-    <div class="rpg-panel" id="right-folders-panel">
-      <div class="rpg-panel-title"><span>🗺</span> Navigate</div>
-      <div id="right-folder-links"></div>
-    </div>
-    <button class="rpg-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Back to Top</button>
-  </aside>
+.nbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 10px 0 18px;
+  padding: 12px 16px;
+  border: 1px solid #cfd9e3;
+  border-left-width: 4px;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  color: #1f2937;
+  font-size: 0.95em;
+  line-height: 1.5;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.nbox-icon {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background-color: #3b82f6;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 26px;
+  text-align: center;
+}
+.nbox-icon::before { content: "i"; }
+
+.nbox-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.nbox-title {
+  margin-bottom: 2px;
+  font-size: 1.05em;
+  font-weight: 700;
+}
+
+/* types: use {{Notice box|type=...}} */
+.nbox-info {
+  border-color: #bfdbfe;
+  border-left-color: #3b82f6;
+  background-color: #eff6ff;
+}
+
+.nbox-stub {
+  border-color: #fde68a;
+  border-left-color: #f59e0b;
+  background-color: #fffbeb;
+}
+.nbox-stub .nbox-icon { background-color: #f59e0b; }
+.nbox-stub .nbox-icon::before { content: "\270E"; }
+
+.nbox-warning {
+  border-color: #fecaca;
+  border-left-color: #ef4444;
+  background-color: #fef2f2;
+}
+.nbox-warning .nbox-icon { background-color: #ef4444; }
+.nbox-warning .nbox-icon::before { content: "!"; }
+
+.nbox-ended {
+  border-color: #cfd9e3;
+  border-left-color: #64748b;
+  background-color: #f1f5f9;
+}
+.nbox-ended .nbox-icon { background-color: #64748b; }
+.nbox-ended .nbox-icon::before { content: "\2713"; }
+
+/* collapsible option: collapsible=yes / collapsed=yes */
+.nbox-body .mw-collapsible-toggle {
+  float: right;
+  margin-left: 12px;
+  font-size: 0.85em;
+  font-weight: 400;
+}
+.nbox-body.mw-collapsible .nbox-title { margin-bottom: 0; }
+.nbox-body.mw-collapsible .mw-collapsible-content { margin-top: 4px; }
+
+/* extra types */
+
+.nbox-abandoned {
+  border-color: #d6c7b8;
+  border-left-color: #8b5e3c;
+  background-color: #f7f1ea;
+}
+.nbox-abandoned .nbox-icon { background-color: #8b5e3c; }
+.nbox-abandoned .nbox-icon::before { content: "\231B\FE0E"; }
+
+.nbox-note {
+  border-color: #ddd6fe;
+  border-left-color: #8b5cf6;
+  background-color: #f5f3ff;
+}
+.nbox-note .nbox-icon { background-color: #8b5cf6; }
+.nbox-note .nbox-icon::before { content: "\2712\FE0E"; }
+
+.nbox-tip {
+  border-color: #99f6e4;
+  border-left-color: #0d9488;
+  background-color: #f0fdfa;
+}
+.nbox-tip .nbox-icon { background-color: #0d9488; }
+.nbox-tip .nbox-icon::before { content: "\2605"; }
+
+.nbox-success {
+  border-color: #bbf7d0;
+  border-left-color: #16a34a;
+  background-color: #f0fdf4;
+}
+.nbox-success .nbox-icon { background-color: #16a34a; }
+.nbox-success .nbox-icon::before { content: "\2714\FE0E"; }
+
+.nbox-question {
+  border-color: #a5f3fc;
+  border-left-color: #0891b2;
+  background-color: #ecfeff;
+}
+.nbox-question .nbox-icon { background-color: #0891b2; }
+.nbox-question .nbox-icon::before { content: "?"; }
+
+.nbox-event {
+  border-color: #fbcfe8;
+  border-left-color: #db2777;
+  background-color: #fdf2f8;
+}
+.nbox-event .nbox-icon { background-color: #db2777; }
+.nbox-event .nbox-icon::before { content: "\2691\FE0E"; }
+
+.nbox-spoiler {
+  border-color: #c7d2fe;
+  border-left-color: #3730a3;
+  background-color: #eef2ff;
+}
+.nbox-spoiler .nbox-icon { background-color: #3730a3; }
+.nbox-spoiler .nbox-icon::before { content: "\25C9"; }
+
+.nbox-danger {
+  border-color: #fca5a5;
+  border-left-color: #991b1b;
+  background-color: #fee2e2;
+}
+.nbox-danger .nbox-icon { background-color: #991b1b; }
+.nbox-danger .nbox-icon::before { content: "\2716\FE0E"; }
+
+/* custom icon: |icon= */
+.nbox .nbox-icon.nbox-icon-custom { background-color: transparent; color: inherit; font-size: 20px; }
+.nbox .nbox-icon.nbox-icon-custom::before { content: none; }
+/* Template:Tabber start/styles.css */
+.tabber-toc {
+    margin: 0.5em 0 1em 0;
+}
+
+.tabber-toc-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #c8ccd1;
+    margin-bottom: 0.75em;
+}
+
+.tabber-toc-tab {
+    outline: none;
+    padding: 0.6em 1.1em;
+    cursor: pointer;
+    color: #54595d;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.tabber-toc-tab:hover {
+    color: #202122;
+}
+
+.tabber-toc-tab-active {
+    color: #202122;
+    border-bottom: 3px solid #202122;
+}
+
+.tabber-toc-panels > .tabber-toc-panel {
+    display: none;
+    padding: 0.25em 0.1em;
+}
+
+.tabber-toc-panels > .tabber-toc-panel-active {
+    display: block;
+}
+
+.tabber-toc-panel > :first-child,
+.tabber-toc-panel > .mw-heading:first-child,
+.tabber-toc-panel > h2:first-child {
+    margin-top: 0;
+}
+
+.tabber-toc-panel .mw-heading,
+.tabber-toc-panel h2 {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.tabber-toc-panel > p:empty {
+    display: none;
+}
+/* Template:QuestArea/styles.css */
+/* Template:QuestArea/styles.css (also used by Template:QuestRow) */
+
+.qst-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 6px 0 16px;
+}
+.qst-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0;
+  font-size: 0.92em;
+  background: #fff;
+  border: 1px solid #cfd9e3;
+}
+.qst-table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  padding: 4px 2px 6px;
+}
+.qst-table th {
+  background: #eef2f6;
+  color: #3a4656;
+  font-size: 0.9em;
+  font-weight: 700;
+  text-align: left;
+  padding: 6px 10px;
+  border: 1px solid #cfd9e3;
+}
+.qst-table th:nth-child(1) { width: 26%; }
+.qst-table th:nth-child(2) { width: 6.5em; }
+.qst-table td {
+  padding: 6px 10px;
+  border: 1px solid #dde4ec;
+  vertical-align: top;
+  line-height: 1.4;
+}
+.qst-table tr:nth-child(even) td { background: #f8fafc; }
+.qst-name { font-weight: 700; }
+.qst-type {
+  margin-left: 5px;
+  font-size: 0.85em;
+  font-weight: 400;
+  color: #6b7785;
+}
+.qst-pct {
+  text-align: center;
+  white-space: nowrap;
+}
+.qst-empty {
+  color: #a3acb9;
+  text-align: center;
+}
+.qst-none {
+  margin: 6px 0 16px;
+  padding: 10px 12px;
+  border: 1px solid #dde4ec;
+  background: #f8fafc;
+  color: #6b7785;
+}
+
+@media (max-width: 640px) {
+  .qst-table { font-size: 0.85em; }
+  .qst-table th,
+  .qst-table td { padding: 5px 6px; }
+  .qst-table th:nth-child(2) { width: 4.5em; }
+}</style><style>:root{--bg:var(--color-surface-1);--bg2:var(--color-surface-2);--bg3:var(--color-surface-2);--border:var(--border-color-base);--border2:var(--border-color-base);--text:var(--color-base);--text2:var(--color-subtle);--text3:var(--color-subtle);--gold:var(--color-progressive);--gold-bg:var(--color-surface-2);--gold-border:var(--border-color-base)}.rte-kanban{border:1px solid var(--border2);border-radius:6px;margin:10px 0;overflow:hidden}.rte-kanban-head{display:flex;align-items:center;padding:6px 12px;background:var(--bg3);border-bottom:1px solid var(--border2)}.rte-kanban-title{font-size:13px;font-weight:700;color:var(--text2)}.rte-kanban-board{display:flex;overflow-x:auto}.rte-kanban-col{flex:1;min-width:120px;border-right:1px solid var(--border);padding:8px}.rte-kanban-col:last-child{border-right:none}.rte-kanban-col-head{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:7px;padding-bottom:5px;border-bottom:2px solid transparent}.rte-kanban-col[data-state="todo"] .rte-kanban-col-head{color:#888;border-bottom-color:#bbb}.rte-kanban-col[data-state="doing"] .rte-kanban-col-head{color:#e8821a;border-bottom-color:#e8821a}.rte-kanban-col[data-state="done"] .rte-kanban-col-head{color:#2e7d32;border-bottom-color:#2e7d32}.rte-kanban-cards{display:flex;flex-direction:column;gap:5px;min-height:10px}.rte-kanban-card{background:var(--bg);border:1px solid var(--border2);border-radius:4px;padding:7px 10px;font-size:12px;color:var(--text2);cursor:pointer;user-select:none;transition:opacity .15s,border-left-color .15s;border-left:3px solid #bbb}.rte-kanban-card[data-state="todo"]{border-left-color:#bbb}.rte-kanban-card[data-state="doing"]{border-left-color:#e8821a}.rte-kanban-card[data-state="done"]{border-left-color:#2e7d32;opacity:.65;text-decoration:line-through}.rte-kanban-card:hover{border-color:var(--gold)}</style></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="../Pages/Quests.html">Quests</a><a href="../Pages/Items.html">Items</a><a href="../Pages/Skills.html">Skills</a><a href="../Pages/Locations.html">Locations</a><a href="../Pages/Domains.html">Domains</a><a href="../Pages/Blacksmith.html">Blacksmith</a><a href="../Pages/Fishing.html">Fishing</a><h4>Stats Data</h4><a href="../Pages/Weapons.html">Weapons</a><a href="../Pages/Artifacts.html">Artifacts</a><a href="../Pages/Enemies.html">Enemies</a><a href="../Pages/Bosses.html">Bosses</a><h4>Mechanics</h4><a href="../Pages/Effects.html">Effects</a><a href="../Pages/Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quests</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><div class="nbox nbox-warning"><div class="nbox-icon "></div><div class="nbox-body  "><div class="nbox-title">Outdated</div><div class="nbox-text ">Some information on this page may be outdated after recent updates.</div></div></div>
+<div class="nbox nbox-abandoned"><div class="nbox-icon "></div><div class="nbox-body  "><div class="nbox-title">Abandoned</div><div class="nbox-text ">This page has been abandoned and is no longer being updated. Information may be incomplete or wrong. Anyone is welcome to take it over.</div></div></div>
+<p>Quests are found through the <b>Explore</b> action, and randomly occur in certain locations depending on your exploration percentage. It is recommended to split your exploration across multiple areas rather than focusing on one location.</p>
+<p><big><b>Exploration Limit</b></big><br>
+At 20% in each area, you cannot explore further until quests unlocked prior that originated in that area are complete.</p>
+<p>Some area will also lock a place at a certain percentage until you complete the required quest(s).</p>
+<nav class="toc" id="toc"><details open><summary>Contents</summary><ul><li style="margin-left:0em"><a href="#Mondstadt">Mondstadt</a></li><li style="margin-left:1em"><a href="#Springvale">Springvale</a></li><li style="margin-left:1em"><a href="#Whispering_Woods">Whispering Woods</a></li><li style="margin-left:1em"><a href="#Dawn_Winery">Dawn Winery</a></li><li style="margin-left:1em"><a href="#Starfell_Lake">Starfell Lake</a></li><li style="margin-left:1em"><a href="#Windrise">Windrise</a></li><li style="margin-left:1em"><a href="#Thousand_Winds_Temple">Thousand Winds Temple</a></li><li style="margin-left:1em"><a href="#Stormbearer_Mountains">Stormbearer Mountains</a></li><li style="margin-left:1em"><a href="#Falcon_Coast">Falcon Coast</a></li><li style="margin-left:1em"><a href="#Wolvendom">Wolvendom</a></li><li style="margin-left:1em"><a href="#Stormterror's_Lair">Stormterror's Lair</a></li><li style="margin-left:1em"><a href="#Musk_Reef">Musk Reef</a></li><li style="margin-left:0em"><a href="#Dragonspine">Dragonspine</a></li><li style="margin-left:1em"><a href="#Wyrmrest_Valley">Wyrmrest Valley</a></li><li style="margin-left:1em"><a href="#Entombed_City">Entombed City</a></li><li style="margin-left:1em"><a href="#Starglow_Cavern">Starglow Cavern</a></li><li style="margin-left:0em"><a href="#Liyue">Liyue</a></li><li style="margin-left:1em"><a href="#Sal_Terrae">Sal Terrae</a></li><li style="margin-left:1em"><a href="#Wangshu_Inn">Wangshu Inn</a></li><li style="margin-left:1em"><a href="#Wuwang_Hill">Wuwang Hill</a></li><li style="margin-left:1em"><a href="#Mingyun_Village">Mingyun Village</a></li><li style="margin-left:1em"><a href="#Jueyun_Karst">Jueyun Karst</a></li><li style="margin-left:1em"><a href="#Lingju_Pass">Lingju Pass</a></li><li style="margin-left:1em"><a href="#Mt._Aocang">Mt. Aocang</a></li><li style="margin-left:1em"><a href="#Tianqiu_Valley">Tianqiu Valley</a></li><li style="margin-left:1em"><a href="#Nantianmen">Nantianmen</a></li><li style="margin-left:1em"><a href="#Guyun_Stone_Forest">Guyun Stone Forest</a></li><li style="margin-left:0em"><a href="#The_Chasm">The Chasm</a></li><li style="margin-left:1em"><a href="#Glaze_Peak">Glaze Peak</a></li><li style="margin-left:1em"><a href="#Tiangong_Gorge">Tiangong Gorge</a></li><li style="margin-left:0em"><a href="#Inazuma">Inazuma</a></li><li style="margin-left:1em"><a href="#Inazuma_City">Inazuma City</a></li><li style="margin-left:1em"><a href="#Ritou">Ritou</a></li><li style="margin-left:1em"><a href="#Kannazuka">Kannazuka</a></li><li style="margin-left:1em"><a href="#Chinju_Forest">Chinju Forest</a></li><li style="margin-left:0em"><a href="#Sumeru">Sumeru</a></li></ul></details></nav>
+<div class="tabber-toc" id="tabber-toc-quests">
+<div class="tabber-toc-tabs">
+<div class="tabber-toc-tab tabber-toc-tab-active" data-tab="1"><figure class="mw-halign-center" typeof="mw:File"><img src="../Textures/Misc/Mondstadt_Emblem_Night.webp" alt="Mondstadt Emblem Night.webp" width="50" class="mw-file-element" loading="lazy" decoding="async"></figure></div>
+<div class="tabber-toc-tab" data-tab="2"><figure class="mw-halign-center" typeof="mw:File"><img src="../Textures/Misc/Dragonspine_Emblem_Night.webp" alt="Dragonspine Emblem Night.webp" width="50" class="mw-file-element" loading="lazy" decoding="async"></figure></div>
+<div class="tabber-toc-tab" data-tab="3"><span typeof="mw:File" style="vertical-align:middle"><img src="../Textures/Misc/Liyue_Emblem_Night.webp" alt="Liyue Emblem Night.webp" width="50" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="tabber-toc-tab" data-tab="4"><figure class="mw-halign-center" typeof="mw:File"><img src="../Textures/Misc/The_Chasm_Emblem_Night.webp" alt="The Chasm Emblem Night.webp" width="50" class="mw-file-element" loading="lazy" decoding="async"></figure></div>
+<div class="tabber-toc-tab" data-tab="5"><figure class="mw-halign-center" typeof="mw:File"><img src="../Textures/Misc/Inazuma_Emblem_Night.webp" alt="Inazuma Emblem Night.webp" width="50" class="mw-file-element" loading="lazy" decoding="async"></figure></div>
+<div class="tabber-toc-tab" data-tab="6"><figure class="mw-halign-center" typeof="mw:File"><img src="../Textures/Misc/Sumeru_Emblem_Night.webp" alt="Sumeru Emblem Night.webp" width="50" class="mw-file-element" loading="lazy" decoding="async"></figure></div>
 </div>
-<script>
-var STATIC_FOLDERS=[];
-function filename(p){return p.split("/").pop().replace(/\.html$/i,"");}
-// ── Render folders from static baked-in data (standalone, no GitHub) ──
-function renderFolders(){
-  var main=document.getElementById("folders");main.innerHTML="";
-  var rightLinks=document.getElementById("right-folder-links");if(rightLinks)rightLinks.innerHTML="";
-  STATIC_FOLDERS.forEach(function(fo){
-    var foId="folder-"+fo.name.replace(/[^a-zA-Z0-9_-]/g,"_");
-    var sec=document.createElement("div");sec.className="folder-section";sec.id=foId;
-    var titleDiv=document.createElement("div");titleDiv.className="folder-title";titleDiv.style.cursor="pointer";
-    titleDiv.onclick=function(){toggleFolder(this);};
-    var arrow=document.createElement("span");arrow.className="fold-arrow";arrow.style.cssText="font-size:9px;display:inline-block;transition:transform .18s";arrow.innerHTML="&#9660;";
-    titleDiv.appendChild(arrow);titleDiv.appendChild(document.createTextNode(" "+fo.icon+" "+fo.name));
-    sec.appendChild(titleDiv);
-    var fl=document.createElement("div");fl.className="file-list";sec.appendChild(fl);
-    main.appendChild(sec);
-    if(rightLinks){var rl=document.createElement("a");rl.className="rpg-folder-link";rl.href="#"+foId;rl.innerHTML=fo.icon+" "+fo.name;rightLinks.appendChild(rl);}
-    fo.files.forEach(function(f){
-      var a=document.createElement("a");a.className="file-link";a.href=f;
-      var btnText=(fo.label&&fo.label.trim()&&fo.files.length===1)?fo.label.trim():filename(f);
-      a.textContent=btnText;fl.appendChild(a);
-    });
-  });
-}
-renderFolders();
-// ── Search bar: GitHub API only, no effect on folder display ──
-var GH_API_URL="https://api.github.com/repos/DWRPGDC/DW-RPG-Data/git/trees/main?recursive=1";
-var allRepoFiles=[];
-if(GH_API_URL){
-  fetch(GH_API_URL).then(function(r){return r.ok?r.json():Promise.reject();})
-  .then(function(d){
-    allRepoFiles=(d.tree||[]).filter(function(f){return f.type==="blob"&&f.path.toLowerCase().endsWith(".html")&&f.path!=="index.html";}).map(function(f){return f.path;});
-  }).catch(function(){});
-}
-function escHtml(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
-function showSearchResults(q){
-  var box=document.getElementById("search-results");
-  if(!q){box.classList.remove("open");box.innerHTML="";return;}
-  var matches=allRepoFiles.filter(function(p){return filename(p).toLowerCase().includes(q);});
-  box.innerHTML="";
-  if(!matches.length){
-    var em=document.createElement("div");em.className="sr-empty";em.textContent="No pages found.";box.appendChild(em);
-  } else {
-    matches.slice(0,30).forEach(function(p){
-      var parts=p.split("/");var fname=parts.pop().replace(/\.html$/i,"");var folder=parts.join("/");
-      var a=document.createElement("a");a.className="sr-item";a.href=p;
-      var nm=document.createElement("span");nm.className="sr-name";
-      var ql=q.toLowerCase();var fl=fname.toLowerCase();var si=fl.indexOf(ql);
-      if(si>=0){nm.innerHTML=escHtml(fname.slice(0,si))+"<b>"+escHtml(fname.slice(si,si+ql.length))+"</b>"+escHtml(fname.slice(si+ql.length));}
-      else{nm.textContent=fname;}
-      a.appendChild(nm);
-      if(folder){var fd=document.createElement("span");fd.className="sr-folder";fd.textContent=folder;a.appendChild(fd);}
-      box.appendChild(a);
-    });
-  }
-  box.classList.add("open");
-}
-var _srch=document.getElementById("search");
-_srch.addEventListener("input",function(){
-  var q=this.value.toLowerCase().trim();
-  showSearchResults(q);
-});
-document.addEventListener("click",function(e){if(!e.target.closest("#search-wrap")){var b=document.getElementById("search-results");if(b){b.classList.remove("open");}}});
-function toggleFolder(el){var s=el.closest(".folder-section");if(s){s.classList.toggle("collapsed");var a=el.querySelector(".fold-arrow");if(a)a.style.transform=s.classList.contains("collapsed")?"rotate(-90deg)":"rotate(0deg)";}}
-function toggleDark(){var on=document.documentElement.getAttribute("data-dark")==="1";document.documentElement.setAttribute("data-dark",on?"0":"1");localStorage.setItem("wiki-dark",on?"0":"1");var btn=document.getElementById("dark-btn");if(btn)btn.textContent=on?"🌙":"☀";} (function(){var on=document.documentElement.getAttribute("data-dark")==="1";var btn=document.getElementById("dark-btn");if(btn)btn.textContent=on?"☀":"🌙";})();
-(function(){var panel=document.getElementById("jump-to-section");if(!panel)return;var headings=document.querySelectorAll("#main h1,#main h2,#main h3");var links=[];headings.forEach(function(h,i){var id="jts-"+i;h.id=id;var a=document.createElement("a");a.href="#"+id;a.className="rpg-folder-link";a.textContent=h.textContent.trim();links.push(a);});if(links.length){links.forEach(function(a){panel.appendChild(a);});}else{panel.closest(".rpg-panel").style.display="none";}})();
-(function(){document.querySelectorAll(".rte-toc[data-auto-toc]").forEach(function(toc){var body=toc.querySelector(".rte-toc-body");if(!body)return;var headings=document.querySelectorAll("#main h1,#main h2,#main h3,#main h4");var ol=document.createElement("ol");var count={};headings.forEach(function(h,i){if(h.closest(".rte-toc"))return;var lvl=parseInt(h.tagName[1]);var id="toc-h-"+i;h.id=id;var li=document.createElement("li");li.style.marginLeft=((lvl-1)*14)+"px";li.style.listStyle="none";var a=document.createElement("a");a.href="#"+id;a.textContent=(i+1)+". "+h.textContent.trim();a.style.cssText="color:var(--gold);text-decoration:none;font-size:12px";a.onmouseenter=function(){this.style.textDecoration="underline";};a.onmouseleave=function(){this.style.textDecoration="none";};li.appendChild(a);ol.appendChild(li);});body.appendChild(ol);var hideBtn=toc.querySelector(".rte-toc-hide");if(hideBtn){hideBtn.onclick=function(){toc.classList.toggle("collapsed");this.textContent=toc.classList.contains("collapsed")?"[show]":"[hide]";};}});})();
-(function(){document.querySelectorAll(".rte-kanban[data-quest-tracker]").forEach(function(kb){var kbId=kb.id||("kb-"+Math.random().toString(36).slice(2));kb.id=kbId;try{var saved=JSON.parse(localStorage.getItem("qt-"+kbId)||"{}");kb.querySelectorAll(".rte-kanban-card").forEach(function(card,i){var k="card-"+i;if(saved[k]!==undefined)card.setAttribute("data-state",saved[k]);});}catch(e){}kb.addEventListener("click",function(e){var card=e.target.closest(".rte-kanban-card");if(!card||!kb.contains(card))return;var states=["todo","doing","done"];var cur=card.getAttribute("data-state")||"todo";var next=states[(states.indexOf(cur)+1)%states.length];card.setAttribute("data-state",next);var targetCol=kb.querySelector(".rte-kanban-col[data-state='"+next+"']");if(targetCol){var cards2=targetCol.querySelector(".rte-kanban-cards");if(cards2)cards2.appendChild(card);}try{var allCards=kb.querySelectorAll(".rte-kanban-card");var data={};allCards.forEach(function(c,i){data["card-"+i]=c.getAttribute("data-state")||"todo";});localStorage.setItem("qt-"+kbId,JSON.stringify(data));}catch(e){}});});})();
-function toggleWikiSection(id){var s=document.getElementById(id);if(!s)return;s.classList.toggle("collapsed");var t=s.querySelector(".wiki-section-toggle");if(t)t.textContent=s.classList.contains("collapsed")?"[show]":"[hide]";}
-document.addEventListener("click",function(e){var h=e.target.closest(".rte-collapse-head");if(h){var box=h.closest(".rte-collapse");if(box){box.classList.toggle("collapsed");var arr=h.querySelector(".rte-collapse-arrow");if(arr)arr.style.transform=box.classList.contains("collapsed")?"rotate(-90deg)":"rotate(0deg)";}}var th=e.target.closest(".rte-table-head");if(th){var tw=th.closest(".rte-table-wrap");if(tw){tw.classList.toggle("collapsed");var arr=th.querySelector(".rte-table-arrow");if(arr)arr.style.transform=tw.classList.contains("collapsed")?"rotate(-90deg)":"rotate(0deg)";}}var ih=e.target.closest(".rte-infobox-head");if(ih){var ib=ih.closest(".rte-infobox");if(ib){ib.classList.toggle("collapsed");var arr=ih.querySelector(".rte-infobox-arrow");if(arr)arr.style.transform=ib.classList.contains("collapsed")?"rotate(-90deg)":"rotate(0deg)";}}});
-document.querySelectorAll(".rte-tab-btn").forEach(function(btn){btn.addEventListener("click",function(){var tabs=btn.closest(".rte-tabs");if(!tabs)return;tabs.querySelectorAll(".rte-tab-btn").forEach(function(b){b.classList.remove("active");});tabs.querySelectorAll(".rte-tab-panel").forEach(function(p){p.classList.remove("active");});btn.classList.add("active");var pid=btn.getAttribute("data-panel");if(pid){var panel=document.getElementById(pid);if(panel)panel.classList.add("active");}});});document.querySelectorAll(".rte-spoiler-text").forEach(function(t){t.addEventListener("click",function(){t.closest(".rte-spoiler").classList.toggle("revealed");});});
-</script>
-</body>
-</html>
+<div class="tabber-toc-panels">
+<div class="tabber-toc-panel tabber-toc-panel-active" data-panel="1">
+<div class="mw-heading mw-heading2"><h2 id="Mondstadt"><span typeof="mw:File" style="vertical-align:middle"><a href="../Textures/Misc/Mondstadt_Emblem_Night.webp" class="mw-file-description"><img src="../Textures/Misc/Mondstadt_Emblem_Night.webp" alt="Mondstadt Emblem Night.webp" width="50" class="mw-file-element" loading="lazy" decoding="async"></a></span>Mondstadt</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Springvale">Springvale</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a href="../Quests/Skills_and_Prayers.html" title="Skills and Prayers">Skills and Prayers</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock ">Cathedral Skill Book (Unlocks <a href="../Pages/Skills.html" title="Skills">Skills</a>)</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Ducks_Downtown.html" title="Ducks Downtown">Ducks Downtown</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/A_New_Blacksmith.html" title="A New Blacksmith">A New Blacksmith</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock "><a href="../Pages/Blacksmith.html#Mondstadt" title="Blacksmith#Mondstadt">Blacksmith (Mondstadt)</a> (<a href="../Pages/Blacksmith.html#Smithy" title="Blacksmith#Smithy">Smithy</a> + <a href="../Pages/Blacksmith.html#Crucible" title="Blacksmith#Crucible">Crucible (Mondstadt)</a>)</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Forged_in_Fire.html" title="Forged in Fire">Forged in Fire</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock "><a href="../Pages/Blacksmith.html#Reforge" title="Blacksmith#Reforge">Reforge</a> (<a href="../Pages/Blacksmith.html#Mondstadt" title="Blacksmith#Mondstadt">Blacksmith (Mondstadt)</a>)</td><td class="qst-req "><a href="../Quests/A_New_Blacksmith.html" title="A New Blacksmith">A New Blacksmith</a></td></tr>
+<tr><td class="qst-name"><a href="../Pages/Fred.html" title="Fred">Fred</a></td><td class="qst-pct">31-40%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Petals for Mama (page does not exist)">Petals for Mama</a></td><td class="qst-pct">41-50%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Sweet Enough (page does not exist)">Sweet Enough</a></td><td class="qst-pct">51-60%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Lantern Rite Festival (page does not exist)">Lantern Rite Festival</a></td><td class="qst-pct">61-70%</td><td class="qst-unlock "><a href="../Pages/Locations.html#Liyue_Harbor" title="Locations#Liyue_Harbor">Liyue Harbor</a> + Liyue Harbor 50kg <a href="../Pages/Storage.html" title="Storage">Storage</a></td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Market Day (page does not exist)">Market Day</a></td><td class="qst-pct">71-80%</td><td class="qst-unlock "><a class="new" title="Farmer's Market (page does not exist)">Farmer's Market</a></td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="After Him (page does not exist)">After Him</a></td><td class="qst-pct">81-90%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Whispering_Woods">Whispering Woods</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a href="../Quests/Flowers_for_Marla.html" title="Flowers for Marla">Flowers for Marla</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Urgent_Help.html" title="Urgent Help">Urgent Help</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Pot_on_the_Path.html" title="Pot on the Path">Pot on the Path</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock "><a class="new" title="Radish Veggie Soup (page does not exist)">Radish Veggie Soup</a> Cooking Recipe</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Slime_Rancher.html" title="Slime Rancher">Slime Rancher</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Klees_Day_Off.html" title="Klee's Day Off">Klee's Day Off</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/What_the_Leaves_Keep.html" title="What the Leaves Keep">What the Leaves Keep</a></td><td class="qst-pct">31-40%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/A_Measure_of_Lamps.html" title="A Measure of Lamps">A Measure of Lamps</a></td><td class="qst-pct">41-50%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Five Spears (page does not exist)">Five Spears</a></td><td class="qst-pct">51-60%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Tall Tales (page does not exist)">Tall Tales</a></td><td class="qst-pct">61-70%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Dawn_Winery">Dawn Winery</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a href="../Quests/The_Hikers.html" title="The Hikers">The Hikers</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock "><a href="../Pages/Inventory.html" title="Inventory">Inventory</a> Capacity 20kg</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Dilucs_Hobby.html" title="Diluc's Hobby">Diluc's Hobby</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock "><a href="../Pages/Dawn_Winery_Store.html" title="Dawn Winery Store">Dawn Winery Store</a></td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Big_Pudgy_Problem.html" title="Big Pudgy Problem">Big Pudgy Problem</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/The_Hikers_Return.html" title="The Hikers Return">The Hikers Return</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock "><a href="../Pages/Inventory.html" title="Inventory">Inventory</a> Capacity 40kg</td><td class="qst-req "><a href="../Quests/The_Hikers.html" title="The Hikers">The Hikers</a></td></tr>
+<tr><td class="qst-name"><a href="../Quests/Adelindes_Order.html" title="Adelinde's Order">Adelinde's Order</a></td><td class="qst-pct">31-40%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/The_Load_Stone.html" title="The Load Stone">The Load Stone</a></td><td class="qst-pct">41-50%</td><td class="qst-unlock "><a href="../Pages/Inventory.html" title="Inventory">Inventory</a> Capacity 60kg</td><td class="qst-req "><a href="../Quests/The_Hikers_Return.html" title="The Hikers Return">The Hikers Return</a></td></tr>
+<tr><td class="qst-name"><a class="new" title="Table Service (page does not exist)">Table Service</a></td><td class="qst-pct">51-60%</td><td class="qst-unlock "><a href="../Pages/Klaus's_Supplies.html" title="Klaus's Supplies">Klaus's Supplies</a> Shop</td><td class="qst-req qst-empty">—</td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Starfell_Lake">Starfell Lake</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a href="../Quests/Meditation.html" title="Meditation">Meditation</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock "><a href="../Pages/Skills.html#%F0%9F%A7%98_Effortless_Victory" title="Skills#🧘_Effortless_Victory">Effortless Victory</a> Skill</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Medicine_Needed.html" title="Medicine Needed">Medicine Needed</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/One_Cake_Two_Birthdays.html" title="One Cake, Two Birthdays">One Cake, Two Birthdays</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Paired_Winds.html" title="Paired Winds">Paired Winds</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/The_Hunters_Share.html" title="The Hunter's Share">The Hunter's Share</a></td><td class="qst-pct">31-40%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/The_Moving_Box.html" title="The Moving Box">The Moving Box</a></td><td class="qst-pct">41-50%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Windrise">Windrise</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a href="../Quests/Elemental_Powers.html" title="Elemental Powers">Elemental Powers</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock "><a href="../Pages/Statue_of_the_Seven.html#Anemo" title="Statue of the Seven#Anemo">Anemo Statue of the Seven</a></td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Slimes_In_Your_Area.html" title="Slimes In Your Area">Slimes In Your Area</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/A_Whole_Wide_World.html" title="A Whole Wide World">A Whole Wide World</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock ">Player <a href="../Pages/Trading.html" title="Trading">Trading</a></td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Bloody_Moon.html" title="Bloody Moon">Bloody Moon</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Strange_Hilichurls.html" title="Strange Hilichurls">Strange Hilichurls</a></td><td class="qst-pct">31-40%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="The Green Light (page does not exist)">The Green Light</a></td><td class="qst-pct">41-50%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Thousand_Winds_Temple">Thousand Winds Temple</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a href="../Quests/Currency_Exchange.html" title="Currency Exchange">Currency Exchange</a></td><td class="qst-pct">1-10%</td><td class="qst-unlock "><a href="../Pages/Landa's_Stall.html" title="Landa's Stall">Landa's Stall</a></td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Beyond the Shore (page does not exist)">Beyond the Shore</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock "><a href="../Pages/Locations.html#Musk_Reef" title="Locations#Musk_Reef">Musk Reef</a> + <a href="../Pages/Abyss.html" title="Abyss">Abyss</a></td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Domain Reliquaries (page does not exist)">Domain Reliquaries</a></td><td class="qst-pct">31-40%</td><td class="qst-unlock "><a href="../Pages/Workshop.html" title="Workshop">Workshop</a> (Open <a href="../Pages/Domain_Reliquary.html" title="Domain Reliquary">Domain Reliquary</a>)</td><td class="qst-req qst-empty">—</td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Stormbearer_Mountains">Stormbearer Mountains</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a href="../Quests/Rumors_on_the_Wind.html" title="Rumors on the Wind">Rumors on the Wind</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock "><a href="../Pages/Anemo_Hypostasis.html" title="Anemo Hypostasis">Anemo Hypostasis</a> Boss</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Williams_Valberries.html" title="William's Valberries">William's Valberries</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Something_Ancient.html" title="Something Ancient">Something Ancient</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/The_Ridge_Wreath.html" title="The Ridge Wreath">The Ridge Wreath</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Falcon_Coast">Falcon Coast</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a href="../Quests/A_Fishermans_Favor.html" title="A Fisherman's Favor">A Fisherman's Favor</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock "><a href="../Pages/Wilderness_Rod.html" title="Wilderness Rod">Wilderness Rod</a> weapon</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/A_Fishermans_Business.html" title="A Fisherman's Business">A Fisherman's Business</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock "><a href="../Pages/Fishing.html#Fisherman's_Store" title="Fishing#Fisherman's Store">Fisherman's Store</a></td><td class="qst-req "><a href="../Quests/A_Fishermans_Favor.html" title="A Fisherman's Favor">A Fisherman's Favor</a></td></tr>
+<tr><td class="qst-name"><a href="../Pages/A_Fisherman's_Challenge.html" title="A Fisherman's Challenge">A Fisherman's Challenge</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req "><a href="../Quests/A_Fishermans_Business.html" title="A Fisherman's Business">A Fisherman's Business</a></td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Wolvendom">Wolvendom</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a href="../Quests/The_Stash.html" title="The Stash">The Stash</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock ">Mondstadt City <a href="../Pages/Storage.html" title="Storage">Storage</a> 100kg</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Unwanted_Company.html" title="Unwanted Company">Unwanted Company</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Those_Were_The_Days.html" title="Those Were The Days">Those Were The Days</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock ">Hilichurl Camp</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Lupical_Trail.html" title="Lupical Trail">Lupical Trail</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock "><a href="../Pages/Andrius.html" title="Andrius">Andrius</a> Boss</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Frost_on_the_Trail.html" title="Frost on the Trail">Frost on the Trail</a></td><td class="qst-pct">31-40%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="The Whole Pile (page does not exist)">The Whole Pile</a></td><td class="qst-pct">41-50%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Stormterror's_Lair">Stormterror's Lair</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a href="../Quests/The_Wind_Lock.html" title="The Wind Lock">The Wind Lock</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Salvage_Run.html" title="Salvage Run">Salvage Run</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Brawny_Lesson.html" title="Brawny Lesson">Brawny Lesson</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock "><a href="../Pages/Skills.html#%F0%9F%93%A3_Taunt" title="Skills#📣_Taunt">Taunt</a> Skill</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Standoff.html" title="Standoff">Standoff</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/The_Spinning_Compass.html" title="The Spinning Compass">The Spinning Compass</a></td><td class="qst-pct">31-40%</td><td class="qst-unlock "><a href="../Pages/Dvalin.html" title="Dvalin">Dvalin</a> Boss</td><td class="qst-req qst-empty">—</td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Musk_Reef">Musk Reef</h3></div>
+<p>This location is empty, and does not have any quests, hints, forages, or domains.</p>
+</div><div class="tabber-toc-panel" data-panel="2">
+<div class="mw-heading mw-heading2"><h2 id="Dragonspine"><span typeof="mw:File" style="vertical-align:middle"><a href="../Textures/Misc/Dragonspine_Emblem_Night.webp" class="mw-file-description"><img src="../Textures/Misc/Dragonspine_Emblem_Night.webp" alt="Dragonspine Emblem Night.webp" width="50" class="mw-file-element" loading="lazy" decoding="async"></a></span>Dragonspine</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Wyrmrest_Valley">Wyrmrest Valley</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a href="../Quests/The_Golden.html" title="The Golden">The Golden</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock "><a href="../Pages/Alchemy.html" title="Alchemy">Alchemy</a></td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Frozen_Hell.html" title="Frozen Hell">Frozen Hell</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Valley_Remedy.html" title="Valley Remedy">Valley Remedy</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock "><a href="../Pages/Skills.html#%F0%9F%92%9A_Lesser_Heal" title="Skills#💚_Lesser_Heal">Lesser Heal</a> Skill</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Frostbearing Roots (page does not exist)">Frostbearing Roots</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock "><a href="../Pages/Frostbearing_Tree.html" title="Frostbearing Tree">Frostbearing Tree</a></td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Waiting_for_Papa.html" title="Waiting for Papa">Waiting for Papa</a></td><td class="qst-pct">31-40%</td><td class="qst-unlock "><a href="../Pages/Cool_Steel.html" title="Cool Steel">Cool Steel</a> weapon</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/A_Travellers_Purse.html" title="A Traveller's Purse">A Traveller's Purse</a></td><td class="qst-pct">41-50%</td><td class="qst-unlock ">Silver Purse (carry up to 20kg of Silver)</td><td class="qst-req qst-empty">—</td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Entombed_City">Entombed City</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a href="../Quests/A_Meal_for_Esther.html" title="A Meal for Esther">A Meal for Esther</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock "><a href="../Pages/Snowboar_King.html" title="Snowboar King">Snowboar King</a> Boss</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Four Winds Below (page does not exist)">Four Winds Below</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="The Missing Roster (page does not exist)">The Missing Roster</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Lost_Tourists.html" title="Lost Tourists">Lost Tourists</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Starglow_Cavern">Starglow Cavern</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a href="../Quests/Somewhere_We_Met.html" title="Somewhere We Met">Somewhere We Met</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req "><a href="../Quests/Flowers_for_Marla.html" title="Flowers for Marla">Marla</a> alive</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Twin_Reflections.html" title="Twin Reflections">Twin Reflections</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="The Coldest Kitchen (page does not exist)">The Coldest Kitchen</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Behind the Blue Ice (page does not exist)">Behind the Blue Ice</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr></table></div>
+</div><div class="tabber-toc-panel" data-panel="3">
+<div class="mw-heading mw-heading2"><h2 id="Liyue"><span typeof="mw:File" style="vertical-align:middle"><a href="../Textures/Misc/Liyue_Emblem_Night.webp" class="mw-file-description"><img src="../Textures/Misc/Liyue_Emblem_Night.webp" alt="Liyue Emblem Night.webp" width="50" class="mw-file-element" loading="lazy" decoding="async"></a></span>Liyue</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Sal_Terrae">Sal Terrae</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a href="../Quests/Rocky_Trouble.html" title="Rocky Trouble">Rocky Trouble</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Saltbound Contract (page does not exist)">Saltbound Contract</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Saltflame_Rite.html" title="Saltflame Rite">Saltflame Rite</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock "><a href="../Pages/Skills.html#%F0%9F%94%A5_Fireball" title="Skills#🔥_Fireball">Fireball</a> Skill</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Pages/Ancient_Nodes.html" title="Ancient Nodes">Ancient Nodes</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock ">Teleportation</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Stone_Heart.html" title="Stone Heart">Stone Heart</a></td><td class="qst-pct">31-40%</td><td class="qst-unlock "><a href="../Pages/Statue_of_the_Seven.html#Geo" title="Statue of the Seven#Geo">Geo Statue of the Seven</a></td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Magic Test (page does not exist)">Magic Test</a></td><td class="qst-pct">41-50%</td><td class="qst-unlock "><a href="../Pages/Wine_and_Song.html" title="Wine and Song">Wine and Song</a> weapon</td><td class="qst-req qst-empty">—</td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Wangshu_Inn">Wangshu Inn</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a href="../Quests/Eggs_Before_Dawn.html" title="Eggs Before Dawn">Eggs Before Dawn</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Takeout (page does not exist)">Takeout</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Spare Change (page does not exist)">Spare Change</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock "><a href="../Pages/Skills.html#%F0%9F%AA%99_Scrounge" title="Skills#🪙_Scrounge">Scrounge</a> Skill</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Quiet Hours (page does not exist)">Quiet Hours</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="The Weapons Closet (page does not exist)">The Weapons Closet</a></td><td class="qst-pct">31-40%</td><td class="qst-unlock "><a href="../Pages/Storage.html#Weapon_Storage" title="Storage#Weapon Storage">Weapon Storage</a></td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Shennong (page does not exist)">Shennong</a></td><td class="qst-pct">41-50%</td><td class="qst-unlock "><a class="new" title="Borscht (page does not exist)">Borscht</a>, <a class="new" title="Biryani (page does not exist)">Biryani</a>, <a class="new" title="Butter Chicken (page does not exist)">Butter Chicken</a>, <a class="new" title="Consommé (page does not exist)">Consommé</a>, and <a href="../Pages/Berries_and_Fried_Meat.html" title="Berries and Fried Meat">Berries and Fried Meat</a> Cooking Recipes</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Iron Stomach (page does not exist)">Iron Stomach</a></td><td class="qst-pct">51-60%</td><td class="qst-unlock "><a href="../Pages/Skills.html#%E2%9A%99%EF%B8%8F_Iron_Stomach" title="Skills#⚙️_Iron_Stomach">Iron Stomach</a> Skill</td><td class="qst-req qst-empty">—</td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Wuwang_Hill">Wuwang Hill</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a class="new" title="Weird Statues (page does not exist)">Weird Statues</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Twin_Hides.html" title="Twin Hides">Twin Hides</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Rock_Solid.html" title="Rock Solid">Rock Solid</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock "><a href="../Pages/Locations.html#Guyun_Stone_Forest" title="Locations#Guyun_Stone_Forest">Guyun Stone Forest</a> + <a href="../Pages/Geo_Hypostasis.html" title="Geo Hypostasis">Geo Hypostasis</a></td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Special Delivery (page does not exist)">Special Delivery</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Mingyun_Village">Mingyun Village</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a href="../Quests/Seed_Merchant.html" title="Seed Merchant">Seed Merchant</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock "><a href="../Pages/Mingyun_Village_Marketplace.html" title="Mingyun Village Marketplace">Mingyun Village Marketplace</a></td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Open_Ground.html" title="Open Ground">Open Ground</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock "><a href="../Pages/Farm.html" title="Farm">Farm</a></td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Sunset Steep (page does not exist)">Sunset Steep</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/The_Third_Strike.html" title="The Third Strike">The Third Strike</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock "><a href="../Pages/Blacksmith.html#Anvil" title="Blacksmith#Anvil">Anvil</a> + <a href="../Pages/Blacksmith.html#Evolve" title="Blacksmith#Evolve">Evolve</a> (<a href="../Pages/Blacksmith.html#Mondstadt" title="Blacksmith#Mondstadt">Blacksmith (Mondstadt)</a>)</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Two Pairs of Hands (page does not exist)">Two Pairs of Hands</a></td><td class="qst-pct">31-40%</td><td class="qst-unlock "><a href="../Pages/Skills.html#%F0%9F%8D%B3_Master_Chef" title="Skills#🍳_Master_Chef">Master Chef</a> Skill</td><td class="qst-req qst-empty">—</td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Jueyun_Karst">Jueyun Karst</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a class="new" title="Karst Courier (page does not exist)">Karst Courier</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Nectar for the Pot (page does not exist)">Nectar for the Pot</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Teleport Sick (page does not exist)">Teleport Sick</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock "><a href="../Pages/Skills.html#%F0%9F%92%A0_Teleportation" title="Skills#💠 Teleportation">Teleportation</a> Skill</td><td class="qst-req "><a href="../Pages/Ancient_Nodes.html" title="Ancient Nodes">Ancient Nodes</a></td></tr>
+<tr><td class="qst-name"><a class="new" title="Cocogoat (page does not exist)">Cocogoat</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock "><a href="../Pages/Bubu_Pharmacy.html" title="Bubu Pharmacy">Bubu Pharmacy</a></td><td class="qst-req "><a class="new" title="Lantern Rite Festival (page does not exist)">Lantern Rite Festival</a></td></tr>
+<tr><td class="qst-name"><a class="new" title="Ruin Hunters (page does not exist)">Ruin Hunters</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="One of Each (page does not exist)">One of Each</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req "><a class="new" title="Lantern Rite Festival (page does not exist)">Lantern Rite Festival</a>, <a class="new" title="Cocogoat (page does not exist)">Cocogoat</a></td></tr>
+<tr><td class="qst-name"><a class="new" title="Worried Grandma (page does not exist)">Worried Grandma</a></td><td class="qst-pct">31-40%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Lingju_Pass">Lingju Pass</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a class="new" title="Surveyor's Ledger (page does not exist)">Surveyor's Ledger</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Quests/Toll_of_Three_Riddles.html" title="Toll of Three Riddles">Toll of Three Riddles</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="The Examination (page does not exist)">The Examination</a><span class="qst-type">(Archon Quest)</span></td><td class="qst-pct">11-20%</td><td class="qst-unlock "><a href="../Pages/Inventory.html" title="Inventory">Inventory</a> Capacity +100kg<br>Mond. <a href="../Pages/Storage.html" title="Storage">Storage</a> +200kg<br>Liyue <a href="../Pages/Storage.html" title="Storage">Storage</a> +200kg</td><td class="qst-req "><a href="../Quests/The_Load_Stone.html" title="The Load Stone">The Load Stone</a>, <a href="../Quests/The_Stash.html" title="The Stash">The Stash</a>, <a class="new" title="Lantern Rite Festival (page does not exist)">Lantern Rite Festival</a></td></tr>
+<tr><td class="qst-name"><a class="new" title="Frozen Assets (page does not exist)">Frozen Assets</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock "><a class="new" title="Northland Bank (page does not exist)">Northland Bank</a></td><td class="qst-req "><a class="new" title="Lantern Rite Festival (page does not exist)">Lantern Rite Festival</a></td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Mt._Aocang">Mt. Aocang</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a href="../Quests/Cold_Tea_Path.html" title="Cold Tea Path">Cold Tea Path</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="The White Terrace (page does not exist)">The White Terrace</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Open For Business (page does not exist)">Open For Business</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock "><a href="../Pages/Bounty.html" title="Bounty">Bounty</a></td><td class="qst-req "><a class="new" title="Lantern Rite Festival (page does not exist)">Lantern Rite Festival</a></td></tr>
+<tr><td class="qst-name"><a class="new" title="The Fortune Teller (page does not exist)">The Fortune Teller</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="A Pot Worth Climbing For (page does not exist)">A Pot Worth Climbing For</a></td><td class="qst-pct">31-40%</td><td class="qst-unlock "><a href="../Pages/Adeptus'_Temptation.html" title="Adeptus' Temptation">Adeptus' Temptation</a> Cooking Recipe</td><td class="qst-req "><a class="new" title="Lantern Rite Festival (page does not exist)">Lantern Rite Festival</a></td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Tianqiu_Valley">Tianqiu Valley</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a class="new" title="Nested Seal (page does not exist)">Nested Seal</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Ninefold Court (page does not exist)">Ninefold Court</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Pages/One_More_Hand.html" title="One More Hand">One More Hand</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="For the Party (page does not exist)">For the Party</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a href="../Pages/Setting_Sail.html" title="Setting Sail">Setting Sail</a><span class="qst-type">(Archon Quest)</span></td><td class="qst-pct">31-40%</td><td class="qst-unlock ">Ascension to World Level 7 + <a href="../Pages/Locations.html#Inazuma" title="Locations#Inazuma">Inazuma</a></td><td class="qst-req "><a class="new" title="Lantern Rite Festival (page does not exist)">Lantern Rite Festival</a>, <a class="new" title="The Examination (page does not exist)">The Examination</a></td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Nantianmen">Nantianmen</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a class="new" title="Sealed Along the Gate (page does not exist)">Sealed Along the Gate</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="What the Scales Flee (page does not exist)">What the Scales Flee</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock "><a href="../Pages/Azhdaha.html" title="Azhdaha">Azhdaha</a> Boss</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Ten Thousand Strikes (page does not exist)">Ten Thousand Strikes</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Professionals Only (page does not exist)">Professionals Only</a></td><td class="qst-pct">21-30%</td><td class="qst-unlock "><a class="new" title="Colosseum (page does not exist)">Colosseum</a></td><td class="qst-req "><a class="new" title="Lantern Rite Festival (page does not exist)">Lantern Rite Festival</a></td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Guyun_Stone_Forest">Guyun Stone Forest</h3></div>
+<p>This location is empty, and does not have any quests, hints, forages, or domains.</p>
+</div><div class="tabber-toc-panel" data-panel="4">
+<div class="mw-heading mw-heading2"><h2 id="The_Chasm"><span typeof="mw:File" style="vertical-align:middle"><a href="../Textures/Misc/The_Chasm_Emblem_Night.webp" class="mw-file-description"><img src="../Textures/Misc/The_Chasm_Emblem_Night.webp" alt="The Chasm Emblem Night.webp" width="50" class="mw-file-element" loading="lazy" decoding="async"></a></span>The Chasm</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Glaze_Peak">Glaze Peak</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a href="../Quests/Jaspers_Market.html" title="Jasper's Market">Jasper's Market</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock "><a href="../Pages/Jasper's_Market_(Shop).html" title="Jasper's Market (Shop)">Jasper's Market (Shop)</a></td><td class="qst-req qst-empty">—</td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Tiangong_Gorge">Tiangong Gorge</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a class="new" title="A Second Buyer (page does not exist)">A Second Buyer</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock "><a href="../Pages/Black_Market.html" title="Black Market">Black Market</a></td><td class="qst-req ">Evil Alignment</td></tr></table></div>
+</div><div class="tabber-toc-panel" data-panel="5">
+<div class="mw-heading mw-heading2"><h2 id="Inazuma"><span typeof="mw:File" style="vertical-align:middle"><a href="../Textures/Misc/Inazuma_Emblem_Night.webp" class="mw-file-description"><img src="../Textures/Misc/Inazuma_Emblem_Night.webp" alt="Inazuma Emblem Night.webp" width="50" class="mw-file-element" loading="lazy" decoding="async"></a></span>Inazuma</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Inazuma_City">Inazuma City</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a class="new" title="Past Deadline (page does not exist)">Past Deadline</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Outbid (page does not exist)">Outbid</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock "><a href="../Pages/Blacksmith.html#Inazuma" title="Blacksmith#Inazuma">Blacksmith (Inazuma)</a> ((<a href="../Pages/Blacksmith.html#Crucible_2" title="Blacksmith#Crucible_2">Crucible (Inazuma)</a> + <a href="../Pages/Blacksmith.html#Enchant" title="Blacksmith#Enchant">Enchant</a>)</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="O Shrine, Show Your Power (page does not exist)">O Shrine, Show Your Power</a></td><td class="qst-pct">11-20%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Ritou">Ritou</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a class="new" title="Dockside Trouble (page does not exist)">Dockside Trouble</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="The Ritou Road (page does not exist)">The Ritou Road</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Kannazuka">Kannazuka</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a class="new" title="Thirty by Sundown (page does not exist)">Thirty by Sundown</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Tatara Tales (page does not exist)">Tatara Tales</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr></table></div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Chinju_Forest">Chinju Forest</h3></div>
+<div class="qst-scroll"><table class="qst-table"><tr><th>Quest</th><th>Exploration</th><th>Special Unlocks</th><th>Unlock Requirement(s)</th></tr><tr><td class="qst-name"><a class="new" title="The Charcoal Hut (page does not exist)">The Charcoal Hut</a></td><td class="qst-pct">1-5%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr>
+<tr><td class="qst-name"><a class="new" title="Tanuki-Bayashi in the Forest (page does not exist)">Tanuki-Bayashi in the Forest</a></td><td class="qst-pct">6-10%</td><td class="qst-unlock qst-empty">—</td><td class="qst-req qst-empty">—</td></tr></table></div>
+</div><div class="tabber-toc-panel" data-panel="6">
+<div class="mw-heading mw-heading2"><h2 id="Sumeru"><span typeof="mw:File" style="vertical-align:middle"><a href="../Textures/Misc/Sumeru_Emblem_Night.webp" class="mw-file-description"><img src="../Textures/Misc/Sumeru_Emblem_Night.webp" alt="Sumeru Emblem Night.webp" width="50" class="mw-file-element" loading="lazy" decoding="async"></a></span>Sumeru</h2></div>
+<p>TBD</p>
+</div></div></div></div></div><div class="catlinks">Categories: <a href="../Pages/Category-Outdated_pages.html">Outdated pages</a> · <a href="../Pages/Category-Abandoned_pages.html">Abandoned pages</a> · <a href="../Pages/Category-Main.html">Main</a></div></div><h2 id="All_quests">All quest guides</h2><div class="mw-collapsible mw-collapsed wikitable" style="padding:8px 12px;border:1px solid var(--border-color-base);border-radius:8px;margin:8px 0"><b>Normal quest</b><div class="mw-collapsible-content" style="columns:3 200px"><ul><li><a href="../Quests/A_Fishermans_Favor.html">A Fisherman's Favor</a></li><li><a href="../Quests/A_Measure_of_Lamps.html">A Measure of Lamps</a></li><li><a href="../Quests/Adelindes_Order.html">Adelinde's Order</a></li><li><a href="../Quests/Big_Pudgy_Problem.html">Big Pudgy Problem</a></li><li><a href="../Quests/Bloody_Moon.html">Bloody Moon</a></li><li><a href="../Quests/Cold_Tea_Path.html">Cold Tea Path</a></li><li><a href="../Quests/Ducks_Downtown.html">Ducks Downtown</a></li><li><a href="../Quests/Eggs_Before_Dawn.html">Eggs Before Dawn</a></li><li><a href="../Quests/Flowers_for_Marla.html">Flowers for Marla</a></li><li><a href="../Quests/Frost_on_the_Trail.html">Frost on the Trail</a></li><li><a href="../Quests/Frozen_Hell.html">Frozen Hell</a></li><li><a href="../Quests/Klees_Day_Off.html">Klee's Day Off</a></li><li><a href="../Quests/Lost_Tourists.html">Lost Tourists</a></li><li><a href="../Quests/Medicine_Needed.html">Medicine Needed</a></li><li><a href="../Quests/One_Cake_Two_Birthdays.html">One Cake, Two Birthdays</a></li><li><a href="../Quests/Paired_Winds.html">Paired Winds</a></li><li><a href="../Quests/Rocky_Trouble.html">Rocky Trouble</a></li><li><a href="../Quests/Saltflame_Rite.html">Saltflame Rite</a></li><li><a href="../Quests/Salvage_Run.html">Salvage Run</a></li><li><a href="../Quests/Slime_Rancher.html">Slime Rancher</a></li><li><a href="../Quests/Slimes_In_Your_Area.html">Slimes In Your Area</a></li><li><a href="../Quests/Something_Ancient.html">Something Ancient</a></li><li><a href="../Quests/Somewhere_We_Met.html">Somewhere We Met</a></li><li><a href="../Quests/Standoff.html">Standoff</a></li><li><a href="../Quests/Strange_Hilichurls.html">Strange Hilichurls</a></li><li><a href="../Quests/The_Hunters_Share.html">The Hunter's Share</a></li><li><a href="../Quests/The_Moving_Box.html">The Moving Box</a></li><li><a href="../Quests/The_Ridge_Wreath.html">The Ridge Wreath</a></li><li><a href="../Quests/The_Wind_Lock.html">The Wind Lock</a></li><li><a href="../Quests/Toll_of_Three_Riddles.html">Toll of Three Riddles</a></li><li><a href="../Quests/Twin_Hides.html">Twin Hides</a></li><li><a href="../Quests/Twin_Reflections.html">Twin Reflections</a></li><li><a href="../Quests/Unwanted_Company.html">Unwanted Company</a></li><li><a href="../Quests/Urgent_Help.html">Urgent Help</a></li><li><a href="../Quests/Waiting_for_Papa.html">Waiting for Papa</a></li><li><a href="../Quests/What_the_Leaves_Keep.html">What the Leaves Keep</a></li><li><a href="../Quests/Williams_Valberries.html">William's Valberries</a></li></ul></div></div><div class="mw-collapsible mw-collapsed wikitable" style="padding:8px 12px;border:1px solid var(--border-color-base);border-radius:8px;margin:8px 0"><b>Special quest</b><div class="mw-collapsible-content" style="columns:3 200px"><ul><li><a href="../Quests/A_Fishermans_Business.html">A Fisherman's Business</a></li><li><a href="../Quests/A_Meal_for_Esther.html">A Meal for Esther</a></li><li><a href="../Quests/A_New_Blacksmith.html">A New Blacksmith</a></li><li><a href="../Quests/A_Travellers_Purse.html">A Traveller's Purse</a></li><li><a href="../Quests/A_Whole_Wide_World.html">A Whole Wide World</a></li><li><a href="../Quests/Brawny_Lesson.html">Brawny Lesson</a></li><li><a href="../Quests/Currency_Exchange.html">Currency Exchange</a></li><li><a href="../Quests/Dilucs_Hobby.html">Diluc's Hobby</a></li><li><a href="../Quests/Elemental_Powers.html">Elemental Powers</a></li><li><a href="../Quests/Forged_in_Fire.html">Forged in Fire</a></li><li><a href="../Quests/Jaspers_Market.html">Jasper's Market</a></li><li><a href="../Quests/Lupical_Trail.html">Lupical Trail</a></li><li><a href="../Quests/Meditation.html">Meditation</a></li><li><a href="../Quests/Open_Ground.html">Open Ground</a></li><li><a href="../Quests/Pot_on_the_Path.html">Pot on the Path</a></li><li><a href="../Quests/Rock_Solid.html">Rock Solid</a></li><li><a href="../Quests/Rumors_on_the_Wind.html">Rumors on the Wind</a></li><li><a href="../Quests/Seed_Merchant.html">Seed Merchant</a></li><li><a href="../Quests/Skills_and_Prayers.html">Skills and Prayers</a></li><li><a href="../Quests/Stone_Heart.html">Stone Heart</a></li><li><a href="../Quests/The_Golden.html">The Golden</a></li><li><a href="../Quests/The_Hikers.html">The Hikers</a></li><li><a href="../Quests/The_Hikers_Return.html">The Hikers Return</a></li><li><a href="../Quests/The_Load_Stone.html">The Load Stone</a></li><li><a href="../Quests/The_Spinning_Compass.html">The Spinning Compass</a></li><li><a href="../Quests/The_Stash.html">The Stash</a></li><li><a href="../Quests/The_Third_Strike.html">The Third Strike</a></li><li><a href="../Quests/Those_Were_The_Days.html">Those Were The Days</a></li><li><a href="../Quests/Valley_Remedy.html">Valley Remedy</a></li></ul></div></div><h2 id="Quest_Tracker">Quest Tracker</h2><div class="rte-kanban" id="kb-1782664962983" data-quest-tracker="1"><div class="rte-kanban-head"><span class="rte-kanban-title">Quest Tracker</span></div><div class="rte-kanban-board"><div class="rte-kanban-col" data-state="todo"><div class="rte-kanban-col-head">📋 To Do</div><div class="rte-kanban-cards"><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Flowers for Marla</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Skills and Prayers</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Ducks Downtown</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">A Fisherman's Business</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">A Fisherman's Favor</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">A Meal for Esther</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">A Measure of Lamps</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">A New Blacksmith</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">A Traveller's Purse</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">A Whole Wide World</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Adelinde's Order</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Big Pudgy Problem</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Bloody Moon</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Brawny Lesson</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Cold Tea Path</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Currency Exchange</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Diluc's Hobby</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Eggs Before Dawn</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Elemental Powers</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Forged in Fire</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Frost on the Trail</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Frozen Hell</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Jasper's Market</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Klee's Day Off</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Lost Tourists</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Lupical Trail</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Medicine Needed</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Meditation</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">One Cake, Two Birthdays</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Open Ground</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Paired Winds</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Pot on the Path</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Rock Solid</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Rocky Trouble</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Rumors on the Wind</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Saltflame Rite</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Salvage Run</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Seed Merchant</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Slime Rancher</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Slimes In Your Area</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Something Ancient</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Somewhere We Met</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Standoff</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Stone Heart</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Strange Hilichurls</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">The Golden</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">The Hikers</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">The Hikers Return</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">The Hunter's Share</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">The Load Stone</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">The Moving Box</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">The Ridge Wreath</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">The Spinning Compass</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">The Stash</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">The Third Strike</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">The Wind Lock</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Those Were The Days</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Toll of Three Riddles</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Twin Hides</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Twin Reflections</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Unwanted Company</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Urgent Help</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Valley Remedy</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">Waiting for Papa</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">What the Leaves Keep</span></div><div class="rte-kanban-card" data-state="" contenteditable="false"><span class="rte-kanban-card-text">William's Valberries</span></div></div></div><div class="rte-kanban-col" data-state="doing"><div class="rte-kanban-col-head">⚔ In Progress</div><div class="rte-kanban-cards"></div></div><div class="rte-kanban-col" data-state="done"><div class="rte-kanban-col-head">✅ Done</div><div class="rte-kanban-cards"></div></div></div></div></main><script src="../Pages/assets/jquery.js"></script><script src="../Pages/assets/site-data.js"></script><script>WIKI.page="Quests";WIKI.main=false</script><script>WIKI.base="../Pages/"</script><script src="../Pages/assets/shim.js"></script><script src="../Pages/assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="../Pages/assets/mobile.js"><\/script>')</script><script>(function(){var kb=document.querySelector('.rte-kanban[data-quest-tracker]');if(!kb)return;var KEY='qt-by-name';var data={};try{data=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function name(c){return c.textContent.trim()}
+function put(c,state){c.setAttribute('data-state',state);kb.querySelector(".rte-kanban-col[data-state='"+state+"'] .rte-kanban-cards").appendChild(c)}
+kb.querySelectorAll('.rte-kanban-card').forEach(function(c){var s=data[name(c)];if(s==='doing'||s==='done')put(c,s)});
+kb.addEventListener('click',function(e){var c=e.target.closest('.rte-kanban-card');if(!c)return;var st=['todo','doing','done'];var next=st[(st.indexOf(c.getAttribute('data-state')||'todo')+1)%3];put(c,next);data[name(c)]=next;try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}})})();</script></body></html>

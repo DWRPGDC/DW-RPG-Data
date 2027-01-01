@@ -202,6 +202,35 @@ summary::-webkit-details-marker{display:none}
 .tsub summary::before{content:"▸ ";font-size:9px}
 .tsub[open] summary::before{content:"▾ "}
 .tsub-inner{margin-top:4px}
+.sbr-node{margin:0}
+.sbr-inline{margin-top:5px}
+.sbr-group{margin:5px 0 0 8px;padding-left:10px;position:relative}
+.sbr-kid{position:relative;padding-top:6px}
+.sbr-kid:first-child{padding-top:0}
+.sbr-kid::before{z-index:1;content:"";position:absolute;left:-10px;top:0;bottom:0;border-left:3px solid var(--border2);pointer-events:none}
+.sbr-kid:first-child::before{top:-5px}
+.sbr-kid:last-child::before{bottom:auto;height:23px}
+.sbr-kid::after{z-index:0;content:"";position:absolute;left:-10px;top:21px;width:10px;border-top:2px solid var(--border2);pointer-events:none}
+.sbr-kid:first-child::after{top:15px}
+.sbr-kid:first-child:last-child::before{height:17px}
+.sbr-cont>.sbr-kid::before{border-left:2px dashed #1a5a8a}
+.sbr-cont>.sbr-kid::after{border-top:2px dashed #1a5a8a}
+.sbr-lbl{font-size:12px;font-weight:700;color:var(--text);background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:5px 10px;margin-bottom:3px;white-space:normal;word-break:break-word}
+.sbr-lbl-cont{border-style:dashed}
+.sbr-lbl-best{background:#fff0ee;border-color:#e03020}
+.sbr-group>.sbr-kid-red::before{border-left-color:#e03020;border-left-style:solid;border-left-width:3px}
+.sbr-group>.sbr-kid-best::before{border-left:3px solid;border-image:linear-gradient(to bottom,#e03020 23px,var(--border2) 23px) 1}
+.sbr-group>.sbr-kid-best:first-child::before{border-image:linear-gradient(to bottom,#e03020 21px,var(--border2) 21px) 1}
+.sbr-group>.sbr-kid-best:last-child::before{border-image:linear-gradient(#e03020,#e03020) 1}
+.sbr-group>.sbr-kid-best::after{border-top:2px solid #e03020}
+.sbr-visited{font-size:11px;color:var(--text3);font-style:italic;padding:3px 0;cursor:pointer;text-decoration:underline;text-underline-offset:2px;display:block}
+.sbr-visited:hover{color:var(--gold)}
+.sbr-ref{font-size:10px;font-weight:700;color:#7a5a18;text-transform:uppercase;letter-spacing:.04em;background:#fffaf0;border:1px solid #e3d3a8;border-radius:5px;padding:5px 9px}
+.sbr-scard{display:flex;align-items:center;gap:6px;padding:6px 9px;background:var(--bg2);border:1px solid var(--border2);border-radius:5px;cursor:pointer}
+.sbr-scard:hover{border-color:var(--gold)}
+.sbr-missing{font-size:11px;color:var(--red);padding:3px;font-style:italic}
+.sbr-orphans{margin-top:10px;padding-top:8px;border-top:1px dashed #d4b870;display:flex;flex-direction:column;gap:8px}
+.sbr-orphans-label{font-size:10px;font-weight:700;color:#7a5a18;text-transform:uppercase;letter-spacing:.04em}
 .subchoices{display:flex;flex-direction:column;gap:4px;margin-top:5px}
 .subchoice{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:5px 8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px}
 .subchoice-label{flex:1;min-width:100px;color:var(--text);font-weight:700;word-break:break-word}
@@ -320,14 +349,14 @@ summary::-webkit-details-marker{display:none}
   </div>
 </div>
 <script>
-const scenes={"start":{"id":"start","type":"start","title":"Medicine Needed","text":"''You almost miss him.''\n\n''A small camp tucked between two flat stones near the water's edge, barely visible from the path. A bedroll, a worn pack, a dented pot hanging over the cold embers of a fire that went out some time ago. A man sits hunched beside it, elbows on his knees, staring at the lake's surface.''\n\n''He startles when gravel crunches under your boot.''\n\nAldous: ''quickly'' I'm not in trouble. ''beat'' Well. I am, a little.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"What kind of trouble?","next":"What_kind_of_trouble_"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"What_kind_of_trouble_":{"id":"What_kind_of_trouble_","type":"scene","title":"","text":"Aldous: My friend Petra, back in Mondstadt. She came down with a fever three days ago. Not the mild sort. ''rubs the back of his neck'' The kind that doesn't break on its own.\n\n''He glances at the dead fire.''\n\nAldous: An alchemist I know said the tincture needs Slime Concentrate as a reagent. I have everything else already. Willow branches, lake water, the binding agent. All of it, sitting right there. But the slimes around here will not cooperate with me.\n\n''He holds up both hands. Soft hands. A merchant's hands.''\n\nAldous: I am not a fighter, traveller. I tried. Twice.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"How much Slime Concentrate do you need?","next":"How_much_Slime_Concentrate_do_you_need"},{"label":"I can get it for you","next":"How_much_Slime_Concentrate_do_you_need"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"How_much_Slime_Concentrate_do_you_need":{"id":"How_much_Slime_Concentrate_do_you_need","type":"scene","title":"","text":"Aldous: Ten vials. The tincture calls for a full measure or it loses half its potency. ''almost laughs, tired'' I know. I know that's not nothing. I've been out here three days trying to collect half that amount.\n\n''He looks at you directly for the first time.''\n\nAldous: If you can fight slimes, you'd have ten by afternoon. It might take me another week. Maybe longer.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Ten Slime Concentrate. I'll handle it","next":"Ten_Slime_Concentrate__I_will_handle_it"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Ten_Slime_Concentrate__I_will_handle_it":{"id":"Ten_Slime_Concentrate__I_will_handle_it","type":"scene","title":"","text":"Aldous: ''straightens up, and some of the exhaustion lifts from his face''\n\nAldous: Really? ''clears his throat'' I mean. Good. That is, yes. Good.\n\n''He moves to the fire and begins stoking the ash back to life with practiced motions.''\n\nAldous: I'll have everything else ready the moment you're back. The tincture brews in under an hour once we have the reagent. ''quietly'' She's been sick three days already. I would rather not make it four.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Collect 10 Slime Concentrate and return to Aldous at Starfell Lake","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"Collect_10_Slime_Concentrate_and_return_to_Aldous_at_Starfell_Lake","label":"Do /rpg again and click on Return to Aldous","best":false}],"subScenes":[],"gateSubScenes":false},"Collect_10_Slime_Concentrate_and_return_to_Aldous_at_Starfell_Lake":{"id":"Collect_10_Slime_Concentrate_and_return_to_Aldous_at_Starfell_Lake","type":"scene","title":"","text":"''Aldous is on his feet when you round the stones, and the fire is going properly now, a small clay pot hanging over steady orange flames.''\n\nAldous: You're back. ''he glances at you, then away, trying not to look too hopeful'' Do you have them?","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Here. Ten Slime Concentrate","next":"Here__Ten_Slime_Concentrate","best":true,"itemReq":"Need 10x[img:../Textures/Items/Slime%20Concentrate_icon.webp]'''Slime Concentrate'''"},{"label":"Not yet. Still working on it","next":"Not_yet__Still_working_on_it"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Not_yet__Still_working_on_it":{"id":"Not_yet__Still_working_on_it","type":"scene","title":"","text":"Aldous: ''nods, hiding any disappointment with reasonable success''\n\nAldous: Right. Take your time. I'm not going anywhere.\n\n''He settles back down beside the fire and turns the pot by its handle, checking the heat for something that isn't in it yet.''\n\nAldous: I'll keep everything ready.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Collect 10 Slime Concentrate and return to Aldous at Starfell Lake","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Here__Ten_Slime_Concentrate":{"id":"Here__Ten_Slime_Concentrate","type":"scene","title":"","text":"Aldous: ''takes the concentrate from you quickly, carefully, and counts each piece under his breath''\n\nAldous: ...Ten. Yes. That is ten.\n\n''He exhales slowly, like something wound very tight has just been allowed to loosen. Then he goes straight to work, measuring, mixing, adding the concentrate last. The lake wind picks up for a moment and he turns his back to shield the flame until it settles again.''","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📦 Gave","text":"10x [img:../Textures/Items/Slime%20Concentrate_icon.webp]'''Slime Concentrate'''","collapsed":false}],"choices":[{"label":"How long does it take to brew?","next":"How_long_does_it_take_to_brew_"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"How_long_does_it_take_to_brew_":{"id":"How_long_does_it_take_to_brew_","type":"scene","title":"","text":"Aldous: Forty minutes if I don't rush it. ''doesn't look up from the pot'' The concentrate needs to reduce properly or the tincture goes bitter. ''beat'' I learned that the hard way. Once.\n\n''He stirs in slow circles.''\n\nAldous: She is going to be fine. ''it sounds like something he has been saying to himself for three days'' People get fevers. They get better. Petra will get better.\n\n''The pot begins to steam. The smell is sharp and medicinal, not unpleasant.''","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Who's going to bring it to her?","next":"Who_s_going_to_bring_it_to_her_"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Who_s_going_to_bring_it_to_her_":{"id":"Who_s_going_to_bring_it_to_her_","type":"scene","title":"","text":"''Aldous pauses mid-stir. He doesn't answer right away.''\n\nAldous: ...About that. ''carefully'' I cannot leave this camp until morning. I have a trade contact coming through at first light with goods I cannot simply leave unattended, and if I miss them—\n\n''He stops. Tries again.''\n\nAldous: I need someone to carry the tincture to Mondstadt tonight. ''meets your eyes'' I know I have already asked a great deal of you.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"I'll take it","next":"I_will_take_it"},{"label":"What's Petra's address","next":"I_will_take_it"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"I_will_take_it":{"id":"I_will_take_it","type":"scene","title":"","text":"''Aldous lifts the finished tincture off the heat and seals it in a small clay vial. He ties the stopper with a cord, twice, then checks it a third time.''\n\nAldous: Corner of the craftsmen's district. Blue door. She'll know what it is the moment she sees the vial.\n\n''He places it in your hands.''\n\nAldous: Tell her I'm fine. Tell her I'll be back by tomorrow evening. ''a quiet pause'' And tell her I'm sorry it took this long.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Deliver Aldous's medicine to Petra in Mondstadt","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"Deliver_the_Medicine_to_Petra","label":"Go to Mondstadt City (Mondstadt), do /rpg and click on Deliver the Medicine to Petra","best":false}],"subScenes":[],"gateSubScenes":false},"Deliver_the_Medicine_to_Petra":{"id":"Deliver_the_Medicine_to_Petra","type":"scene","title":"","text":"''The blue door is not hard to find. You knock, and after a moment it opens.''\n\n''A young woman stands in the doorway, a blanket around her shoulders despite the mild evening, cheeks still flushed. But her eyes are sharp and clear.''\n\nPetra: ''looking at the vial'' He actually did it.\n\n''She lets out one short, quiet laugh. The relief in it is not quiet at all.''\n\nPetra: Please, come in. You must have carried this all the way from Starfell Lake.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"He said he'll be back by tomorrow evening","next":"Medicine_Needed__Medicine_Delivered"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Medicine_Needed__Medicine_Delivered":{"id":"Medicine_Needed__Medicine_Delivered","type":"ending","title":"Medicine Delivered","text":"Petra: ''taking the vial with both hands'' Tomorrow. ''shakes her head, something fond in it'' Of course he waited until the very last moment to ask for help. Three days, I bet. Was it three days?\n\n''You think back to the cold embers, the untouched pack, the exhausted eyes.''\n\nPetra: ''sighing softly'' Of course it was.\n\n''She crosses to a small table near the window and returns with a folded note.''\n\nPetra: He keeps a standing arrangement at the guild counter for anyone who helps him out. ''presses it into your hand'' He'll argue it isn't enough. He's right, probably. But it's what he set aside, and he'd want you to have it.\n\n''She looks at the vial in her other hand.''\n\nPetra: Thank you, traveller. Really.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[],"rewards":[{"item":"Silver","qty":250,"icon":""},{"item":"AEXP","qty":150,"icon":""}],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false}};
+const scenes={"start":{"id":"start","type":"start","title":"Medicine Needed","text":"''You almost miss him.''\n\n''A small camp tucked between two flat stones near the water's edge, barely visible from the path. A bedroll, a worn pack, a dented pot hanging over the cold embers of a fire that went out some time ago. A man sits hunched beside it, elbows on his knees, staring at the lake's surface.''\n\n''He startles when gravel crunches under your boot.''\n\nAldous: ''quickly'' I'm not in trouble. ''beat'' Well. I am, a little.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"What kind of trouble?","next":"What_kind_of_trouble_"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"What_kind_of_trouble_":{"id":"What_kind_of_trouble_","type":"scene","title":"","text":"Aldous: My friend Petra, back in Mondstadt. She came down with a fever three days ago. Not the mild sort. ''rubs the back of his neck'' The kind that doesn't break on its own.\n\n''He glances at the dead fire.''\n\nAldous: An alchemist I know said the tincture needs Slime Concentrate as a reagent. I have everything else already. Willow branches, lake water, the binding agent. All of it, sitting right there. But the slimes around here will not cooperate with me.\n\n''He holds up both hands. Soft hands. A merchant's hands.''\n\nAldous: I am not a fighter, traveller. I tried. Twice.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"How much Slime Concentrate do you need?","next":"How_much_Slime_Concentrate_do_you_need"},{"label":"I can get it for you","next":"How_much_Slime_Concentrate_do_you_need"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"How_much_Slime_Concentrate_do_you_need":{"id":"How_much_Slime_Concentrate_do_you_need","type":"scene","title":"","text":"Aldous: Ten vials. The tincture calls for a full measure or it loses half its potency. ''almost laughs, tired'' I know. I know that's not nothing. I've been out here three days trying to collect half that amount.\n\n''He looks at you directly for the first time.''\n\nAldous: If you can fight slimes, you'd have ten by afternoon. It might take me another week. Maybe longer.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Ten Slime Concentrate. I'll handle it","next":"Ten_Slime_Concentrate__I_will_handle_it"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Ten_Slime_Concentrate__I_will_handle_it":{"id":"Ten_Slime_Concentrate__I_will_handle_it","type":"scene","title":"","text":"Aldous: ''straightens up, and some of the exhaustion lifts from his face''\n\nAldous: Really? ''clears his throat'' I mean. Good. That is, yes. Good.\n\n''He moves to the fire and begins stoking the ash back to life with practiced motions.''\n\nAldous: I'll have everything else ready the moment you're back. The tincture brews in under an hour once we have the reagent. ''quietly'' She's been sick three days already. I would rather not make it four.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Collect 10 Slime Concentrate and return to Aldous at Starfell Lake","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"Collect_10_Slime_Concentrate_and_return_to_Aldous_at_Starfell_Lake","label":"Do /rpg again and click on Return to Aldous","best":false}],"subScenes":[],"gateSubScenes":false},"Collect_10_Slime_Concentrate_and_return_to_Aldous_at_Starfell_Lake":{"id":"Collect_10_Slime_Concentrate_and_return_to_Aldous_at_Starfell_Lake","type":"scene","title":"","text":"''Aldous is on his feet when you round the stones, and the fire is going properly now, a small clay pot hanging over steady orange flames.''\n\nAldous: You're back. ''he glances at you, then away, trying not to look too hopeful'' Do you have them?","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Here. Ten Slime Concentrate","next":"Here__Ten_Slime_Concentrate","best":true,"itemReq":"Need 10x[img:../Textures/Items/Slime%20Concentrate_icon.webp]'''[[Slime Concentrate]]'''"},{"label":"Not yet. Still working on it","next":"Not_yet__Still_working_on_it"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Not_yet__Still_working_on_it":{"id":"Not_yet__Still_working_on_it","type":"scene","title":"","text":"Aldous: ''nods, hiding any disappointment with reasonable success''\n\nAldous: Right. Take your time. I'm not going anywhere.\n\n''He settles back down beside the fire and turns the pot by its handle, checking the heat for something that isn't in it yet.''\n\nAldous: I'll keep everything ready.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Collect 10 Slime Concentrate and return to Aldous at Starfell Lake","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Here__Ten_Slime_Concentrate":{"id":"Here__Ten_Slime_Concentrate","type":"scene","title":"","text":"Aldous: ''takes the concentrate from you quickly, carefully, and counts each piece under his breath''\n\nAldous: ...Ten. Yes. That is ten.\n\n''He exhales slowly, like something wound very tight has just been allowed to loosen. Then he goes straight to work, measuring, mixing, adding the concentrate last. The lake wind picks up for a moment and he turns his back to shield the flame until it settles again.''","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📦 Gave","text":"10x [img:../Textures/Items/Slime%20Concentrate_icon.webp]'''[[Slime Concentrate]]'''","collapsed":false}],"choices":[{"label":"How long does it take to brew?","next":"How_long_does_it_take_to_brew_"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"How_long_does_it_take_to_brew_":{"id":"How_long_does_it_take_to_brew_","type":"scene","title":"","text":"Aldous: Forty minutes if I don't rush it. ''doesn't look up from the pot'' The concentrate needs to reduce properly or the tincture goes bitter. ''beat'' I learned that the hard way. Once.\n\n''He stirs in slow circles.''\n\nAldous: She is going to be fine. ''it sounds like something he has been saying to himself for three days'' People get fevers. They get better. Petra will get better.\n\n''The pot begins to steam. The smell is sharp and medicinal, not unpleasant.''","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Who's going to bring it to her?","next":"Who_s_going_to_bring_it_to_her_"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Who_s_going_to_bring_it_to_her_":{"id":"Who_s_going_to_bring_it_to_her_","type":"scene","title":"","text":"''Aldous pauses mid-stir. He doesn't answer right away.''\n\nAldous: ...About that. ''carefully'' I cannot leave this camp until morning. I have a trade contact coming through at first light with goods I cannot simply leave unattended, and if I miss them—\n\n''He stops. Tries again.''\n\nAldous: I need someone to carry the tincture to Mondstadt tonight. ''meets your eyes'' I know I have already asked a great deal of you.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"I'll take it","next":"I_will_take_it"},{"label":"What's Petra's address","next":"I_will_take_it"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"I_will_take_it":{"id":"I_will_take_it","type":"scene","title":"","text":"''Aldous lifts the finished tincture off the heat and seals it in a small clay vial. He ties the stopper with a cord, twice, then checks it a third time.''\n\nAldous: Corner of the craftsmen's district. Blue door. She'll know what it is the moment she sees the vial.\n\n''He places it in your hands.''\n\nAldous: Tell her I'm fine. Tell her I'll be back by tomorrow evening. ''a quiet pause'' And tell her I'm sorry it took this long.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Deliver Aldous's medicine to Petra in Mondstadt","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"Deliver_the_Medicine_to_Petra","label":"Go to Mondstadt City (Mondstadt), do /rpg and click on Deliver the Medicine to Petra","best":false}],"subScenes":[],"gateSubScenes":false},"Deliver_the_Medicine_to_Petra":{"id":"Deliver_the_Medicine_to_Petra","type":"scene","title":"","text":"''The blue door is not hard to find. You knock, and after a moment it opens.''\n\n''A young woman stands in the doorway, a blanket around her shoulders despite the mild evening, cheeks still flushed. But her eyes are sharp and clear.''\n\nPetra: ''looking at the vial'' He actually did it.\n\n''She lets out one short, quiet laugh. The relief in it is not quiet at all.''\n\nPetra: Please, come in. You must have carried this all the way from Starfell Lake.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"He said he'll be back by tomorrow evening","next":"Medicine_Needed__Medicine_Delivered"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Medicine_Needed__Medicine_Delivered":{"id":"Medicine_Needed__Medicine_Delivered","type":"ending","title":"Medicine Delivered","text":"Petra: ''taking the vial with both hands'' Tomorrow. ''shakes her head, something fond in it'' Of course he waited until the very last moment to ask for help. Three days, I bet. Was it three days?\n\n''You think back to the cold embers, the untouched pack, the exhausted eyes.''\n\nPetra: ''sighing softly'' Of course it was.\n\n''She crosses to a small table near the window and returns with a folded note.''\n\nPetra: He keeps a standing arrangement at the guild counter for anyone who helps him out. ''presses it into your hand'' He'll argue it isn't enough. He's right, probably. But it's what he set aside, and he'd want you to have it.\n\n''She looks at the vial in her other hand.''\n\nPetra: Thank you, traveller. Really.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[],"rewards":[{"item":"Silver","qty":250,"icon":""},{"item":"AEXP","qty":150,"icon":""}],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false}};
 const questMeta={"requirement":"Explore Starfell Lake (5%+ exploration) to trigger this quest.","locations":["[[Locations#Starfell_Lake|Starfell Lake]]"],"questType":"normal","customTabs":[{"id":"tip1","label":"TIP","color":"#ff0000","content":"You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.","collapsible":true}],"tabOrder":[]};
 const ICONS_OBJ={};
-var WIKI_BASE="https://dawnwineryrpg.miraheze.org/wiki/";
+var WIKI_BASE="../Pages/";
 var WIKI_MODE=true;
 function wikiUrlPart(n){return String(n||"").trim().replace(/ /g,"_").split("/").map(encodeURIComponent).join("/");}
-function wikiPageUrl(n){return WIKI_BASE+wikiUrlPart(n);}
-function wikiFileUrl(n){return WIKI_BASE+"Special:FilePath/"+wikiUrlPart(n);}
+function wikiPageUrl(n){var s=String(n||"").trim(),h="",i=s.indexOf("#");if(i>=0){h="#"+encodeURIComponent(s.slice(i+1).trim().split(" ").join("_"));s=s.slice(0,i).trim();}if(!s)return h||"#";s=s.charAt(0).toUpperCase()+s.slice(1);return "../Pages/"+encodeURIComponent(s.split(/[ _]+/).join("_").split("/").join("-").split(/[:?*|%<>]+/).join("-"))+".html"+h;}
+function wikiFileUrl(n){return "../Textures/Wiki/"+wikiUrlPart(n);}
 function isUrlLike(s){s=String(s||"").trim();return /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(s)||/^(\.\.?\/|\/)/.test(s)||/\.(html?|php)(\?.*)?$/i.test(s);}
 let currentPlayId="start";
 let subVisited={};
@@ -347,8 +376,89 @@ function rewardItemsHtml(rewards,imgW){var h="";(rewards||[]).forEach(function(r
 function getSubNodesJs(sub){if(!Array.isArray(sub.nodes)){sub.nodes=[{id:"node_"+Math.random().toString(36).slice(2,8),text:sub.text||"",dialogues:Array.isArray(sub.dialogues)?sub.dialogues:[],choices:Array.isArray(sub.choices)?sub.choices:[]}];}return sub.nodes;}
 function subNodeLabelJs(node,ix){return (node.name&&node.name.trim())?node.name:"Node "+(ix+1);}
 function subChoicesHtml(node){var out="";if(node.choices&&node.choices.length){out+="<div class=\"bchoices\" style=\"margin-top:6px\">";node.choices.forEach(function(ch){out+="<div class=\"bchoice\"><span class=\"bchoice-arrow\">→</span><span class=\"bchoice-label\">"+(wl(ch.label)||"...")+"</span></div>";});out+="</div>";}if(node.continues&&node.continues.length){out+="<div class=\"bchoices\" style=\"margin-top:6px\">";node.continues.forEach(function(cn){out+="<div class=\"bchoice\" style=\"opacity:.8;border-style:dashed\"><span class=\"bchoice-arrow\">→</span><span class=\"bchoice-label\">"+(wl(cn.label)||"Continue")+"</span></div>";});out+="</div>";}return out;}
-function subScenesCardHtml(s){if(!s.subScenes||!s.subScenes.length)return "";var out="<div class=\"bsubs\">";s.subScenes.forEach(function(sub){var nodes=getSubNodesJs(sub);out+="<details class=\"bsub\" onclick=\"event.stopPropagation()\"><summary class=\"bsub-title\">"+eh(sub.title||"Sub-Scene")+"</summary><div class=\"bsub-inner bsub-nodes\">";nodes.forEach(function(node){out+="<div class=\"bsub-node\">";if(node.name&&node.name.trim())out+="<div class=\"bsub-node-name\">"+eh(node.name)+"</div>";if(node.text)out+="<div class=\"bsub-text\">"+wl(node.text)+"</div>";(node.dialogues||[]).forEach(function(d){out+="<div class=\"dlg-visible\" style=\"margin-top:3px\"><span class=\"dlg-vis-spk\">"+eh(d.speaker||"Objective")+"</span><div class=\"dlg-text\" style=\"border-top:none;padding-top:0\">"+wl(d.text||"")+"</div></div>";});out+="</div>";out+=subChoicesHtml(node);});out+="</div></details>";});out+="</div>";return out;}
-function subScenesTreeHtml(s){if(!s.subScenes||!s.subScenes.length)return "";var out="";s.subScenes.forEach(function(sub){var nodes=getSubNodesJs(sub);out+="<details class=\"tsub\" onclick=\"event.stopPropagation()\"><summary class=\"tsub-title\">"+eh(sub.title||"Sub-Scene")+"</summary><div class=\"tsub-inner tsub-nodes\">";nodes.forEach(function(node){out+="<div class=\"tsub-node\">";if(node.name&&node.name.trim())out+="<div class=\"tsub-node-name\">"+eh(node.name)+"</div>";if(node.text)out+="<div class=\"tsub-text\">"+wl(node.text)+"</div>";(node.dialogues||[]).forEach(function(d){out+="<div class=\"tdlg\" style=\"margin-top:3px\"><span class=\"tdlg-spk\">"+eh(d.speaker||"Objective")+"</span><span class=\"tdlg-txt\">"+wl(d.text||"")+"</span></div>";});out+="</div>";out+=subChoicesHtml(node);});out+="</div></details>";});return out;}
+function subBranchHtml(s,sub,nodeFn,vk){
+var nodes=getSubNodesJs(sub),byId={},seenN={},seenS={},seenU={};
+nodes.forEach(function(n){byId[n.id]=n;});
+function uid(k,x){return ("sbr-"+vk+"-"+k+"-"+(s.id||"")+"-"+(sub.id||"")+"-"+x).replace(/[^\w-]/g,"_");}
+function ref(n){return (n.name&&n.name.trim())?n.name:"Node "+(nodes.indexOf(n)+1);}
+function same(first,id){return "<div class='sbr-visited' onclick='event.stopPropagation();subScroll(&quot;"+id+"&quot;)'>↑ Same as: "+first+"</div>";}
+function lbl(label,isCont,best){return "<div class='sbr-lbl"+(isCont?" sbr-lbl-cont":"")+(best?" sbr-lbl-best":"")+"'>"+label+(best?" <span class='best-route-badge'>⭐ Best Route</span>":"")+"</div>";}
+function miss(t){return "<div class='sbr-missing'>"+t+"</div>";}
+function target(ch,label){
+var t=ch.targetType||"scene";
+if(t==="node"){
+var tn=byId[ch.target];
+if(!tn)return miss("(missing node)");
+if(seenN[tn.id]!==undefined)return "<div class='sbr-ref'>"+eh(ref(tn))+"</div>"+same(seenN[tn.id]||eh(ref(tn)),uid("n",tn.id));
+return branch(tn,label);
+}
+if(t==="sub"){
+var ts=(s.subScenes||[]).filter(function(x){return x.id===ch.target;})[0];
+if(!ts)return miss("(missing sub-scene)");
+if(seenU[ts.id]!==undefined)return "<div class='sbr-scard'><span class='bbadge b-scene'>Sub-scene</span><span class='ttitle'>"+eh(ts.title||"Sub-Scene")+"</span></div>"+same(seenU[ts.id]||eh(ts.title||"Sub-Scene"),uid("u",ts.id));
+seenU[ts.id]=label;
+return "<div class='sbr-scard' id='"+uid("u",ts.id)+"'><span class='bbadge b-scene'>Sub-scene</span><span class='ttitle'>"+eh(ts.title||"Sub-Scene")+"</span></div>";
+}
+var d=ch.target&&scenes[ch.target];
+if(!d)return miss("(no destination)");
+var bc=d.type==="start"?"b-start":d.type==="ending"?"b-ending":"b-scene";
+var bl=d.type==="start"?"Start":d.type==="ending"?"Ending":"Scene";
+var card="<div class='sbr-scard'"+(seenS[d.id]===undefined?" id='"+uid("s",d.id)+"'":"")+" "+subLinkAttr(d.id)+"><span class='bbadge "+bc+"'>"+bl+"</span><span class='ttitle'>"+eh(d.title||d.id)+"</span></div>";
+if(seenS[d.id]!==undefined)return card+same(seenS[d.id]||eh(d.title||d.id),uid("s",d.id));
+seenS[d.id]=label;
+return card;
+}
+function group(list,isCont){
+if(!list.length)return "";
+if(bestRouteMode>0&&list.some(function(c){return c.best;}))list=list.filter(function(c){return c.best;});
+var items=list.map(function(c){
+var l=isCont?(c.label?wl(c.label):"Continue"):(wl(c.label)||"...");
+return lbl(l,isCont,c.best)+target(c,l);
+});
+var cls=isCont?" sbr-cont":"";var bi=-1;list.forEach(function(c,i){if(bi<0&&c.best)bi=i;});
+if(items.length===1)return "<div class='sbr-inline"+cls+"'>"+items[0]+"</div>";
+return "<div class='sbr-group"+cls+"'>"+items.map(function(h,i){return "<div class='sbr-kid"+(i<bi?" sbr-kid-red":(i===bi?" sbr-kid-best":""))+"'>"+h+"</div>";}).join("")+"</div>";
+}
+function branch(node,label){
+seenN[node.id]=label||"";
+var inner=nodeFn(node)+group(node.choices||[],false)+group(node.continues||[],true);
+return "<div class='sbr-node' id='"+uid("n",node.id)+"'>"+inner+"</div>";
+}
+var out="";
+if(nodes.length)out+=branch(nodes[0],"");
+var rest="";
+nodes.forEach(function(n){if(seenN[n.id]===undefined)rest+=branch(n,"");});
+if(rest)out+="<div class='sbr-orphans'><div class='sbr-orphans-label'>Not reached from the first node</div>"+rest+"</div>";
+return out;
+}
+function subLinkAttr(id){return "onclick='event.stopPropagation();go(&quot;"+eh(id)+"&quot;)'";}
+function subScroll(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"nearest"});}
+function subNodeBox(node,k){
+var out="<div class='"+k+"sub-node'>";
+if(node.name&&node.name.trim())out+="<div class='"+k+"sub-node-name'>"+eh(node.name)+"</div>";
+if(node.text)out+="<div class='"+k+"sub-text'>"+wl(node.text)+"</div>";
+(node.dialogues||[]).forEach(function(d){
+if(k==="b")out+="<div class='dlg-visible' style='margin-top:3px'><span class='dlg-vis-spk'>"+eh(d.speaker||"Objective")+"</span><div class='dlg-text' style='border-top:none;padding-top:0'>"+wl(d.text||"")+"</div></div>";
+else out+="<div class='tdlg' style='margin-top:3px'><span class='tdlg-spk'>"+eh(d.speaker||"Objective")+"</span><span class='tdlg-txt'>"+wl(d.text||"")+"</span></div>";
+});
+return out+"</div>";
+}
+function subScenesCardHtml(s){
+if(!s.subScenes||!s.subScenes.length)return "";
+var out="<div class='bsubs'>";
+s.subScenes.forEach(function(sub){
+out+="<details class='bsub' onclick='event.stopPropagation()'><summary class='bsub-title'>"+eh(sub.title||"Sub-Scene")+"</summary><div class='bsub-inner bsub-nodes'>"+subBranchHtml(s,sub,function(n){return subNodeBox(n,"b");},"b")+"</div></details>";
+});
+return out+"</div>";
+}
+function subScenesTreeHtml(s){
+if(!s.subScenes||!s.subScenes.length)return "";
+var out="";
+s.subScenes.forEach(function(sub){
+out+="<details class='tsub' onclick='event.stopPropagation()'><summary class='tsub-title'>"+eh(sub.title||"Sub-Scene")+"</summary><div class='tsub-inner tsub-nodes'>"+subBranchHtml(s,sub,function(n){return subNodeBox(n,"t");},"t")+"</div></details>";
+});
+return out;
+}
 function openPlay(){go(currentPlayId);document.getElementById("sim-modal").classList.add("open");}
 function closePlay(){document.getElementById("sim-modal").classList.remove("open");}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closePlay();});
@@ -740,8 +850,10 @@ function openSub(sceneId,i,nodeId){
   document.getElementById("reward-box").style.display="none";
   document.getElementById("unlocks-box").style.display="none";
   var cEl=document.getElementById("choices");cEl.innerHTML="";
-  (node.choices||[]).forEach(function(ch){
-    var chBtn=document.createElement("button");chBtn.className="choice-btn";
+  var _nb=(node.choices||[]).filter(function(c){return c.best;});
+  var _nv=(bestRouteMode>0&&_nb.length>0)?_nb:(node.choices||[]);
+  _nv.forEach(function(ch){
+    var chBtn=document.createElement("button");chBtn.className="choice-btn"+(ch.best?" best":"");
     var t=ch.targetType||"scene";
     if(t==="node"){
       var targetNode=nodes.filter(function(n){return n.id===ch.target;})[0];
@@ -770,28 +882,31 @@ function openSub(sceneId,i,nodeId){
     } else {
       chBtn.innerHTML="<span class=\"choice-btn-label\">"+(wl(ch.label)||"...")+"</span> <span style=\"font-size:11px\">(no destination)</span>";chBtn.disabled=true;chBtn.style.opacity=".4";
     }
+    if(ch.best&&!chBtn.disabled){chBtn.innerHTML+="<span class=\"choice-btn-badge\">⭐ Best Route</span>";}
     cEl.appendChild(chBtn);
   });
-  (node.continues||[]).forEach(function(cn){
+  var _ncb=(node.continues||[]).filter(function(c){return c.best;});
+  var _ncv=(bestRouteMode>0&&_ncb.length>0)?_ncb:(node.continues||[]);
+  _ncv.forEach(function(cn){
     var ct=cn.targetType||"scene";
-    var cntBtn=document.createElement("button");cntBtn.className="choice-btn";cntBtn.style.cssText="background:#f0f0f0;border-style:dashed";
+    var cntBtn=document.createElement("button");cntBtn.className="choice-btn"+(cn.best?" best":"");cntBtn.style.cssText=cn.best?"border-style:dashed":"background:#f0f0f0;border-style:dashed";
     var clbl=cn.label?wl(cn.label):"Continue";
     if(ct==="node"){
       var cTargetNode=nodes.filter(function(n){return n.id===cn.target;})[0];
       if(cTargetNode){
-        cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>";
+        cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>"+(cn.best?"<span class=\"choice-btn-badge\">⭐ Best Route</span>":"");
         cntBtn.onclick=function(){openSub(sceneId,i,cTargetNode.id);};
         cEl.appendChild(cntBtn);
       }
     } else if(ct==="sub"){
       var cSIdx=-1;(s.subScenes||[]).forEach(function(x,xi){if(x.id===cn.target)cSIdx=xi;});
       if(cSIdx>=0){
-        cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>";
+        cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>"+(cn.best?"<span class=\"choice-btn-badge\">⭐ Best Route</span>":"");
         cntBtn.onclick=function(){openSub(sceneId,cSIdx);};
         cEl.appendChild(cntBtn);
       }
     } else if(cn.target&&scenes[cn.target]){
-      cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>";
+      cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>"+(cn.best?"<span class=\"choice-btn-badge\">⭐ Best Route</span>":"");
       cntBtn.onclick=function(){
         if(!subVisited[sceneId])subVisited[sceneId]={};
         subVisited[sceneId][sub.id]=true;
@@ -963,7 +1078,38 @@ function buildTreeNode(id,isLast,isBestDest,incomingLabel){
     if(s.type==="ending"&&s.unlocks){html+="<div class=\"tunlocks-inline\">🔓 Unlocks: "+wl(s.unlocks)+"</div>";}
     html+="</div>";
   }
-  if(s.choices&&s.choices.length){
+var _mxBest=s.choices?s.choices.filter(function(c){return c.best;}):[];
+var _mxVis=(s.choices&&s.choices.length)?((bestRouteMode>0&&_mxBest.length>0)?_mxBest:s.choices):[];
+var _mxCA=(s.continues||[]).filter(function(c){return c.next&&scenes[c.next];});
+var _mxCB=_mxCA.filter(function(c){return c.best;});
+var _mxC=((bestRouteMode>0)&&_mxCB.length>0)?_mxCB:_mxCA;
+var _mixed=_mxVis.length>0&&_mxC.length>0;
+if(_mixed){
+  var _mItems=[];
+  _mxVis.forEach(function(c){_mItems.push({c:c,k:"choice"});});
+  _mxC.forEach(function(c){_mItems.push({c:c,k:"cont"});});
+  var _mBest=-1;
+  _mItems.forEach(function(it,i){if(it.c.best)_mBest=i;});
+  html+="<div class=\"tchoices"+(_mBest>=0?" has-best":"")+"\">";
+  _mItems.forEach(function(it,i){
+    var c=it.c,last=i===_mItems.length-1;
+    html+="<div class=\"tchoice"+(last?" tchoice-last":"")+(c.best?" best-branch":"")+(it.k==="cont"?" tcont-item":"")+"\">";
+    if(it.k==="cont"){
+      html+="<div class=\"tcontinue-label"+(c.best?" tchoice-best":"")+"\"><span class=\"tcontinue-label-text\">"+(c.label?wl(c.label):"Continues to")+"</span>"+(c.best?" <span class=\"best-route-badge\">⭐ Best Route</span>":"")+"</div>";
+      html+=buildTreeNode(c.next,last,isBestDest||c.best,c.label);
+    } else {
+      var mObjs=(c.objectives&&c.objectives.length)?c.objectives.map(function(obj){return obj.collapsed?"<details style=\"background:var(--bg3);border:1px solid var(--border);border-radius:3px;margin-top:4px;overflow:hidden\"><summary style=\"padding:4px 7px;font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.04em;list-style:none\">"+eh(obj.speaker||"Objective")+"</summary><span style=\"display:block;padding:3px 7px 5px;font-size:11px;color:var(--text2)\">"+wl(obj.text||"")+"</span></details>":"<div class=\"tdlg\" style=\"margin-top:4px\"><span class=\"tdlg-spk\">"+eh(obj.speaker||"Objective")+"</span><span class=\"tdlg-txt\">"+wl(obj.text||"")+"</span></div>";}).join(""):"";
+      html+="<div class=\"tchoice-label"+(c.best?" tchoice-best":"")+"\"><span class=\"tchoice-label-text\">"+(wl(c.label)||"...")+"</span>"+(c.best?" <span class=\"best-route-badge\">⭐ Best Route</span>":"")+((c.itemReq&&c.itemReq.trim())?" <span class=\"tchoice-itemreq\">🔒 "+wl(c.itemReq)+"</span>":"")+"</div>";
+      if(mObjs)html+="<div style=\"margin:2px 0 4px\">"+mObjs+"</div>";
+      if(c.next&&scenes[c.next]){html+=buildTreeNode(c.next,last,c.best,c.label);}
+      else if(c.responseText){html+="<div style=\"font-size:13px;color:var(--text2);padding:3px 4px;line-height:1.5\">"+wl(c.responseText)+"</div>";}
+      else{html+="<div class=\"tmissing\">(no destination)</div>";}
+    }
+    html+="</div>";
+  });
+  html+="</div>";
+}
+  if(!_mixed&&s.choices&&s.choices.length){
     var bestChoices=s.choices.filter(function(c){return c.best;});
     var visibleChoices=bestRouteMode>0&&bestChoices.length>0?bestChoices:s.choices;
     if(visibleChoices.length===1){
@@ -997,7 +1143,7 @@ function buildTreeNode(id,isLast,isBestDest,incomingLabel){
   var _visLen=(s.choices&&s.choices.length)?(bestRouteMode>0&&_bestC.length>0?_bestC.length:s.choices.length):0;
   var _contsAll=(s.continues||[]).filter(function(c){return c.next&&scenes[c.next];});
   var _contsBest=_contsAll.filter(function(c){return c.best;});
-  var _conts=(bestRouteMode>0)&&_contsBest.length>0?_contsBest:_contsAll;
+  var _conts=_mixed?[]:((bestRouteMode>0)&&_contsBest.length>0?_contsBest:_contsAll);
   if(_conts.length>1){
     html+="<div class=\"tchoices tcontinues\" style=\"margin-top:8px\">";
     _conts.forEach(function(c,ci){
@@ -1025,7 +1171,7 @@ function drawTreeLines(){
     });
     var choices=Array.from(group.querySelectorAll(":scope>.tchoice"));
     if(!choices.length)return;
-    var isDashed=group.classList.contains("tcontinues");
+    var groupDashed=group.classList.contains("tcontinues");
     var bestIdx=-1;
     choices.forEach(function(ch,i){if(ch.classList.contains("best-branch"))bestIdx=i;});
     var groupRect=group.getBoundingClientRect();
@@ -1033,6 +1179,7 @@ function drawTreeLines(){
     choices.forEach(function(ch,i){
       var chRect=ch.getBoundingClientRect();
       var stubY=chRect.top-groupRect.top+19;
+      var isDashed=groupDashed||ch.classList.contains("tcont-item");
       var vertColor=isDashed?((bestIdx>=0&&i<=bestIdx)?RED:BLUE):((bestIdx>=0&&i<=bestIdx)?RED:GREY);
       var horizColor=isDashed?((i===bestIdx)?RED:BLUE):((i===bestIdx)?RED:GREY);
       var horizH=(i===bestIdx&&!isDashed)?4:2;

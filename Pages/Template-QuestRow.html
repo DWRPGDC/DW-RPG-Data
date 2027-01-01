@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Template:QuestRow – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Template:QuestRow</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><p>One quest line inside <a href="Template-QuestArea.html" title="Template:QuestArea">Template:QuestArea</a>. It needs <a href="Template-QuestArea-styles.css.html" title="Template:QuestArea/styles.css">Template:QuestArea/styles.css</a> (loaded by QuestArea).</p>
+<div class="mw-heading mw-heading2"><h2 id="Usage">Usage</h2></div>
+<p><pre>
+{{QuestRow|Skills and Prayers|1-5%|Cathedral Skill Book (Unlocks [[Skills]])|[[Some Quest]]}}
+</pre></p>
+<ul><li>
+<code>1</code>: quest name, plain text. It is linked to the page of that name automatically (no brackets).
+</li><li>
+<code>2</code>: exploration percentage, for example <code>1-5%</code>.
+</li><li>
+<code>3</code>: special unlocks. Leave empty (or <code>—</code>) if none. Use <code>&lt;br&gt;</code> for several lines.
+</li><li>
+<code>4</code>: unlock requirements. Leave empty (or <code>—</code>) if none. Write links with brackets here.
+</li><li>
+<code>type</code>: optional note after the name, for example <code>type=Archon Quest</code> shows "(Archon Quest)".
+</li><li>
+<code>link=no</code>: show the name as plain text, with no link (for example TBD).
+</li></ul>
+<p>Skip the last values you do not need: <code>{{QuestRow|Fred|31-40%}}</code>. To fill only the requirement, leave the unlock empty: <code>{{QuestRow|Fred|31-40%||[[Some Quest]]}}</code>. If a value contains an = sign, write <code>{{=}}</code> instead.</p></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Template:QuestRow";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

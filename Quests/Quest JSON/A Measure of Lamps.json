@@ -147,7 +147,7 @@
           "label": "I got them!",
           "next": "I_got_them_",
           "best": true,
-          "itemReq": "Need 40x[img:../Textures/Items/Small%20Lamp%20Grass_icon.png]'''Small Lamp Grass'''"
+          "itemReq": "Need 40x[img:../Textures/Items/Small%20Lamp%20Grass_icon.png]'''[[Small Lamp Grass]]'''"
         },
         {
           "label": "Still looking actually",
@@ -187,7 +187,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "40x [img:../Textures/Items/Small%20Lamp%20Grass_icon.png]'''Small Lamp Grass'''",
+          "text": "40x [img:../Textures/Items/Small%20Lamp%20Grass_icon.png]'''[[Small Lamp Grass]]'''",
           "collapsed": false
         }
       ],

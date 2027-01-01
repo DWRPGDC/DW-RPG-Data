@@ -137,7 +137,7 @@
           "label": "Hand over 15 Stained Masks",
           "next": "Hand_over_15_Stained_Masks_",
           "best": true,
-          "itemReq": "Need 15x[img:../Textures/Items/Stained_Mask_icon.png]'''Stained Mask'''"
+          "itemReq": "Need 15x[img:../Textures/Items/Stained_Mask_icon.png]'''[[Stained Mask]]'''"
         },
         {
           "label": "Still gathering. I'll be back",
@@ -177,7 +177,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "15x [img:../Textures/Items/Stained_Mask_icon.png]'''Stained Mask'''",
+          "text": "15x [img:../Textures/Items/Stained_Mask_icon.png]'''[[Stained Mask]]'''",
           "collapsed": false
         }
       ],

@@ -108,7 +108,7 @@
           "label": "I brought ten Crystal Chunks",
           "next": "brought_10",
           "best": true,
-          "itemReq": "Need 10x[img:../Textures/Items/Crystal%20Chunk_icon.png]'''Crystal Chunk'''"
+          "itemReq": "Need 10x[img:../Textures/Items/Crystal%20Chunk_icon.png]'''[[Crystal Chunk]]'''"
         },
         {
           "label": "Not quite yet. Still gathering",
@@ -263,7 +263,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "10x [img:../Textures/Items/Crystal%20Chunk_icon.png]'''Crystal Chunk'''",
+          "text": "10x [img:../Textures/Items/Crystal%20Chunk_icon.png]'''[[Crystal Chunk]]'''",
           "collapsed": false
         }
       ],

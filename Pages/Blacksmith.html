@@ -1,0 +1,5076 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blacksmith – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"><style>/* Template:Tabber start/styles.css */
+.tabber-toc {
+    margin: 0.5em 0 1em 0;
+}
+
+.tabber-toc-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #c8ccd1;
+    margin-bottom: 0.75em;
+}
+
+.tabber-toc-tab {
+    outline: none;
+    padding: 0.6em 1.1em;
+    cursor: pointer;
+    color: #54595d;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.tabber-toc-tab:hover {
+    color: #202122;
+}
+
+.tabber-toc-tab-active {
+    color: #202122;
+    border-bottom: 3px solid #202122;
+}
+
+.tabber-toc-panels > .tabber-toc-panel {
+    display: none;
+    padding: 0.25em 0.1em;
+}
+
+.tabber-toc-panels > .tabber-toc-panel-active {
+    display: block;
+}
+
+.tabber-toc-panel > :first-child,
+.tabber-toc-panel > .mw-heading:first-child,
+.tabber-toc-panel > h2:first-child {
+    margin-top: 0;
+}
+
+.tabber-toc-panel .mw-heading,
+.tabber-toc-panel h2 {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.tabber-toc-panel > p:empty {
+    display: none;
+}
+/* Template:Table top/styles.css */
+/* Template:Table top/styles.css. Loaded automatically by Template:Table top. */
+
+/* optional wrapper so wide tables scroll sideways on phones */
+.nt-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  min-width: 0;
+  margin: 6px 0 16px;
+}
+
+.nice-table {
+  display: table; /* undo skin's display:block so columns stretch to full width */
+  border-collapse: collapse;
+  width: 100%;
+  margin: 6px 0 16px;
+  font-size: 0.92em;
+  background-color: #fff;
+  border: 1px solid #cfd9e3;
+}
+.nt-scroll .nice-table { margin: 0; }
+
+.nice-table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  padding: 4px 2px 6px;
+}
+.nice-table th {
+  background-color: #eef2f6;
+  color: #3a4656;
+  font-size: 0.9em;
+  font-weight: 700;
+  text-align: left;
+  padding: 6px 10px;
+  border: 1px solid #cfd9e3;
+}
+.nice-table td {
+  padding: 6px 10px;
+  border: 1px solid #dde4ec;
+  vertical-align: top;
+  line-height: 1.4;
+}
+.nice-table tr:nth-child(even) td { background-color: #f8fafc; }
+
+/* sortable headers: keep room on the right so the sort arrow never covers the text */
+.nice-table.sortable th.headerSort {
+  cursor: pointer;
+  padding-right: 24px;
+  background-repeat: no-repeat;
+  background-position: center right 6px;
+  background-size: 11px 15px;
+}
+
+/* extras: add these next to nice-table, for example class="nice-table nt-center" */
+.nice-table.nt-center th,
+.nice-table.nt-center td { text-align: center; }
+.nice-table.nt-firstbold td:first-child { font-weight: 700; }
+.nice-table.nt-compact th,
+.nice-table.nt-compact td { padding: 3px 6px; }
+.nice-table.nt-compact.sortable th.headerSort { padding-right: 20px; }
+.nice-table ul {
+  margin: 0;
+  padding-left: 1.1em;
+  text-align: left;
+}
+.nice-table img { vertical-align: middle; }
+
+@media (max-width: 640px) {
+  .nice-table { font-size: 0.85em; }
+  .nice-table th,
+  .nice-table td { padding: 5px 6px; }
+}
+/* Template:CBtop/styles.css */
+.cb-box {
+    display: table;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 260px;
+    max-width: 100%;
+    margin: .6em 0;
+    background: #fff;
+    border: 1px solid #d0d7de;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+}
+.cb-box > tbody > tr:first-child > th {
+    padding: .6em .9em;
+    text-align: left;
+    font-weight: 600;
+    color: #202122;
+    border-radius: 11px 11px 0 0;
+}
+.cb-box.mw-collapsed > tbody > tr:first-child > th {
+    border-radius: 11px;
+}
+.cb-title {
+    margin-right: 1.2em;
+    font-size: 105%;
+}
+.cb-box > tbody > tr > td {
+    border-top: 1px solid #e3e7eb;
+    border-radius: 0 0 11px 11px;
+}
+.cb-box .mw-collapsible-toggle {
+    float: right;
+    margin-left: 1em;
+    padding: 1px 12px;
+    font-size: 80%;
+    font-weight: normal;
+    background: rgba(255, 255, 255, .75);
+    border: 1px solid rgba(0, 0, 0, .15);
+    border-radius: 999px;
+}
+.cb-box .mw-collapsible-toggle:before,
+.cb-box .mw-collapsible-toggle:after,
+.cb-box .mw-collapsible-toggle a:before,
+.cb-box .mw-collapsible-toggle a:after {
+    content: none;
+}
+
+/* Scroll container: wide tables scroll inside the box */
+.cb-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+/* Remove gap under header */
+.cb-box > tbody > tr > td > :first-child,
+.cb-scroll > :first-child {
+    margin-top: 0;
+}
+.cb-scroll > p:empty {
+    display: none;
+}
+.cb-scroll > p:first-child > br:only-child {
+    display: none;
+}
+
+.cb-thumb {
+    float: right;
+    margin: 0 0 .4em .8em;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.cb-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cb-thumb + *,
+.cb-thumb + * > :first-child,
+.cb-thumb + * > :first-child > :first-child {
+    margin-top: 0;
+}</style></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Blacksmith</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><nav class="toc" id="toc"><details open><summary>Contents</summary><ul><li style="margin-left:0em"><a href="#Mondstadt">Mondstadt</a></li><li style="margin-left:1em"><a href="#Smithy">Smithy</a></li><li style="margin-left:1em"><a href="#Crucible">Crucible</a></li><li style="margin-left:1em"><a href="#Reforge">Reforge</a></li><li style="margin-left:1em"><a href="#Anvil">Anvil</a></li><li style="margin-left:1em"><a href="#Evolve">Evolve</a></li><li style="margin-left:0em"><a href="#Liyue">Liyue</a></li><li style="margin-left:1em"><a href="#Crucible_2">Crucible</a></li><li style="margin-left:1em"><a href="#Grindstone">Grindstone</a></li><li style="margin-left:0em"><a href="#Inazuma">Inazuma</a></li><li style="margin-left:1em"><a href="#Crucible_3">Crucible</a></li><li style="margin-left:1em"><a href="#Enchant">Enchant</a></li></ul></details></nav>
+<div class="tabber-toc" id="tabber-toc-Blacksmith">
+<div class="tabber-toc-tabs">
+<div class="tabber-toc-tab tabber-toc-tab-active" data-tab="1"><figure class="mw-halign-center" typeof="mw:File"><img src="../Textures/Misc/Mondstadt_Emblem_Night.webp" alt="Mondstadt Emblem Night.webp" width="50" class="mw-file-element" loading="lazy" decoding="async"></figure></div>
+<div class="tabber-toc-tab" data-tab="2"><figure class="mw-halign-center" typeof="mw:File"><img src="../Textures/Misc/Liyue_Emblem_Night.webp" alt="Liyue Emblem Night.webp" width="50" class="mw-file-element" loading="lazy" decoding="async"></figure></div>
+<div class="tabber-toc-tab" data-tab="3"><figure class="mw-halign-center" typeof="mw:File"><img src="../Textures/Misc/Inazuma_Emblem_Night.webp" alt="Inazuma Emblem Night.webp" width="50" class="mw-file-element" loading="lazy" decoding="async"></figure></div>
+</div>
+<div class="tabber-toc-panels">
+<div class="tabber-toc-panel tabber-toc-panel-active" data-panel="1">
+<div class="mw-heading mw-heading2"><h2 id="Mondstadt"><span typeof="mw:File" style="vertical-align:middle"><a href="../Textures/Misc/Mondstadt_Emblem_Night.webp" class="mw-file-description"><img src="../Textures/Misc/Mondstadt_Emblem_Night.webp" alt="Mondstadt Emblem Night.webp" width="50" class="mw-file-element" loading="lazy" decoding="async"></a></span>Mondstadt</h2></div>
+<p>Four options in Emre's Forge (Blacksmith). Each one is unlocked by a different quest.</p>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Smithy">Smithy</h3></div>
+<p>Unlocked through the <a href="../Quests/A_New_Blacksmith.html" title="A New Blacksmith">A New Blacksmith</a> quest.</p>
+<p>Place a weapon or artifact in the smithy to re-roll its stats. Takes 1 hour. Each use costs 100 Silver.</p>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Crucible">Crucible</h3></div>
+<p>Unlocked through the <a href="../Quests/A_New_Blacksmith.html" title="A New Blacksmith">A New Blacksmith</a> quest.</p>
+<p>Place a weapon or artifact in the crucible to melt it down into Silver. Takes 30 seconds. Some weapons/artifacts will give more Silver than others.</p>
+<p>You can place multiple of the same weapon/artifact in at once to multi-melt them together. You can also add more weapons/artifacts while the crucible is already melting to multi-melt those in as well.</p>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Reforge">Reforge</h3></div>
+<p>Unlocked through the <a href="../Quests/Forged_in_Fire.html" title="Forged in Fire">Forged in Fire</a> quest.</p>
+<p>Place a weapon or artifact in the reforge oven to roll a prefix on it. Offer <a class="new" title="Iron Chunk (page does not exist)">Iron Chunk</a>, <a class="new" title="Crystal Chunk (page does not exist)">Crystal Chunk</a>, <a class="new" title="Noctilucous Jade (page does not exist)">Noctilucous Jade</a>, <a class="new" title="Cor Lapis (page does not exist)">Cor Lapis</a>, <a class="new" title="Vayuda Turquoise Gemstone (page does not exist)">Vayuda Turquoise Gemstone</a>, or <a class="new" title="Prithiva Topaz Gemstone (page does not exist)">Prithiva Topaz Gemstone</a> (1 - 20) plus 500 Silver. Takes 3 hours. Possible prefixes depend on the material and amount. You can use <a href="Fractured_Bit.html" title="Fractured Bit">Fractured Bit</a> to increase the chance of some prefixes.</p>
+<p><b>Prefix</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table nt-center sortable">
+<tr>
+<th>
+<p>Prefix Name</p>
+</th>
+<th>
+<p>ATK</p>
+</th>
+<th>
+<p>HP</p>
+</th>
+<th>
+<p>CR</p>
+</th>
+<th>
+<p>CV</p>
+</th>
+<th>
+<p>DR</p>
+</th>
+<th>
+<p>DV</p>
+</th>
+<th>
+<p>DEX</p>
+</th>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Rusted</b></p>
+</td>
+<td style="background:#c8efc8;">
+<p>0.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Broken</b></p>
+</td>
+<td style="background:#c8efc8;">
+<p>0.8x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>0.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Old</b></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>0.5x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>0.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Godly</b></p>
+</td>
+<td style="background:#c8efc8;">
+<p>1.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Hearty</b></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>1.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Strong</b></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>1.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Jaded</b></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>1.2x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>1.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Sharp</b></p>
+</td>
+<td style="background:#c8efc8;">
+<p>1.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>1.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Tainted</b></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>2x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Sinful</b></p>
+</td>
+<td style="background:#c8efc8;">
+<p>2x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>0.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Scornful</b></p>
+</td>
+<td style="background:#c8efc8;">
+<p>2x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>0.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Spicy</b></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>2x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>2x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Cursed</b></p>
+</td>
+<td style="background:#c8efc8;">
+<p>-1x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>-1x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>-1x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>-1x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>-1x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>-1x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>-1x</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Gilded</b></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>1.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>-2x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Revered</b></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>2x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>-1.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Salty</b></p>
+</td>
+<td style="background:#c8efc8;">
+<p>2x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>-1.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Strange</b></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>2x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>-1.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Ancient</b></p>
+</td>
+<td style="background:#c8efc8;">
+<p>2.5x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>2.5x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>2.5x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>2.5x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>2.5x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>2.5x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>2.5x</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Holy</b></p>
+</td>
+<td style="background:#c8efc8;">
+<p>0x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>5x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>0x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>0x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>0x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>5x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>0x</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Haunted</b></p>
+</td>
+<td style="background:#c8efc8;">
+<p>-1x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>0x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>0x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>0x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>0x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>0x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>0x</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Nimble</b></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>1.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>2x</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Tempestuous</b></p>
+</td>
+<td style="background:#c8efc8;">
+<p>2x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>1.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>1.5x</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Breezy</b></p>
+</td>
+<td style="background:#c8efc8;">
+<p>1.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>1.5x</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Windswept</b></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>-1x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>2x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>2.5x</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Stalwart</b></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>2x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>1.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Sturdy</b></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>1.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>1.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Unyielding</b></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>2x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>1.5x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>1.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f1f3f6;">
+<p><b>Petrified</b></p>
+</td>
+<td style="background:#c8efc8;">
+<p>-1x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td style="background:#c8efc8;">
+<p>2.5x</p>
+</td>
+<td style="background:#c8efc8;">
+<p>2.5x</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+</table>
+</div>
+<p><b>Prefix chance by ore type</b>:</p>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#ffe0c2">
+<p><span class="cb-title"><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Iron%20Chunk_icon.png" class="mw-file-description"><img src="../Textures/Items/Iron%20Chunk_icon.png" alt="Iron Chunk icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Iron Chunk</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="nt-scroll">
+<table class="nice-table nt-center sortable mw-collapsible">
+<tr>
+<th>
+<p>Qty</p>
+</th>
+<th>
+<p>Rusted</p>
+</th>
+<th>
+<p>Broken</p>
+</th>
+<th>
+<p>Haunted</p>
+</th>
+<th>
+<p>Old</p>
+</th>
+<th>
+<p>Godly</p>
+</th>
+<th>
+<p>Hearty</p>
+</th>
+<th>
+<p>Strong</p>
+</th>
+</tr>
+<tr>
+<td>
+<p>1</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>2</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>3</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>4</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>5</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>6</p>
+</td>
+<td style="background:#c9ff82;">
+<p>43.9</p>
+</td>
+<td style="background:#f0d2c8;">
+<p>14.6</p>
+</td>
+<td style="background:#f0d2c8;">
+<p>14.6</p>
+</td>
+<td style="background:#f0d2c8;">
+<p>14.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>3.9</p>
+</td>
+<td style="background:#fec8c8;">
+<p>4.4</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>3.9</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>7</p>
+</td>
+<td style="background:#c9ff82;">
+<p>41.6</p>
+</td>
+<td style="background:#f1d2c8;">
+<p>14.4</p>
+</td>
+<td style="background:#f1d2c8;">
+<p>14.4</p>
+</td>
+<td style="background:#f1d2c8;">
+<p>14.4</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.9</p>
+</td>
+<td style="background:#fec9c8;">
+<p>5.4</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.9</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>8</p>
+</td>
+<td style="background:#c9ff82;">
+<p>39.2</p>
+</td>
+<td style="background:#f2d2c8;">
+<p>14.1</p>
+</td>
+<td style="background:#f2d2c8;">
+<p>14.1</p>
+</td>
+<td style="background:#f2d2c8;">
+<p>14.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6</p>
+</td>
+<td style="background:#fec9c8;">
+<p>6.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>9</p>
+</td>
+<td style="background:#c9ff82;">
+<p>36.5</p>
+</td>
+<td style="background:#f3d1c8;">
+<p>13.8</p>
+</td>
+<td style="background:#f3d1c8;">
+<p>13.8</p>
+</td>
+<td style="background:#f3d1c8;">
+<p>13.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.2</p>
+</td>
+<td style="background:#fec9c8;">
+<p>7.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.2</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>10</p>
+</td>
+<td style="background:#c9ff82;">
+<p>33.7</p>
+</td>
+<td style="background:#f4d0c8;">
+<p>13.5</p>
+</td>
+<td style="background:#f4d0c8;">
+<p>13.5</p>
+</td>
+<td style="background:#f4d0c8;">
+<p>13.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8.4</p>
+</td>
+<td style="background:#fec9c8;">
+<p>9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8.4</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>11</p>
+</td>
+<td style="background:#c9ff82;">
+<p>30.8</p>
+</td>
+<td style="background:#f6cec8;">
+<p>13.1</p>
+</td>
+<td style="background:#f6cec8;">
+<p>13.1</p>
+</td>
+<td style="background:#f6cec8;">
+<p>13.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>9.8</p>
+</td>
+<td style="background:#fec9c8;">
+<p>10.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>9.8</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>12</p>
+</td>
+<td style="background:#c9ff82;">
+<p>27.7</p>
+</td>
+<td style="background:#facbc8;">
+<p>12.7</p>
+</td>
+<td style="background:#facbc8;">
+<p>12.7</p>
+</td>
+<td style="background:#facbc8;">
+<p>12.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>11.3</p>
+</td>
+<td style="background:#fec9c8;">
+<p>11.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>11.3</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>13</p>
+</td>
+<td style="background:#c9ff82;">
+<p>24.4</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>12.2</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>12.2</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>12.2</p>
+</td>
+<td style="background:#fccac8;">
+<p>12.9</p>
+</td>
+<td style="background:#facbc8;">
+<p>13.2</p>
+</td>
+<td style="background:#fccac8;">
+<p>12.9</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>14</p>
+</td>
+<td style="background:#c9ff82;">
+<p>20.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>11.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>11.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>11.7</p>
+</td>
+<td style="background:#edd5c8;">
+<p>14.7</p>
+</td>
+<td style="background:#ebd6c8;">
+<p>14.9</p>
+</td>
+<td style="background:#edd5c8;">
+<p>14.7</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>15</p>
+</td>
+<td style="background:#c9ff82;">
+<p>16.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>11.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>11.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>11.1</p>
+</td>
+<td style="background:#c9ff82;">
+<p>16.7</p>
+</td>
+<td style="background:#c9ff82;">
+<p>16.7</p>
+</td>
+<td style="background:#c9ff82;">
+<p>16.7</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>16</p>
+</td>
+<td style="background:#e2ddc8;">
+<p>14.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>9.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>9.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>9.9</p>
+</td>
+<td style="background:#c9eec8;">
+<p>18.5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>18.7</p>
+</td>
+<td style="background:#c9eec8;">
+<p>18.5</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>17</p>
+</td>
+<td style="background:#eed4c8;">
+<p>12.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8.6</p>
+</td>
+<td style="background:#c9eec8;">
+<p>20.6</p>
+</td>
+<td style="background:#c9ff82;">
+<p>20.9</p>
+</td>
+<td style="background:#c9eec8;">
+<p>20.6</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>18</p>
+</td>
+<td style="background:#f6cec8;">
+<p>9.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.1</p>
+</td>
+<td style="background:#caeec8;">
+<p>22.8</p>
+</td>
+<td style="background:#c9ff82;">
+<p>23.3</p>
+</td>
+<td style="background:#caeec8;">
+<p>22.8</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>19</p>
+</td>
+<td style="background:#fccac8;">
+<p>6.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.5</p>
+</td>
+<td style="background:#caeec8;">
+<p>25.3</p>
+</td>
+<td style="background:#c9ff82;">
+<p>26</p>
+</td>
+<td style="background:#caeec8;">
+<p>25.3</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>20</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>3.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>3.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>3.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>3.6</p>
+</td>
+<td style="background:#caeec8;">
+<p>28.2</p>
+</td>
+<td style="background:#c9ff82;">
+<p>29.1</p>
+</td>
+<td style="background:#caeec8;">
+<p>28.2</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#c5f0ec">
+<p><span class="cb-title"><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Crystal%20Chunk_icon.png" class="mw-file-description"><img src="../Textures/Items/Crystal%20Chunk_icon.png" alt="Crystal Chunk icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Crystal Chunk</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="nt-scroll">
+<table class="nice-table nt-center sortable mw-collapsible">
+<tr>
+<th>
+<p>Qty</p>
+</th>
+<th>
+<p>Rusted</p>
+</th>
+<th>
+<p>Broken</p>
+</th>
+<th>
+<p>Haunted</p>
+</th>
+<th>
+<p>Old</p>
+</th>
+<th>
+<p>Godly</p>
+</th>
+<th>
+<p>Hearty</p>
+</th>
+<th>
+<p>Strong</p>
+</th>
+<th>
+<p>Sharp</p>
+</th>
+<th>
+<p>Tainted</p>
+</th>
+</tr>
+<tr>
+<td>
+<p>1</p>
+</td>
+<td style="background:#c9ff82;">
+<p>30.4</p>
+</td>
+<td style="background:#edd5c8;">
+<p>15.2</p>
+</td>
+<td style="background:#edd5c8;">
+<p>15.2</p>
+</td>
+<td style="background:#edd5c8;">
+<p>15.2</p>
+</td>
+<td style="background:#fec9c8;">
+<p>8.2</p>
+</td>
+<td style="background:#fec9c8;">
+<p>8.2</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.6</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>2</p>
+</td>
+<td style="background:#c9ff82;">
+<p>28.1</p>
+</td>
+<td style="background:#f0d2c8;">
+<p>14.3</p>
+</td>
+<td style="background:#f0d2c8;">
+<p>14.3</p>
+</td>
+<td style="background:#f0d2c8;">
+<p>14.3</p>
+</td>
+<td style="background:#fdc9c8;">
+<p>9.9</p>
+</td>
+<td style="background:#fec9c8;">
+<p>9.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>9.3</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>3</p>
+</td>
+<td style="background:#c9ff82;">
+<p>25.5</p>
+</td>
+<td style="background:#f7cec8;">
+<p>13.3</p>
+</td>
+<td style="background:#f7cec8;">
+<p>13.3</p>
+</td>
+<td style="background:#f7cec8;">
+<p>13.3</p>
+</td>
+<td style="background:#fdcac8;">
+<p>11.8</p>
+</td>
+<td style="background:#fec9c8;">
+<p>11.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>11.2</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>4</p>
+</td>
+<td style="background:#c9ff82;">
+<p>22.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>12.2</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>12.2</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>12.2</p>
+</td>
+<td style="background:#f5cfc8;">
+<p>14.0</p>
+</td>
+<td style="background:#f8cdc8;">
+<p>13.5</p>
+</td>
+<td style="background:#f9ccc8;">
+<p>13.3</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>19.2</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>11.0</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>11.0</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>11.0</p>
+</td>
+<td style="background:#dbe2c8;">
+<p>16.4</p>
+</td>
+<td style="background:#dfdfc8;">
+<p>15.8</p>
+</td>
+<td style="background:#dfdfc8;">
+<p>15.8</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>6</p>
+</td>
+<td style="background:#dedfc8;">
+<p>12.1</p>
+</td>
+<td style="background:#edd5c8;">
+<p>9.1</p>
+</td>
+<td style="background:#edd5c8;">
+<p>9.1</p>
+</td>
+<td style="background:#edd5c8;">
+<p>9.1</p>
+</td>
+<td style="background:#c9ff82;">
+<p>16.7</p>
+</td>
+<td style="background:#c9ff82;">
+<p>16.7</p>
+</td>
+<td style="background:#c9ff82;">
+<p>16.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.3</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>7</p>
+</td>
+<td style="background:#e7d9c8;">
+<p>11.2</p>
+</td>
+<td style="background:#f7cec8;">
+<p>8.5</p>
+</td>
+<td style="background:#f7cec8;">
+<p>8.5</p>
+</td>
+<td style="background:#f7cec8;">
+<p>8.5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>16.2</p>
+</td>
+<td style="background:#c9ff82;">
+<p>16.2</p>
+</td>
+<td style="background:#c9ff82;">
+<p>16.2</p>
+</td>
+<td style="background:#fec9c8;">
+<p>7.4</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.2</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>8</p>
+</td>
+<td style="background:#eed4c8;">
+<p>10.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.9</p>
+</td>
+<td style="background:#c9ff82;">
+<p>15.8</p>
+</td>
+<td style="background:#c9ff82;">
+<p>15.8</p>
+</td>
+<td style="background:#c9ff82;">
+<p>15.8</p>
+</td>
+<td style="background:#f4d0c8;">
+<p>9.5</p>
+</td>
+<td style="background:#f7cec8;">
+<p>9.1</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>9</p>
+</td>
+<td style="background:#f1d2c8;">
+<p>9.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.3</p>
+</td>
+<td style="background:#c9ff82;">
+<p>15.4</p>
+</td>
+<td style="background:#c9ff82;">
+<p>15.4</p>
+</td>
+<td style="background:#c9ff82;">
+<p>15.4</p>
+</td>
+<td style="background:#e1ddc8;">
+<p>11.7</p>
+</td>
+<td style="background:#e5dac8;">
+<p>11.1</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>10</p>
+</td>
+<td style="background:#f4d0c8;">
+<p>8.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.6</p>
+</td>
+<td style="background:#c9ff82;">
+<p>14.9</p>
+</td>
+<td style="background:#c9ff82;">
+<p>14.9</p>
+</td>
+<td style="background:#c9ff82;">
+<p>14.9</p>
+</td>
+<td style="background:#ceebc8;">
+<p>14.0</p>
+</td>
+<td style="background:#d3e7c8;">
+<p>13.2</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>11</p>
+</td>
+<td style="background:#f6cfc8;">
+<p>7.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.3</p>
+</td>
+<td style="background:#cbedc8;">
+<p>14.6</p>
+</td>
+<td style="background:#cbedc8;">
+<p>14.6</p>
+</td>
+<td style="background:#ccecc8;">
+<p>14.5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>15.1</p>
+</td>
+<td style="background:#cdebc8;">
+<p>14.3</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>12</p>
+</td>
+<td style="background:#f8cdc8;">
+<p>7.4</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.1</p>
+</td>
+<td style="background:#d2e8c8;">
+<p>14.3</p>
+</td>
+<td style="background:#d2e8c8;">
+<p>14.3</p>
+</td>
+<td style="background:#d3e7c8;">
+<p>14.1</p>
+</td>
+<td style="background:#c9ff82;">
+<p>16.2</p>
+</td>
+<td style="background:#ccecc8;">
+<p>15.5</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>13</p>
+</td>
+<td style="background:#f9ccc8;">
+<p>7.0</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.8</p>
+</td>
+<td style="background:#d7e4c8;">
+<p>14.0</p>
+</td>
+<td style="background:#d7e4c8;">
+<p>14.0</p>
+</td>
+<td style="background:#d8e3c8;">
+<p>13.8</p>
+</td>
+<td style="background:#c9ff82;">
+<p>17.2</p>
+</td>
+<td style="background:#caedc8;">
+<p>16.7</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>14</p>
+</td>
+<td style="background:#fbcbc8;">
+<p>6.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.5</p>
+</td>
+<td style="background:#dce1c8;">
+<p>13.7</p>
+</td>
+<td style="background:#dce1c8;">
+<p>13.7</p>
+</td>
+<td style="background:#dde0c8;">
+<p>13.4</p>
+</td>
+<td style="background:#c9ff82;">
+<p>18.4</p>
+</td>
+<td style="background:#cbedc8;">
+<p>17.8</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>15</p>
+</td>
+<td style="background:#fccac8;">
+<p>6.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.2</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.2</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.2</p>
+</td>
+<td style="background:#dfdec8;">
+<p>13.4</p>
+</td>
+<td style="background:#dfdec8;">
+<p>13.4</p>
+</td>
+<td style="background:#e1ddc8;">
+<p>13.0</p>
+</td>
+<td style="background:#c9ff82;">
+<p>19.5</p>
+</td>
+<td style="background:#caeec8;">
+<p>19.0</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>16</p>
+</td>
+<td style="background:#fdcac8;">
+<p>5.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.9</p>
+</td>
+<td style="background:#e2dcc8;">
+<p>13.1</p>
+</td>
+<td style="background:#e2dcc8;">
+<p>13.1</p>
+</td>
+<td style="background:#e4dbc8;">
+<p>12.6</p>
+</td>
+<td style="background:#c9ff82;">
+<p>20.6</p>
+</td>
+<td style="background:#c9eec8;">
+<p>20.3</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>17</p>
+</td>
+<td style="background:#fdc9c8;">
+<p>5.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.6</p>
+</td>
+<td style="background:#e5dbc8;">
+<p>12.8</p>
+</td>
+<td style="background:#e5dbc8;">
+<p>12.8</p>
+</td>
+<td style="background:#e7d9c8;">
+<p>12.2</p>
+</td>
+<td style="background:#c9ff82;">
+<p>21.8</p>
+</td>
+<td style="background:#c9eec8;">
+<p>21.5</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>18</p>
+</td>
+<td style="background:#fec9c8;">
+<p>4.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.3</p>
+</td>
+<td style="background:#e7d9c8;">
+<p>12.5</p>
+</td>
+<td style="background:#e7d9c8;">
+<p>12.5</p>
+</td>
+<td style="background:#e9d8c8;">
+<p>11.8</p>
+</td>
+<td style="background:#c9ff82;">
+<p>23.0</p>
+</td>
+<td style="background:#c9efc8;">
+<p>22.8</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>19</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.0</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.0</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.0</p>
+</td>
+<td style="background:#e9d8c8;">
+<p>12.2</p>
+</td>
+<td style="background:#e9d8c8;">
+<p>12.2</p>
+</td>
+<td style="background:#ebd6c8;">
+<p>11.3</p>
+</td>
+<td style="background:#c9ff82;">
+<p>24.2</p>
+</td>
+<td style="background:#c8efc8;">
+<p>24.1</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>20</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>3.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>3.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>3.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>3.6</p>
+</td>
+<td style="background:#ead7c8;">
+<p>11.8</p>
+</td>
+<td style="background:#ead7c8;">
+<p>11.8</p>
+</td>
+<td style="background:#edd5c8;">
+<p>10.9</p>
+</td>
+<td style="background:#c9ff82;">
+<p>25.5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>25.5</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#c9dcf5">
+<p><span class="cb-title"><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Noctilucous%20Jade_icon.webp" class="mw-file-description"><img src="../Textures/Items/Noctilucous%20Jade_icon.webp" alt="Noctilucous Jade icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Noctilucous Jade</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="nt-scroll">
+<table class="nice-table nt-center sortable mw-collapsible">
+<tr>
+<th>
+<p>Qty</p>
+</th>
+<th>
+<p>Rusted</p>
+</th>
+<th>
+<p>Broken</p>
+</th>
+<th>
+<p>Haunted</p>
+</th>
+<th>
+<p>Old</p>
+</th>
+<th>
+<p>Jaded</p>
+</th>
+<th>
+<p>Sinful</p>
+</th>
+<th>
+<p>Scornful</p>
+</th>
+<th>
+<p>Spicy</p>
+</th>
+</tr>
+<tr>
+<td>
+<p>1</p>
+</td>
+<td style="background:#c9ff82;">
+<p>39.2</p>
+</td>
+<td style="background:#f0d3c8;">
+<p>15.7</p>
+</td>
+<td style="background:#f0d3c8;">
+<p>15.7</p>
+</td>
+<td style="background:#f0d3c8;">
+<p>15.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.9</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>2</p>
+</td>
+<td style="background:#c9ff82;">
+<p>35.8</p>
+</td>
+<td style="background:#f3d1c8;">
+<p>15.1</p>
+</td>
+<td style="background:#f3d1c8;">
+<p>15.1</p>
+</td>
+<td style="background:#f3d1c8;">
+<p>15.1</p>
+</td>
+<td style="background:#fdc9c8;">
+<p>9.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>9.1</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>3</p>
+</td>
+<td style="background:#c9ff82;">
+<p>32.0</p>
+</td>
+<td style="background:#f7cdc8;">
+<p>14.4</p>
+</td>
+<td style="background:#f7cdc8;">
+<p>14.4</p>
+</td>
+<td style="background:#f7cdc8;">
+<p>14.4</p>
+</td>
+<td style="background:#facbc8;">
+<p>13.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>11.6</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>4</p>
+</td>
+<td style="background:#c9ff82;">
+<p>27.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>13.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>13.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>13.6</p>
+</td>
+<td style="background:#f1d2c8;">
+<p>17.1</p>
+</td>
+<td style="background:#fbcac8;">
+<p>14.5</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>22.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>12.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>12.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>12.7</p>
+</td>
+<td style="background:#cfeac8;">
+<p>21.5</p>
+</td>
+<td style="background:#e4dbc8;">
+<p>17.7</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>6</p>
+</td>
+<td style="background:#ead7c8;">
+<p>14.1</p>
+</td>
+<td style="background:#f8cdc8;">
+<p>11.3</p>
+</td>
+<td style="background:#f8cdc8;">
+<p>11.3</p>
+</td>
+<td style="background:#f8cdc8;">
+<p>11.3</p>
+</td>
+<td style="background:#c9ff82;">
+<p>21.1</p>
+</td>
+<td style="background:#c9ff82;">
+<p>21.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>9.9</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>7</p>
+</td>
+<td style="background:#f2d1c8;">
+<p>13.0</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>10.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>10.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>10.5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>21.4</p>
+</td>
+<td style="background:#d0eac8;">
+<p>19.9</p>
+</td>
+<td style="background:#edd5c8;">
+<p>14.1</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>8</p>
+</td>
+<td style="background:#f5cfc8;">
+<p>11.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>9.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>9.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>9.7</p>
+</td>
+<td style="background:#c9ff82;">
+<p>21.6</p>
+</td>
+<td style="background:#d5e5c8;">
+<p>18.7</p>
+</td>
+<td style="background:#d5e5c8;">
+<p>18.7</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>9</p>
+</td>
+<td style="background:#f8cdc8;">
+<p>10.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8.8</p>
+</td>
+<td style="background:#ceebc8;">
+<p>21.9</p>
+</td>
+<td style="background:#dfdfc8;">
+<p>17.3</p>
+</td>
+<td style="background:#c9ff82;">
+<p>23.5</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>10</p>
+</td>
+<td style="background:#fbcbc8;">
+<p>9.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.9</p>
+</td>
+<td style="background:#d9e3c8;">
+<p>22.2</p>
+</td>
+<td style="background:#ead7c8;">
+<p>15.9</p>
+</td>
+<td style="background:#c9ff82;">
+<p>28.6</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>11</p>
+</td>
+<td style="background:#fbcbc8;">
+<p>8.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.6</p>
+</td>
+<td style="background:#ceebc8;">
+<p>26.4</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#c9ff82;">
+<p>28.9</p>
+</td>
+<td style="background:#e7d9c8;">
+<p>16.5</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>12</p>
+</td>
+<td style="background:#fbcbc8;">
+<p>7.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.3</p>
+</td>
+<td style="background:#d1e9c8;">
+<p>25.0</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#c9ff82;">
+<p>28.6</p>
+</td>
+<td style="background:#dedfc8;">
+<p>19.7</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>13</p>
+</td>
+<td style="background:#fccac8;">
+<p>7.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.0</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.0</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.0</p>
+</td>
+<td style="background:#d3e7c8;">
+<p>23.6</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#c9ff82;">
+<p>28.2</p>
+</td>
+<td style="background:#d5e6c8;">
+<p>22.9</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>14</p>
+</td>
+<td style="background:#fccac8;">
+<p>6.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.7</p>
+</td>
+<td style="background:#d6e5c8;">
+<p>22.2</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#c9ff82;">
+<p>27.8</p>
+</td>
+<td style="background:#ccecc8;">
+<p>26.1</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>15</p>
+</td>
+<td style="background:#fdc9c8;">
+<p>6.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.4</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.4</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.4</p>
+</td>
+<td style="background:#dce1c8;">
+<p>20.7</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#cdecc8;">
+<p>27.5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>29.5</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>16</p>
+</td>
+<td style="background:#fdc9c8;">
+<p>5.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.0</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.0</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.0</p>
+</td>
+<td style="background:#e3dcc8;">
+<p>19.1</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#d3e7c8;">
+<p>27.1</p>
+</td>
+<td style="background:#c9ff82;">
+<p>32.9</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>17</p>
+</td>
+<td style="background:#fec9c8;">
+<p>5.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.7</p>
+</td>
+<td style="background:#e9d8c8;">
+<p>17.6</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#d9e3c8;">
+<p>26.7</p>
+</td>
+<td style="background:#c9ff82;">
+<p>36.4</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>18</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>19.5</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#e7d9c8;">
+<p>32.0</p>
+</td>
+<td style="background:#c9ff82;">
+<p>48.6</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>19</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>17.2</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#e9d7c8;">
+<p>30.9</p>
+</td>
+<td style="background:#c9ff82;">
+<p>52.0</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>20</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>14.9</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#ebd6c8;">
+<p>29.8</p>
+</td>
+<td style="background:#c9ff82;">
+<p>55.3</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#ffd98f">
+<p><span class="cb-title"><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Item_Cor_Lapis.webp" class="mw-file-description"><img src="../Textures/Items/Item_Cor_Lapis.webp" alt="Item Cor Lapis.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Cor Lapis</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="nt-scroll">
+<table class="nice-table nt-center sortable mw-collapsible">
+<tr>
+<th>
+<p>Qty</p>
+</th>
+<th>
+<p>Rusted</p>
+</th>
+<th>
+<p>Broken</p>
+</th>
+<th>
+<p>Haunted</p>
+</th>
+<th>
+<p>Old</p>
+</th>
+<th>
+<p>Cursed</p>
+</th>
+<th>
+<p>Gilded</p>
+</th>
+<th>
+<p>Revered</p>
+</th>
+<th>
+<p>Salty</p>
+</th>
+<th>
+<p>Strange</p>
+</th>
+<th>
+<p>Ancient</p>
+</th>
+<th>
+<p>Holy</p>
+</th>
+</tr>
+<tr>
+<td>
+<p>1</p>
+</td>
+<td style="background:#c9ff82;">
+<p>30.2</p>
+</td>
+<td style="background:#ead7c8;">
+<p>14</p>
+</td>
+<td style="background:#ead7c8;">
+<p>14</p>
+</td>
+<td style="background:#ead7c8;">
+<p>14</p>
+</td>
+<td style="background:#efd3c8;">
+<p>11.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.1</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>2</p>
+</td>
+<td style="background:#c9ff82;">
+<p>28.2</p>
+</td>
+<td style="background:#ebd6c8;">
+<p>13.4</p>
+</td>
+<td style="background:#ebd6c8;">
+<p>13.4</p>
+</td>
+<td style="background:#ebd6c8;">
+<p>13.4</p>
+</td>
+<td style="background:#f0d2c8;">
+<p>11.2</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.1</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>3</p>
+</td>
+<td style="background:#c9ff82;">
+<p>26</p>
+</td>
+<td style="background:#edd5c8;">
+<p>12.7</p>
+</td>
+<td style="background:#edd5c8;">
+<p>12.7</p>
+</td>
+<td style="background:#edd5c8;">
+<p>12.7</p>
+</td>
+<td style="background:#f2d1c8;">
+<p>10.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.3</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>4</p>
+</td>
+<td style="background:#c9ff82;">
+<p>23.7</p>
+</td>
+<td style="background:#efd3c8;">
+<p>12.1</p>
+</td>
+<td style="background:#efd3c8;">
+<p>12.1</p>
+</td>
+<td style="background:#efd3c8;">
+<p>12.1</p>
+</td>
+<td style="background:#f5cfc8;">
+<p>10.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.4</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.4</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.4</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.4</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>21.2</p>
+</td>
+<td style="background:#f3d0c8;">
+<p>11.4</p>
+</td>
+<td style="background:#f3d0c8;">
+<p>11.4</p>
+</td>
+<td style="background:#f3d0c8;">
+<p>11.4</p>
+</td>
+<td style="background:#facbc8;">
+<p>9.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8.7</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>6</p>
+</td>
+<td style="background:#c9ff82;">
+<p>18.7</p>
+</td>
+<td style="background:#f7cec8;">
+<p>10.7</p>
+</td>
+<td style="background:#f7cec8;">
+<p>10.7</p>
+</td>
+<td style="background:#f7cec8;">
+<p>10.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>9.3</p>
+</td>
+<td style="background:#fbcbc8;">
+<p>10</p>
+</td>
+<td style="background:#fbcbc8;">
+<p>10</p>
+</td>
+<td style="background:#fbcbc8;">
+<p>10</p>
+</td>
+<td style="background:#fbcbc8;">
+<p>10</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>7</p>
+</td>
+<td style="background:#c9ff82;">
+<p>17.4</p>
+</td>
+<td style="background:#f7cec8;">
+<p>10.2</p>
+</td>
+<td style="background:#f7cec8;">
+<p>10.2</p>
+</td>
+<td style="background:#f7cec8;">
+<p>10.2</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>9</p>
+</td>
+<td style="background:#f4d0c8;">
+<p>10.7</p>
+</td>
+<td style="background:#f4d0c8;">
+<p>10.7</p>
+</td>
+<td style="background:#f4d0c8;">
+<p>10.7</p>
+</td>
+<td style="background:#f4d0c8;">
+<p>10.7</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>8</p>
+</td>
+<td style="background:#c9ff82;">
+<p>16.1</p>
+</td>
+<td style="background:#f8cdc8;">
+<p>9.7</p>
+</td>
+<td style="background:#f8cdc8;">
+<p>9.7</p>
+</td>
+<td style="background:#f8cdc8;">
+<p>9.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8.8</p>
+</td>
+<td style="background:#ebd6c8;">
+<p>11.5</p>
+</td>
+<td style="background:#ebd6c8;">
+<p>11.5</p>
+</td>
+<td style="background:#ebd6c8;">
+<p>11.5</p>
+</td>
+<td style="background:#ebd6c8;">
+<p>11.5</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>9</p>
+</td>
+<td style="background:#c9ff82;">
+<p>14.8</p>
+</td>
+<td style="background:#f9ccc8;">
+<p>9.2</p>
+</td>
+<td style="background:#f9ccc8;">
+<p>9.2</p>
+</td>
+<td style="background:#f9ccc8;">
+<p>9.2</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8.5</p>
+</td>
+<td style="background:#dee0c8;">
+<p>12.3</p>
+</td>
+<td style="background:#dee0c8;">
+<p>12.3</p>
+</td>
+<td style="background:#dee0c8;">
+<p>12.3</p>
+</td>
+<td style="background:#dee0c8;">
+<p>12.3</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>10</p>
+</td>
+<td style="background:#c9ff82;">
+<p>13.4</p>
+</td>
+<td style="background:#faccc8;">
+<p>8.6</p>
+</td>
+<td style="background:#faccc8;">
+<p>8.6</p>
+</td>
+<td style="background:#faccc8;">
+<p>8.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8.1</p>
+</td>
+<td style="background:#caeec8;">
+<p>13.2</p>
+</td>
+<td style="background:#caeec8;">
+<p>13.2</p>
+</td>
+<td style="background:#caeec8;">
+<p>13.2</p>
+</td>
+<td style="background:#caeec8;">
+<p>13.2</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>11</p>
+</td>
+<td style="background:#dae2c8;">
+<p>12</p>
+</td>
+<td style="background:#fdc9c8;">
+<p>8</p>
+</td>
+<td style="background:#fdc9c8;">
+<p>8</p>
+</td>
+<td style="background:#fdc9c8;">
+<p>8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.8</p>
+</td>
+<td style="background:#c9ff82;">
+<p>14</p>
+</td>
+<td style="background:#c9ff82;">
+<p>14</p>
+</td>
+<td style="background:#c9ff82;">
+<p>14</p>
+</td>
+<td style="background:#c9ff82;">
+<p>14</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>12</p>
+</td>
+<td style="background:#e9d7c8;">
+<p>10.4</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>14.9</p>
+</td>
+<td style="background:#c9ff82;">
+<p>14.9</p>
+</td>
+<td style="background:#c9ff82;">
+<p>14.9</p>
+</td>
+<td style="background:#c9ff82;">
+<p>14.9</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>13</p>
+</td>
+<td style="background:#dce1c8;">
+<p>9.8</p>
+</td>
+<td style="background:#e6dac8;">
+<p>7.1</p>
+</td>
+<td style="background:#e6dac8;">
+<p>7.1</p>
+</td>
+<td style="background:#e6dac8;">
+<p>7.1</p>
+</td>
+<td style="background:#e4dbc8;">
+<p>7.5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>15.3</p>
+</td>
+<td style="background:#c9ff82;">
+<p>15.3</p>
+</td>
+<td style="background:#c9ff82;">
+<p>15.3</p>
+</td>
+<td style="background:#c9ff82;">
+<p>15.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>0.2</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>0.2</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>14</p>
+</td>
+<td style="background:#e0dec8;">
+<p>9</p>
+</td>
+<td style="background:#e8d8c8;">
+<p>6.7</p>
+</td>
+<td style="background:#e8d8c8;">
+<p>6.7</p>
+</td>
+<td style="background:#e8d8c8;">
+<p>6.7</p>
+</td>
+<td style="background:#e5dac8;">
+<p>7.5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>15.7</p>
+</td>
+<td style="background:#c9ff82;">
+<p>15.7</p>
+</td>
+<td style="background:#c9ff82;">
+<p>15.7</p>
+</td>
+<td style="background:#c9ff82;">
+<p>15.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>0.4</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>0.4</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>15</p>
+</td>
+<td style="background:#e4dbc8;">
+<p>8.2</p>
+</td>
+<td style="background:#ebd6c8;">
+<p>6.2</p>
+</td>
+<td style="background:#ebd6c8;">
+<p>6.2</p>
+</td>
+<td style="background:#ebd6c8;">
+<p>6.2</p>
+</td>
+<td style="background:#e7d9c8;">
+<p>7.4</p>
+</td>
+<td style="background:#c9ff82;">
+<p>16.1</p>
+</td>
+<td style="background:#c9ff82;">
+<p>16.1</p>
+</td>
+<td style="background:#c9ff82;">
+<p>16.1</p>
+</td>
+<td style="background:#c9ff82;">
+<p>16.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>0.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>0.6</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>16</p>
+</td>
+<td style="background:#e8d8c8;">
+<p>7.4</p>
+</td>
+<td style="background:#edd4c8;">
+<p>5.8</p>
+</td>
+<td style="background:#edd4c8;">
+<p>5.8</p>
+</td>
+<td style="background:#edd4c8;">
+<p>5.8</p>
+</td>
+<td style="background:#e8d8c8;">
+<p>7.4</p>
+</td>
+<td style="background:#c9ff82;">
+<p>16.5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>16.5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>16.5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>16.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>0.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>0.8</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>17</p>
+</td>
+<td style="background:#ecd5c8;">
+<p>6.6</p>
+</td>
+<td style="background:#f0d2c8;">
+<p>5.3</p>
+</td>
+<td style="background:#f0d2c8;">
+<p>5.3</p>
+</td>
+<td style="background:#f0d2c8;">
+<p>5.3</p>
+</td>
+<td style="background:#e9d7c8;">
+<p>7.4</p>
+</td>
+<td style="background:#c9ff82;">
+<p>17</p>
+</td>
+<td style="background:#c9ff82;">
+<p>17</p>
+</td>
+<td style="background:#c9ff82;">
+<p>17</p>
+</td>
+<td style="background:#c9ff82;">
+<p>17</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>1.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>1.1</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>18</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#c9ff82;">
+<p>24.1</p>
+</td>
+<td style="background:#c9ff82;">
+<p>24.1</p>
+</td>
+<td style="background:#c9ff82;">
+<p>24.1</p>
+</td>
+<td style="background:#c9ff82;">
+<p>24.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>1.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>1.8</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>19</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#c9ff82;">
+<p>24</p>
+</td>
+<td style="background:#c9ff82;">
+<p>24</p>
+</td>
+<td style="background:#c9ff82;">
+<p>24</p>
+</td>
+<td style="background:#c9ff82;">
+<p>24</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>2.1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>2.1</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>20</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#c9ff82;">
+<p>23.8</p>
+</td>
+<td style="background:#c9ff82;">
+<p>23.8</p>
+</td>
+<td style="background:#c9ff82;">
+<p>23.8</p>
+</td>
+<td style="background:#c9ff82;">
+<p>23.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>2.4</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>2.4</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#a8f0d4">
+<p><span class="cb-title"><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Item_Vayuda_Turquoise_Gemstone.webp" class="mw-file-description"><img src="../Textures/Items/Item_Vayuda_Turquoise_Gemstone.webp" alt="Item Vayuda Turquoise Gemstone.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Vayuda Turquoise Gemstone</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="nt-scroll">
+<table class="nice-table nt-center sortable mw-collapsible">
+<tr>
+<th>
+<p>Qty</p>
+</th>
+<th>
+<p>Rusted</p>
+</th>
+<th>
+<p>Broken</p>
+</th>
+<th>
+<p>Haunted</p>
+</th>
+<th>
+<p>Old</p>
+</th>
+<th>
+<p>Breezy</p>
+</th>
+<th>
+<p>Nimble</p>
+</th>
+<th>
+<p>Tempestuous</p>
+</th>
+<th>
+<p>Windswept</p>
+</th>
+</tr>
+<tr>
+<td>
+<p>1</p>
+</td>
+<td style="background:#c9ff82;">
+<p>39</p>
+</td>
+<td style="background:#e9d7c8;">
+<p>15.6</p>
+</td>
+<td style="background:#e9d7c8;">
+<p>15.6</p>
+</td>
+<td style="background:#e9d7c8;">
+<p>15.6</p>
+</td>
+<td style="background:#f3d0c8;">
+<p>8.8</p>
+</td>
+<td style="background:#facbc8;">
+<p>3.9</p>
+</td>
+<td style="background:#fec9c8;">
+<p>1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>0.5</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>2</p>
+</td>
+<td style="background:#c9ff82;">
+<p>36.6</p>
+</td>
+<td style="background:#e9d7c8;">
+<p>14.9</p>
+</td>
+<td style="background:#e9d7c8;">
+<p>14.9</p>
+</td>
+<td style="background:#e9d7c8;">
+<p>14.9</p>
+</td>
+<td style="background:#f0d3c8;">
+<p>10.6</p>
+</td>
+<td style="background:#f7cec8;">
+<p>5.7</p>
+</td>
+<td style="background:#fdc9c8;">
+<p>1.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>0.6</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>3</p>
+</td>
+<td style="background:#c9ff82;">
+<p>33.8</p>
+</td>
+<td style="background:#e9d8c8;">
+<p>14.2</p>
+</td>
+<td style="background:#e9d8c8;">
+<p>14.2</p>
+</td>
+<td style="background:#e9d8c8;">
+<p>14.2</p>
+</td>
+<td style="background:#ecd6c8;">
+<p>12.5</p>
+</td>
+<td style="background:#f4d0c8;">
+<p>7.6</p>
+</td>
+<td style="background:#fccac8;">
+<p>2.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>0.8</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>4</p>
+</td>
+<td style="background:#c9ff82;">
+<p>30.7</p>
+</td>
+<td style="background:#e8d8c8;">
+<p>13.3</p>
+</td>
+<td style="background:#e8d8c8;">
+<p>13.3</p>
+</td>
+<td style="background:#e8d8c8;">
+<p>13.3</p>
+</td>
+<td style="background:#e5dac8;">
+<p>14.8</p>
+</td>
+<td style="background:#efd4c8;">
+<p>9.8</p>
+</td>
+<td style="background:#faccc8;">
+<p>3.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>1</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>27.2</p>
+</td>
+<td style="background:#e8d9c8;">
+<p>12.3</p>
+</td>
+<td style="background:#e8d9c8;">
+<p>12.3</p>
+</td>
+<td style="background:#e8d9c8;">
+<p>12.3</p>
+</td>
+<td style="background:#dde0c8;">
+<p>17.3</p>
+</td>
+<td style="background:#e8d9c8;">
+<p>12.3</p>
+</td>
+<td style="background:#f7cec8;">
+<p>4.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>1.2</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>6</p>
+</td>
+<td style="background:#c9ff82;">
+<p>25.1</p>
+</td>
+<td style="background:#e8d9c8;">
+<p>11.8</p>
+</td>
+<td style="background:#e8d9c8;">
+<p>11.8</p>
+</td>
+<td style="background:#e8d9c8;">
+<p>11.8</p>
+</td>
+<td style="background:#dae2c8;">
+<p>17.4</p>
+</td>
+<td style="background:#e3dcc8;">
+<p>13.8</p>
+</td>
+<td style="background:#f5cfc8;">
+<p>6.4</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>2</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>7</p>
+</td>
+<td style="background:#c9ff82;">
+<p>22.8</p>
+</td>
+<td style="background:#e8d8c8;">
+<p>11.1</p>
+</td>
+<td style="background:#e8d8c8;">
+<p>11.1</p>
+</td>
+<td style="background:#e8d8c8;">
+<p>11.1</p>
+</td>
+<td style="background:#d7e5c8;">
+<p>17.5</p>
+</td>
+<td style="background:#dce0c8;">
+<p>15.4</p>
+</td>
+<td style="background:#f1d2c8;">
+<p>8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>2.9</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>8</p>
+</td>
+<td style="background:#c9ff82;">
+<p>20.4</p>
+</td>
+<td style="background:#e9d8c8;">
+<p>10.5</p>
+</td>
+<td style="background:#e9d8c8;">
+<p>10.5</p>
+</td>
+<td style="background:#e9d8c8;">
+<p>10.5</p>
+</td>
+<td style="background:#d1e8c8;">
+<p>17.6</p>
+</td>
+<td style="background:#d3e7c8;">
+<p>17.1</p>
+</td>
+<td style="background:#ecd5c8;">
+<p>9.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>3.9</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>9</p>
+</td>
+<td style="background:#ccecc8;">
+<p>17.8</p>
+</td>
+<td style="background:#ecd5c8;">
+<p>9.7</p>
+</td>
+<td style="background:#ecd5c8;">
+<p>9.7</p>
+</td>
+<td style="background:#ecd5c8;">
+<p>9.7</p>
+</td>
+<td style="background:#ccecc8;">
+<p>17.8</p>
+</td>
+<td style="background:#c9ff82;">
+<p>18.9</p>
+</td>
+<td style="background:#e5dac8;">
+<p>11.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.9</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>10</p>
+</td>
+<td style="background:#dedfc8;">
+<p>14.9</p>
+</td>
+<td style="background:#f4d0c8;">
+<p>9</p>
+</td>
+<td style="background:#f4d0c8;">
+<p>9</p>
+</td>
+<td style="background:#f4d0c8;">
+<p>9</p>
+</td>
+<td style="background:#d3e7c8;">
+<p>17.9</p>
+</td>
+<td style="background:#c9ff82;">
+<p>20.9</p>
+</td>
+<td style="background:#e4dbc8;">
+<p>13.4</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>11</p>
+</td>
+<td style="background:#e5dac8;">
+<p>13.9</p>
+</td>
+<td style="background:#fccac8;">
+<p>8.5</p>
+</td>
+<td style="background:#fccac8;">
+<p>8.5</p>
+</td>
+<td style="background:#fccac8;">
+<p>8.5</p>
+</td>
+<td style="background:#d8e4c8;">
+<p>17.1</p>
+</td>
+<td style="background:#c9ff82;">
+<p>20.9</p>
+</td>
+<td style="background:#e1ddc8;">
+<p>14.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.7</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>12</p>
+</td>
+<td style="background:#ead7c8;">
+<p>12.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8</p>
+</td>
+<td style="background:#dce1c8;">
+<p>16.3</p>
+</td>
+<td style="background:#c9ff82;">
+<p>20.9</p>
+</td>
+<td style="background:#dce1c8;">
+<p>16.3</p>
+</td>
+<td style="background:#f9cdc8;">
+<p>9.5</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>13</p>
+</td>
+<td style="background:#edd5c8;">
+<p>11.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.5</p>
+</td>
+<td style="background:#dedfc8;">
+<p>15.5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>20.9</p>
+</td>
+<td style="background:#d5e6c8;">
+<p>17.8</p>
+</td>
+<td style="background:#efd3c8;">
+<p>11.4</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>14</p>
+</td>
+<td style="background:#f0d3c8;">
+<p>10.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7</p>
+</td>
+<td style="background:#e1ddc8;">
+<p>14.6</p>
+</td>
+<td style="background:#c9ff82;">
+<p>21</p>
+</td>
+<td style="background:#ceebc8;">
+<p>19.4</p>
+</td>
+<td style="background:#e6dac8;">
+<p>13.3</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>15</p>
+</td>
+<td style="background:#f3d1c8;">
+<p>9.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.5</p>
+</td>
+<td style="background:#e4dbc8;">
+<p>13.7</p>
+</td>
+<td style="background:#c9ff82;">
+<p>21</p>
+</td>
+<td style="background:#c9ff82;">
+<p>21</p>
+</td>
+<td style="background:#dee0c8;">
+<p>15.3</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>16</p>
+</td>
+<td style="background:#f6cec8;">
+<p>8.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.9</p>
+</td>
+<td style="background:#e8d8c8;">
+<p>12.8</p>
+</td>
+<td style="background:#cdebc8;">
+<p>21</p>
+</td>
+<td style="background:#c9ff82;">
+<p>22.6</p>
+</td>
+<td style="background:#d9e3c8;">
+<p>17.4</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>17</p>
+</td>
+<td style="background:#f9ccc8;">
+<p>7.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.3</p>
+</td>
+<td style="background:#ecd5c8;">
+<p>11.8</p>
+</td>
+<td style="background:#d2e8c8;">
+<p>21</p>
+</td>
+<td style="background:#c9ff82;">
+<p>24.3</p>
+</td>
+<td style="background:#d6e5c8;">
+<p>19.5</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>18</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>13.6</p>
+</td>
+<td style="background:#dae2c8;">
+<p>26.4</p>
+</td>
+<td style="background:#c9ff82;">
+<p>32.8</p>
+</td>
+<td style="background:#d8e4c8;">
+<p>27.2</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>19</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>11.9</p>
+</td>
+<td style="background:#dde0c8;">
+<p>25.4</p>
+</td>
+<td style="background:#c9ff82;">
+<p>33.8</p>
+</td>
+<td style="background:#d4e6c8;">
+<p>29</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>20</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>10.2</p>
+</td>
+<td style="background:#dfdfc8;">
+<p>24.5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>34.7</p>
+</td>
+<td style="background:#d1e8c8;">
+<p>30.6</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#fdeeaa">
+<p><span class="cb-title"><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Item_Prithiva_Topaz_Gemstone.webp" class="mw-file-description"><img src="../Textures/Items/Item_Prithiva_Topaz_Gemstone.webp" alt="Item Prithiva Topaz Gemstone.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Prithiva Topaz Gemstone</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="nt-scroll">
+<table class="nice-table nt-center sortable mw-collapsible">
+<tr>
+<th>
+<p>Qty</p>
+</th>
+<th>
+<p>Rusted</p>
+</th>
+<th>
+<p>Broken</p>
+</th>
+<th>
+<p>Haunted</p>
+</th>
+<th>
+<p>Old</p>
+</th>
+<th>
+<p>Sturdy</p>
+</th>
+<th>
+<p>Stalwart</p>
+</th>
+<th>
+<p>Unyielding</p>
+</th>
+<th>
+<p>Petrified</p>
+</th>
+</tr>
+<tr>
+<td>
+<p>1</p>
+</td>
+<td style="background:#c9ff82;">
+<p>39</p>
+</td>
+<td style="background:#e9d7c8;">
+<p>15.6</p>
+</td>
+<td style="background:#e9d7c8;">
+<p>15.6</p>
+</td>
+<td style="background:#e9d7c8;">
+<p>15.6</p>
+</td>
+<td style="background:#f3d0c8;">
+<p>8.8</p>
+</td>
+<td style="background:#facbc8;">
+<p>3.9</p>
+</td>
+<td style="background:#fec9c8;">
+<p>1</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>0.5</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>2</p>
+</td>
+<td style="background:#c9ff82;">
+<p>36.6</p>
+</td>
+<td style="background:#e9d7c8;">
+<p>14.9</p>
+</td>
+<td style="background:#e9d7c8;">
+<p>14.9</p>
+</td>
+<td style="background:#e9d7c8;">
+<p>14.9</p>
+</td>
+<td style="background:#f0d3c8;">
+<p>10.6</p>
+</td>
+<td style="background:#f7cec8;">
+<p>5.7</p>
+</td>
+<td style="background:#fdc9c8;">
+<p>1.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>0.6</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>3</p>
+</td>
+<td style="background:#c9ff82;">
+<p>33.8</p>
+</td>
+<td style="background:#e9d8c8;">
+<p>14.2</p>
+</td>
+<td style="background:#e9d8c8;">
+<p>14.2</p>
+</td>
+<td style="background:#e9d8c8;">
+<p>14.2</p>
+</td>
+<td style="background:#ecd6c8;">
+<p>12.5</p>
+</td>
+<td style="background:#f4d0c8;">
+<p>7.6</p>
+</td>
+<td style="background:#fccac8;">
+<p>2.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>0.8</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>4</p>
+</td>
+<td style="background:#c9ff82;">
+<p>30.7</p>
+</td>
+<td style="background:#e8d8c8;">
+<p>13.3</p>
+</td>
+<td style="background:#e8d8c8;">
+<p>13.3</p>
+</td>
+<td style="background:#e8d8c8;">
+<p>13.3</p>
+</td>
+<td style="background:#e5dac8;">
+<p>14.8</p>
+</td>
+<td style="background:#efd4c8;">
+<p>9.8</p>
+</td>
+<td style="background:#faccc8;">
+<p>3.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>1</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>27.2</p>
+</td>
+<td style="background:#e8d9c8;">
+<p>12.3</p>
+</td>
+<td style="background:#e8d9c8;">
+<p>12.3</p>
+</td>
+<td style="background:#e8d9c8;">
+<p>12.3</p>
+</td>
+<td style="background:#dde0c8;">
+<p>17.3</p>
+</td>
+<td style="background:#e8d9c8;">
+<p>12.3</p>
+</td>
+<td style="background:#f7cec8;">
+<p>4.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>1.2</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>6</p>
+</td>
+<td style="background:#c9ff82;">
+<p>25.1</p>
+</td>
+<td style="background:#e8d9c8;">
+<p>11.8</p>
+</td>
+<td style="background:#e8d9c8;">
+<p>11.8</p>
+</td>
+<td style="background:#e8d9c8;">
+<p>11.8</p>
+</td>
+<td style="background:#dae2c8;">
+<p>17.4</p>
+</td>
+<td style="background:#e3dcc8;">
+<p>13.8</p>
+</td>
+<td style="background:#f5cfc8;">
+<p>6.4</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>2</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>7</p>
+</td>
+<td style="background:#c9ff82;">
+<p>22.8</p>
+</td>
+<td style="background:#e8d8c8;">
+<p>11.1</p>
+</td>
+<td style="background:#e8d8c8;">
+<p>11.1</p>
+</td>
+<td style="background:#e8d8c8;">
+<p>11.1</p>
+</td>
+<td style="background:#d7e5c8;">
+<p>17.5</p>
+</td>
+<td style="background:#dce0c8;">
+<p>15.4</p>
+</td>
+<td style="background:#f1d2c8;">
+<p>8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>2.9</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>8</p>
+</td>
+<td style="background:#c9ff82;">
+<p>20.4</p>
+</td>
+<td style="background:#e9d8c8;">
+<p>10.5</p>
+</td>
+<td style="background:#e9d8c8;">
+<p>10.5</p>
+</td>
+<td style="background:#e9d8c8;">
+<p>10.5</p>
+</td>
+<td style="background:#d1e8c8;">
+<p>17.6</p>
+</td>
+<td style="background:#d3e7c8;">
+<p>17.1</p>
+</td>
+<td style="background:#ecd5c8;">
+<p>9.6</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>3.9</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>9</p>
+</td>
+<td style="background:#ccecc8;">
+<p>17.8</p>
+</td>
+<td style="background:#ecd5c8;">
+<p>9.7</p>
+</td>
+<td style="background:#ecd5c8;">
+<p>9.7</p>
+</td>
+<td style="background:#ecd5c8;">
+<p>9.7</p>
+</td>
+<td style="background:#ccecc8;">
+<p>17.8</p>
+</td>
+<td style="background:#c9ff82;">
+<p>18.9</p>
+</td>
+<td style="background:#e5dac8;">
+<p>11.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>4.9</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>10</p>
+</td>
+<td style="background:#dedfc8;">
+<p>14.9</p>
+</td>
+<td style="background:#f4d0c8;">
+<p>9</p>
+</td>
+<td style="background:#f4d0c8;">
+<p>9</p>
+</td>
+<td style="background:#f4d0c8;">
+<p>9</p>
+</td>
+<td style="background:#d3e7c8;">
+<p>17.9</p>
+</td>
+<td style="background:#c9ff82;">
+<p>20.9</p>
+</td>
+<td style="background:#e4dbc8;">
+<p>13.4</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>11</p>
+</td>
+<td style="background:#e5dac8;">
+<p>13.9</p>
+</td>
+<td style="background:#fccac8;">
+<p>8.5</p>
+</td>
+<td style="background:#fccac8;">
+<p>8.5</p>
+</td>
+<td style="background:#fccac8;">
+<p>8.5</p>
+</td>
+<td style="background:#d8e4c8;">
+<p>17.1</p>
+</td>
+<td style="background:#c9ff82;">
+<p>20.9</p>
+</td>
+<td style="background:#e1ddc8;">
+<p>14.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.7</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>12</p>
+</td>
+<td style="background:#ead7c8;">
+<p>12.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>8</p>
+</td>
+<td style="background:#dce1c8;">
+<p>16.3</p>
+</td>
+<td style="background:#c9ff82;">
+<p>20.9</p>
+</td>
+<td style="background:#dce1c8;">
+<p>16.3</p>
+</td>
+<td style="background:#f9cdc8;">
+<p>9.5</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>13</p>
+</td>
+<td style="background:#edd5c8;">
+<p>11.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7.5</p>
+</td>
+<td style="background:#dedfc8;">
+<p>15.5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>20.9</p>
+</td>
+<td style="background:#d5e6c8;">
+<p>17.8</p>
+</td>
+<td style="background:#efd3c8;">
+<p>11.4</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>14</p>
+</td>
+<td style="background:#f0d3c8;">
+<p>10.8</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>7</p>
+</td>
+<td style="background:#e1ddc8;">
+<p>14.6</p>
+</td>
+<td style="background:#c9ff82;">
+<p>21</p>
+</td>
+<td style="background:#ceebc8;">
+<p>19.4</p>
+</td>
+<td style="background:#e6dac8;">
+<p>13.3</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>15</p>
+</td>
+<td style="background:#f3d1c8;">
+<p>9.7</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>6.5</p>
+</td>
+<td style="background:#e4dbc8;">
+<p>13.7</p>
+</td>
+<td style="background:#c9ff82;">
+<p>21</p>
+</td>
+<td style="background:#c9ff82;">
+<p>21</p>
+</td>
+<td style="background:#dee0c8;">
+<p>15.3</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>16</p>
+</td>
+<td style="background:#f6cec8;">
+<p>8.5</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.9</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.9</p>
+</td>
+<td style="background:#e8d8c8;">
+<p>12.8</p>
+</td>
+<td style="background:#cdebc8;">
+<p>21</p>
+</td>
+<td style="background:#c9ff82;">
+<p>22.6</p>
+</td>
+<td style="background:#d9e3c8;">
+<p>17.4</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>17</p>
+</td>
+<td style="background:#f9ccc8;">
+<p>7.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.3</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>5.3</p>
+</td>
+<td style="background:#ecd5c8;">
+<p>11.8</p>
+</td>
+<td style="background:#d2e8c8;">
+<p>21</p>
+</td>
+<td style="background:#c9ff82;">
+<p>24.3</p>
+</td>
+<td style="background:#d6e5c8;">
+<p>19.5</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>18</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>13.6</p>
+</td>
+<td style="background:#dae2c8;">
+<p>26.4</p>
+</td>
+<td style="background:#c9ff82;">
+<p>32.8</p>
+</td>
+<td style="background:#d8e4c8;">
+<p>27.2</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>19</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>11.9</p>
+</td>
+<td style="background:#dde0c8;">
+<p>25.4</p>
+</td>
+<td style="background:#c9ff82;">
+<p>33.8</p>
+</td>
+<td style="background:#d4e6c8;">
+<p>29</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>20</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#f4a6a6;">
+<p>—</p>
+</td>
+<td style="background:#ffc8c8;">
+<p>10.2</p>
+</td>
+<td style="background:#dfdfc8;">
+<p>24.5</p>
+</td>
+<td style="background:#c9ff82;">
+<p>34.7</p>
+</td>
+<td style="background:#d1e8c8;">
+<p>30.6</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<div class="mw-heading mw-heading3"><h3 id="Anvil">Anvil</h3></div>
+<p>Unlocked through <a href="../Quests/The_Third_Strike.html" title="The Third Strike">The Third Strike</a> quest.</p>
+<p>Place 3 unequipped, unfavorited copies of the same weapon/artifact at the same star rank on the anvil to strengthen it. Each enhancement grants a fresh stat roll. Takes 24 hours.</p>
+<p><b>Enhancement requirement</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table ">
+<tr>
+<th>
+<p>Star Rank</p>
+</th>
+<th>
+<p>Silver</p>
+</th>
+<th>
+<p>Noctilucous Jade</p>
+</th>
+<th>
+<p>Weapon and Artifact Multiplier (Base Stats)</p>
+</th>
+</tr>
+<tr>
+<td>
+<p>✪</p>
+</td>
+<td>
+<p>1,000</p>
+</td>
+<td>
+<p>10</p>
+</td>
+<td>
+<p>1.5×</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>✪✪</p>
+</td>
+<td>
+<p>5,000</p>
+</td>
+<td>
+<p>20</p>
+</td>
+<td>
+<p>2×</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>✪✪✪</p>
+</td>
+<td>
+<p>10,000</p>
+</td>
+<td>
+<p>50</p>
+</td>
+<td>
+<p>2.5×</p>
+</td>
+</tr>
+</table>
+</div>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Evolve">Evolve</h3></div>
+<p>Unlocked through <a href="../Quests/The_Third_Strike.html" title="The Third Strike">The Third Strike</a> quest.</p>
+<p>Turn a normal Anvil star into an Evolved star. The star count stays the same. Takes 1 day. Each use costs 5000 Silver and 1 <a href="Fractured_Bit.html" title="Fractured Bit">Fractured Bit</a>.</p>
+<p>Your World Level must be at least 2 higher than the item's unlock World Level. For example, WL6 can evolve WL4 gear, but not WL5 or WL6 gear.</p>
+<p><b>Enhancement Multiplier</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table ">
+<tr>
+<th>
+<p>Evolved Star Rank</p>
+</th>
+<th>
+<p>Weapon and Artifact Multiplier (Base Stats)</p>
+</th>
+</tr>
+<tr>
+<td>
+<p>⍟</p>
+</td>
+<td>
+<p>3×</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>⍟⍟</p>
+</td>
+<td>
+<p>4×</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>⍟⍟⍟</p>
+</td>
+<td>
+<p>5×</p>
+</td>
+</tr>
+</table>
+</div>
+</div><div class="tabber-toc-panel" data-panel="2">
+<div class="mw-heading mw-heading2"><h2 id="Liyue"><span typeof="mw:File" style="vertical-align:middle"><a href="../Textures/Misc/Liyue_Emblem_Night.webp" class="mw-file-description"><img src="../Textures/Misc/Liyue_Emblem_Night.webp" alt="Liyue Emblem Night.webp" width="50" class="mw-file-element" loading="lazy" decoding="async"></a></span>Liyue</h2></div>
+<p>Two options in the Liyue Forge (Blacksmith).</p>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Crucible_2">Crucible</h3></div>
+<p>Unlocked through the <a class="new" title="Lantern Rite Festival (page does not exist)">Lantern Rite Festival</a> quest.</p>
+<p>Place a weapon or artifact in the crucible to melt it down into Silver. Takes 30 seconds. Some weapons/artifacts will give more Silver than others.</p>
+<p>You can place multiple of the same weapon/artifact in at once to multi-melt them together. You can also add more weapons/artifacts while the crucible is already melting to multi-melt those in as well.</p>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Grindstone">Grindstone</h3></div>
+<p>Unlocked through the <a class="new" title="Lantern Rite Festival (page does not exist)">Lantern Rite Festival</a> quest.</p>
+<p>Place an unequipped weapon or artifact in the grindstone to strip all of its <b>enchants</b> or its <b>reforge prefix</b>.</p>
+<p>Removing a prefix restores the piece's original roll, and Anvil stars and Evolve are kept. It happens at once, refunds nothing, and cannot be undone.</p>
+</div><div class="tabber-toc-panel" data-panel="3">
+<div class="mw-heading mw-heading2"><h2 id="Inazuma"><span typeof="mw:File" style="vertical-align:middle"><a href="../Textures/Misc/Inazuma_Emblem_Night.webp" class="mw-file-description"><img src="../Textures/Misc/Inazuma_Emblem_Night.webp" alt="Inazuma Emblem Night.webp" width="50" class="mw-file-element" loading="lazy" decoding="async"></a></span>Inazuma</h2></div>
+<p>Two options in Tamaki's Forge (Blacksmith).</p>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Crucible_3">Crucible</h3></div>
+<p>Unlocked through the <a class="new" title="Outbid (page does not exist)">Outbid</a> quest.</p>
+<p>Place a weapon or artifact in the crucible to melt it down into Silver. Takes 30 seconds. Some weapons/artifacts will give more Silver than others.</p>
+<p>You can place multiple of the same weapon/artifact in at once to multi-melt them together. You can also add more weapons/artifacts while the crucible is already melting to multi-melt those in as well.</p>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Enchant">Enchant</h3></div>
+<p>Unlocked through the <a class="new" title="Outbid (page does not exist)">Outbid</a> quest.</p>
+<p>Place a weapon or artifact and pick one stat it already has to enchant. Takes 24 hours. Offer <a class="new" title="Amethyst Lump (page does not exist)">Amethyst Lump</a> (1 - 10), where each one adds 10% success chance, up to 10 for 100%. The lumps are used up even if the enchant fails.</p>
+<p>Enchant will add an additional flat stat into the equipment you placed. You can enchant the same item up to 10 times.</p>
+<p>Each enchant adds: ATK +10, DV +5, DR +1%, HP +20, CV +2%, CR +1%, or Dodge +1%.</p>
+</div></div></div></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Blacksmith";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

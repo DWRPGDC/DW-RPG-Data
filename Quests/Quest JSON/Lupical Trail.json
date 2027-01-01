@@ -119,7 +119,7 @@
           "label": "Place the offering (10 Wolfhook, 5 Fowl)",
           "next": "offerings",
           "best": true,
-          "itemReq": "Need  10x[img:../Textures/Items/Wolfhook_icon.webp]'''Wolfhook''', 5x[img:../Textures/Items/Item_Fowl.webp]'''Fowl'''"
+          "itemReq": "Need  10x[img:../Textures/Items/Wolfhook_icon.webp]'''[[Wolfhook]]''', 5x[img:../Textures/Items/Item_Fowl.webp]'''[[Fowl]]'''"
         },
         {
           "label": "I still need to gather the materials",
@@ -159,7 +159,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "10x [img:../Textures/Items/Wolfhook_icon.webp]'''Wolfhook'''\n5x [img:../Textures/Items/Item_Fowl.webp]'''Fowl'''",
+          "text": "10x [img:../Textures/Items/Wolfhook_icon.webp]'''[[Wolfhook]]'''\n5x [img:../Textures/Items/Item_Fowl.webp]'''[[Fowl]]'''",
           "collapsed": false
         },
         {
@@ -217,7 +217,7 @@
           "label": "Hand over the Slime Condensate",
           "next": "give_slime",
           "best": true,
-          "itemReq": "Need 10x [img:../Textures/Items/Slime%20Condensate_icon.png]'''Slime Condensate'''"
+          "itemReq": "Need 10x [img:../Textures/Items/Slime%20Condensate_icon.png]'''[[Slime Condensate]]'''"
         },
         {
           "label": "Still gathering condensate",
@@ -257,7 +257,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "10x [img:../Textures/Items/Slime%20Condensate_icon.png]'''Slime Condensate'''",
+          "text": "10x [img:../Textures/Items/Slime%20Condensate_icon.png]'''[[Slime Condensate]]'''",
           "collapsed": false
         },
         {

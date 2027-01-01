@@ -202,6 +202,35 @@ summary::-webkit-details-marker{display:none}
 .tsub summary::before{content:"▸ ";font-size:9px}
 .tsub[open] summary::before{content:"▾ "}
 .tsub-inner{margin-top:4px}
+.sbr-node{margin:0}
+.sbr-inline{margin-top:5px}
+.sbr-group{margin:5px 0 0 8px;padding-left:10px;position:relative}
+.sbr-kid{position:relative;padding-top:6px}
+.sbr-kid:first-child{padding-top:0}
+.sbr-kid::before{z-index:1;content:"";position:absolute;left:-10px;top:0;bottom:0;border-left:3px solid var(--border2);pointer-events:none}
+.sbr-kid:first-child::before{top:-5px}
+.sbr-kid:last-child::before{bottom:auto;height:23px}
+.sbr-kid::after{z-index:0;content:"";position:absolute;left:-10px;top:21px;width:10px;border-top:2px solid var(--border2);pointer-events:none}
+.sbr-kid:first-child::after{top:15px}
+.sbr-kid:first-child:last-child::before{height:17px}
+.sbr-cont>.sbr-kid::before{border-left:2px dashed #1a5a8a}
+.sbr-cont>.sbr-kid::after{border-top:2px dashed #1a5a8a}
+.sbr-lbl{font-size:12px;font-weight:700;color:var(--text);background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:5px 10px;margin-bottom:3px;white-space:normal;word-break:break-word}
+.sbr-lbl-cont{border-style:dashed}
+.sbr-lbl-best{background:#fff0ee;border-color:#e03020}
+.sbr-group>.sbr-kid-red::before{border-left-color:#e03020;border-left-style:solid;border-left-width:3px}
+.sbr-group>.sbr-kid-best::before{border-left:3px solid;border-image:linear-gradient(to bottom,#e03020 23px,var(--border2) 23px) 1}
+.sbr-group>.sbr-kid-best:first-child::before{border-image:linear-gradient(to bottom,#e03020 21px,var(--border2) 21px) 1}
+.sbr-group>.sbr-kid-best:last-child::before{border-image:linear-gradient(#e03020,#e03020) 1}
+.sbr-group>.sbr-kid-best::after{border-top:2px solid #e03020}
+.sbr-visited{font-size:11px;color:var(--text3);font-style:italic;padding:3px 0;cursor:pointer;text-decoration:underline;text-underline-offset:2px;display:block}
+.sbr-visited:hover{color:var(--gold)}
+.sbr-ref{font-size:10px;font-weight:700;color:#7a5a18;text-transform:uppercase;letter-spacing:.04em;background:#fffaf0;border:1px solid #e3d3a8;border-radius:5px;padding:5px 9px}
+.sbr-scard{display:flex;align-items:center;gap:6px;padding:6px 9px;background:var(--bg2);border:1px solid var(--border2);border-radius:5px;cursor:pointer}
+.sbr-scard:hover{border-color:var(--gold)}
+.sbr-missing{font-size:11px;color:var(--red);padding:3px;font-style:italic}
+.sbr-orphans{margin-top:10px;padding-top:8px;border-top:1px dashed #d4b870;display:flex;flex-direction:column;gap:8px}
+.sbr-orphans-label{font-size:10px;font-weight:700;color:#7a5a18;text-transform:uppercase;letter-spacing:.04em}
 .subchoices{display:flex;flex-direction:column;gap:4px;margin-top:5px}
 .subchoice{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:5px 8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px}
 .subchoice-label{flex:1;min-width:100px;color:var(--text);font-weight:700;word-break:break-word}
@@ -320,14 +349,14 @@ summary::-webkit-details-marker{display:none}
   </div>
 </div>
 <script>
-const scenes={"start":{"id":"start","type":"start","title":"The Hikers","text":"''You notice them from a distance, because the packs notice you first.''\n\n''Two travelers are moving at a steady, deliberate pace along the road near the winery. What they are carrying defies reasonable expectation. Each pack is a towering construction of reinforced leather and metal framing, bristling with adjustment clips and load distribution straps. The frames alone could shelter a small family of birds.''\n\n''They are not struggling. That is what stops you. They are just walking.''\n\nTariq: ''glancing over, catching your expression'' You are doing the maths.\n\n''He adjusts a shoulder strap without breaking stride.''\n\nTariq: Everyone does.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"How are you carrying those?","next":"How_are_you_carrying_those"},{"label":"What's in them?","next":"How_are_you_carrying_those"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"You_make_them_yourselves":{"id":"You_make_them_yourselves","type":"scene","title":"","text":"Lena: Materials and a flat surface. ''gestures at the winery behind you'' We are resting here a few days anyway. If you brought us what we need, we could put one together for you.\n\nTariq: Proper traveler's pack. Frame and all. You would be carrying double your current limit. ''pauses thoughtfully'' Twenty kilograms.\n\n''He is about to continue when something shifts in the vines above the road.''\n\n''Both hikers stop.''\n\n''A branch cracks. Then another. Two hilichurls drop from the ridge directly onto the road, clubs raised, cutting off the path. One of them tilts its mask and makes a low sound at the back of its throat.''\n\nLena: ''very quietly, not moving'' These packs weigh sixty kilograms combined.\n\nTariq: ''equally quiet'' We are not running.\n\nLena: ''looking at you, level and direct'' Are you any good at this?","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Get behind me","next":"Get_behind_me"},{"label":"I can hold them. Stay back","next":"Get_behind_me"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"How_are_you_carrying_those":{"id":"How_are_you_carrying_those","type":"scene","title":"","text":"Tariq: Training. ''pats the pack frame'' This is twenty-eight kilograms. Weighted travel pack. You load it heavy and keep walking until your body forgets to argue.\n\nLena: ''from several steps ahead, not looking back'' Thirty-two today. Added stones.\n\nTariq: ''quietly, to you'' She adds stones to increase the difficulty. We have different philosophies.\n\n''He lengthens his stride slightly to keep pace.''\n\nTariq: The real advantage is not just the strength. It is the capacity. Build up to a frame like this and you can carry twice your current limit without slowing down. Most travelers stop at ten kilograms because nobody shows them the right equipment. The frame matters more than anything else.\n\nLena: ''finally stopping and turning'' We build them. The packs. Custom frames.\n\n''She studies you the way a craftsman looks at a problem they might be able to solve.''","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"You make them yourselves?","next":"You_make_them_yourselves"},{"label":"Where would I even get one?","next":"You_make_them_yourselves"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Get_behind_me":{"id":"Get_behind_me","type":"scene","title":"","text":"''Tariq moves without a word, stepping to the side of the road and setting a hand on Lena's arm. She follows his lead, shifting back.''\n\n''The two hilichurls advance. They are not in a hurry. They have the numbers, or they think they do.''\n\n''They have not accounted for you.''","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Protect the hikers from the hilichurls at Dawn Winery","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"afterkillimg","label":"Do /rpg again and click Protect the Hikers. Defeat the 2 [[Hilichurl]]s","best":false}],"subScenes":[],"gateSubScenes":false},"afterkillimg":{"id":"afterkillimg","type":"scene","title":"","text":"''The hilichurls do not get up.''\n\n''For a moment, the only sound is the wind through the winery vines. Somewhere above the ridge, a bird resumes an interrupted song as if the whole business never happened.''\n\n''Tariq exhales slowly. He has not put his pack down. He did not put it down during the fight.''\n\n''He looks at the hilichurls on the road. He looks at you.''\n\nTariq: ''choosing his words with care'' ...That was remarkably effective.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"killed","label":"Do /rpg again and click Talk to the Hikers.","best":false}],"subScenes":[],"gateSubScenes":false},"killed":{"id":"killed","type":"scene","title":"","text":"''Lena is already checking her straps, running a hand along each buckle with practiced efficiency.''\n\nLena: Intact. ''to Tariq'' You?\n\nTariq: A bruise on my forearm. I caught a vine. ''to you'' Are you hurt?\n\n''He is genuinely asking, not just saying it.''","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"I'm fine","next":"Im_fine"},{"label":"Nothing serious","next":"Im_fine"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Im_fine":{"id":"Im_fine","type":"scene","title":"","text":"Tariq: Good. ''pause'' We have been on paths like this for years and it still happens. Miscalculation, an inattentive stretch of road.\n\nLena: ''standing, rolling one shoulder slowly'' We owe you. ''matter-of-fact, like noting a ledger entry'' You stepped in without being asked. That counts for something.\n\nTariq: ''slight smile'' She means that as a compliment. It takes her a moment to arrive at them.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"You would have managed","next":"You_would_have_managed"},{"label":"It wasn't a problem","next":"You_would_have_managed"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"You_would_have_managed":{"id":"You_would_have_managed","type":"scene","title":"","text":"Lena: ''standing straighter'' We can pay it back properly.\n\n''She and Tariq exchange a look. The wordless kind, worn smooth by years of shared roads.''\n\nLena: The pack we mentioned. We will build it for you.\n\nTariq: The labor is on us. In thanks. ''holds up a hand'' We do need materials, but that is where our part of it ends.\n\n''He pulls a worn notebook from an outer pocket and flips to a page that is dense with small, precise handwriting.''","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"What do you need?","next":"what_u_need"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"what_u_need":{"id":"what_u_need","type":"scene","title":"","text":"Tariq: One hundred and fifty Silver. That covers the metal reinforcement plates and tool wear. ''taps the page'' And ten portions of Slime Condensate. It is for the adhesive compound. Makes the strap joints hold their shape without going brittle in the cold.\n\nLena: ''flatly, as though this is simply a fact'' It is a very good pack. Better than anything at a standard shop. We are quite good at this.\n\nTariq: ''without a trace of irony'' She is not wrong.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"I'll get them","next":"I_will_get_them"},{"label":"Silver and Slime Condensate. Understood","next":"I_will_get_them"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"I_will_get_them":{"id":"I_will_get_them","type":"scene","title":"","text":"Tariq: We will be at the winery. Take your time.\n\n''He glances at the hilichurl clubs still lying on the road. Then at you.''\n\nTariq: ''quietly'' Thank you. For what you did back there.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Bring 150 Silver and 10 Slime Condensate to the hikers at Dawn Winery","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"return_to_hikers","label":"Do /rpg again and click Return to the Hikers","best":false}],"subScenes":[],"gateSubScenes":false},"return_to_hikers":{"id":"return_to_hikers","type":"scene","title":"","text":"''Tariq looks up from a length of metal banding he is measuring against a leather strap. Lena is nearby, laying out flat strips of reinforced hide in order of thickness. They have clearly been working for a while.''\n\nTariq: Back. ''simply'' Did you bring them?","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Here. 150 Silver and 10 Slime Condensate","next":"give_items","best":true,"itemReq":"Need 150x[img:../Textures/silver.png]'''Silver''', 10x[img:../Textures/Items/Slime%20Condensate_icon.png]'''Slime Condensate'''"},{"label":"Still gathering. Just checking in","next":"still_gather"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"give_items":{"id":"give_items","type":"scene","title":"","text":"''Tariq counts the Silver without rushing. Lena takes the Slime Condensate, opens one of the vials, and tips it slightly to check the consistency. She nods.''\n\nLena: Good quality. ''to Tariq'' We can start the adhesive layer tonight.\n\nTariq: ''pocketing the Silver'' Three hours for the frame work and drying time. ''looks up'' We will send the finished pack ahead with our contact in Mondstadt. Her name is Sura. She runs the tanner's stall near the craftsmen's district. Easier than carting it back here if you are already traveling.\n\n''He sets the metal banding aside and begins sorting the Condensate.''\n\nTariq: Come back in three hours. We will tell you when to go find her.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📦 Gave","text":"150x [img:../Textures/silver.png]'''Silver'''\n10x [img:../Textures/Items/Slime%20Condensate_icon.png]'''Slime Condensate'''","collapsed":false},{"speaker":"📌 Objective","text":"Return to the hikers at Dawn Winery in 3 hours. Your bag is being crafted","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"chek_on_bag","label":"Wait for 3 hours, and after that do /rpg and click Check on the Bag","best":false}],"subScenes":[],"gateSubScenes":false},"still_gather":{"id":"still_gather","type":"scene","title":"","text":"Tariq: ''nods, unhurried'' Take your time. We are not going anywhere yet.\n\n''He goes back to the metal banding. Lena holds a strip of hide up to the light to check its grain.''","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Bring 150 Silver and 10 Slime Condensate to the hikers at Dawn Winery","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"chek_on_bag":{"id":"chek_on_bag","type":"scene","title":"","text":"''Tariq is making small, precise adjustments to something in his hands, a compact metal frame assembly, the finished junction points. He does not look up when you approach.''\n\nTariq: Right on time.\n\n''He turns. The frame is complete. Every joint is clean, every strap termination doubled. It is, by any reasonable measure, a very well-made piece of equipment.''\n\nTariq: We sent the pack body ahead last night. Sura has it. ''Craftsmen's district, tanner's stall.'' Tell her Tariq sent you, she will know which one.\n\n''He folds his notebook closed with a soft click.''\n\nTariq: It will serve you well. ''looks at you directly'' Twenty kilograms capacity, proper distribution. You will not feel the difference until you try to carry something large.\n\nLena: ''already reassembling her own pack from the other side of the road, without looking up'' Try not to add stones.\n\nTariq: ''to you, just barely audible'' She is the finest traveler I have ever known and the most stubborn person I have ever met. These two things are directly connected.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Thank you. Both of you","next":"Thank_you_Both_of_you"},{"label":"I'll go find Sura now","next":"Thank_you_Both_of_you"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Thank_you_Both_of_you":{"id":"Thank_you_Both_of_you","type":"scene","title":"","text":"''Lena stands and settles her straps with one practiced motion.''\n\nLena: You did not have to step in on that road. ''a brief, level nod'' Don't lose the frame.\n\nTariq: Safe travels. ''lifts his pack, settles the weight evenly across his shoulders'' Perhaps we will cross paths again. The roads are long.\n\n''They move off together down the winery path, packs enormous, pace easy. Tariq's notebook disappears into an outer pocket. Lena is already watching the tree line.''\n\n''You watch them go until they round the corner.''","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Collect your bag from Sura at the craftsmen's district in Mondstadt","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"collec_bag","label":"Go to Mondstadt City (Mondstadt) and then do /rpg and click Collect Your Bag","best":false}],"subScenes":[],"gateSubScenes":false},"collec_bag":{"id":"collec_bag","type":"scene","title":"","text":"''The craftsmen's district is easy enough to find. The tanner's stall is the one with the smell of cured leather and the precisely stacked rolls of hide near the entrance. A compact, efficient woman is sorting samples at the counter.''\n\nSura: ''without looking up'' Help you?\n\n''You mention Tariq.''\n\nSura: ''pausing, setting down the sample she is holding'' Ah. ''she reaches under the counter'' He left word you would be coming.\n\n''She lifts out a pack. Clean lines, reinforced frame junctions, doubled strap terminations. Well-made in exactly the way Tariq described.''\n\nSura: ''handing it across'' He asked me to tell you, and I am quoting directly: use the outer pockets for weight balance, not storage.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"That sounds like something he would say","next":"bag_collected"},{"label":"I will. Thank you","next":"bag_collected"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"bag_collected":{"id":"bag_collected","type":"ending","title":"Bag Collected","text":"''Sura allows herself a brief smile.''\n\nSura: He is thorough. ''back to her samples'' Safe travels.\n\n''You step out of the stall and into the craftsmen's district with the pack over one arm. It is heavier than it looks, built to carry weight rather than just hold it.''\n\n''Somewhere out on the road from Dawn Winery, Tariq and Lena are probably already walking.''","embedUrl":"","embedLabel":"","dialogues":[],"choices":[],"rewards":[{"item":"AEXP","qty":200,"icon":""},{"item":"Carry Capacity upgraded to 20kg","qty":0,"icon":"🎒"}],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false}};
+const scenes={"start":{"id":"start","type":"start","title":"The Hikers","text":"''You notice them from a distance, because the packs notice you first.''\n\n''Two travelers are moving at a steady, deliberate pace along the road near the winery. What they are carrying defies reasonable expectation. Each pack is a towering construction of reinforced leather and metal framing, bristling with adjustment clips and load distribution straps. The frames alone could shelter a small family of birds.''\n\n''They are not struggling. That is what stops you. They are just walking.''\n\nTariq: ''glancing over, catching your expression'' You are doing the maths.\n\n''He adjusts a shoulder strap without breaking stride.''\n\nTariq: Everyone does.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"How are you carrying those?","next":"How_are_you_carrying_those"},{"label":"What's in them?","next":"How_are_you_carrying_those"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"You_make_them_yourselves":{"id":"You_make_them_yourselves","type":"scene","title":"","text":"Lena: Materials and a flat surface. ''gestures at the winery behind you'' We are resting here a few days anyway. If you brought us what we need, we could put one together for you.\n\nTariq: Proper traveler's pack. Frame and all. You would be carrying double your current limit. ''pauses thoughtfully'' Twenty kilograms.\n\n''He is about to continue when something shifts in the vines above the road.''\n\n''Both hikers stop.''\n\n''A branch cracks. Then another. Two hilichurls drop from the ridge directly onto the road, clubs raised, cutting off the path. One of them tilts its mask and makes a low sound at the back of its throat.''\n\nLena: ''very quietly, not moving'' These packs weigh sixty kilograms combined.\n\nTariq: ''equally quiet'' We are not running.\n\nLena: ''looking at you, level and direct'' Are you any good at this?","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Get behind me","next":"Get_behind_me"},{"label":"I can hold them. Stay back","next":"Get_behind_me"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"How_are_you_carrying_those":{"id":"How_are_you_carrying_those","type":"scene","title":"","text":"Tariq: Training. ''pats the pack frame'' This is twenty-eight kilograms. Weighted travel pack. You load it heavy and keep walking until your body forgets to argue.\n\nLena: ''from several steps ahead, not looking back'' Thirty-two today. Added stones.\n\nTariq: ''quietly, to you'' She adds stones to increase the difficulty. We have different philosophies.\n\n''He lengthens his stride slightly to keep pace.''\n\nTariq: The real advantage is not just the strength. It is the capacity. Build up to a frame like this and you can carry twice your current limit without slowing down. Most travelers stop at ten kilograms because nobody shows them the right equipment. The frame matters more than anything else.\n\nLena: ''finally stopping and turning'' We build them. The packs. Custom frames.\n\n''She studies you the way a craftsman looks at a problem they might be able to solve.''","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"You make them yourselves?","next":"You_make_them_yourselves"},{"label":"Where would I even get one?","next":"You_make_them_yourselves"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Get_behind_me":{"id":"Get_behind_me","type":"scene","title":"","text":"''Tariq moves without a word, stepping to the side of the road and setting a hand on Lena's arm. She follows his lead, shifting back.''\n\n''The two hilichurls advance. They are not in a hurry. They have the numbers, or they think they do.''\n\n''They have not accounted for you.''","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Protect the hikers from the hilichurls at Dawn Winery","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"afterkillimg","label":"Do /rpg again and click Protect the Hikers. Defeat the 2 [[Hilichurl]]s","best":false}],"subScenes":[],"gateSubScenes":false},"afterkillimg":{"id":"afterkillimg","type":"scene","title":"","text":"''The hilichurls do not get up.''\n\n''For a moment, the only sound is the wind through the winery vines. Somewhere above the ridge, a bird resumes an interrupted song as if the whole business never happened.''\n\n''Tariq exhales slowly. He has not put his pack down. He did not put it down during the fight.''\n\n''He looks at the hilichurls on the road. He looks at you.''\n\nTariq: ''choosing his words with care'' ...That was remarkably effective.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"killed","label":"Do /rpg again and click Talk to the Hikers.","best":false}],"subScenes":[],"gateSubScenes":false},"killed":{"id":"killed","type":"scene","title":"","text":"''Lena is already checking her straps, running a hand along each buckle with practiced efficiency.''\n\nLena: Intact. ''to Tariq'' You?\n\nTariq: A bruise on my forearm. I caught a vine. ''to you'' Are you hurt?\n\n''He is genuinely asking, not just saying it.''","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"I'm fine","next":"Im_fine"},{"label":"Nothing serious","next":"Im_fine"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Im_fine":{"id":"Im_fine","type":"scene","title":"","text":"Tariq: Good. ''pause'' We have been on paths like this for years and it still happens. Miscalculation, an inattentive stretch of road.\n\nLena: ''standing, rolling one shoulder slowly'' We owe you. ''matter-of-fact, like noting a ledger entry'' You stepped in without being asked. That counts for something.\n\nTariq: ''slight smile'' She means that as a compliment. It takes her a moment to arrive at them.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"You would have managed","next":"You_would_have_managed"},{"label":"It wasn't a problem","next":"You_would_have_managed"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"You_would_have_managed":{"id":"You_would_have_managed","type":"scene","title":"","text":"Lena: ''standing straighter'' We can pay it back properly.\n\n''She and Tariq exchange a look. The wordless kind, worn smooth by years of shared roads.''\n\nLena: The pack we mentioned. We will build it for you.\n\nTariq: The labor is on us. In thanks. ''holds up a hand'' We do need materials, but that is where our part of it ends.\n\n''He pulls a worn notebook from an outer pocket and flips to a page that is dense with small, precise handwriting.''","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"What do you need?","next":"what_u_need"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"what_u_need":{"id":"what_u_need","type":"scene","title":"","text":"Tariq: One hundred and fifty Silver. That covers the metal reinforcement plates and tool wear. ''taps the page'' And ten portions of Slime Condensate. It is for the adhesive compound. Makes the strap joints hold their shape without going brittle in the cold.\n\nLena: ''flatly, as though this is simply a fact'' It is a very good pack. Better than anything at a standard shop. We are quite good at this.\n\nTariq: ''without a trace of irony'' She is not wrong.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"I'll get them","next":"I_will_get_them"},{"label":"Silver and Slime Condensate. Understood","next":"I_will_get_them"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"I_will_get_them":{"id":"I_will_get_them","type":"scene","title":"","text":"Tariq: We will be at the winery. Take your time.\n\n''He glances at the hilichurl clubs still lying on the road. Then at you.''\n\nTariq: ''quietly'' Thank you. For what you did back there.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Bring 150 Silver and 10 Slime Condensate to the hikers at Dawn Winery","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"return_to_hikers","label":"Do /rpg again and click Return to the Hikers","best":false}],"subScenes":[],"gateSubScenes":false},"return_to_hikers":{"id":"return_to_hikers","type":"scene","title":"","text":"''Tariq looks up from a length of metal banding he is measuring against a leather strap. Lena is nearby, laying out flat strips of reinforced hide in order of thickness. They have clearly been working for a while.''\n\nTariq: Back. ''simply'' Did you bring them?","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Here. 150 Silver and 10 Slime Condensate","next":"give_items","best":true,"itemReq":"Need 150x[img:../Textures/silver.png]'''Silver''', 10x[img:../Textures/Items/Slime%20Condensate_icon.png]'''[[Slime Condensate]]'''"},{"label":"Still gathering. Just checking in","next":"still_gather"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"give_items":{"id":"give_items","type":"scene","title":"","text":"''Tariq counts the Silver without rushing. Lena takes the Slime Condensate, opens one of the vials, and tips it slightly to check the consistency. She nods.''\n\nLena: Good quality. ''to Tariq'' We can start the adhesive layer tonight.\n\nTariq: ''pocketing the Silver'' Three hours for the frame work and drying time. ''looks up'' We will send the finished pack ahead with our contact in Mondstadt. Her name is Sura. She runs the tanner's stall near the craftsmen's district. Easier than carting it back here if you are already traveling.\n\n''He sets the metal banding aside and begins sorting the Condensate.''\n\nTariq: Come back in three hours. We will tell you when to go find her.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📦 Gave","text":"150x [img:../Textures/silver.png]'''Silver'''\n10x [img:../Textures/Items/Slime%20Condensate_icon.png]'''[[Slime Condensate]]'''","collapsed":false},{"speaker":"📌 Objective","text":"Return to the hikers at Dawn Winery in 3 hours. Your bag is being crafted","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"chek_on_bag","label":"Wait for 3 hours, and after that do /rpg and click Check on the Bag","best":false}],"subScenes":[],"gateSubScenes":false},"still_gather":{"id":"still_gather","type":"scene","title":"","text":"Tariq: ''nods, unhurried'' Take your time. We are not going anywhere yet.\n\n''He goes back to the metal banding. Lena holds a strip of hide up to the light to check its grain.''","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Bring 150 Silver and 10 Slime Condensate to the hikers at Dawn Winery","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"chek_on_bag":{"id":"chek_on_bag","type":"scene","title":"","text":"''Tariq is making small, precise adjustments to something in his hands, a compact metal frame assembly, the finished junction points. He does not look up when you approach.''\n\nTariq: Right on time.\n\n''He turns. The frame is complete. Every joint is clean, every strap termination doubled. It is, by any reasonable measure, a very well-made piece of equipment.''\n\nTariq: We sent the pack body ahead last night. Sura has it. ''Craftsmen's district, tanner's stall.'' Tell her Tariq sent you, she will know which one.\n\n''He folds his notebook closed with a soft click.''\n\nTariq: It will serve you well. ''looks at you directly'' Twenty kilograms capacity, proper distribution. You will not feel the difference until you try to carry something large.\n\nLena: ''already reassembling her own pack from the other side of the road, without looking up'' Try not to add stones.\n\nTariq: ''to you, just barely audible'' She is the finest traveler I have ever known and the most stubborn person I have ever met. These two things are directly connected.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Thank you. Both of you","next":"Thank_you_Both_of_you"},{"label":"I'll go find Sura now","next":"Thank_you_Both_of_you"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"Thank_you_Both_of_you":{"id":"Thank_you_Both_of_you","type":"scene","title":"","text":"''Lena stands and settles her straps with one practiced motion.''\n\nLena: You did not have to step in on that road. ''a brief, level nod'' Don't lose the frame.\n\nTariq: Safe travels. ''lifts his pack, settles the weight evenly across his shoulders'' Perhaps we will cross paths again. The roads are long.\n\n''They move off together down the winery path, packs enormous, pace easy. Tariq's notebook disappears into an outer pocket. Lena is already watching the tree line.''\n\n''You watch them go until they round the corner.''","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Collect your bag from Sura at the craftsmen's district in Mondstadt","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"collec_bag","label":"Go to Mondstadt City (Mondstadt) and then do /rpg and click Collect Your Bag","best":false}],"subScenes":[],"gateSubScenes":false},"collec_bag":{"id":"collec_bag","type":"scene","title":"","text":"''The craftsmen's district is easy enough to find. The tanner's stall is the one with the smell of cured leather and the precisely stacked rolls of hide near the entrance. A compact, efficient woman is sorting samples at the counter.''\n\nSura: ''without looking up'' Help you?\n\n''You mention Tariq.''\n\nSura: ''pausing, setting down the sample she is holding'' Ah. ''she reaches under the counter'' He left word you would be coming.\n\n''She lifts out a pack. Clean lines, reinforced frame junctions, doubled strap terminations. Well-made in exactly the way Tariq described.''\n\nSura: ''handing it across'' He asked me to tell you, and I am quoting directly: use the outer pockets for weight balance, not storage.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"That sounds like something he would say","next":"bag_collected"},{"label":"I will. Thank you","next":"bag_collected"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"bag_collected":{"id":"bag_collected","type":"ending","title":"Bag Collected","text":"''Sura allows herself a brief smile.''\n\nSura: He is thorough. ''back to her samples'' Safe travels.\n\n''You step out of the stall and into the craftsmen's district with the pack over one arm. It is heavier than it looks, built to carry weight rather than just hold it.''\n\n''Somewhere out on the road from Dawn Winery, Tariq and Lena are probably already walking.''","embedUrl":"","embedLabel":"","dialogues":[],"choices":[],"rewards":[{"item":"AEXP","qty":200,"icon":""},{"item":"Carry Capacity upgraded to 20kg","qty":0,"icon":"🎒"}],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false}};
 const questMeta={"requirement":"Explore Dawn Winery (1%+ exploration) to trigger this quest.","locations":["[[Locations#Dawn_Winery|Dawn Winery]]"],"questType":"special","customTabs":[{"id":"cmrr0nuz2gnpw","label":"Tip","color":"#ff0000","content":"You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.","collapsible":true}],"tabOrder":[]};
 const ICONS_OBJ={};
-var WIKI_BASE="https://dawnwineryrpg.miraheze.org/wiki/";
+var WIKI_BASE="../Pages/";
 var WIKI_MODE=true;
 function wikiUrlPart(n){return String(n||"").trim().replace(/ /g,"_").split("/").map(encodeURIComponent).join("/");}
-function wikiPageUrl(n){return WIKI_BASE+wikiUrlPart(n);}
-function wikiFileUrl(n){return WIKI_BASE+"Special:FilePath/"+wikiUrlPart(n);}
+function wikiPageUrl(n){var s=String(n||"").trim(),h="",i=s.indexOf("#");if(i>=0){h="#"+encodeURIComponent(s.slice(i+1).trim().split(" ").join("_"));s=s.slice(0,i).trim();}if(!s)return h||"#";s=s.charAt(0).toUpperCase()+s.slice(1);return "../Pages/"+encodeURIComponent(s.split(/[ _]+/).join("_").split("/").join("-").split(/[:?*|%<>]+/).join("-"))+".html"+h;}
+function wikiFileUrl(n){return "../Textures/Wiki/"+wikiUrlPart(n);}
 function isUrlLike(s){s=String(s||"").trim();return /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(s)||/^(\.\.?\/|\/)/.test(s)||/\.(html?|php)(\?.*)?$/i.test(s);}
 let currentPlayId="start";
 let subVisited={};
@@ -347,8 +376,89 @@ function rewardItemsHtml(rewards,imgW){var h="";(rewards||[]).forEach(function(r
 function getSubNodesJs(sub){if(!Array.isArray(sub.nodes)){sub.nodes=[{id:"node_"+Math.random().toString(36).slice(2,8),text:sub.text||"",dialogues:Array.isArray(sub.dialogues)?sub.dialogues:[],choices:Array.isArray(sub.choices)?sub.choices:[]}];}return sub.nodes;}
 function subNodeLabelJs(node,ix){return (node.name&&node.name.trim())?node.name:"Node "+(ix+1);}
 function subChoicesHtml(node){var out="";if(node.choices&&node.choices.length){out+="<div class=\"bchoices\" style=\"margin-top:6px\">";node.choices.forEach(function(ch){out+="<div class=\"bchoice\"><span class=\"bchoice-arrow\">→</span><span class=\"bchoice-label\">"+(wl(ch.label)||"...")+"</span></div>";});out+="</div>";}if(node.continues&&node.continues.length){out+="<div class=\"bchoices\" style=\"margin-top:6px\">";node.continues.forEach(function(cn){out+="<div class=\"bchoice\" style=\"opacity:.8;border-style:dashed\"><span class=\"bchoice-arrow\">→</span><span class=\"bchoice-label\">"+(wl(cn.label)||"Continue")+"</span></div>";});out+="</div>";}return out;}
-function subScenesCardHtml(s){if(!s.subScenes||!s.subScenes.length)return "";var out="<div class=\"bsubs\">";s.subScenes.forEach(function(sub){var nodes=getSubNodesJs(sub);out+="<details class=\"bsub\" onclick=\"event.stopPropagation()\"><summary class=\"bsub-title\">"+eh(sub.title||"Sub-Scene")+"</summary><div class=\"bsub-inner bsub-nodes\">";nodes.forEach(function(node){out+="<div class=\"bsub-node\">";if(node.name&&node.name.trim())out+="<div class=\"bsub-node-name\">"+eh(node.name)+"</div>";if(node.text)out+="<div class=\"bsub-text\">"+wl(node.text)+"</div>";(node.dialogues||[]).forEach(function(d){out+="<div class=\"dlg-visible\" style=\"margin-top:3px\"><span class=\"dlg-vis-spk\">"+eh(d.speaker||"Objective")+"</span><div class=\"dlg-text\" style=\"border-top:none;padding-top:0\">"+wl(d.text||"")+"</div></div>";});out+="</div>";out+=subChoicesHtml(node);});out+="</div></details>";});out+="</div>";return out;}
-function subScenesTreeHtml(s){if(!s.subScenes||!s.subScenes.length)return "";var out="";s.subScenes.forEach(function(sub){var nodes=getSubNodesJs(sub);out+="<details class=\"tsub\" onclick=\"event.stopPropagation()\"><summary class=\"tsub-title\">"+eh(sub.title||"Sub-Scene")+"</summary><div class=\"tsub-inner tsub-nodes\">";nodes.forEach(function(node){out+="<div class=\"tsub-node\">";if(node.name&&node.name.trim())out+="<div class=\"tsub-node-name\">"+eh(node.name)+"</div>";if(node.text)out+="<div class=\"tsub-text\">"+wl(node.text)+"</div>";(node.dialogues||[]).forEach(function(d){out+="<div class=\"tdlg\" style=\"margin-top:3px\"><span class=\"tdlg-spk\">"+eh(d.speaker||"Objective")+"</span><span class=\"tdlg-txt\">"+wl(d.text||"")+"</span></div>";});out+="</div>";out+=subChoicesHtml(node);});out+="</div></details>";});return out;}
+function subBranchHtml(s,sub,nodeFn,vk){
+var nodes=getSubNodesJs(sub),byId={},seenN={},seenS={},seenU={};
+nodes.forEach(function(n){byId[n.id]=n;});
+function uid(k,x){return ("sbr-"+vk+"-"+k+"-"+(s.id||"")+"-"+(sub.id||"")+"-"+x).replace(/[^\w-]/g,"_");}
+function ref(n){return (n.name&&n.name.trim())?n.name:"Node "+(nodes.indexOf(n)+1);}
+function same(first,id){return "<div class='sbr-visited' onclick='event.stopPropagation();subScroll(&quot;"+id+"&quot;)'>↑ Same as: "+first+"</div>";}
+function lbl(label,isCont,best){return "<div class='sbr-lbl"+(isCont?" sbr-lbl-cont":"")+(best?" sbr-lbl-best":"")+"'>"+label+(best?" <span class='best-route-badge'>⭐ Best Route</span>":"")+"</div>";}
+function miss(t){return "<div class='sbr-missing'>"+t+"</div>";}
+function target(ch,label){
+var t=ch.targetType||"scene";
+if(t==="node"){
+var tn=byId[ch.target];
+if(!tn)return miss("(missing node)");
+if(seenN[tn.id]!==undefined)return "<div class='sbr-ref'>"+eh(ref(tn))+"</div>"+same(seenN[tn.id]||eh(ref(tn)),uid("n",tn.id));
+return branch(tn,label);
+}
+if(t==="sub"){
+var ts=(s.subScenes||[]).filter(function(x){return x.id===ch.target;})[0];
+if(!ts)return miss("(missing sub-scene)");
+if(seenU[ts.id]!==undefined)return "<div class='sbr-scard'><span class='bbadge b-scene'>Sub-scene</span><span class='ttitle'>"+eh(ts.title||"Sub-Scene")+"</span></div>"+same(seenU[ts.id]||eh(ts.title||"Sub-Scene"),uid("u",ts.id));
+seenU[ts.id]=label;
+return "<div class='sbr-scard' id='"+uid("u",ts.id)+"'><span class='bbadge b-scene'>Sub-scene</span><span class='ttitle'>"+eh(ts.title||"Sub-Scene")+"</span></div>";
+}
+var d=ch.target&&scenes[ch.target];
+if(!d)return miss("(no destination)");
+var bc=d.type==="start"?"b-start":d.type==="ending"?"b-ending":"b-scene";
+var bl=d.type==="start"?"Start":d.type==="ending"?"Ending":"Scene";
+var card="<div class='sbr-scard'"+(seenS[d.id]===undefined?" id='"+uid("s",d.id)+"'":"")+" "+subLinkAttr(d.id)+"><span class='bbadge "+bc+"'>"+bl+"</span><span class='ttitle'>"+eh(d.title||d.id)+"</span></div>";
+if(seenS[d.id]!==undefined)return card+same(seenS[d.id]||eh(d.title||d.id),uid("s",d.id));
+seenS[d.id]=label;
+return card;
+}
+function group(list,isCont){
+if(!list.length)return "";
+if(bestRouteMode>0&&list.some(function(c){return c.best;}))list=list.filter(function(c){return c.best;});
+var items=list.map(function(c){
+var l=isCont?(c.label?wl(c.label):"Continue"):(wl(c.label)||"...");
+return lbl(l,isCont,c.best)+target(c,l);
+});
+var cls=isCont?" sbr-cont":"";var bi=-1;list.forEach(function(c,i){if(bi<0&&c.best)bi=i;});
+if(items.length===1)return "<div class='sbr-inline"+cls+"'>"+items[0]+"</div>";
+return "<div class='sbr-group"+cls+"'>"+items.map(function(h,i){return "<div class='sbr-kid"+(i<bi?" sbr-kid-red":(i===bi?" sbr-kid-best":""))+"'>"+h+"</div>";}).join("")+"</div>";
+}
+function branch(node,label){
+seenN[node.id]=label||"";
+var inner=nodeFn(node)+group(node.choices||[],false)+group(node.continues||[],true);
+return "<div class='sbr-node' id='"+uid("n",node.id)+"'>"+inner+"</div>";
+}
+var out="";
+if(nodes.length)out+=branch(nodes[0],"");
+var rest="";
+nodes.forEach(function(n){if(seenN[n.id]===undefined)rest+=branch(n,"");});
+if(rest)out+="<div class='sbr-orphans'><div class='sbr-orphans-label'>Not reached from the first node</div>"+rest+"</div>";
+return out;
+}
+function subLinkAttr(id){return "onclick='event.stopPropagation();go(&quot;"+eh(id)+"&quot;)'";}
+function subScroll(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"nearest"});}
+function subNodeBox(node,k){
+var out="<div class='"+k+"sub-node'>";
+if(node.name&&node.name.trim())out+="<div class='"+k+"sub-node-name'>"+eh(node.name)+"</div>";
+if(node.text)out+="<div class='"+k+"sub-text'>"+wl(node.text)+"</div>";
+(node.dialogues||[]).forEach(function(d){
+if(k==="b")out+="<div class='dlg-visible' style='margin-top:3px'><span class='dlg-vis-spk'>"+eh(d.speaker||"Objective")+"</span><div class='dlg-text' style='border-top:none;padding-top:0'>"+wl(d.text||"")+"</div></div>";
+else out+="<div class='tdlg' style='margin-top:3px'><span class='tdlg-spk'>"+eh(d.speaker||"Objective")+"</span><span class='tdlg-txt'>"+wl(d.text||"")+"</span></div>";
+});
+return out+"</div>";
+}
+function subScenesCardHtml(s){
+if(!s.subScenes||!s.subScenes.length)return "";
+var out="<div class='bsubs'>";
+s.subScenes.forEach(function(sub){
+out+="<details class='bsub' onclick='event.stopPropagation()'><summary class='bsub-title'>"+eh(sub.title||"Sub-Scene")+"</summary><div class='bsub-inner bsub-nodes'>"+subBranchHtml(s,sub,function(n){return subNodeBox(n,"b");},"b")+"</div></details>";
+});
+return out+"</div>";
+}
+function subScenesTreeHtml(s){
+if(!s.subScenes||!s.subScenes.length)return "";
+var out="";
+s.subScenes.forEach(function(sub){
+out+="<details class='tsub' onclick='event.stopPropagation()'><summary class='tsub-title'>"+eh(sub.title||"Sub-Scene")+"</summary><div class='tsub-inner tsub-nodes'>"+subBranchHtml(s,sub,function(n){return subNodeBox(n,"t");},"t")+"</div></details>";
+});
+return out;
+}
 function openPlay(){go(currentPlayId);document.getElementById("sim-modal").classList.add("open");}
 function closePlay(){document.getElementById("sim-modal").classList.remove("open");}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closePlay();});
@@ -740,8 +850,10 @@ function openSub(sceneId,i,nodeId){
   document.getElementById("reward-box").style.display="none";
   document.getElementById("unlocks-box").style.display="none";
   var cEl=document.getElementById("choices");cEl.innerHTML="";
-  (node.choices||[]).forEach(function(ch){
-    var chBtn=document.createElement("button");chBtn.className="choice-btn";
+  var _nb=(node.choices||[]).filter(function(c){return c.best;});
+  var _nv=(bestRouteMode>0&&_nb.length>0)?_nb:(node.choices||[]);
+  _nv.forEach(function(ch){
+    var chBtn=document.createElement("button");chBtn.className="choice-btn"+(ch.best?" best":"");
     var t=ch.targetType||"scene";
     if(t==="node"){
       var targetNode=nodes.filter(function(n){return n.id===ch.target;})[0];
@@ -770,28 +882,31 @@ function openSub(sceneId,i,nodeId){
     } else {
       chBtn.innerHTML="<span class=\"choice-btn-label\">"+(wl(ch.label)||"...")+"</span> <span style=\"font-size:11px\">(no destination)</span>";chBtn.disabled=true;chBtn.style.opacity=".4";
     }
+    if(ch.best&&!chBtn.disabled){chBtn.innerHTML+="<span class=\"choice-btn-badge\">⭐ Best Route</span>";}
     cEl.appendChild(chBtn);
   });
-  (node.continues||[]).forEach(function(cn){
+  var _ncb=(node.continues||[]).filter(function(c){return c.best;});
+  var _ncv=(bestRouteMode>0&&_ncb.length>0)?_ncb:(node.continues||[]);
+  _ncv.forEach(function(cn){
     var ct=cn.targetType||"scene";
-    var cntBtn=document.createElement("button");cntBtn.className="choice-btn";cntBtn.style.cssText="background:#f0f0f0;border-style:dashed";
+    var cntBtn=document.createElement("button");cntBtn.className="choice-btn"+(cn.best?" best":"");cntBtn.style.cssText=cn.best?"border-style:dashed":"background:#f0f0f0;border-style:dashed";
     var clbl=cn.label?wl(cn.label):"Continue";
     if(ct==="node"){
       var cTargetNode=nodes.filter(function(n){return n.id===cn.target;})[0];
       if(cTargetNode){
-        cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>";
+        cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>"+(cn.best?"<span class=\"choice-btn-badge\">⭐ Best Route</span>":"");
         cntBtn.onclick=function(){openSub(sceneId,i,cTargetNode.id);};
         cEl.appendChild(cntBtn);
       }
     } else if(ct==="sub"){
       var cSIdx=-1;(s.subScenes||[]).forEach(function(x,xi){if(x.id===cn.target)cSIdx=xi;});
       if(cSIdx>=0){
-        cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>";
+        cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>"+(cn.best?"<span class=\"choice-btn-badge\">⭐ Best Route</span>":"");
         cntBtn.onclick=function(){openSub(sceneId,cSIdx);};
         cEl.appendChild(cntBtn);
       }
     } else if(cn.target&&scenes[cn.target]){
-      cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>";
+      cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>"+(cn.best?"<span class=\"choice-btn-badge\">⭐ Best Route</span>":"");
       cntBtn.onclick=function(){
         if(!subVisited[sceneId])subVisited[sceneId]={};
         subVisited[sceneId][sub.id]=true;
@@ -963,7 +1078,38 @@ function buildTreeNode(id,isLast,isBestDest,incomingLabel){
     if(s.type==="ending"&&s.unlocks){html+="<div class=\"tunlocks-inline\">🔓 Unlocks: "+wl(s.unlocks)+"</div>";}
     html+="</div>";
   }
-  if(s.choices&&s.choices.length){
+var _mxBest=s.choices?s.choices.filter(function(c){return c.best;}):[];
+var _mxVis=(s.choices&&s.choices.length)?((bestRouteMode>0&&_mxBest.length>0)?_mxBest:s.choices):[];
+var _mxCA=(s.continues||[]).filter(function(c){return c.next&&scenes[c.next];});
+var _mxCB=_mxCA.filter(function(c){return c.best;});
+var _mxC=((bestRouteMode>0)&&_mxCB.length>0)?_mxCB:_mxCA;
+var _mixed=_mxVis.length>0&&_mxC.length>0;
+if(_mixed){
+  var _mItems=[];
+  _mxVis.forEach(function(c){_mItems.push({c:c,k:"choice"});});
+  _mxC.forEach(function(c){_mItems.push({c:c,k:"cont"});});
+  var _mBest=-1;
+  _mItems.forEach(function(it,i){if(it.c.best)_mBest=i;});
+  html+="<div class=\"tchoices"+(_mBest>=0?" has-best":"")+"\">";
+  _mItems.forEach(function(it,i){
+    var c=it.c,last=i===_mItems.length-1;
+    html+="<div class=\"tchoice"+(last?" tchoice-last":"")+(c.best?" best-branch":"")+(it.k==="cont"?" tcont-item":"")+"\">";
+    if(it.k==="cont"){
+      html+="<div class=\"tcontinue-label"+(c.best?" tchoice-best":"")+"\"><span class=\"tcontinue-label-text\">"+(c.label?wl(c.label):"Continues to")+"</span>"+(c.best?" <span class=\"best-route-badge\">⭐ Best Route</span>":"")+"</div>";
+      html+=buildTreeNode(c.next,last,isBestDest||c.best,c.label);
+    } else {
+      var mObjs=(c.objectives&&c.objectives.length)?c.objectives.map(function(obj){return obj.collapsed?"<details style=\"background:var(--bg3);border:1px solid var(--border);border-radius:3px;margin-top:4px;overflow:hidden\"><summary style=\"padding:4px 7px;font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.04em;list-style:none\">"+eh(obj.speaker||"Objective")+"</summary><span style=\"display:block;padding:3px 7px 5px;font-size:11px;color:var(--text2)\">"+wl(obj.text||"")+"</span></details>":"<div class=\"tdlg\" style=\"margin-top:4px\"><span class=\"tdlg-spk\">"+eh(obj.speaker||"Objective")+"</span><span class=\"tdlg-txt\">"+wl(obj.text||"")+"</span></div>";}).join(""):"";
+      html+="<div class=\"tchoice-label"+(c.best?" tchoice-best":"")+"\"><span class=\"tchoice-label-text\">"+(wl(c.label)||"...")+"</span>"+(c.best?" <span class=\"best-route-badge\">⭐ Best Route</span>":"")+((c.itemReq&&c.itemReq.trim())?" <span class=\"tchoice-itemreq\">🔒 "+wl(c.itemReq)+"</span>":"")+"</div>";
+      if(mObjs)html+="<div style=\"margin:2px 0 4px\">"+mObjs+"</div>";
+      if(c.next&&scenes[c.next]){html+=buildTreeNode(c.next,last,c.best,c.label);}
+      else if(c.responseText){html+="<div style=\"font-size:13px;color:var(--text2);padding:3px 4px;line-height:1.5\">"+wl(c.responseText)+"</div>";}
+      else{html+="<div class=\"tmissing\">(no destination)</div>";}
+    }
+    html+="</div>";
+  });
+  html+="</div>";
+}
+  if(!_mixed&&s.choices&&s.choices.length){
     var bestChoices=s.choices.filter(function(c){return c.best;});
     var visibleChoices=bestRouteMode>0&&bestChoices.length>0?bestChoices:s.choices;
     if(visibleChoices.length===1){
@@ -997,7 +1143,7 @@ function buildTreeNode(id,isLast,isBestDest,incomingLabel){
   var _visLen=(s.choices&&s.choices.length)?(bestRouteMode>0&&_bestC.length>0?_bestC.length:s.choices.length):0;
   var _contsAll=(s.continues||[]).filter(function(c){return c.next&&scenes[c.next];});
   var _contsBest=_contsAll.filter(function(c){return c.best;});
-  var _conts=(bestRouteMode>0)&&_contsBest.length>0?_contsBest:_contsAll;
+  var _conts=_mixed?[]:((bestRouteMode>0)&&_contsBest.length>0?_contsBest:_contsAll);
   if(_conts.length>1){
     html+="<div class=\"tchoices tcontinues\" style=\"margin-top:8px\">";
     _conts.forEach(function(c,ci){
@@ -1025,7 +1171,7 @@ function drawTreeLines(){
     });
     var choices=Array.from(group.querySelectorAll(":scope>.tchoice"));
     if(!choices.length)return;
-    var isDashed=group.classList.contains("tcontinues");
+    var groupDashed=group.classList.contains("tcontinues");
     var bestIdx=-1;
     choices.forEach(function(ch,i){if(ch.classList.contains("best-branch"))bestIdx=i;});
     var groupRect=group.getBoundingClientRect();
@@ -1033,6 +1179,7 @@ function drawTreeLines(){
     choices.forEach(function(ch,i){
       var chRect=ch.getBoundingClientRect();
       var stubY=chRect.top-groupRect.top+19;
+      var isDashed=groupDashed||ch.classList.contains("tcont-item");
       var vertColor=isDashed?((bestIdx>=0&&i<=bestIdx)?RED:BLUE):((bestIdx>=0&&i<=bestIdx)?RED:GREY);
       var horizColor=isDashed?((i===bestIdx)?RED:BLUE):((i===bestIdx)?RED:GREY);
       var horizH=(i===bestIdx&&!isDashed)?4:2;

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Template:Pantry/styles.css – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Template:Pantry/styles.css</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">/* shop front: wooden pillars, top beam, brick wall */
+.pantry-board {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 640px;
+  margin: 0 auto;
+  background: #c9a877;
+  background:
+    repeating-linear-gradient(180deg, transparent 0px, transparent 38px, rgba(110,75,40,0.22) 38px, rgba(110,75,40,0.22) 40px),
+    linear-gradient(180deg, #cdae7c 0%, #bf9d6a 100%);
+  border-top: 8px solid #5a3818;
+  border-left: 14px solid #6a3f1f;
+  border-right: 14px solid #6a3f1f;
+  box-shadow: inset 3px 0 0 #4e2d14, inset -3px 0 0 #4e2d14;
+}
+
+/* staggered vertical brick joints */
+.pantry-board::before {
+  content: &amp;quot;&amp;quot;;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-image:
+    linear-gradient(180deg, rgba(110,75,40,0.22) 0%, rgba(110,75,40,0.22) 50%, transparent 50%, transparent 100%),
+    linear-gradient(180deg, rgba(110,75,40,0.22) 0%, rgba(110,75,40,0.22) 50%, transparent 50%, transparent 100%),
+    linear-gradient(180deg, rgba(110,75,40,0.22) 0%, rgba(110,75,40,0.22) 50%, transparent 50%, transparent 100%),
+    linear-gradient(180deg, rgba(110,75,40,0.22) 0%, rgba(110,75,40,0.22) 50%, transparent 50%, transparent 100%),
+    linear-gradient(180deg, rgba(110,75,40,0.22) 0%, rgba(110,75,40,0.22) 50%, transparent 50%, transparent 100%),
+    linear-gradient(180deg, rgba(110,75,40,0.22) 0%, rgba(110,75,40,0.22) 50%, transparent 50%, transparent 100%),
+    linear-gradient(180deg, rgba(110,75,40,0.22) 0%, rgba(110,75,40,0.22) 50%, transparent 50%, transparent 100%),
+    linear-gradient(180deg, rgba(110,75,40,0.22) 0%, rgba(110,75,40,0.22) 50%, transparent 50%, transparent 100%),
+    linear-gradient(180deg, rgba(110,75,40,0.22) 0%, rgba(110,75,40,0.22) 50%, transparent 50%, transparent 100%),
+    linear-gradient(180deg, rgba(110,75,40,0.22) 0%, rgba(110,75,40,0.22) 50%, transparent 50%, transparent 100%);
+  background-repeat: repeat-y;
+  background-size: 2px 80px;
+  background-position: 120px 0, 240px 0, 360px 0, 480px 0, 600px 0, 60px 40px, 180px 40px, 300px 40px, 420px 40px, 540px 40px;
+}
+
+/* striped awning with scalloped edge */
+.pantry-awning {
+  position: relative;
+  z-index: 1;
+  height: 24px;
+  margin: 0 -2px 18px;
+  background: repeating-linear-gradient(90deg, #b53a35 0px, #b53a35 32px, #f3e6c4 32px, #f3e6c4 64px);
+}
+.pantry-awning::after {
+  content: &amp;quot;&amp;quot;;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -16px;
+  height: 16px;
+  background:
+    radial-gradient(circle at 16px 0px, #b53a35 15px, transparent 16px),
+    radial-gradient(circle at 48px 0px, #f3e6c4 15px, transparent 16px);
+  background-size: 64px 16px;
+  background-repeat: repeat-x;
+}
+
+.pantry-grid {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 6px 0 8px;
+}
+
+.pantry {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 33.3333%;
+  box-sizing: border-box;
+  font-family: &amp;quot;ZhCN&amp;quot;, Georgia, &amp;quot;Palatino Linotype&amp;quot;, serif;
+  text-align: center;
+}
+
+/* item sits on the shelf, overlapping the plank */
+.pantry-item {
+  position: relative;
+  z-index: 2;
+  height: 96px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: -8px;
+  line-height: 0;
+}
+.pantry-item img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* wooden shelf plank */
+.pantry-plank {
+  height: 12px;
+  background: #a06a38;
+  background: linear-gradient(180deg, #a56d3a 0%, #a56d3a 35%, #6e4422 35%, #6e4422 100%);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* hanging tag */
+.pantry-hang {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.pantry-string {
+  flex: none;
+  width: 1px;
+  height: 12px;
+  margin: 0 auto;
+  background: #7a5a38;
+}
+.pantry-tag {
+  flex: 1;
+  margin: 0 8px 10px;
+  padding: 6px 4px 6px;
+  background: #f0dfae;
+  background: linear-gradient(180deg, #f8ecc9 0%, #ead7a2 100%);
+  border-radius: 2px 9px 3px 9px;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.3);
+  line-height: 1.15;
+}
+
+.pantry-name {
+  min-height: 1.2em;
+  font-size: 1em;
+  font-weight: bold;
+  color: #3b2410;
+}
+.pantry-name a,
+.pantry-name a:visited { color: #3b2410; }
+
+.pantry-price {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 2px;
+  font-size: 1.35em;
+  font-weight: bold;
+  color: #3b2410;
+  white-space: nowrap;
+}
+.pantry-price img { flex: none; }
+
+.pantry-stock {
+  margin-top: 2px;
+  font-size: 0.75em;
+  font-weight: bold;
+  color: #8a5a3a;
+}
+.pantry-stock:empty { display: none; }
+
+/* phones */
+@media (max-width: 600px) {
+  .pantry-board {
+    border-top-width: 6px;
+    border-left-width: 8px;
+    border-right-width: 8px;
+  }
+  .pantry-awning {
+    height: 16px;
+    margin-bottom: 12px;
+    background: repeating-linear-gradient(90deg, #b53a35 0px, #b53a35 24px, #f3e6c4 24px, #f3e6c4 48px);
+  }
+  .pantry-awning::after {
+    bottom: -12px;
+    height: 12px;
+    background:
+      radial-gradient(circle at 12px 0px, #b53a35 11px, transparent 12px),
+      radial-gradient(circle at 36px 0px, #f3e6c4 11px, transparent 12px);
+    background-size: 48px 12px;
+    background-repeat: repeat-x;
+  }
+  .pantry-item { height: 68px; margin-bottom: -5px; }
+  .pantry-item img { width: 54px; height: auto; }
+  .pantry-plank { height: 9px; }
+  .pantry-string { height: 9px; }
+  .pantry-tag { margin: 0 4px 8px; padding: 4px 2px; }
+  .pantry-name { font-size: 0.72em; }
+  .pantry-price { font-size: 1.05em; gap: 3px; }
+  .pantry-price img { width: 13px; height: auto; }
+  .pantry-stock { font-size: 0.6em; }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Template:Pantry/styles.css";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

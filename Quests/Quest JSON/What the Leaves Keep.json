@@ -201,7 +201,7 @@
         {
           "label": "Here. Five Small Lamp Grass",
           "next": "Here__Five_Small_Lamp_Grass_",
-          "itemReq": "Need 5x[img:../Textures/Items/Small%20Lamp%20Grass_icon.png]'''Small Lamp Grass'''"
+          "itemReq": "Need 5x[img:../Textures/Items/Small%20Lamp%20Grass_icon.png]'''[[Small Lamp Grass]]'''"
         },
         {
           "label": "Still gathering",
@@ -241,7 +241,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "5x [img:../Textures/Items/Small%20Lamp%20Grass_icon.png]'''Small Lamp Grass'''",
+          "text": "5x [img:../Textures/Items/Small%20Lamp%20Grass_icon.png]'''[[Small Lamp Grass]]'''",
           "collapsed": false
         }
       ],

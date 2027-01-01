@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/Stone Heart – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/Stone Heart</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Sal Terrae (30%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Sal_Terrae|Sal Terrae]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;special&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;tip1&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;TIP&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Stone Heart&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The salt flats stretch white and endless under a pale sky. Far ahead, the silhouette of a Statue of Seven rises from the crust, half-buried in mineral dust. You are still a good distance away when the ground ahead begins to move.''\n\n''Two Geo Slimes roll in slow, patient circles around the statue's base. Behind them, an Anemo Samachurl beats its staff against the salt, chanting in a language that makes the wind tug at your sleeves even though the air should be still.''\n\n''They have not seen you yet. But they are between you and the stone.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Clear them out&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Clear_them_out&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;No point turning back now&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Clear_them_out&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Clear_them_out&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Clear_them_out&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You step forward. The crust crunches loud enough to carry. The Geo Slimes stop rolling. The Samachurl's chant breaks off mid-syllable, mask turning toward you, staff raised.''\n\n''The nearest slime pulses once, a dull golden thud through the flats. The second shifts to flank you. The Samachurl clicks its teeth and calls up a gust that scatters salt into your eyes.''\n\n''There is no path to the statue except through them.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Defeat the Geo Slimes and Anemo Samachurl blocking the Sal Terrae Statue&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Fight_the_Slimes_and_Samachurl&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Fight the Slimes and Samachurl. Defeat 2 [[Geo Slime]]s and 1 [[Anemo Samachurl]]&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Fight_the_Slimes_and_Samachurl&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Fight_the_Slimes_and_Samachurl&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The last slime crumbles to pale dust. The Samachurl lets out one long, rattling exhale and collapses into the salt. The wind drops. For a moment the flats are perfectly still.''\n\n''Then, from the lee of the statue, a young woman in layered Liyue opera dress steps into view. She has a folding fan in one hand and a pot of tea gone cold on a stool behind her. She does not look surprised. She looks relieved.''\n\nYun Jin: ''fan snapping shut'' Well fought. I was beginning to wonder whether I would have to handle that myself, and this dress is not made for slime-chasing.\n\n''She gestures toward the weathered stone figure with her fan. Its face is turned toward Liyue like it is still listening for a name no one has spoken in years.''\n\nYun Jin: Have you ever stood this close to a Statue of Seven before?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Once, far to the west&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Once_far_to_the_west&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Not like this&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Once_far_to_the_west&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Once_far_to_the_west&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Once_far_to_the_west&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Yun Jin: ''a small, knowing smile'' Then you have felt one Archon's blessing and not the other. This statue was raised for Morax, the Geo Archon. Contracts, endurance, the weight of stone made gentle. ''She taps the fan against her palm.'' Travelers who pray here can carry Geo in their strikes, the same way wind answers those who know how to ask at Windrise.\n\n''Her gaze lifts to the statue's closed hands.''\n\nYun Jin: But this one sleeps. The salt has eaten its voice. I have been trying to wake it properly, not with force. With courtesy.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;How do you wake a statue?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;How_do_you_wake_a_statue&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Geo power, like Anemo?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;How_do_you_wake_a_statue&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;How_do_you_wake_a_statue&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;How_do_you_wake_a_statue&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Yun Jin: Geo is not wind. Wind moves you. Geo holds you. ''She steps closer, voice dropping into the rhythm of explanation.'' When Geo meets fire, ice, water, or lightning in battle, the elements crystallize. Stone rises up around what remains, a shield born from the clash. That is Crystallize. Defense from conflict itself.\n\n''She inclines her head toward the statue.''\n\nYun Jin: Morax's blessing works the same way in spirit. You do not demand it. You present yourself. You offer something the earth here recognizes, and the stone remembers you.\n\n''A beat. She studies your face.''\n\nYun Jin: I think you are ready to try. Will you pray with me?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll try&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_try&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Together, then&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_try&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_will_try&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_will_try&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You stand before the statue with Yun Jin at your side. The salt crust crunches softly underfoot. She sets her fan aside and folds her hands with practiced grace. You mirror her.''\n\n''Silence holds. Then, around Yun Jin's boots, a faint golden light threads up from the flats, steady and warm. The dust near her hem lifts and settles again, as if the ground itself has bowed.''\n\nYun Jin: ''eyes still closed'' There. Morax still hears me.\n\n''She opens one eye and looks at you. Nothing has changed on your side. The statue remains cold, gray, and utterly still.''\n\nYun Jin: ''quiet pause'' ...Hm. That is unusual.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Nothing happened for me&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Nothing_happened_for_me&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Nothing_happened_for_me&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Nothing_happened_for_me&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You feel no warmth, no weight lifting from your shoulders, no answering pulse in the stone. Yun Jin walks a slow circle around the base, fan trailing at her side, studying the statue's worn features with the focus of a director blocking a scene.''\n\nYun Jin: The blessing is real. I have carried Geo from this place before. ''She stops.'' Which means we skipped a step, not that the stone has gone deaf.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What step?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_step&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I must have done it wrong&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_step&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;What_step&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;What_step&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Yun Jin: The offering. ''She presses her fingertips together, chagrined in a way that is almost theatrical.'' I was so pleased to find another traveler out here that I forgot the first rule of every good introduction. You do not arrive empty-handed before an Archon.\n\n''She lifts two fingers.''\n\nYun Jin: Sal Terrae knows Noctilucous Jade. The flats hide it beneath the crust, green stone that drinks lamplight. Bring twenty pieces. And five Tails of Boreas, the trophy of the wolf who keeps Wolvendom. Even Morax respected that king of beasts.\n\n''She gestures to the statue's base.''\n\nYun Jin: Lay them here. Pray again. The stone will answer.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Twenty jade and five tails&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Twenty_jade_and_five_tails&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Twenty_jade_and_five_tails&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Twenty_jade_and_five_tails&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Yun Jin: Twenty Noctilucous Jade, five Tails of Boreas. ''She recites it like a line she intends to remember.'' Mine the flats for the jade. The tails you will have to earn from Andrius, if you have not already.\n\n''She picks up her fan and snaps it open once, a soft crack in the dry air.''\n\nYun Jin: I will be here when you return. Some performances only work if the audience arrives at the right moment. This is one of them.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll gather what you need&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_gather_what_you_need&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Understood. I'll be back&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_gather_what_you_need&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_will_gather_what_you_need&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_will_gather_what_you_need&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Yun Jin settles back onto her stool with the calm of someone who has already seen the ending of the play. The statue looms above you both, patient and mute, waiting for a gift the earth will recognize.''\n\nYun Jin: ''without looking up'' Do not rush the wolf for his tails, traveler. The stone has waited centuries. It can wait a little longer for you.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Gather 20 Noctilucous Jade and 5 Tails of Boreas for the Sal Terrae Statue&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;gather_20_noc&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and click on Pray at the Statue&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;gather_20_noc&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;gather_20_noc&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You return to the Statue of Seven at Sal Terrae. The afternoon light turns the salt to dull gold. Yun Jin is exactly where you left her, fan resting on her knee, tea still untouched.''\n\nYun Jin: ''rising'' You are back. Did yoNot yet. Still gatherinu bring what the stone asked for?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Yes. The jade and the tails&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Stone_Heart__Blessed_by_the_Geo_Archon&amp;quot;,
+          &amp;quot;best&amp;quot;: true,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 20x[img:../Textures/Items/Noctilucous%20Jade_icon.webp]'''[[Noctilucous Jade]]''', 5x[img:../Textures/Items/Item_Tail_of_Boreas.webp]'''[[Tail of Boreas]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Not yet. Still gathering&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Not_yet__Still_gathering&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Not_yet__Still_gathering&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Not_yet__Still_gathering&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Yun Jin: ''sits again, unhurried'' Then the stage is not set. ''She fans herself once.'' Mine the flats for Noctilucous Jade. Face Andrius for the tails. I am in no rush to leave. This statue has been good company.\n\nYun Jin: Return when your hands are full.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Gather 20 Noctilucous Jade and 5 Tails of Boreas for the Sal Terrae Statue&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Stone_Heart__Blessed_by_the_Geo_Archon&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Stone_Heart__Blessed_by_the_Geo_Archon&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Blessed by the Geo Archon&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Yun Jin: ''soft intake of breath'' Good. ''She steps back, giving you the center.'' This is your scene.\n\n''You kneel at the statue's base and arrange the twenty pieces of Noctilucous Jade in a ring of green light against the white salt. The five Tails of Boreas you lay at the center, pale fur stark against stone. For a moment, nothing moves.''\n\nYun Jin: ''whispering'' Introduce yourself. Tell Morax why the earth should know your name.\n\n''You bow your head and pray. The hum begins low, deep in the bedrock, rising through the crust into your bones. The jade glows. Golden dust spirals up from the offering and sinks into your chest, heavy and sure, like a hand steadying your shoulder.''\n\n''When you open your eyes, the world feels anchored. The salt flats no longer seem endless. They seem held.''\n\nYun Jin: ''barely above a breath'' There it is.\n\n''The glow fades, but the weight stays, warm rather than burdensome.''\n\nYun Jin: ''smile breaking through'' Morax has answered. Geo is yours to carry now. The statue will serve you as it serves all who keep their contracts with the earth.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;20x [img:../Textures/Items/Noctilucous%20Jade_icon.webp]'''[[Noctilucous Jade]]'''\n5x [img:../Textures/Items/Item_Tail_of_Boreas.webp]'''[[Tail of Boreas]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 50,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 80,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;[[Statue of the Seven#Geo|Statue of the Seven (Geo)]]&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/Stone Heart";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

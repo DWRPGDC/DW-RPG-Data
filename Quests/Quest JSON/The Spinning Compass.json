@@ -161,7 +161,7 @@
           "label": "I have the circuits",
           "next": "I_have_the_circuits",
           "best": true,
-          "itemReq": "Need 20x[img:../Textures/Items/Item_Chaos_Circuit.webp]'''Chaos Circuit'''"
+          "itemReq": "Need 20x[img:../Textures/Items/Item_Chaos_Circuit.webp]'''[[Chaos Circuit]]'''"
         },
         {
           "label": "Still looking",
@@ -201,7 +201,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "20x [img:../Textures/Items/Item_Chaos_Circuit.webp]'''Chaos Circuit'''",
+          "text": "20x [img:../Textures/Items/Item_Chaos_Circuit.webp]'''[[Chaos Circuit]]'''",
           "collapsed": false
         },
         {
@@ -234,7 +234,7 @@
           "label": "I have the iron",
           "next": "I_have_the_iron",
           "best": true,
-          "itemReq": "Need 10x[img:../Textures/Items/Iron%20Chunk_icon.png]'''Iron Chunk'''"
+          "itemReq": "Need 10x[img:../Textures/Items/Iron%20Chunk_icon.png]'''[[Iron Chunk]]'''"
         },
         {
           "label": "Still looking",
@@ -255,7 +255,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "10x [img:../Textures/Items/Iron%20Chunk_icon.png]'''Iron Chunk'''",
+          "text": "10x [img:../Textures/Items/Iron%20Chunk_icon.png]'''[[Iron Chunk]]'''",
           "collapsed": false
         },
         {
@@ -307,7 +307,7 @@
           "label": "I have the crystal",
           "next": "I_have_the_crystal",
           "best": true,
-          "itemReq": "Need 5x[img:../Textures/Items/Crystal%20Chunk_icon.png]'''Crystal Chunk'''"
+          "itemReq": "Need 5x[img:../Textures/Items/Crystal%20Chunk_icon.png]'''[[Crystal Chunk]]'''"
         },
         {
           "label": "Still looking",
@@ -347,7 +347,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "5x [img:../Textures/Items/Crystal%20Chunk_icon.png]'''Crystal Chunk'''",
+          "text": "5x [img:../Textures/Items/Crystal%20Chunk_icon.png]'''[[Crystal Chunk]]'''",
           "collapsed": false
         }
       ],
@@ -417,7 +417,7 @@
           "label": "Offer a free steak",
           "next": "Offer_a_free_steak",
           "best": true,
-          "itemReq": "Need 1x[img:../Textures/Items/Foods/Item_Steak.webp]'''Perfect Steak'''"
+          "itemReq": "Need 1x[img:../Textures/Items/Foods/Item_Steak.webp]'''[[Perfect Steak]]'''"
         },
         {
           "label": "Offer 100 silver",
@@ -446,7 +446,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "1x [img:../Textures/Items/Foods/Item_Steak.webp]'''Perfect Steak'''",
+          "text": "1x [img:../Textures/Items/Foods/Item_Steak.webp]'''[[Perfect Steak]]'''",
           "collapsed": false
         },
         {
@@ -553,7 +553,7 @@
           "label": "Offer a free steak",
           "next": "Offer_a_free_steak",
           "best": true,
-          "itemReq": "Need 1x[img:../Textures/Items/Foods/Item_Steak.webp]'''Perfect Steak'''"
+          "itemReq": "Need 1x[img:../Textures/Items/Foods/Item_Steak.webp]'''[[Perfect Steak]]'''"
         },
         {
           "label": "Try to talk to him",

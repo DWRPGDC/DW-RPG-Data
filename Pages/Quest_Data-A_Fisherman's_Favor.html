@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/A Fisherman's Favor – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/A Fisherman's Favor</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Falcon Coast (1%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Falcon_Coast|Falcon Coast]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;normal&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;tip1&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;TIP&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;,
+        &amp;quot;collapsible&amp;quot;: true
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;A Fisherman's Favor&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Near a rack of drying fish, an old man is wrestling a parcel with one arm. The other hangs stiff at his side.''\n\nBram: Easy, traveller. I am not drowning. I am only losing an argument with my own shoulder.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What happened?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_happened_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Need a hand?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Need_a_hand&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;What_happened_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;What_happened_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Bram: Cast too hard yesterday. Felt the joint go. Today I can gut a fish and swear at the wind, but I cannot carry crates into town.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What's in the parcels?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Whats_in_the_parcels&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Sounds rough. Can I help?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Need_a_hand&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Whats_in_the_parcels&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Whats_in_the_parcels&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Bram: Mondstadt first. Elise at the market. Smoked perch. Then Springvale for Torren, saltfish for the hunters. Last is Windrise for Mira, under the great tree.\n\nBram: Same route I walk when this shoulder behaves.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What's in it for me?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Whats_in_it_for_me&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll run them&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Deal&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Whats_in_it_for_me&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Whats_in_it_for_me&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Bram: Coin, and a spare rod I do not need while this joint sulks. Help me run these, and the rod is yours.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Deal&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Deal&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;A rod for three runs. Done&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Deal&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Deal&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Deal&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Bram: ''stacks the parcels into your arms'' Do not open them. Curiosity smells like lunch, and lunch is already sold.\n\nBram: When the last one is gone, come back. The rod will be waiting.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Deliver Bram's catch to Elise in Mondstadt City&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Talk_to_Elise&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Mondstadt City (Mondstadt), do /rpg and click on Talk to Elise&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Need_a_hand&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Need_a_hand&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Bram: ''looks you over'' Working arms. That is more than I have today.\n\n''He nods at three sealed parcels on the rack.''\n\nBram: Three deliveries. Paid for. Waiting.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Where do they go?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Whats_in_the_parcels&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll take them&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Whats_in_it_for_me&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Talk_to_Elise&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Talk_to_Elise&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Elise is stacking crates behind a market stall. She spots the oilcloth before you speak.''\n\nElise: Falcon Coast smoke. That Bram's wrap?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Delivery from Bram&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Delivery_from_Bram&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Smoked perch, for you&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Delivery_from_Bram&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Delivery_from_Bram&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Delivery_from_Bram&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''She checks the seal, nods, and tucks the parcel under the counter.''\n\nElise: Still cool. Still sealed. Tell him the perch sold itself last week.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;His shoulder's out&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;his_shoulders_out&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;He said you'd be next&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;He_said_youd_be_next&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Where to next?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;He_said_youd_be_next&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;He_said_youd_be_next&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;He_said_youd_be_next&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Elise: Springvale. Torren. Saltfish. He gets impatient when it is late.\n\n''She is already waving a customer over.''\n\nElise: Go on. Bram's route does not wait.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Thanks, Elise&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_head_there&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;his_shoulders_out&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;his_shoulders_out&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Elise: ''winces'' That stubborn man. Tell him if he needs another week, I will still take the next catch.\n\nElise: Springvale is next on his usual route. Torren gets impatient when the saltfish is late.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll head there&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_head_there&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_will_head_there&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_will_head_there&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''One parcel lighter. Two still strapped to your pack.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Deliver Bram's catch to Torren in Springvale&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Talk_to_Torren&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Springvale (Mondstadt), do /rpg and click on Talk to Torren&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Talk_to_Torren&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Talk_to_Torren&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Torren is near the smokehouses, sharpening a knife like he expected company an hour ago.''\n\nTorren: That smell. Bram finally sent someone.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Saltfish, from Falcon Coast&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Saltfish_from_Falcon_Coast&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Sorry for the wait&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;sorry_for_the_wait&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Saltfish_from_Falcon_Coast&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Saltfish_from_Falcon_Coast&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''He takes the parcel, weighs it once, and nods.''\n\nTorren: For the hunters who come back too tired to cook. Tell Bram his shoulder can rest.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;One stop left, right?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;One_stop_left_right&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Where does Mira wait?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;One_stop_left_right&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;He'll be glad to hear it&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;One_stop_left_right&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;On_my_way&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;On_my_way&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Two down. One oilcloth wrap left.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Deliver Bram's catch to Mira at Windrise&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Talk_to_Mira&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Windrise (Mondstadt), do /rpg and click on Talk to Mira&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;sorry_for_the_wait&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;sorry_for_the_wait&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Torren: ''half a smile'' Late fish still beats no fish. Hand it over.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Here&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Saltfish_from_Falcon_Coast&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;One_stop_left_right&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;One_stop_left_right&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Torren: Windrise. Under the great tree. Mira waits there on market days, and today counts.\n\n''He is already slicing the cord.''\n\nTorren: Go. Last crate.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;On my way&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;On_my_way&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Talk_to_Mira&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Talk_to_Mira&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Under the great tree, a woman with a travel cloak and a half-eaten apple watches the road. She stands when she sees the oilcloth.''\n\nMira: Bram's runner?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;That's me. Delivery for you&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Thats_me__Delivery_for_you&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;He didn't forget you&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Thats_me__Delivery_for_you&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Thats_me__Delivery_for_you&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Thats_me__Delivery_for_you&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''She takes the parcel carefully, opens a corner for the smoke, then seals it again.''\n\nMira: I was starting to wonder if the coast had forgotten me. Tell him the tree still listens, and so do I.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;He'll want me back at the coast&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;He_will_want_me_back_at_the_coast&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Anything else to tell him?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Anything_else_to_tell_him&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Enjoy the fish&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;He_will_want_me_back_at_the_coast&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Anything_else_to_tell_him&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Anything_else_to_tell_him&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Mira: Tell him thank you. Hot fish after a long road is a small miracle.\n\n''She settles against the roots with a tin plate.''\n\nMira: Men like Bram keep their promises louder than their injuries. He will want you back.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Back to Falcon Coast, then&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Safe_travels&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;He_will_want_me_back_at_the_coast&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;He_will_want_me_back_at_the_coast&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Mira: ''nods'' He will. Men like Bram keep their promises louder than their injuries.\n\n''She waves you off with the apple core.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Safe travels&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Safe_travels&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Safe_travels&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Safe_travels&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The last delivery is finished. Bram and that spare rod are waiting.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Return to Bram at Falcon Coast&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Talk_to_Bram&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Falcon Coast (Mondstadt), do /rpg and click on Talk to Bram&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Talk_to_Bram&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Talk_to_Bram&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Bram is still on his crate, watching the tide. The drying rack is empty. He clocks that before you speak.''\n\nBram: Elise, Torren, Mira. All three?&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;All three&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;All_three&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Elise says rest that shoulder&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Elise_says_rest_that_shoulder&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Mira says thank you&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Mira_says_thank_you&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Elise_says_rest_that_shoulder&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Elise_says_rest_that_shoulder&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Bram: ''snorts'' Elise always does. Stubborn woman. She is right, though.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;About that rod...&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;You_promised_a_rod&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;All_three&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;All_three&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Bram: And you still smell like salt instead of excuses. Good.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;You promised a rod&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;You_promised_a_rod&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Mira_says_thank_you&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Mira_says_thank_you&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Bram: ''quiet for a beat'' Mira always does. Tell her... no. You already did the telling that mattered.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;You mentioned a spare rod&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;You_promised_a_rod&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;You_promised_a_rod&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;You_promised_a_rod&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''He brings out a plain wooden rod, worn smooth at the grip, the line wound neat.''\n\nBram: Wilderness Rod. Spare. Barely a weapon, but it is what you need if you want to fish this coast properly.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Thank you, Bram&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;____A_Fisherman_s_Favor__Deliveries_Complete&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll take good care of it&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;____A_Fisherman_s_Favor__Deliveries_Complete&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;____A_Fisherman_s_Favor__Deliveries_Complete&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;____A_Fisherman_s_Favor__Deliveries_Complete&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Deliveries Complete&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Bram: ''presses it into your hands'' Do not thank me. Thank the deliveries.\n\nBram: Equip it, cast from here, and try not to throw your shoulder out the way I did. If you catch anything worth smoking, you know where the rack is.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 100,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 100,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;[[Wilderness Rod]]&amp;quot;,
+          &amp;quot;qty&amp;quot;: 0,
+          &amp;quot;icon&amp;quot;: &amp;quot;../Textures/Weapons/Item_Wilderness_Rod.webp&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/A Fisherman's Favor";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

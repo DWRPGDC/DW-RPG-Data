@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Template:ShopMenu/styles.css – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Template:ShopMenu/styles.css</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">/* maroon backdrop */
+.menu-board {
+  box-sizing: border-box;
+  padding: 12px;
+  background: #4a1020;
+  background: repeating-linear-gradient(90deg, #4a1020 0px, #4a1020 3px, #561828 3px, #561828 6px);
+  border-radius: 6px;
+}
+
+/* cream paper */
+.menu-paper {
+  padding: 8px;
+  background: #f1e3b8;
+  background: radial-gradient(ellipse at 50% 40%, #f8efd2 0%, #efdfae 100%);
+  border-radius: 5px;
+}
+
+/* double gold frame: thick outer line + thin inner line */
+.menu-frame {
+  position: relative;
+  padding: 14px 10px;
+  border: 3px solid #c9a55a;
+}
+.menu-frame::before {
+  content: &amp;quot;&amp;quot;;
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  right: 5px;
+  bottom: 5px;
+  border: 1px solid #c9a55a;
+}
+
+/* corner diamonds */
+.menu-d {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #c9a55a;
+  transform: rotate(45deg);
+}
+.menu-d1 { top: -5px; left: -5px; }
+.menu-d2 { top: -5px; right: -5px; }
+.menu-d3 { bottom: -5px; left: -5px; }
+.menu-d4 { bottom: -5px; right: -5px; }
+
+/* two columns with a divider line */
+.menu-list {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+}
+.menu-list::before {
+  content: &amp;quot;&amp;quot;;
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 50%;
+  width: 1px;
+  background: #d2bd8a;
+}
+
+.menuitem {
+  box-sizing: border-box;
+  position: relative;
+  width: 50%;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  font-family: &amp;quot;ZhCN&amp;quot;, Georgia, &amp;quot;Palatino Linotype&amp;quot;, serif;
+}
+
+.menuitem-icon {
+  flex: none;
+  width: 64px;
+  text-align: center;
+  line-height: 0;
+}
+.menuitem-icon img {
+  max-width: 100%;
+  height: auto;
+}
+
+.menuitem-body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* name ..... price coin */
+.menuitem-head {
+  display: flex;
+  align-items: flex-end;
+  line-height: 1.15;
+}
+.menuitem-name {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #3b2410;
+}
+.menuitem-name a,
+.menuitem-name a:visited { color: #3b2410; }
+
+.menuitem-dots {
+  flex: 1;
+  min-width: 12px;
+  margin: 0 6px 5px;
+  border-bottom: 2px dotted #b9a273;
+}
+
+.menuitem-price {
+  margin-right: 4px;
+  font-size: 1.45em;
+  font-weight: bold;
+  color: #7a1a2a;
+  white-space: nowrap;
+}
+.menuitem-head img {
+  flex: none;
+  margin-bottom: 3px;
+}
+
+.menuitem-desc {
+  margin-top: 2px;
+  font-size: 0.85em;
+  font-weight: bold;
+  line-height: 1.25;
+  color: #8a5a3a;
+}
+
+/* phones: one column */
+@media (max-width: 600px) {
+  .menu-board { padding: 8px; }
+  .menu-paper { padding: 6px; }
+  .menu-frame { padding: 8px 2px; }
+  .menu-frame::before {
+    top: 3px;
+    left: 3px;
+    right: 3px;
+    bottom: 3px;
+  }
+  .menu-list::before { display: none; }
+  .menuitem {
+    width: 100%;
+    min-height: 0;
+    gap: 8px;
+    padding: 8px 8px;
+  }
+  .menuitem-icon { width: 48px; }
+  .menuitem-name { font-size: 1em; }
+  .menuitem-price { font-size: 1.25em; }
+  .menuitem-desc { font-size: 0.78em; }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Template:ShopMenu/styles.css";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

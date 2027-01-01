@@ -524,14 +524,14 @@ let questMeta = { requirement: '', locations: [], questType: 'normal', customTab
 { id: 'tip1', label: 'TIP', color: '#ff0000', content: "You can click the '''Collapse''' button and the '''Best Route''' \u2192 '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending." }
 ] };
 let uploadedIcons = {};
-const WIKI_BASE = 'https://dawnwineryrpg.miraheze.org/wiki/';
+const WIKI_BASE = '../Pages/';
 const WIKI_MODE_KEY = 'qbm_wikiMode_v1';
 const wikiMode = true;
 function wikiUrlPart(name){
 return String(name||'').trim().replace(/ /g,'_').split('/').map(encodeURIComponent).join('/');
 }
-function wikiPageUrl(name){ return WIKI_BASE + wikiUrlPart(name); }
-function wikiFileUrl(name){ return WIKI_BASE + 'Special:FilePath/' + wikiUrlPart(name); }
+function wikiPageUrl(n){var s=String(n||"").trim(),h="",i=s.indexOf("#");if(i>=0){h="#"+encodeURIComponent(s.slice(i+1).trim().split(" ").join("_"));s=s.slice(0,i).trim();}if(!s)return h||"#";s=s.charAt(0).toUpperCase()+s.slice(1);return "../Pages/"+encodeURIComponent(s.split(/[ _]+/).join("_").split("/").join("-").split(/[:?*|%<>]+/).join("-"))+".html"+h;}
+function wikiFileUrl(n){return "../Textures/Wiki/"+wikiUrlPart(n);}
 function isUrlLike(str){
 const s = String(str||'').trim();
 return /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(s) || /^(\.\.?\/|\/)/.test(s) || /\.(html?|php)(\?.*)?$/i.test(s);
@@ -2741,8 +2741,8 @@ const js = [
 'var WIKI_BASE="'+WIKI_BASE+'";',
 'var WIKI_MODE='+(wikiMode?'true':'false')+';',
 'function wikiUrlPart(n){return String(n||"").trim().replace(/ /g,"_").split("/").map(encodeURIComponent).join("/");}',
-'function wikiPageUrl(n){return WIKI_BASE+wikiUrlPart(n);}',
-'function wikiFileUrl(n){return WIKI_BASE+"Special:FilePath/"+wikiUrlPart(n);}',
+'function wikiPageUrl(n){var s=String(n||"").trim(),h="",i=s.indexOf("#");if(i>=0){h="#"+encodeURIComponent(s.slice(i+1).trim().split(" ").join("_"));s=s.slice(0,i).trim();}if(!s)return h||"#";s=s.charAt(0).toUpperCase()+s.slice(1);return "../Pages/"+encodeURIComponent(s.split(/[ _]+/).join("_").split("/").join("-").split(/[:?*|%<>]+/).join("-"))+".html"+h;}',
+'function wikiFileUrl(n){return "../Textures/Wiki/"+wikiUrlPart(n);}',
 'function isUrlLike(s){s=String(s||"").trim();return /^[a-zA-Z][a-zA-Z0-9+.-]*:\\/\\//.test(s)||/^(\\.\\.?\\/|\\/)/.test(s)||/\\.(html?|php)(\\?.*)?$/i.test(s);}',
 'let currentPlayId="start";',
 'let subVisited={};',
@@ -4109,7 +4109,7 @@ ov.innerHTML='<div style="background:var(--bg2);border:1px solid var(--border2);
 +'</div>';
 document.body.appendChild(ov);
 const inp=document.getElementById('qd-name');
-function urlFor(n){ return WIKI_BASE+'Quest_Data/'+wikiUrlPart(n)+'?action=edit'; }
+function urlFor(n){ return 'https://dawnwineryrpg.miraheze.org/wiki/Quest_Data/'+wikiUrlPart(n)+'?action=edit'; }
 function upd(){ document.getElementById('qd-url').textContent=urlFor(inp.value); }
 inp.addEventListener('input',upd);upd();
 function close(){ ov.remove(); }

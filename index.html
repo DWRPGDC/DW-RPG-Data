@@ -1,161 +1,178 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dawn Winery RPG</title>
-<style>
-:root{--bg:#ffffff;--bg2:#f5f5f5;--bg3:#ebebeb;--border:#ddd;--border2:#ccc;--text:#1a1a1a;--text2:#444;--text3:#888;--gold:#7a5c10;--gold-bg:#f9f3e3;--gold-border:#d4b870}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:sans-serif;font-size:14px;min-height:100vh}
-#topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 24px 8px;position:sticky;top:0;z-index:10}
-#topbar-title{font-family:Georgia,serif;font-size:18px;color:var(--gold);letter-spacing:.04em;margin-bottom:8px;text-decoration:none;display:inline-block}
-#topbar-title:hover{opacity:.75}
-#topbar-bottom{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#topbar-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.nav-page-btn{display:inline-block;padding:6px 14px;background:var(--gold-bg);border:1px solid var(--gold-border);border-radius:5px;font-size:12px;font-weight:700;color:var(--gold);text-decoration:none;letter-spacing:.04em;transition:background .12s,box-shadow .12s}.nav-page-btn:hover{background:var(--gold);color:#fff8ee;box-shadow:0 2px 8px rgba(122,92,16,.18)}
-#search-wrap{position:relative;width:220px;margin-left:auto}
-#search{width:100%;border:1px solid var(--border2);border-radius:5px;padding:6px 30px 6px 10px;font-size:13px;background:var(--bg);color:var(--text);outline:none}
-#search:focus{border-color:var(--gold)}
-#search-results{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--bg);border:1px solid var(--border2);border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.12);z-index:200;display:none;max-height:320px;overflow-y:auto}
-#search-results.open{display:block}
-.sr-item{display:flex;align-items:baseline;gap:6px;padding:8px 12px;text-decoration:none;color:var(--text);font-size:13px;border-bottom:1px solid var(--border)}
-.sr-item:last-child{border-bottom:none}
-.sr-item:hover,.sr-item:focus{background:var(--gold-bg);color:var(--gold);outline:none}
-.sr-name{font-weight:600}
-.sr-folder{font-size:10px;color:var(--text3);flex-shrink:0}
-.sr-empty{padding:10px 12px;font-size:12px;color:var(--text3)}
-#search-icon{position:absolute;right:9px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px;pointer-events:none}
-#layout{display:flex;min-height:calc(100vh - 90px)}
-#sidebar{display:none}
-.nav-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text3);padding:6px 16px 4px}
-.nav-link{display:block;padding:6px 16px;font-size:13px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:background .1s,color .1s,border-color .1s}
-.nav-link:hover{background:var(--bg3);color:var(--gold);border-left-color:var(--gold)}
-#main{flex:1;padding:28px 32px;max-width:900px}
-h1{font-family:Georgia,serif;font-size:26px;color:var(--gold);margin-bottom:6px;line-height:1.3}
-h1 a{color:var(--gold)}
-.page-divider{border:none;border-top:2px solid var(--border2);margin:10px 0 16px}
-.page-sub{font-size:13px;color:var(--text2);margin-bottom:10px;line-height:1.6}
-.page-sub a{color:var(--gold)}
-.page-body-text{font-size:13px;color:var(--text2);margin-bottom:24px;line-height:1.7}
-.page-body-text a{color:var(--gold)}
-.page-sub ul,.page-sub ol,.page-body-text ul,.page-body-text ol,.rte-collapse-body ul,.rte-collapse-body ol{padding-left:24px;margin:4px 0}
-.page-sub ul ul,.page-sub ul ol,.page-sub ol ul,.page-sub ol ol,.page-body-text ul ul,.page-body-text ul ol,.page-body-text ol ul,.page-body-text ol ol,.rte-collapse-body ul ul,.rte-collapse-body ul ol,.rte-collapse-body ol ul,.rte-collapse-body ol ol{padding-left:24px;margin:2px 0}
-.folder-section{margin-bottom:28px}
-.folder-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text3);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;user-select:none;transition:color .12s}
-.folder-title:hover{color:var(--gold)}
-.folder-section.collapsed .fold-arrow{transform:rotate(-90deg)}
-.folder-section.collapsed .file-list{display:none}
-.file-list{display:flex;flex-direction:column;gap:5px}
-.file-link{display:block;padding:9px 13px;background:var(--bg2);border:1px solid var(--border2);border-radius:6px;text-decoration:none;color:var(--text);font-size:13px;transition:border-color .13s,box-shadow .13s}
-.file-link:hover{border-color:var(--gold);box-shadow:0 0 0 2px rgba(122,92,16,.12);color:var(--gold)}
-.file-link.hidden{display:none}
-.folder-section.hidden{display:none}
-.no-results{font-size:13px;color:var(--text3);padding:16px 0;display:none}
-.rte-collapse{border:1px solid var(--gold-border);border-radius:6px;margin:8px 0;background:var(--gold-bg);overflow:hidden}
-.rte-collapse-head{display:flex;align-items:center;gap:6px;padding:7px 12px;cursor:pointer;user-select:none;border-bottom:1px solid var(--gold-border)}
-.rte-collapse-arrow{font-size:9px;display:inline-block;transition:transform .18s;color:var(--gold);flex-shrink:0}
-.rte-collapse-title{font-size:13px;font-weight:700;color:var(--gold)}
-.rte-collapse-body{padding:10px 14px;font-size:13px;color:var(--text2);line-height:1.7}
-.rte-collapse-body a{color:var(--gold)}
-.rte-collapse.collapsed .rte-collapse-body{display:none}
-.rte-collapse.collapsed .rte-collapse-arrow{transform:rotate(-90deg)}
-@media(max-width:680px){#main{padding:18px 16px}#search-wrap{width:140px}#topbar{padding:8px 16px}}
-</style>
-</head>
-<body>
-<div id="topbar">
-  <a id="topbar-title" href="https://DWRPGDC.github.io/DW-RPG-Data/">&#9670; Dawn Winery RPG</a>
-  <div id="topbar-bottom">
-    <div id="topbar-nav"><a class="nav-page-btn" href="Quests/Quest.html">Quests</a><a class="nav-page-btn" href="https://DWRPGDC.github.io/DW-RPG-Data/Items/Item.html">Items</a><a class="nav-page-btn" href="Tools/Build_Calculator.html">Tools</a></div>
-    <div id="search-wrap">
-      <input id="search" type="text" placeholder="Search files…" autocomplete="off">
-      <span id="search-icon">&#128269;</span>
-    <div id="search-results"></div>
-    </div>
-  </div>
-</div>
-<div id="layout">
-  <nav id="sidebar">
-    <div class="nav-label">Folders</div>
-    <div id="sidebar-links"></div>
-  </nav>
-  <main id="main">
-    <h1>Dawn Winery RPG<br></h1>
-<div class="page-sub"><div><hr style="border-right: none; border-bottom: none; border-left: none; border-image: initial; border-top: 2px solid rgb(204, 204, 204); margin-top: 8px; margin-bottom: 8px;"></div>Exists only because of sheet's limitations<div>Basically a wiki, navigate it like one.</div></div>
-<div class="page-body-text"><font size="3"><a href="Quests/Quest.html">Quests</a> list</font><div><font size="3"><br></font></div><div><font size="3"><br></font></div><div><font size="3">or use button below idk</font></div></div>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dawn Winery RPG</title><link rel="stylesheet" href="Pages/assets/site.css"><style>/* Template:MenuBox/styles.css */
+/* Template:MenuBox/styles.css - shared by Template:MenuBox and Template:MenuButton */
 
-    <div id="folders"></div>
-    <div class="no-results" id="no-results">No files match your search.</div>
-  </main>
-</div>
-<script>
-var STATIC_FOLDERS=[{"name":"Quick Access","icon":"📄","label":"Quest list","files":["Quests/Quest.html"]}];
-function filename(p){return p.split("/").pop().replace(/\.html$/i,"");}
-// ── Render folders from static baked-in data (standalone, no GitHub) ──
-function renderFolders(){
-  var main=document.getElementById("folders");main.innerHTML="";
-  var sidebar=document.getElementById("sidebar-links");sidebar.innerHTML="";
-  STATIC_FOLDERS.forEach(function(fo){
-    var foId="folder-"+fo.name.replace(/[^a-zA-Z0-9_-]/g,"_");
-    var sec=document.createElement("div");sec.className="folder-section";sec.id=foId;
-    var titleDiv=document.createElement("div");titleDiv.className="folder-title";titleDiv.style.cursor="pointer";
-    titleDiv.onclick=function(){toggleFolder(this);};
-    var arrow=document.createElement("span");arrow.className="fold-arrow";arrow.style.cssText="font-size:9px;display:inline-block;transition:transform .18s";arrow.innerHTML="&#9660;";
-    titleDiv.appendChild(arrow);titleDiv.appendChild(document.createTextNode(" "+fo.icon+" "+fo.name));
-    sec.appendChild(titleDiv);
-    var fl=document.createElement("div");fl.className="file-list";sec.appendChild(fl);
-    main.appendChild(sec);
-    var nl=document.createElement("a");nl.className="nav-link";nl.href="#"+foId;nl.innerHTML=fo.icon+" "+fo.name;
-    sidebar.appendChild(nl);
-    fo.files.forEach(function(f){
-      var a=document.createElement("a");a.className="file-link";a.href=f;
-      var btnText=(fo.label&&fo.label.trim()&&fo.files.length===1)?fo.label.trim():filename(f);
-      a.textContent=btnText;fl.appendChild(a);
-    });
-  });
+/* ---------- buttons (Discord style) ---------- */
+.mbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    vertical-align: top;
+    margin: 0 6px 6px 0;
+    padding: 9px 16px;
+    background: #17181a;
+    border: 2px solid #2e2f33;
+    border-radius: 12px;
+    color: #e3e5e8;
+    font-size: 150%;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: background-color .15s, border-color .15s;
 }
-renderFolders();
-// ── Search bar: GitHub API only, no effect on folder display ──
-var GH_API_URL="https://api.github.com/repos/DWRPGDC/DW-RPG-Data/git/trees/main?recursive=1";
-var allRepoFiles=[];
-if(GH_API_URL){
-  fetch(GH_API_URL).then(function(r){return r.ok?r.json():Promise.reject();})
-  .then(function(d){
-    allRepoFiles=(d.tree||[]).filter(function(f){return f.type==="blob"&&f.path.toLowerCase().endsWith(".html")&&f.path!=="index.html";}).map(function(f){return f.path;});
-  }).catch(function(){});
+.mbtn a,
+.mbtn a:visited,
+.mbtn a:hover {
+    color: inherit;
+    text-decoration: none;
 }
-function escHtml(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
-function showSearchResults(q){
-  var box=document.getElementById("search-results");
-  if(!q){box.classList.remove("open");box.innerHTML="";return;}
-  var matches=allRepoFiles.filter(function(p){return filename(p).toLowerCase().includes(q);});
-  box.innerHTML="";
-  if(!matches.length){
-    var em=document.createElement("div");em.className="sr-empty";em.textContent="No pages found.";box.appendChild(em);
-  } else {
-    matches.slice(0,30).forEach(function(p){
-      var parts=p.split("/");var fname=parts.pop().replace(/\.html$/i,"");var folder=parts.join("/");
-      var a=document.createElement("a");a.className="sr-item";a.href=p;
-      var nm=document.createElement("span");nm.className="sr-name";
-      var ql=q.toLowerCase();var fl=fname.toLowerCase();var si=fl.indexOf(ql);
-      if(si>=0){nm.innerHTML=escHtml(fname.slice(0,si))+"<b>"+escHtml(fname.slice(si,si+ql.length))+"</b>"+escHtml(fname.slice(si+ql.length));}
-      else{nm.textContent=fname;}
-      a.appendChild(nm);
-      if(folder){var fd=document.createElement("span");fd.className="sr-folder";fd.textContent=folder;a.appendChild(fd);}
-      box.appendChild(a);
-    });
-  }
-  box.classList.add("open");
+/* make the whole button clickable (icon and padding too) */
+.mbtn a::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: 10px;
 }
-var _srch=document.getElementById("search");
-_srch.addEventListener("input",function(){
-  var q=this.value.toLowerCase().trim();
-  showSearchResults(q);
-});
-document.addEventListener("click",function(e){if(!e.target.closest("#search-wrap")){var b=document.getElementById("search-results");if(b){b.classList.remove("open");}}});
-function toggleFolder(el){var s=el.closest(".folder-section");if(s){s.classList.toggle("collapsed");var a=el.querySelector(".fold-arrow");if(a)a.style.transform=s.classList.contains("collapsed")?"rotate(-90deg)":"rotate(0deg)";}}
-document.addEventListener("click",function(e){var h=e.target.closest(".rte-collapse-head");if(h){var box=h.closest(".rte-collapse");if(box){box.classList.toggle("collapsed");var arr=h.querySelector(".rte-collapse-arrow");if(arr)arr.style.transform=box.classList.contains("collapsed")?"rotate(-90deg)":"rotate(0deg)";}}});
-</script>
-</body>
-</html>
+.mw-parser-output .mbtn a.external,
+.mbtn a.external {
+    background-image: none !important;
+    padding-right: 0;
+}
+.mbtn a.external::after {
+    content: none !important;
+    display: none !important;
+}
+.mbtn img {
+    display: block;
+    max-width: none;
+}
+.mbtn-label {
+    display: inline-block;
+}
+.mbtn:hover { background: #232428; border-color: #3c3d42; }
+
+.mbtn-primary { background: #5865f2; border-color: #7983f5; color: #fff; }
+.mbtn-primary:hover { background: #4752c4; border-color: #6571e0; }
+
+.mbtn-light { background: #f2f3f5; border-color: #dbe4ec; color: #2b3440; }
+.mbtn-light:hover { background: #e3e5e8; border-color: #c9d3dc; }
+
+.mbtn-success { background: #248046; border-color: #3ba55d; color: #fff; }
+.mbtn-success:hover { background: #1a6334; border-color: #2d8a4c; }
+
+.mbtn-danger { background: #da373c; border-color: #ed5a5e; color: #fff; }
+.mbtn-danger:hover { background: #a12d2f; border-color: #c24246; }
+
+/* ---------- box that holds the buttons ---------- */
+.mbox {
+    margin: 10px 0;
+    background: #fff;
+    border: 1px solid #dbe4ec;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.mbox-title {
+    padding: 8px 14px;
+    background: #eef2f6;
+    border-bottom: 1px solid #dbe4ec;
+    color: #2b3440;
+    font-weight: 700;
+}
+.mbox-intro {
+    padding: 12px 14px 0;
+    line-height: 1.5;
+}
+.mbox-intro:last-child {
+    padding-bottom: 12px;
+}
+.mbox-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 12px;
+}
+/* MediaWiki wraps the buttons in a paragraph; let them be the grid items */
+.mbox-body p {
+    display: contents;
+}
+.mbox-body br {
+    display: none;
+}
+/* buttons inside a box: all the same size, fill their cell */
+.mbox-body .mbtn {
+    display: flex;
+    box-sizing: border-box;
+    min-height: 52px;
+    margin: 0;
+}
+.mbox-body .mbtn-label {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+/* wide button (|wide=yes): stretches across the whole row, content centered */
+.mbox-body .mbtn-wide {
+    grid-column: 1 / -1;
+    justify-content: center;
+}
+.mbox-body .mbtn-wide .mbtn-label {
+    flex: 0 1 auto;
+}
+/* landscape / PC: 2 columns */
+@media (min-width: 600px) {
+    .mbox-body {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* box colors (same names as EnemyInfo); gray is the default */
+.mbox-theme-green { border-color: #cde5d6; }
+.mbox-theme-green .mbox-title { background: #e8f5ec; border-bottom-color: #cde5d6; }
+.mbox-theme-purple { border-color: #ddd1ee; }
+.mbox-theme-purple .mbox-title { background: #f0eaf8; border-bottom-color: #ddd1ee; }
+.mbox-theme-blue { border-color: #cfdff0; }
+.mbox-theme-blue .mbox-title { background: #e7f0fa; border-bottom-color: #cfdff0; }
+.mbox-theme-gold { border-color: #eadfbd; }
+.mbox-theme-gold .mbox-title { background: #faf3e0; border-bottom-color: #eadfbd; }
+.mbox-theme-red { border-color: #efd2cf; }
+.mbox-theme-red .mbox-title { background: #faeceb; border-bottom-color: #efd2cf; }
+.mbox-theme-orange { border-color: #efdcc4; }
+.mbox-theme-orange .mbox-title { background: #fbeedf; border-bottom-color: #efdcc4; }
+.mbox-theme-pink { border-color: #eed0e0; }
+.mbox-theme-pink .mbox-title { background: #f9e9f1; border-bottom-color: #eed0e0; }</style></head><body class="skin-citizen mediawiki action-view page-Main_Page"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="Quests/Quest.html">Quest list &amp; tracker</a><a href="Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Pages/Quests.html">Quests</a><a href="Pages/Items.html">Items</a><a href="Pages/Skills.html">Skills</a><a href="Pages/Locations.html">Locations</a><a href="Pages/Domains.html">Domains</a><a href="Pages/Blacksmith.html">Blacksmith</a><a href="Pages/Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Pages/Weapons.html">Weapons</a><a href="Pages/Artifacts.html">Artifacts</a><a href="Pages/Enemies.html">Enemies</a><a href="Pages/Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Pages/Effects.html">Effects</a><a href="Pages/Cooking.html">Cooking</a></div></details><a class="site-name" href="index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Main Page</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><div class="mbox mbox-theme-blue"><div class="mbox-title">Welcome to Dawn Winery RPG!</div><div class="mbox-intro">Dawn Winery RPG is a text-based RPG in the <a class="external" rel="nofollow" target="_blank" href="https://discord.com/invite/dawnwinery">Dawn Winery Discord</a> server. The main command is <code>/rpg</code> which can be run in one of the two RPG channels in the server.</div><div class="mbox-body"><span class="mbtn mbtn-light mbtn-wide"><span typeof="mw:File"><img src="Textures/Wiki/Discord-Symbol-Blurple.svg" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a class="external" rel="nofollow" target="_blank" href="https://discord.com/invite/dawnwinery">Join the Discord Server</a></span></span></div></div>
+<div class="mbox mbox-theme-blue"><div class="mbox-title">Database</div><div class="mbox-body"><span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/scroll_1f4dc.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Quests.html" title="Quests">Quests</a></span></span>
+<p><span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/hibiscus_1f33a.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Artifacts.html" title="Artifacts">Artifacts</a></span></span>
+<span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/crossed-swords_2694-fe0f.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Weapons.html" title="Weapons">Weapons</a></span></span>
+<span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/world-map_1f5fa-fe0f.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Locations.html" title="Locations">Locations</a></span></span>
+<span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/backpack_1f392.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Items.html" title="Items">Items</a></span></span>
+<span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/church_26ea.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Skills.html" title="Skills">Skills</a></span></span>
+<span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/goblin_1f47a.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Enemies.html" title="Enemies">Enemies</a></span></span></p>
+<span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/ogre_1f479.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Bosses.html" title="Bosses">Bosses</a></span></span></div></div>
+<div class="mbox mbox-theme-gray"><div class="mbox-title">Gameplay Mechanics</div><div class="mbox-body"><span class="mbtn mbtn-light "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/backpack_1f392.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Inventory.html" title="Inventory">Inventory</a></span></span>
+<p><span class="mbtn mbtn-light "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/package_1f4e6.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Storage.html" title="Storage">Storage</a></span></span>
+<span class="mbtn mbtn-light "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/sparkles_2728.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Effects.html" title="Effects">Effects</a></span></span>
+<span class="mbtn mbtn-light "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/currency-exchange_1f4b1.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Trading.html" title="Trading">Trading</a></span></span>
+<span class="mbtn mbtn-light "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/sparkling-heart_1f496.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/NPC_Interaction.html" title="NPC Interaction">NPC Interaction</a></span></span></p>
+<span class="mbtn mbtn-light "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/direct-hit_1f3af.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Bounty.html" title="Bounty">Bounty</a></span></span></div></div>
+<div class="mbox mbox-theme-gold"><div class="mbox-title">Crafting & Gathering</div><div class="mbox-body"><span class="mbtn mbtn-dark "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/cooking_1f373.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Cooking.html" title="Cooking">Cooking</a></span></span>
+<p><span class="mbtn mbtn-dark "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/herb_1f33f.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Foraging.html" title="Foraging">Foraging</a></span></span>
+<span class="mbtn mbtn-dark "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/hammer_1f528.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Blacksmith.html" title="Blacksmith">Blacksmith</a></span></span>
+<span class="mbtn mbtn-dark "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/fishing-pole_1f3a3.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Fishing.html" title="Fishing">Fishing</a></span></span>
+<span class="mbtn mbtn-dark "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/alembic_2697-fe0f.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Alchemy.html" title="Alchemy">Alchemy</a></span></span></p>
+<span class="mbtn mbtn-dark "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/seedling_1f331.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Farm.html" title="Farm">Farm</a></span></span></div></div>
+<div class="mbox mbox-theme-green"><div class="mbox-title">Shops & Services</div><div class="mbox-body"><span class="mbtn mbtn-success "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/scroll_1f4dc.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Adventurer's_Guild.html" title="Adventurer's Guild">Adventurer's Guild</a></span></span>
+<p><span class="mbtn mbtn-success "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/shopping-cart_1f6d2.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Dawn_Winery_Store.html" title="Dawn Winery Store">Dawn Winery Store</a></span></span>
+<span class="mbtn mbtn-success "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/basket_1f9fa.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a class="new" title="Farmer's Market (page does not exist)">Farmer's Market</a></span></span>
+<span class="mbtn mbtn-success "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/classical-building_1f3db-fe0f.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a class="new" title="Northland Bank (page does not exist)">Northland Bank</a></span></span>
+<span class="mbtn mbtn-success "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/salt_1f9c2.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Klaus's_Supplies.html" title="Klaus's Supplies">Klaus's Supplies</a></span></span>
+<span class="mbtn mbtn-success "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/hammer-and-wrench_1f6e0-fe0f.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Workshop.html" title="Workshop">Workshop</a></span></span>
+<span class="mbtn mbtn-success "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/test-tube_1f9ea.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Bubu_Pharmacy.html" title="Bubu Pharmacy">Bubu Pharmacy</a></span></span>
+<span class="mbtn mbtn-success "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/shopping-cart_1f6d2.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Jasper's_Market_(Shop).html" title="Jasper's Market (Shop)">Jasper's Market</a></span></span></p>
+<span class="mbtn mbtn-success "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/candle_1f56f-fe0f.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Black_Market.html" title="Black Market">Black Market</a></span></span></div></div>
+<div class="mbox mbox-theme-purple"><div class="mbox-title">Shrines & Blessings</div><div class="mbox-body"><span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/moai_1f5ff.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Statue_of_the_Seven.html" title="Statue of the Seven">Statue of the Seven</a></span></span>
+<p><span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/evergreen-tree_1f332.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Frostbearing_Tree.html" title="Frostbearing Tree">Frostbearing Tree</a></span></span></p>
+<span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/cherry-blossom_1f338.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Sacred_Sakura.html" title="Sacred Sakura">Sacred Sakura</a></span></span></div></div>
+<div class="mbox mbox-theme-red"><div class="mbox-title">Challenges</div><div class="mbox-body"><span class="mbtn mbtn-danger "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/classical-building_1f3db-fe0f.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Domains.html" title="Domains">Domains</a></span></span>
+<span class="mbtn mbtn-danger "><span typeof="mw:File"><img src="Textures/Discord%20Emojis/cyclone_1f300.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Pages/Abyss.html" title="Abyss">Abyss</a></span></span></div></div></div></div></div></main><script src="Pages/assets/jquery.js"></script><script src="Pages/assets/site-data.js"></script><script>WIKI.page="Main Page";WIKI.main=true</script><script>WIKI.base="Pages/"</script><script src="Pages/assets/shim.js"></script><script src="Pages/assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="Pages/assets/mobile.js"><\/script>')</script></body></html>

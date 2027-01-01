@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/The Third Strike – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/The Third Strike</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Mingyun Village (20%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Mingyun_Village|Mingyun Village]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;special&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;tip1&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;TIP&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;,
+        &amp;quot;collapsible&amp;quot;: true
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;The Third Strike&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''A hammer rings once from an abandoned workshop, then stops halfway through the second stroke.''\n\nQiao: If you came for ore, take the east path. If you came for the noise, mind where you stand.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;That hammer sounded wrong&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;That_hammer_sounded_wrong&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Someone still works here?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;That_hammer_sounded_wrong&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;That_hammer_sounded_wrong&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;That_hammer_sounded_wrong&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Qiao: The hammer is fine. The bench is fine. The thieves who took my striking plate are the part that needs correcting.\n\nQiao: Three matched pieces laid together, three measured strikes. Mingyun made tools that way before the shafts went quiet.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Who took the plate?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Who_took_the_plate_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Why three pieces?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Why_three_pieces_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Who_took_the_plate_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Who_took_the_plate_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Qiao: Treasure Hoarders. They thought the old plate was a map because miners carved measurements along its edge.\n\nQiao: They are behind the collapsed carts, arguing over which way is north. Go improve the discussion.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll bring the plate back&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_bring_the_plate_back&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Keep the hammer ready&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_bring_the_plate_back&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_ll_bring_the_plate_back&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_ll_bring_the_plate_back&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Qiao: Two clean strikes if they listen. Three if they do not.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Drive the Treasure Hoarders away from Qiao's forge in Mingyun Village&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        },
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Recover_Qiao_s_Striking_Plate&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Recover Qiao's Striking Plate. Defeat 2 [[Treasure Hoarder Crusher]]s and 1 [[Treasure Hoarder Marksman]]&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Why_three_pieces_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Why_three_pieces_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Qiao: One piece remembers every weakness in the ore. Three spread the strain. Done properly, the weld comes back stronger each time.\n\nQiao: Done badly, you own three broken tools and one impressive noise.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Who took the plate?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Who_took_the_plate_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Recover_Qiao_s_Striking_Plate&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Recover_Qiao_s_Striking_Plate&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The last Hoarder drops the heavy plate. Its corner has split, and pale scoring runs through the old metal.''\n\nQiao: There it is. Returned, and naturally returned broken.\n\nQiao: Twelve Iron Chunks for the body. Eight Crystal Chunks to keep the face hard. Three Noctilucous Jade for the binding seam.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring Qiao 12 Iron Chunks, 8 Crystal Chunks, and 3 Noctilucous Jade&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Talk_to_Qiao&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Talk to Qiao&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Talk_to_Qiao&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Talk_to_Qiao&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The last Hoarder drops the heavy plate. Its corner has split, and pale scoring runs through the old metal.''\n\nQiao: There it is. Returned, and naturally returned broken.\n\nQiao: Twelve Iron Chunks for the body. Eight Crystal Chunks to keep the face hard. Three Noctilucous Jade for the binding seam.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring Qiao 12 Iron Chunks, 8 Crystal Chunks, and 3 Noctilucous Jade&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Jade belongs in an anvil?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Jade_belongs_in_an_anvil_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll gather what you need&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_gather_the_materials&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Jade_belongs_in_an_anvil_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Jade_belongs_in_an_anvil_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Qiao: Not in the anvil. Between what it was and what it must become. Jade carries heat through the crack without letting the plate pull apart.\n\nQiao: That is the part outsiders never wrote down.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll gather the materials&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_gather_the_materials&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_ll_gather_the_materials&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_ll_gather_the_materials&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Qiao clears the old bench and lays the broken plate across two stone blocks.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring Qiao 12 Iron Chunks, 8 Crystal Chunks, and 3 Noctilucous Jade&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Talk_to_Qiaoz&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Talk to Qiao&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Talk_to_Qiaoz&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Talk_to_Qiaoz&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Qiao: Put it on the bench. I can tell good ore by the sound it makes when someone stops carrying it.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Everything you asked for&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Everything_you_asked_for&amp;quot;,
+          &amp;quot;best&amp;quot;: true,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 12x[img:../Textures/Items/Iron Chunk_icon.png]'''[[Iron Chunk]]''', 8x[img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]''', 3x[img:../Textures/Items/Noctilucous Jade_icon.webp]'''[[Noctilucous Jade]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'm still gathering&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_m_still_gathering&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_m_still_gathering&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_m_still_gathering&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Qiao: Then the crack waits. Old metal has more patience than either of us.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring Qiao 12 Iron Chunks, 8 Crystal Chunks, and 3 Noctilucous Jade&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Everything_you_asked_for&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Everything_you_asked_for&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Qiao tests each piece, rejects none, and feeds the forge until the broken plate glows along its crack.''\n\nQiao: Iron gives it shape. Crystal gives it refusal. Jade gives both sides a reason to stay together.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;12x [img:../Textures/Items/Iron Chunk_icon.png]'''[[Iron Chunk]]'''\n8x [img:../Textures/Items/Crystal Chunk_icon.png]'''[[Crystal Chunk]]'''\n3x [img:../Textures/Items/Noctilucous Jade_icon.webp]'''[[Noctilucous Jade]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;How long before it is ready?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;How_long_before_it_is_ready_&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;You have done this before&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;You_have_done_this_before&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;How_long_before_it_is_ready_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;How_long_before_it_is_ready_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Qiao: Twelve hours. Touch it early and the jade seam turns brittle.\n\nQiao: Go find something that does not improve when struck with a hammer.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll return in twelve hours&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_return_in_twelve_hours&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_ll_return_in_twelve_hours&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_ll_return_in_twelve_hours&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The repaired plate cools under a layer of pale ash.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Return to Qiao in Mingyun Village after the plate sets for 12 hours&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Check_Qiao_s_Striking_Plate&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Wait for 12 hours, and after that do /rpg again and click on Check Qiao's Striking Plate&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;You_have_done_this_before&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;You_have_done_this_before&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Qiao: I learned here. That is not the same as doing it alone.\n\nQiao: Six smiths held the plate steady the first time. I am the only one left to complain about their grip.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;How long before it is ready&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;How_long_before_it_is_ready_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Check_Qiao_s_Striking_Plate&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Check_Qiao_s_Striking_Plate&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Qiao brushes the ash away. The jade seam has darkened into a thin green line, straight and unbroken.''\n\nQiao: It held. Now it needs a forge that still expects tomorrow.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Emre's forge in Mondstadt&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Emre_s_forge_in_Mondstadt&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;You could use it here&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;You_could_use_it_here_&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Emre_s_forge_in_Mondstadt&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Emre_s_forge_in_Mondstadt&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Qiao: Emre understands heat, and he is young enough to argue with instructions. Good. Give him the plate and this rule.\n\nQiao: Three matching weapons. Never mix the stars already in the metal. Every new weld asks more silver and more jade, because strength is expensive after the first lesson.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll take it to him&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_take_it_to_him&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_ll_take_it_to_him&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_ll_take_it_to_him&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Qiao wraps the plate in old forge cloth and knots it for the road.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring Qiao's threefold forging plate to Emre in Mondstadt&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Bring_the_Plate_to_Emre&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Mondstadt City (Mondstadt), do /rpg and click on Bring the Plate to Emre&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;You_could_use_it_here_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;You_could_use_it_here_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Qiao: I could preserve it here. Polish it every week. Explain it to empty houses.\n\nQiao: A craft kept behind glass is only a well-maintained ghost.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Then Emre should have it&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Emre_s_forge_in_Mondstadt&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Bring_the_Plate_to_Emre&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Bring_the_Plate_to_Emre&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Emre clears a place on his bench as soon as he sees the weight of the bundle.''\n\nEmre: That is either a very small door or a very serious piece of forgework.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;It came from Qiao in Mingyun Village&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;It_came_from_Qiao_in_Mingyun_Village&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;It's a threefold striking plate&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;It_came_from_Qiao_in_Mingyun_Village&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;It_came_from_Qiao_in_Mingyun_Village&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;It_came_from_Qiao_in_Mingyun_Village&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Emre: Qiao. Aldric mentioned him once, then refused to explain why six smiths needed one hammering plate.\n\nEmre: ''traces the jade seam'' This repair is fresh. You helped him bring it back.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;He wants the method used, not preserved&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;He_wants_the_method_used__not_preserved&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Three matching weapons become one stronger weapon&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;He_wants_the_method_used__not_preserved&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;He_wants_the_method_used__not_preserved&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;He_wants_the_method_used__not_preserved&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Emre: Three matching bodies, one fresh roll through the weld. The old traits burn out, but the pattern returns stronger.\n\nEmre: It will take a full day under pressure. And nobody gets near that plate without paying for the silver flux and jade binding.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Can your forge do it?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;__The_Third_Strike__The_Third_Strike&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Sounds like you already want to try&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;__The_Third_Strike__The_Third_Strike&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;__The_Third_Strike__The_Third_Strike&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;__The_Third_Strike__The_Third_Strike&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;The Third Strike&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Emre seats the plate into a recessed block beside his forge. It settles with a low iron note that seems too large for the room.''\n\nEmre: The Anvil is open. Bring me three copies of the same weapon or artifact at the same star rank. Come back a day later, and we will see what survives the third strike.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 500,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;[[Blacksmith#Anvil|Anvil]] and [[Blacksmith#Evolve|Evolve]]&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/The Third Strike";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

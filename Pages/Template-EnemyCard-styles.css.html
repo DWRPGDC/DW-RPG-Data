@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Template:EnemyCard/styles.css – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Template:EnemyCard/styles.css</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">/* Enemy / local legend cards reuse the look and colors from Template:ArtifactSet/styles.css */
+
+.enemy-board {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.enemy-board .enemy-card {
+  flex: 0 0 calc(25% - 9px);
+  min-width: 0;
+  margin: 0;
+  padding-bottom: 4px;
+}
+
+/* header: same height on every card, icon beside the name */
+.enemy-card .arti-set-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: 84px;
+  padding: 8px 10px;
+}
+.enemy-icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  line-height: 0;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+}
+.enemy-icon img {
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+}
+.enemy-head-text {
+  flex: 1;
+  min-width: 0;
+}
+.enemy-card .arti-set-sub {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.56em;
+  letter-spacing: 1px;
+}
+.enemy-card .arti-set-title {
+  font-size: 0.95em;
+  line-height: 1.2;
+}
+.enemy-card .arti-set-title a,
+.enemy-card .arti-set-title a:visited { color: #1f3a3a; }
+
+/* rows: small label on top, value below; an empty row is hidden.
+   Each row type has a minimum height so rows line up across cards. */
+.enemy-row {
+  box-sizing: border-box;
+  padding: 5px 10px;
+  border-top: 1px solid #edf1f5;
+  font-size: 0.8em;
+  line-height: 1.35;
+  color: #2b3440;
+}
+.arti-set-head + .enemy-row { border-top: 0; }
+.enemy-row::before {
+  display: block;
+  margin-bottom: 1px;
+  font-size: 0.72em;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #7b8a98;
+}
+.enemy-row:empty { display: none; }
+.enemy-row img {
+  vertical-align: middle;
+  max-height: 24px;
+  width: auto;
+}
+
+.enemy-r-el { min-height: 49px; }
+.enemy-r-loc,
+.enemy-r-pri,
+.enemy-r-sec,
+.enemy-r-ter { min-height: 59px; }
+
+.enemy-r-el::before { content: &amp;quot;Element&amp;quot;; }
+.enemy-r-loc::before { content: &amp;quot;Location&amp;quot;; }
+.enemy-r-pri::before { content: &amp;quot;Primary&amp;quot;; }
+.enemy-r-sec::before { content: &amp;quot;Secondary&amp;quot;; }
+.enemy-r-ter::before { content: &amp;quot;Tertiary&amp;quot;; }
+
+/* tablets: 3 per row, phones: 2 per row */
+@media (max-width: 900px) {
+  .enemy-board .enemy-card { flex: 0 0 calc(33.3333% - 8px); }
+}
+@media (max-width: 600px) {
+  .enemy-board { gap: 8px; }
+  .enemy-board .enemy-card { flex: 0 0 calc(50% - 4px); }
+  .enemy-card .arti-set-head {
+    gap: 6px;
+    min-height: 76px;
+    padding: 6px 8px;
+  }
+  .enemy-icon { width: 34px; height: 34px; }
+  .enemy-card .arti-set-sub {
+    font-size: 0.5em;
+    letter-spacing: 0.5px;
+  }
+  .enemy-card .arti-set-title { font-size: 0.85em; }
+  .enemy-row { padding: 4px 8px; font-size: 0.74em; }
+  .enemy-row img { max-height: 20px; }
+  .enemy-r-el { min-height: 47px; }
+  .enemy-r-loc,
+  .enemy-r-pri,
+  .enemy-r-sec,
+  .enemy-r-ter { min-height: 55px; }
+}
+
+/* WL badge, right side of the name section: small &amp;quot;WL&amp;quot; above a big number; hidden when empty */
+.enemy-wl {
+  order: 3;
+  flex: none;
+  min-width: 28px;
+  padding-right: 2px;
+  text-align: center;
+  font-size: 1.4em;
+  font-weight: bold;
+  line-height: 1;
+  color: #1f3a3a;
+}
+.enemy-wl::before {
+  content: &amp;quot;WL&amp;quot;;
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.4em;
+  letter-spacing: 1.5px;
+  color: #5b6b78;
+}
+.enemy-wl:empty { display: none; }
+@media (max-width: 600px) {
+  .enemy-wl { min-width: 22px; font-size: 1.2em; }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Template:EnemyCard/styles.css";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

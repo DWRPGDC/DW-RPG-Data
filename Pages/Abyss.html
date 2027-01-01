@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Abyss – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"><style>/* Template:Notice box/styles.css */
+/* Template:Notice box/styles.css. Loaded automatically by Template:Notice box. */
+
+.nbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 10px 0 18px;
+  padding: 12px 16px;
+  border: 1px solid #cfd9e3;
+  border-left-width: 4px;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  color: #1f2937;
+  font-size: 0.95em;
+  line-height: 1.5;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.nbox-icon {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background-color: #3b82f6;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 26px;
+  text-align: center;
+}
+.nbox-icon::before { content: "i"; }
+
+.nbox-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.nbox-title {
+  margin-bottom: 2px;
+  font-size: 1.05em;
+  font-weight: 700;
+}
+
+/* types: use {{Notice box|type=...}} */
+.nbox-info {
+  border-color: #bfdbfe;
+  border-left-color: #3b82f6;
+  background-color: #eff6ff;
+}
+
+.nbox-stub {
+  border-color: #fde68a;
+  border-left-color: #f59e0b;
+  background-color: #fffbeb;
+}
+.nbox-stub .nbox-icon { background-color: #f59e0b; }
+.nbox-stub .nbox-icon::before { content: "\270E"; }
+
+.nbox-warning {
+  border-color: #fecaca;
+  border-left-color: #ef4444;
+  background-color: #fef2f2;
+}
+.nbox-warning .nbox-icon { background-color: #ef4444; }
+.nbox-warning .nbox-icon::before { content: "!"; }
+
+.nbox-ended {
+  border-color: #cfd9e3;
+  border-left-color: #64748b;
+  background-color: #f1f5f9;
+}
+.nbox-ended .nbox-icon { background-color: #64748b; }
+.nbox-ended .nbox-icon::before { content: "\2713"; }
+
+/* collapsible option: collapsible=yes / collapsed=yes */
+.nbox-body .mw-collapsible-toggle {
+  float: right;
+  margin-left: 12px;
+  font-size: 0.85em;
+  font-weight: 400;
+}
+.nbox-body.mw-collapsible .nbox-title { margin-bottom: 0; }
+.nbox-body.mw-collapsible .mw-collapsible-content { margin-top: 4px; }
+
+/* extra types */
+
+.nbox-abandoned {
+  border-color: #d6c7b8;
+  border-left-color: #8b5e3c;
+  background-color: #f7f1ea;
+}
+.nbox-abandoned .nbox-icon { background-color: #8b5e3c; }
+.nbox-abandoned .nbox-icon::before { content: "\231B\FE0E"; }
+
+.nbox-note {
+  border-color: #ddd6fe;
+  border-left-color: #8b5cf6;
+  background-color: #f5f3ff;
+}
+.nbox-note .nbox-icon { background-color: #8b5cf6; }
+.nbox-note .nbox-icon::before { content: "\2712\FE0E"; }
+
+.nbox-tip {
+  border-color: #99f6e4;
+  border-left-color: #0d9488;
+  background-color: #f0fdfa;
+}
+.nbox-tip .nbox-icon { background-color: #0d9488; }
+.nbox-tip .nbox-icon::before { content: "\2605"; }
+
+.nbox-success {
+  border-color: #bbf7d0;
+  border-left-color: #16a34a;
+  background-color: #f0fdf4;
+}
+.nbox-success .nbox-icon { background-color: #16a34a; }
+.nbox-success .nbox-icon::before { content: "\2714\FE0E"; }
+
+.nbox-question {
+  border-color: #a5f3fc;
+  border-left-color: #0891b2;
+  background-color: #ecfeff;
+}
+.nbox-question .nbox-icon { background-color: #0891b2; }
+.nbox-question .nbox-icon::before { content: "?"; }
+
+.nbox-event {
+  border-color: #fbcfe8;
+  border-left-color: #db2777;
+  background-color: #fdf2f8;
+}
+.nbox-event .nbox-icon { background-color: #db2777; }
+.nbox-event .nbox-icon::before { content: "\2691\FE0E"; }
+
+.nbox-spoiler {
+  border-color: #c7d2fe;
+  border-left-color: #3730a3;
+  background-color: #eef2ff;
+}
+.nbox-spoiler .nbox-icon { background-color: #3730a3; }
+.nbox-spoiler .nbox-icon::before { content: "\25C9"; }
+
+.nbox-danger {
+  border-color: #fca5a5;
+  border-left-color: #991b1b;
+  background-color: #fee2e2;
+}
+.nbox-danger .nbox-icon { background-color: #991b1b; }
+.nbox-danger .nbox-icon::before { content: "\2716\FE0E"; }
+
+/* custom icon: |icon= */
+.nbox .nbox-icon.nbox-icon-custom { background-color: transparent; color: inherit; font-size: 20px; }
+.nbox .nbox-icon.nbox-icon-custom::before { content: none; }
+/* Template:Tabber start/styles.css */
+.tabber-toc {
+    margin: 0.5em 0 1em 0;
+}
+
+.tabber-toc-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #c8ccd1;
+    margin-bottom: 0.75em;
+}
+
+.tabber-toc-tab {
+    outline: none;
+    padding: 0.6em 1.1em;
+    cursor: pointer;
+    color: #54595d;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.tabber-toc-tab:hover {
+    color: #202122;
+}
+
+.tabber-toc-tab-active {
+    color: #202122;
+    border-bottom: 3px solid #202122;
+}
+
+.tabber-toc-panels > .tabber-toc-panel {
+    display: none;
+    padding: 0.25em 0.1em;
+}
+
+.tabber-toc-panels > .tabber-toc-panel-active {
+    display: block;
+}
+
+.tabber-toc-panel > :first-child,
+.tabber-toc-panel > .mw-heading:first-child,
+.tabber-toc-panel > h2:first-child {
+    margin-top: 0;
+}
+
+.tabber-toc-panel .mw-heading,
+.tabber-toc-panel h2 {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.tabber-toc-panel > p:empty {
+    display: none;
+}</style></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Abyss</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><p>Unlocked through the <a class="new" title="Beyond the Shore (page does not exist)">Beyond the Shore</a> quest.</p>
+<p>Team up with up to 2 other players (all must be on the same floor and chamber level) to take on the Abyss.</p>
+<p>After a victorious battle, you will need to wait for 5 minutes before you can challenge a new floor. Failing the battle will put you on a 3-hour cooldown.</p>
+<p><b><a href="Category-Special_weapons.html" title="Category:Special weapons">Weapons</a> with special ability and <a href="Skills.html#%F0%9F%8F%B0_Fortress" title="Skills#🏰 Fortress">Fortress</a> skill and its sub-skills are not allowed</b>.</p>
+<div class="nbox nbox-warning"><div class="nbox-icon "></div><div class="nbox-body  "><div class="nbox-title">Note</div><div class="nbox-text ">Once you enter Abyss on a profile, it will be bound to that profile all other profiles will be locked from entering Abyss.</div></div></div>
+<p><b>Abyssal Pressure</b> reduces the damage you deal by an equal percentage (2% Pressure = -2% damage).</p>
+<p><b>Downgrade</b>: Once per session, you can drop to the next easier path and keep your floor. For example, Stairway 5-2 becomes Labyrinth 5-2.</p>
+<p><span style="font-size: 150%;"><b>Current Abyss Cycle</b></span><br>
+Not open yet</p>
+<hr>
+<nav class="toc" id="toc"><details open><summary>Contents</summary><ul><li style="margin-left:0em"><a href="#%F0%9F%8C%80_Spiral_Abyss">🌀 Spiral Abyss</a></li><li style="margin-left:0em"><a href="#%F0%9F%8F%9B%EF%B8%8F_Ancient_Labyrinth">🏛️ Ancient Labyrinth</a></li><li style="margin-left:0em"><a href="#%F0%9F%AA%9C_Stairway_to_Heaven">🪜 Stairway to Heaven</a></li><li style="margin-left:0em"><a href="#Previous_Abyss_Cycle">Previous Abyss Cycle</a></li></ul></details></nav>
+<div class="tabber-toc" id="tabber-toc-Abyss">
+<div class="tabber-toc-tabs">
+<div class="tabber-toc-tab tabber-toc-tab-active" data-tab="1">🌀 Spiral Abyss</div>
+<div class="tabber-toc-tab" data-tab="2">🏛️ Ancient Labyrinth</div>
+<div class="tabber-toc-tab" data-tab="3">🪜 Stairway to Heaven</div>
+</div>
+<div class="tabber-toc-panels">
+<div class="tabber-toc-panel tabber-toc-panel-active" data-panel="1">
+<div class="mw-heading mw-heading2"><h2 id="🌀_Spiral_Abyss">🌀 Spiral Abyss</h2></div>
+<p>Recommended WL 1-4<br>
+Full Clear Mora: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/mora.png" class="mw-file-description"><img src="../Textures/mora.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>— Mora<br></p>
+<p>Completing a chamber has a 5% chance to additionally drop weapon(s).<br>
+<b>Weapon drop</b>:<br>
+Floor 1-5: <a href="Dark_Iron_Sword.html" title="Dark Iron Sword">Dark Iron Sword</a>, <a href="Pocket_Grimoire.html" title="Pocket Grimoire">Pocket Grimoire</a><br>
+Floor 4-7: <a href="Halberd.html" title="Halberd">Halberd</a><br>
+Floor 7-10: <a href="Alley_Hunter.html" title="Alley Hunter">Alley Hunter</a><br>
+Floor 8-12: <a href="Amenoma_Kageuchi.html" title="Amenoma Kageuchi">Amenoma Kageuchi</a></p>
+</div><div class="tabber-toc-panel" data-panel="2">
+<div class="mw-heading mw-heading2"><h2 id="🏛️_Ancient_Labyrinth">🏛️ Ancient Labyrinth</h2></div>
+<p>Recommended WL 4-7<br>
+Full Clear Mora: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/mora.png" class="mw-file-description"><img src="../Textures/mora.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>— Mora</p>
+<p>Completing a chamber has a 5% chance to additionally drop weapon(s).<br>
+<b>Weapon drop</b>:<br>
+Floor 1-5: <a href="Skyrider_Greatsword.html" title="Skyrider Greatsword">Skyrider Greatsword</a><br>
+Floor 4-7: <a href="Blackcliff_Warbow.html" title="Blackcliff Warbow">Blackcliff Warbow</a><br>
+Floor 7-10: <a href="Dodoco_Tales.html" title="Dodoco Tales">Dodoco Tales</a><br>
+Floor 8-12: <a href="Dragonspine_Spear.html" title="Dragonspine Spear">Dragonspine Spear</a></p>
+</div><div class="tabber-toc-panel" data-panel="3">
+<div class="mw-heading mw-heading2"><h2 id="🪜_Stairway_to_Heaven">🪜 Stairway to Heaven</h2></div>
+<p>Recommended WL 7-10<br>
+Full Clear Mora: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/mora.png" class="mw-file-description"><img src="../Textures/mora.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>— Mora</p>
+<p>Completing a chamber has a 5% chance to additionally drop weapon(s).<br>
+<b>Weapon drop</b>:<br>
+Floor 1-5: <a href="Whiteblind.html" title="Whiteblind">Whiteblind</a><br>
+Floor 4-7: <a href="Mouun's_Moon.html" title="Mouun's Moon">Mouun's Moon</a><br>
+Floor 7-10: <a href="Prototype_Amber.html" title="Prototype Amber">Prototype Amber</a><br>
+Floor 8-12: <a href="Lion's_Roar.html" title="Lion's Roar">Lion's Roar</a></p>
+</div></div></div>
+<hr>
+<div class="mw-heading mw-heading2"><h2 id="Previous_Abyss_Cycle">Previous Abyss Cycle</h2></div>
+<ul><li>
+<a href="Abyss-First_Cycle.html" title="Abyss/First_Cycle"><b>Abyss First Cycle</b></a> —  <span class="local-time" data-utc="2026-07-06T02:50:00Z" data-tz="0">July 6, 2026 at 9:50 AM</span> (<span class="local-time" data-utc="2026-07-06T02:50:00Z" data-tz="0" data-style="R">3 weeks ago</span>) (converted to your local timezone)
+</li><li>
+<a href="Abyss-Second_Cycle.html" title="Abyss/Second_Cycle"><b>Abyss Second Cycle</b></a> —  <span class="local-time" data-utc="2026-08-22T06:46:00Z" data-tz="0">August 22, 2026 at 1:46 PM</span> (<span class="local-time" data-utc="2026-08-22T06:46:00Z" data-tz="0" data-style="R">3 days ago</span>) (converted to your local timezone)
+</li><li>
+<a href="Abyss-Third_Cycle.html" title="Abyss/Third Cycle"><b>Abyss Third Cycle</b></a> — <span class="local-time" data-utc="2026-11-29T04:00:00Z" data-tz="0">November 29, 2026 at 11:00 AM</span> (<span class="local-time" data-utc="2026-11-29T04:00:00Z" data-tz="0" data-style="R">November 29, 2026 at 11:00 AM</span>) (converted to your local timezone)
+</li></ul></div></div><div class="catlinks">Categories: <a href="Category-Main.html">Main</a></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Abyss";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

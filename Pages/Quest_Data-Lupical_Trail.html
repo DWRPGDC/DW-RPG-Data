@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/Lupical Trail – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/Lupical Trail</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Wolvendom (20%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Wolvendom|Wolvendom]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;special&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;tip1&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;TIP&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;,
+        &amp;quot;collapsible&amp;quot;: true
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Lupical Trail&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The undergrowth thins near a cold stream. Wolf tracks overlap in the mud, fresh enough that the edges have not dried. Something else has been here too: a slick, mineral smell that does not belong in forest water.''\n\n''A boy with wild white hair crouches on a fallen log, one hand pressed to the bank. His grey eyes track movement in the reeds without blinking.''\n\nRazor: ''low, clipped'' You. Travel slow. Good.\n\n''He rises in one motion and points downstream, where the water turns faintly cloudy.''\n\nRazor: Slimes. Blue ones. In the water. Lupical smell wrong water. Pack is angry. ''pause'' Master in the wind sleeps. Water should not wake him.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;What can I do?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_can_I_do&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Who is your master?&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;whps_ur_master&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;What_can_I_do&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;What_can_I_do&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Razor: ''nods once'' Slimes came from the lake first. Starfell Lake. Water runs down, brings more of them.\n\n''He pulls a scrap of leather from his belt and scratches three marks into it with a claw.''\n\nRazor: Go to the lake. Kill the blue ones at the shore. Then I tell you next step.\n\n''He folds the leather and tucks it away.''\n\nRazor: Lupical waits. Do not take long.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Clear the Hydro Slimes from Starfell Lake before they reach Wolvendom&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;kill_slime_2x&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Starfell Lake (Mondstadt), do /rpg and then click on Fight the Hydro Slimes. Defeat 2 [[Hydro Slime]]s&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;whps_ur_master&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;whps_ur_master&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Razor: ''still watching the stream'' Wolf of the North. Old. Strong. Sleeps in the clearing beyond the trees.\n\n''He taps the muddy bank.''\n\nRazor: Slimes poison the streams that feed his rest. Lupical cannot hunt near bad water. I track upstream. You can help.\n\n''He looks at you properly for the first time. Not hostile. Measuring.''\n\nRazor: Kill slimes. Bring clean things. Then maybe Master will see you.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Tell me where to start&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;What_can_I_do&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;kill_slime_2x&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;kill_slime_2x&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The shore goes still. The stream runs clearer already, though not clean enough yet.''\n\n''Razor steps out from the treeline as if he had been there the whole time. He kneels, sniffs the water, and grunts.''\n\nRazor: Better. Not done.\n\n''He produces a second scrap of leather and presses it into your hand. A rough drawing of berries and a bird.''\n\nRazor: Springvale. Hunters there. Leave offering for the rite. Ten Wolfhook. Five Fowl. They know my mark.\n\n''He points back toward the road.''\n\nRazor: When offering is placed, slimes in the woods will move. Be ready.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Deliver Razor's offering to Springvale (10 Wolfhook, 5 Fowl)&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;10_wolfhook&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Springvale (Mondstadt), do /rpg and then click on Place Razor's Offering&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;10_wolfhook&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;10_wolfhook&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Near the village smokehouse, a rack of game hangs under a canvas awning. A broad-shouldered hunter looks up as you approach, then at the leather scrap in your hand.''\n\nDraff: Razor's mark. ''takes the scrap, reads the scratches'' He still does not come into town himself.\n\n''He gestures to a wooden post beside the smokehouse, already hung with dried herbs.''\n\nDraff: Wolfhook and fowl go on the offering post. Whole bundles. Razor's rite needs proper weight, or the woods do not listen.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Place the offering (10 Wolfhook, 5 Fowl)&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;offerings&amp;quot;,
+          &amp;quot;best&amp;quot;: true,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need  10x[img:../Textures/Items/Wolfhook_icon.webp]'''[[Wolfhook]]''', 5x[img:../Textures/Items/Item_Fowl.webp]'''[[Fowl]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I still need to gather the materials&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;still_gather&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;still_gather&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;still_gather&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Draff: ''shrugs'' Take your time. The post is here when you are ready.\n\n''He turns back to his game rack.''\n\nDraff: And tell Razor the north stream still runs wrong. He will know what that means.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Deliver Razor's offering to Springvale (10 Wolfhook, 5 Fowl)&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;offerings&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;offerings&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You tie the Wolfhook bundles and fowl to the post. Draff watches without comment until the last knot is secure.''\n\nDraff: ''nods'' That will hold. The woods know someone paid respect.\n\n''He taps the leather scrap and hands it back.''\n\nDraff: Razor said the slimes would run through Whispering Woods once the offering was set. They always flee toward old water when the rite begins. You will find them on the path to Windrise.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;10x [img:../Textures/Items/Wolfhook_icon.webp]'''[[Wolfhook]]'''\n5x [img:../Textures/Items/Item_Fowl.webp]'''[[Fowl]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        },
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Drive the Hydro Slimes out of Whispering Woods&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;kill_slime_3x&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Whispering Woods (Mondstadt), do /rpg and then click on Fight the Hydro Slimes. Defeat 3 [[Hydro Slime]]s&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;kill_slime_3x&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;kill_slime_3x&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The last slime dissolves into the loam. The spring clears in slow ripples.''\n\n''Razor drops from a low branch without a sound. He crouches by the water, then straightens.''\n\nRazor: Woods are clean. One step left.\n\n''He holds out a hollow wolf bone, stoppered with wax.''\n\nRazor: Fill this with Slime Condensate. Ten. From the ones you killed. Bring to the North Wind clearing in Wolvendom. I finish the rite there.\n\n''He is already turning back toward the deeper forest.''\n\nRazor: Master sleeps still. Rite must be done before he wakes wrong.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring 10 Slime Condensate to Razor at Wolvendom for the cleansing rite&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;10_conden&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Wolvendom (Mondstadt), do /rpg and then click on Bring Razor the Slime Condensate&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;10_conden&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;10_conden&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The North Wind clearing opens ahead, grass bent permanently leeward. Frost lingers in the hollows even when the sun is high. Razor waits at the edge, the wolf bone in his hands.''\n\nRazor: ''without preamble'' Condensate. Ten. For the rite.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Hand over the Slime Condensate&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;give_slime&amp;quot;,
+          &amp;quot;best&amp;quot;: true,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 10x [img:../Textures/Items/Slime%20Condensate_icon.png]'''[[Slime Condensate]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Still gathering condensate&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;still_gather_again&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;still_gather_again&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;still_gather_again&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Razor: ''nods'' Hunt more slimes. ''taps the bone'' Bring ten. Then rite is done.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring 10 Slime Condensate to Razor at Wolvendom for the cleansing rite&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;give_slime&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;give_slime&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Razor uncorks the bone and pours the condensate into a ring of flat stones. It smokes once, then sinks into the ground without a trace. The grass shivers. Far off, a wolf howls, and others answer.''\n\nRazor: ''quiet'' Streams are clean. Lupical can drink. Master can sleep.\n\n''He looks toward the heart of the clearing, where the air bends and the wind has a different weight.''\n\nRazor: You fought for the pack. You brought what was needed. ''pause'' Master may see you now. If you are strong enough.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;10x [img:../Textures/Items/Slime%20Condensate_icon.png]'''[[Slime Condensate]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        },
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Meet Razor at the North Wind clearing in Wolvendom&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;North_winds_trust&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and click on Enter the North Wind Clearing&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;North_winds_trust&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;North_winds_trust&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;North Wind's Trust&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The clearing is still. Razor stands at the tree line, no longer blocking the path inward.''\n\nRazor: North Wind is ahead. Andrius. Wolf of the North.\n\n''He does not follow.''\n\nRazor: I do not fight Master. But you can try. ''looks at you'' Lupical remembers what you did for the water.\n\n''The wind rises once, then settles. The way forward is open.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 300,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 150,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;[[Andrius]]&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/Lupical Trail";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Template:ItemInfo/styles.css – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Template:ItemInfo/styles.css</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">/* Template:ItemInfo/styles.css. Also reuses Template:ArtifactSet/styles.css */
+
+/* infobox: smaller image side (same as WeaponInfo) */
+.itm-set .arti-set-left { flex: 0 0 34%; }
+.itm-set .arti-set-right { padding-top: 6px; }
+.itm-image {
+  text-align: center;
+  line-height: 0;
+}
+.itm-image img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* chips */
+.itm-set .arti-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.itm-set .arti-chip:empty { display: none; }
+.itm-chip-wt::before { content: &amp;quot;Weight&amp;quot;; }
+.itm-chip-tier::before { content: &amp;quot;Tier&amp;quot;; }
+.itm-chip-price::before { content: &amp;quot;Price&amp;quot;; }
+.itm-chip-sell::before { content: &amp;quot;Sell price&amp;quot;; }
+.itm-chip-l {
+  color: #7a8594;
+  margin-right: 4px;
+}
+.itm-chip-l:empty { display: none; }
+
+/* boxes inside the card */
+.itm-box {
+  margin: 0 18px;
+  padding: 10px 0 14px;
+  border-top: 1px solid #dbe4ec;
+}
+.itm-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+}
+.itm-text {
+  font-size: 0.95em;
+  line-height: 1.45;
+  color: #2b3440;
+}
+.itm-text p { margin: 0 0 6px; }
+.itm-text p:last-child { margin-bottom: 0; }
+.itm-text ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.itm-text li { margin: 2px 0; }
+.itm-text img {
+  max-height: 1.4em;
+  width: auto;
+  vertical-align: middle;
+}
+
+/* lists split into columns */
+.itm-cols {
+  column-count: 2;
+  column-gap: 20px;
+}
+.itm-cols-1 { column-count: 1; }
+.itm-cols-2 { column-count: 2; }
+.itm-cols-3 { column-count: 3; }
+.itm-cols li { break-inside: avoid; }
+
+/* Obtain / Used for: small group labels */
+.itm-sub {
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b7785;
+  margin: 8px 0 2px;
+}
+.itm-sub:first-child { margin-top: 0; }
+.itm-sub:empty { display: none; }
+
+/* cooking quality rows */
+.itm-q-row {
+  display: flex;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid #edf1f5;
+}
+.itm-q-row:first-child { border-top: 0; padding-top: 0; }
+.itm-q-name {
+  flex: 0 0 7.5em;
+  font-weight: 700;
+  color: #2b3440;
+}
+.itm-q-name small {
+  display: block;
+  font-size: 0.78em;
+  font-weight: 400;
+  color: #6b7785;
+}
+.itm-q-eff {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.95em;
+  line-height: 1.45;
+  color: #2b3440;
+}
+
+/* footer note */
+.itm-footer {
+  margin: 0 18px;
+  padding: 8px 0 12px;
+  border-top: 1px solid #dbe4ec;
+  font-size: 0.85em;
+  line-height: 1.4;
+  color: #6b7785;
+}
+
+@media (max-width: 600px) {
+  .itm-box, .itm-footer { margin-left: 16px; margin-right: 16px; }
+  .itm-cols-3 { column-count: 2; }
+}
+@media (max-width: 480px) {
+  .itm-cols { column-count: 1; }
+  .itm-cols-1, .itm-cols-2, .itm-cols-3 { column-count: 1; }
+  .itm-q-name { flex-basis: 6.5em; }
+}
+
+/* custom table (use instead of wikitable) */
+.itm-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 10px 0 14px;
+  background: #fff;
+  border: 1px solid #dbe4ec;
+  border-radius: 10px;
+}
+.itm-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  font-size: 0.86em;
+}
+.itm-table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  color: #2b3440;
+  padding: 8px 12px;
+}
+.itm-table th {
+  background: #eef2f6;
+  color: #4a5668;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  padding: 7px 12px;
+  border-top: 1px solid #dbe4ec;
+  border-bottom: 1px solid #dbe4ec;
+}
+.itm-table td {
+  background: #fff;
+  color: #2b3440;
+  text-align: center;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-bottom: 1px solid #edf1f5;
+}
+.itm-table tr:nth-child(odd) td { background: #f8fafc; }
+.itm-table tr:last-child td { border-bottom: 0; }
+
+/* label-only chips: no gap after the label when there is no value */
+.itm-chip-l:last-child { margin-right: 0; }
+
+/* tradeable / non tradeable chips */
+.itm-set .itm-chip-yes {
+  background: #e3f5e8;
+  color: #1f7a3a;
+  border-color: #b7e2c3;
+}
+.itm-set .itm-chip-no {
+  background: #fbe6e6;
+  color: #b23a3a;
+  border-color: #f0bcbc;
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Template:ItemInfo/styles.css";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

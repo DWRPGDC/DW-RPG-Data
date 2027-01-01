@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MediaWiki:Mobile.js – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">MediaWiki:Mobile.js</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">
+/* All JavaScript here will be loaded for users of the mobile site */
+
+// map zoom
+mw.hook('wikipage.content').add(function ($content) {
+  $content.find('.map-wrap').each(function init() {
+    var wrap = this;
+    if (wrap.getAttribute('data-zoom-init')) return;
+    wrap.setAttribute('data-zoom-init', '1');
+
+    // find the map image (not the pin icons)
+    var base = null, imgs = wrap.getElementsByTagName('img');
+    for (var i = 0; i &amp;lt; imgs.length; i++) {
+      if (!(imgs[i].closest &amp;amp;&amp;amp; imgs[i].closest('.map-pin'))) { base = imgs[i]; break; }
+    }
+    if (!base) {
+      // mobile can load images late, so try again for a while
+      wrap.removeAttribute('data-zoom-init');
+      var tries = (+wrap.getAttribute('data-tries') || 0) + 1;
+      wrap.setAttribute('data-tries', tries);
+      if (tries &amp;lt; 20) setTimeout(function () { init.call(wrap); }, 500);
+      return;
+    }
+    base.className += ' map-base';
+
+    // fixed-size bordered box; the map only shows inside it
+    var vp = document.createElement('div');
+    vp.className = 'map-viewport';
+    wrap.parentNode.insertBefore(vp, wrap);
+    vp.appendChild(wrap);
+    wrap.className += ' map-layer';
+
+    var btns = document.createElement('div');
+    btns.className = 'map-zoom-btns';
+    btns.innerHTML =
+      '&amp;lt;button type=&amp;quot;button&amp;quot; data-z=&amp;quot;in&amp;quot;&amp;gt;+&amp;lt;/button&amp;gt;' +
+      '&amp;lt;button type=&amp;quot;button&amp;quot; data-z=&amp;quot;out&amp;quot;&amp;gt;\u2212&amp;lt;/button&amp;gt;' +
+      '&amp;lt;button type=&amp;quot;button&amp;quot; data-z=&amp;quot;reset&amp;quot;&amp;gt;\u27F2&amp;lt;/button&amp;gt;' +
+      '&amp;lt;button type=&amp;quot;button&amp;quot; data-z=&amp;quot;full&amp;quot;&amp;gt;\u26F6&amp;lt;/button&amp;gt;';
+    vp.appendChild(btns);
+
+    var pins = wrap.querySelectorAll('.map-pin');
+    var MAX = 6, s = 1, tx = 0, ty = 0, moved = false, baseW = 0, baseH = 0;
+
+    function apply() {
+      var vw = vp.clientWidth, vh = vp.clientHeight;
+      var w = baseW * s, h = baseH * s;
+      tx = (w &amp;lt;= vw) ? (vw - w) / 2 : Math.min(0, Math.max(vw - w, tx));
+      ty = (h &amp;lt;= vh) ? (vh - h) / 2 : Math.min(0, Math.max(vh - h, ty));
+      wrap.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+      // keep every pin the same size no matter the zoom
+      var t = 'translate(-50%,-100%) scale(' + (1 / s) + ')';
+      for (var j = 0; j &amp;lt; pins.length; j++) pins[j].style.transform = t;
+    }
+    function layout() {
+      var iw = base.naturalWidth || parseInt(base.getAttribute('width'), 10) || 1000;
+      var ih = base.naturalHeight || parseInt(base.getAttribute('height'), 10) || 1000;
+      var aspect = ih / iw;
+      if (vp.className.indexOf('map-full') &amp;lt; 0) {
+        // box height follows the map's shape (no black bars), capped to the screen
+        var maxH = Math.max(320, Math.min(window.innerHeight * 0.8, 800));
+        vp.style.height = Math.min(vp.clientWidth * aspect, maxH) + 'px';
+      } else {
+        vp.style.height = '';
+      }
+      var vw = vp.clientWidth, vh = vp.clientHeight;
+      baseW = Math.min(vw, vh / aspect);
+      baseH = baseW * aspect;
+      wrap.style.width = baseW + 'px';
+      wrap.style.height = baseH + 'px';
+      apply();
+    }
+    function zoomAt(cx, cy, ns) {
+      ns = Math.min(MAX, Math.max(1, ns));
+      tx = cx - (cx - tx) * (ns / s);
+      ty = cy - (cy - ty) * (ns / s);
+      s = ns;
+      apply();
+    }
+    function local(e) {
+      var r = vp.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+
+    // mouse wheel
+    vp.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var p = local(e);
+      zoomAt(p.x, p.y, s * Math.exp(-e.deltaY * 0.0015));
+    }, { passive: false });
+
+    // drag + pinch
+    var pts = {}, startX = 0, startY = 0, pinchDist = 0;
+    function count() { return Object.keys(pts).length; }
+    vp.addEventListener('pointerdown', function (e) {
+      if (e.target.closest &amp;amp;&amp;amp; e.target.closest('.map-zoom-btns')) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      moved = false;
+      startX = e.clientX; startY = e.clientY;
+      if (count() === 2) {
+        var k = Object.keys(pts);
+        pinchDist = Math.hypot(pts[k[0]].x - pts[k[1]].x, pts[k[0]].y - pts[k[1]].y);
+      }
+    });
+    vp.addEventListener('pointermove', function (e) {
+      var prev = pts[e.pointerId];
+      if (!prev) return;
+      if (count() === 1) {
+        if (!moved &amp;amp;&amp;amp; Math.hypot(e.clientX - startX, e.clientY - startY) &amp;gt; 4) {
+          moved = true;
+          try { vp.setPointerCapture(e.pointerId); } catch (err) {}
+          if (vp.className.indexOf('dragging') &amp;lt; 0) vp.className += ' dragging';
+        }
+        if (moved) {
+          tx += e.clientX - prev.x;
+          ty += e.clientY - prev.y;
+          apply();
+        }
+      } else if (count() === 2) {
+        pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+        var k = Object.keys(pts), a = pts[k[0]], b = pts[k[1]];
+        var d = Math.hypot(a.x - b.x, a.y - b.y);
+        var r = vp.getBoundingClientRect();
+        if (pinchDist) zoomAt((a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top, s * d / pinchDist);
+        pinchDist = d;
+        moved = true;
+        return;
+      }
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+    });
+    function up(e) {
+      delete pts[e.pointerId];
+      pinchDist = 0;
+      vp.className = vp.className.replace(' dragging', '');
+    }
+    vp.addEventListener('pointerup', up);
+    vp.addEventListener('pointercancel', up);
+
+    // don't follow a pin link after a drag
+    vp.addEventListener('click', function (e) {
+      if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+    }, true);
+    // clicking a pin link while in full screen closes full screen first
+    // (add data-keep-fullscreen=&amp;quot;yes&amp;quot; to the map-wrap div to turn this off)
+    vp.addEventListener('click', function (e) {
+      if (vp.className.indexOf('map-full') &amp;lt; 0) return;
+      if (wrap.getAttribute('data-keep-fullscreen') === 'yes') return;
+      var a = e.target.closest &amp;amp;&amp;amp; e.target.closest('.map-pin a');
+      if (a) toggleFull();
+    });
+    vp.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    // double click / double tap = zoom in
+    vp.addEventListener('dblclick', function (e) {
+      if (e.target.closest &amp;amp;&amp;amp; e.target.closest('.map-pin, .map-zoom-btns')) return;
+      var p = local(e);
+      zoomAt(p.x, p.y, s * 2);
+    });
+
+    // buttons
+    btns.addEventListener('click', function (e) {
+      var z = e.target.getAttribute('data-z');
+      var cx = vp.clientWidth / 2, cy = vp.clientHeight / 2;
+      if (z === 'in') zoomAt(cx, cy, s * 1.6);
+      else if (z === 'out') zoomAt(cx, cy, s / 1.6);
+      else if (z === 'reset') { s = 1; apply(); }
+      else if (z === 'full') { toggleFull(); }
+    });
+
+    // full screen: move the box to &amp;lt;body&amp;gt; so nothing on the page can sit on top of it
+    var holder = null;
+    function toggleFull() {
+      var on = vp.className.indexOf('map-full') &amp;lt; 0;
+      if (on) {
+        holder = document.createElement('div');
+        holder.style.height = vp.offsetHeight + 'px';
+        vp.parentNode.insertBefore(holder, vp);
+        document.body.appendChild(vp);
+        vp.className += ' map-full';
+      } else {
+        vp.className = vp.className.replace(' map-full', '');
+        if (holder &amp;amp;&amp;amp; holder.parentNode) {
+          holder.parentNode.insertBefore(vp, holder);
+          holder.parentNode.removeChild(holder);
+        }
+        holder = null;
+      }
+      document.documentElement.style.overflow = on ? 'hidden' : '';
+      document.body.style.overflow = on ? 'hidden' : '';
+      s = 1;
+      layout();
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' &amp;amp;&amp;amp; vp.className.indexOf('map-full') &amp;gt;= 0) toggleFull();
+    });
+
+    base.addEventListener('load', layout);
+    window.addEventListener('resize', layout);
+    layout();
+  });
+});</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="MediaWiki:Mobile.js";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

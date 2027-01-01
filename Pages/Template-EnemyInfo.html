@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Template:EnemyInfo – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Template:EnemyInfo</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><p>This template needs <a href="Template-EnemyInfo-tier.html" title="Template:EnemyInfo/tier">Template:EnemyInfo/tier</a> and <a href="Template-EnemyInfo-styles.css.html" title="Template:EnemyInfo/styles.css">Template:EnemyInfo/styles.css</a>. The minions box uses <a href="Template-EnemyC.html" title="Template:EnemyC">Template:EnemyC</a> and <a href="Template-EnemyGrid.html" title="Template:EnemyGrid">Template:EnemyGrid</a>.</p>
+<div class="mw-heading mw-heading2"><h2 id="Usage">Usage</h2></div>
+<p><pre>
+{{EnemyInfo
+| title      = Treasure Hoarder Crusher
+| kind       = Enemy
+| color      = gray
+| image      = Treasure Hoarders - Crusher icon.png
+| minwl      = 4
+| phases     = 2
+| primary    = Sal Terrae
+| primary2   = Mingyun Village
+| secondary  = Lingju Pass
+| secondary2 = Wuwang Hill
+| tertiary   = Tianqiu Valley
+| tertiary2  = Stormterror's Lair
+| domain     = Springvale
+| element    = {{Icon|Physical.webp}} Physical
+| skill      = None
+| ability    = What the enemy's ability does.
+| minioncount = 2-3
+| minions    =
+{{EnemyGrid|1={{EnemyC|Hilichurl icon.webp|Hilichurl|element=Physical}}{{EnemyC|Anemo Slime icon.png|Anemo Slime|element=Anemo|color=green}}}}
+| drops      =
+* {{Icon|Treasure Hoarder Insignia icon.webp}}[[Treasure Hoarder Insignia]] (80%, 1-2x)
+* {{Icon|Silver Raven Insignia icon.webp}}[[Silver Raven Insignia]] (55%, 1-2x)
+}}
+</pre>
+Used for both enemies and bosses. Every box is optional and hidden when empty.</p>
+<p><b>Locations</b> are plain names, no brackets. Each name becomes a link to <code>Locations#Name</code> automatically.</p>
+<ul><li>
+Hunt enemies spawn in tiers: <code>primary</code>, <code>secondary</code> and <code>tertiary</code> hold the first location of each tier, and <code>primary2</code> to <code>primary5</code> (same for secondary and tertiary) hold more. Leave out any that are not needed.
+</li><li>
+For a boss, or anything with a single location, use <code>location</code> (and <code>location2</code> to <code>location5</code> if needed). It shows as a Location chip next to the World Level. If any tier is filled in, <code>location</code> is ignored.
+</li></ul>
+<p><b>Domain</b> (optional): <code>domain</code> (and <code>domain2</code> to <code>domain5</code>) is the domain location the enemy spawns in, for example <code>domain = Springvale</code>. It shows as a Domain row under Locations, after Tertiary, with links like the other locations. Change the heading with <code>domaintitle</code>.</p>
+<p><b>Custom text</b>: a name is turned into a link to <code>Locations#Name</code>, so text that already has its own links (like a quest) would break. For that, use the custom parameters: <code>primarycustom</code>, <code>secondarycustom</code>, <code>tertiarycustom</code>, <code>domaincustom</code> and <code>locationcustom</code>. They are shown exactly as written, after the normal locations of that row, and you can write any links in them, for example <code>| primarycustom = [[Quest]] ([[Professionals Only]])</code>. Several custom entries can be joined with commas.</p>
+<p><b>Top part</b></p>
+<ul><li>
+<code>title</code>, <code>image</code>, <code>minwl</code> are the basics. <code>phases</code> (optional, a number like <code>2</code>) adds a pill next to the World Level, for bosses with several phases. It shows as One Phase, Two Phases, Three Phases and so on (up to six, after that it shows the number). For a boss that only has the extra phases at some World Levels, add <code>phasesnote</code> (for example <code>phasesnote = WL 5+</code>) to show Two Phases (WL 5+). If the number of phases changes by World Level more than once, use <code>phases2</code>/<code>phasesnote2</code>, <code>phases3</code>/<code>phasesnote3</code> and so on up to <code>phases5</code>/<code>phasesnote5</code> for extra pills, for example <code>phases = 2</code>, <code>phasesnote = WL 6+</code>, <code>phases2 = 3</code>, <code>phasesnote2 = WL 7+</code>. <code>kind</code> is Enemy (default) or Boss, or any other label.
+</li><li>
+<code>element</code> and <code>skill</code> can hold several lines: separate them with <code>&lt;br&gt;</code>. <code>skill</code> is the short list of skill names.
+</li></ul>
+<p><b>Boxes inside the card</b> (in this order)</p>
+<ul><li>
+<code>ability</code>: the Ability box (title with <code>abilitytitle</code>).
+</li><li>
+<code>special</code>: the Special Mechanic box (title with <code>spectitle</code>).
+</li><li>
+<code>skilldesc</code>: the Skill Description box (title with <code>skilldesctitle</code>). Use <code>&lt;br&gt;</code> and <code>&lt;br&gt;&lt;br&gt;</code> for line breaks.
+</li><li>
+<code>minions</code>: the Minions box (title with <code>minionstitle</code>). Put one or more <code>{{EnemyGrid|1={{EnemyC|...}}...}}</code> in it, starting on the line after <code>| minions =</code>. A minion's own details can go below the grids as a collapsible <code>{{EnemyInfo}}</code> with <code>kind = Minion</code>.
+<ul><li>
+<code>minioncount</code> (optional): how many minions the enemy spawns at once, for example <code>minioncount = 2-3</code>. Shown as a Minion Count line at the top of the Minions box, above the grid. Use it when the list has more kinds of minions than the number that actually spawn. Change the label with <code>minioncounttitle</code>. The box also shows if only <code>minioncount</code> is filled in.
+</li></ul>
+</li><li>
+<code>drops</code>: the Drops box (title with <code>dropstitle</code>). Write a normal <code>*</code> bullet list, starting on the line after <code>| drops =</code>. A note can go on its own line after the list.
+</li></ul>
+<p><b>Other options:</b> <code>color</code> is gray (default), green, purple, blue, gold, red, orange, pink, or one of the extras: grass, lime, mint, teal, cyan, ice, sky, navy, indigo, violet, lavender, magenta, rose, crimson, coral, peach, yellow, brown, silver, black. <code>imgsize=</code> changes the image size. If a value needs a | character outside a link, write <code>|</code> instead.</p>
+<p><b>Stats table</b>
+Use the custom table class instead of <code>wikitable</code>, and wrap it in the scroll div so it scrolls sideways on phones:
+<pre>
+&lt;div class=&quot;enm-scroll&quot;&gt;
+{| class=&quot;enm-table mw-collapsible&quot;
+|+Level Scaling
+!WL
+!HP
+!ATK
+|-
+|1
+|95-110
+|16-30
+|}
+&lt;/div&gt;
+</pre></p></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Template:EnemyInfo";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

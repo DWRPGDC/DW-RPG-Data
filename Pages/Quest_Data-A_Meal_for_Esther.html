@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quest Data/A Meal for Esther – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Quest Data/A Meal for Esther</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><pre class="mw-code">{
+  &amp;quot;meta&amp;quot;: {
+    &amp;quot;requirement&amp;quot;: &amp;quot;Explore Entombed City (1%+ exploration) to trigger this quest.&amp;quot;,
+    &amp;quot;locations&amp;quot;: [
+      &amp;quot;[[Locations#Entombed_City|Entombed City]]&amp;quot;
+    ],
+    &amp;quot;questType&amp;quot;: &amp;quot;special&amp;quot;,
+    &amp;quot;customTabs&amp;quot;: [
+      {
+        &amp;quot;id&amp;quot;: &amp;quot;tip1&amp;quot;,
+        &amp;quot;label&amp;quot;: &amp;quot;TIP&amp;quot;,
+        &amp;quot;color&amp;quot;: &amp;quot;#ff0000&amp;quot;,
+        &amp;quot;content&amp;quot;: &amp;quot;You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.&amp;quot;
+      }
+    ]
+  },
+  &amp;quot;scenes&amp;quot;: {
+    &amp;quot;start&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;start&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;A Meal for Esther&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''A slumped figure sits against a half-buried pillar, wrapped in a travel cloak gone stiff with frost. Their breath comes thin and white. When they hear you, they lift their head with visible effort.''\n\nEsther: ''hoarse'' Traveller. Please. I have not eaten since yesterday. The cold took my strength before I could make camp properly.\n\n''She tries to stand, then sinks back against the stone, jaw tight.''\n\nEsther: My legs will not take me. There is no food left in my pack. Nothing grows out here. ''swallows'' If there is anything you can hunt nearby... anything...&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll find you something&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_find_you_something&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Stay put. I'll look around&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_will_find_you_something&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_will_find_you_something&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_will_find_you_something&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Esther: ''nods, eyes already half-closed'' Thank you. I will be here. I cannot go anywhere even if I wanted to.\n\n''She pulls the cloak tighter. Somewhere beyond the ruined arches, something snorts in the drift.''\n\nEsther: Be careful. The Snowboars out here are mean when they are hungry. ''quiet laugh'' Guess that makes two of us.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Hunt nearby for food. Defeat the two Snowboars in Entombed City&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Hunt_the_Snowboars&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Hunt the Snowboars. Defeat 2 [[Snowboar]]s&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Hunt_the_Snowboars&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Hunt_the_Snowboars&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The second Snowboar goes down hard. Steam rises off the carcasses into the bitter air. You butcher what you can before the cold locks everything solid.''\n\n''Two cuts of Chilled Meat. Dense, freezing, but it is meat.''\n\n''Esther is still waiting by the pillar.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Obtained&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;2x [img:../Textures/Items/Chilled%20Meat_icon.webp]'''[[Chilled Meat]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        },
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring 2 Chilled Meat back to Esther&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Bring_Meat_to_Esther&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Bring Meat to Esther&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Bring_Meat_to_Esther&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Bring_Meat_to_Esther&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Esther's eyes open the moment she smells the meat. She reaches for it, then stops, fingers shaking.''\n\nEsther: Chilled Meat. From Snowboars. ''she almost smiles'' You actually found some.\n\n''She turns a cut over in her mittened hands, then shakes her head.''\n\nEsther: I cannot eat it like this. It is frozen through. It would make me sick, and I am already half ice. ''looks up at you'' I cannot walk to a fire. My legs are gone. Please... take it to Springvale. They have cookfires. Make it into something hot. Northern Apple Stew, if you know it. Then bring it back. I will still be here. I have nowhere else to be.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I'll cook it in Springvale. (2 Chilled Meat)&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_ll_cook_it_in_Springvale___2_Chilled_Meat_&amp;quot;,
+          &amp;quot;best&amp;quot;: true,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 2x[img:../Textures/Items/Chilled%20Meat_icon.webp]'''[[Chilled Meat]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I still need to gather the meat&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_still_need_to_gather_the_meat&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_still_need_to_gather_the_meat&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_still_need_to_gather_the_meat&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Esther: ''nods weakly'' Then go. The Snowboars are still out there. I will wait.\n\n''She huddles deeper into the cloak.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring 2 Chilled Meat back to Esther&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_ll_cook_it_in_Springvale___2_Chilled_Meat_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_ll_cook_it_in_Springvale___2_Chilled_Meat_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Esther: ''presses the meat back into your hands'' Go warm. Springvale's fires are kind. Come back with something I can eat without breaking a tooth.\n\n''She settles against the pillar again, watching the drift as if it might move.''\n\nEsther: And traveller... hurry. The cold does not negotiate.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Cook the Chilled Meat into Northern Apple Stew at Springvale&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Cook_the_Chilled_Meat&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Springvale (Mondstadt), do /rpg and click on Cook the Chilled Meat&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Cook_the_Chilled_Meat&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Cook_the_Chilled_Meat&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''Springvale's cookfires hit you like a wall of kindness after Entombed City. Smoke, fat, and sweet apples hang in the air near the smokehouse.''\n\n''Draff glances over from a hanging rack of game, then at the Chilled Meat in your pack.''\n\nDraff: Dragonspine kill. You can use the side hearth. Apples are in the crate. Do not burn my pots.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Cook Northern Apple Stew. (2 Chilled Meat)&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Cook_the_Chilled_Meat_into_Northern_Apple_Stew_at_Springvale&amp;quot;,
+          &amp;quot;best&amp;quot;: true,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 2x[img:../Textures/Items/Chilled%20Meat_icon.webp]'''[[Chilled Meat]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I still need the Chilled Meat&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_still_need_the_Chilled_Meat&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_still_need_the_Chilled_Meat&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_still_need_the_Chilled_Meat&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Draff: ''shrugs'' Hearth is yours when you have the meat. Do not freeze solid on the way back.\n\n''He goes back to his rack.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Cook the Chilled Meat into Northern Apple Stew at Springvale&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Cook_the_Chilled_Meat_into_Northern_Apple_Stew_at_Springvale&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Cook_the_Chilled_Meat_into_Northern_Apple_Stew_at_Springvale&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You work the Chilled Meat down over the fire with apple and broth until the ice gives way to steam. The stew thickens, smelling of game and something almost sweet.''\n\nDraff: ''nods once'' That will put life back in someone. Get it north before it cools.\n\n''You seal the pot as best you can. Esther is still waiting in the ruins.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Obtained&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;1x [img:../Textures/Items/Foods/Item_Northern_Apple_Stew.webp]'''[[Northern Apple Stew]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        },
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;2x [img:../Textures/Items/Chilled%20Meat_icon.webp]'''[[Chilled Meat]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        },
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring the Northern Apple Stew back to Esther in Entombed City&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;Return_to_Esther&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Go to Entombed City (Dragonspine), do /rpg and click on Return to Esther&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;Return_to_Esther&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Return_to_Esther&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The stew's warmth leaks through the wrap as you near Esther's pillar. She is still there, barely upright.''\n\n''Then the snow to your left erupts.''\n\n''Two Snowboars crash out of the drift, snouts high, drawn hard by the smell of cooked meat. Esther shouts a warning that turns into a cough.''\n\nEsther: Behind you!&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [],
+      &amp;quot;choices&amp;quot;: [
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;Protect the stew. Fight&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;Protect_the_stew__Fight_&amp;quot;,
+          &amp;quot;best&amp;quot;: true,
+          &amp;quot;itemReq&amp;quot;: &amp;quot;Need 1x[img:../Textures/Items/Foods/Item_Northern_Apple_Stew.webp]'''[[Northern Apple Stew]]'''&amp;quot;
+        },
+        {
+          &amp;quot;label&amp;quot;: &amp;quot;I still need the stew&amp;quot;,
+          &amp;quot;next&amp;quot;: &amp;quot;I_still_need_the_stew&amp;quot;
+        }
+      ],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;I_still_need_the_stew&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;I_still_need_the_stew&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;Esther: ''voice thin'' Then cook it. Please. I can smell nothing but cold.\n\n''She closes her eyes again.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Bring the Northern Apple Stew back to Esther in Entombed City&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    },
+    &amp;quot;Protect_the_stew__Fight_&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;Protect_the_stew__Fight_&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;scene&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''You set the stew behind a stone and draw steel. The Snowboars do not care about Esther's hunger. They only care that something warm and edible is here.''\n\n''Tusks lower. Snow flies.''&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📌 Objective&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;Defeat the two Snowboars ambushing you near Esther&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;continues&amp;quot;: [
+        {
+          &amp;quot;next&amp;quot;: &amp;quot;____A_Meal_for_Esther__Esther_Fed&amp;quot;,
+          &amp;quot;label&amp;quot;: &amp;quot;Do /rpg again and then click on Fight the Ambush. Defeat 2 [[Snowboar]]s&amp;quot;
+        }
+      ]
+    },
+    &amp;quot;____A_Meal_for_Esther__Esther_Fed&amp;quot;: {
+      &amp;quot;id&amp;quot;: &amp;quot;____A_Meal_for_Esther__Esther_Fed&amp;quot;,
+      &amp;quot;type&amp;quot;: &amp;quot;ending&amp;quot;,
+      &amp;quot;title&amp;quot;: &amp;quot;Esther Fed&amp;quot;,
+      &amp;quot;text&amp;quot;: &amp;quot;''The last Snowboar skids sideways and goes still. Silence rushes back into the ruins.''\n\n''You bring the stew to Esther. She takes it in both hands, breathes the steam, and eats without speaking until color returns to her face.''\n\nEsther: ''quiet, rough'' Alive. That is... thank you. Truly.\n\n''She looks past you, toward a darker mouth of ruined arches where the drift piles higher than a man.''\n\nEsther: Listen. If you keep going that way, be careful. Hunters talk about the Great Snowboar King under Entombed City. Bigger than anything you just fought. Powerful. Mean. ''meets your eyes'' Most who go looking for him do not come back talking about it.\n\n''She wraps the empty pot and settles against the pillar, warmer now.''\n\nEsther: You saved me. Do not throw that away on a rumor. Or if you do... make sure you are ready.&amp;quot;,
+      &amp;quot;embedUrl&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;embedLabel&amp;quot;: &amp;quot;&amp;quot;,
+      &amp;quot;dialogues&amp;quot;: [
+        {
+          &amp;quot;speaker&amp;quot;: &amp;quot;📦 Gave&amp;quot;,
+          &amp;quot;text&amp;quot;: &amp;quot;1x [img:../Textures/Items/Foods/Item_Northern_Apple_Stew.webp]'''[[Northern Apple Stew]]'''&amp;quot;,
+          &amp;quot;collapsed&amp;quot;: false
+        }
+      ],
+      &amp;quot;choices&amp;quot;: [],
+      &amp;quot;rewards&amp;quot;: [
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;Silver&amp;quot;,
+          &amp;quot;qty&amp;quot;: 350,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        },
+        {
+          &amp;quot;item&amp;quot;: &amp;quot;AEXP&amp;quot;,
+          &amp;quot;qty&amp;quot;: 150,
+          &amp;quot;icon&amp;quot;: &amp;quot;&amp;quot;
+        }
+      ],
+      &amp;quot;unlocks&amp;quot;: &amp;quot;[[Snowboar King]]&amp;quot;,
+      &amp;quot;requirement&amp;quot;: &amp;quot;&amp;quot;
+    }
+  }
+}</pre></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Quest Data/A Meal for Esther";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

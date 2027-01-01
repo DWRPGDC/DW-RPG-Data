@@ -98,7 +98,7 @@
           "label": "Here. 100 Silver and 100 Slime Condensate",
           "next": "pack_upgraded",
           "best": true,
-          "itemReq": "Need 100x[img:../Textures/silver.png]'''Silver''', 100x[img:../Textures/Items/Slime%20Condensate_icon.png]'''Slime Condensate'''"
+          "itemReq": "Need 100x[img:../Textures/silver.png]'''Silver''', 100x[img:../Textures/Items/Slime%20Condensate_icon.png]'''[[Slime Condensate]]'''"
         },
         {
           "label": "Still gathering",
@@ -119,7 +119,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "100x [img:../Textures/silver.png]'''Silver'''\n100x [img:../Textures/Items/Slime%20Condensate_icon.png]'''Slime Condensate'''",
+          "text": "100x [img:../Textures/silver.png]'''Silver'''\n100x [img:../Textures/Items/Slime%20Condensate_icon.png]'''[[Slime Condensate]]'''",
           "collapsed": false
         }
       ],

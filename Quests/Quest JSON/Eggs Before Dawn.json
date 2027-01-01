@@ -187,7 +187,7 @@
           "label": "Yep!",
           "next": "yep",
           "best": true,
-          "itemReq": "Need 30x[img:../Textures/Items/Bird_Egg_icon.webp]'''Bird Egg'''"
+          "itemReq": "Need 30x[img:../Textures/Items/Bird_Egg_icon.webp]'''[[Bird Egg]]'''"
         },
         {
           "label": "Still hunting for them, sorry",
@@ -245,7 +245,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "30x [img:../Textures/Items/Bird_Egg_icon.webp]'''Bird Egg'''",
+          "text": "30x [img:../Textures/Items/Bird_Egg_icon.webp]'''[[Bird Egg]]'''",
           "collapsed": false
         }
       ],
