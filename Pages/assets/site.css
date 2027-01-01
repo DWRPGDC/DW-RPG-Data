@@ -88,6 +88,17 @@ main{max-width:var(--page-w,1000px)}
 .float-toc{left:70px}
 .has-float-toc main{margin-left:max(260px,calc((100% - var(--page-w,1000px))/2))}
 }
+/* Citizen-like footer and back-to-top button */
+.wiki-footer{max-width:var(--page-w,1000px);margin:48px auto 0;padding:0 16px 88px;line-height:1.6}
+.wiki-footer h2{margin:0 0 8px;border:0;font-size:1.1em;color:var(--color-progressive)}
+.footer-site{margin:64px 0 24px}.footer-logo{display:block;font-size:56px;line-height:1;color:var(--color-progressive)}.footer-site strong{display:block;font-size:2em}
+.wiki-footer ul{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;list-style:none;margin:0;padding:0 0 28px;border-bottom:1px solid var(--border-color-base)}
+.wiki-footer li{margin:0}.wiki-footer li a,.view-switch{color:inherit;font:inherit;font-weight:600;background:none;border:0;padding:0;cursor:pointer}
+.footer-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.footer-badges span{padding:10px 16px;border:1px solid var(--border-color-base);border-radius:6px;background:var(--color-surface-2);font-size:.85em;font-weight:600}
+.to-top{position:fixed;z-index:40;right:14px;bottom:76px;width:48px;height:48px;border-radius:50%;border:1px solid var(--border-color-base);background:var(--color-surface-1);color:inherit;box-shadow:0 4px 16px #0003;cursor:pointer}
+.to-top[hidden]{display:none}.to-top svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:middle}
+.bar-hidden .to-top{bottom:16px}
+@media (min-width:1100px){.to-top{bottom:20px}.has-float-toc .wiki-footer{margin-left:max(260px,calc((100% - var(--page-w,1000px))/2))}}
 
 /* CSS placed here will be applied to all skins */
 
