@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Items – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"><style>/* Template:Notice box/styles.css */
+/* Template:Notice box/styles.css. Loaded automatically by Template:Notice box. */
+
+.nbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 10px 0 18px;
+  padding: 12px 16px;
+  border: 1px solid #cfd9e3;
+  border-left-width: 4px;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  color: #1f2937;
+  font-size: 0.95em;
+  line-height: 1.5;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.nbox-icon {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background-color: #3b82f6;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 26px;
+  text-align: center;
+}
+.nbox-icon::before { content: "i"; }
+
+.nbox-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.nbox-title {
+  margin-bottom: 2px;
+  font-size: 1.05em;
+  font-weight: 700;
+}
+
+/* types: use {{Notice box|type=...}} */
+.nbox-info {
+  border-color: #bfdbfe;
+  border-left-color: #3b82f6;
+  background-color: #eff6ff;
+}
+
+.nbox-stub {
+  border-color: #fde68a;
+  border-left-color: #f59e0b;
+  background-color: #fffbeb;
+}
+.nbox-stub .nbox-icon { background-color: #f59e0b; }
+.nbox-stub .nbox-icon::before { content: "\270E"; }
+
+.nbox-warning {
+  border-color: #fecaca;
+  border-left-color: #ef4444;
+  background-color: #fef2f2;
+}
+.nbox-warning .nbox-icon { background-color: #ef4444; }
+.nbox-warning .nbox-icon::before { content: "!"; }
+
+.nbox-ended {
+  border-color: #cfd9e3;
+  border-left-color: #64748b;
+  background-color: #f1f5f9;
+}
+.nbox-ended .nbox-icon { background-color: #64748b; }
+.nbox-ended .nbox-icon::before { content: "\2713"; }
+
+/* collapsible option: collapsible=yes / collapsed=yes */
+.nbox-body .mw-collapsible-toggle {
+  float: right;
+  margin-left: 12px;
+  font-size: 0.85em;
+  font-weight: 400;
+}
+.nbox-body.mw-collapsible .nbox-title { margin-bottom: 0; }
+.nbox-body.mw-collapsible .mw-collapsible-content { margin-top: 4px; }
+
+/* extra types */
+
+.nbox-abandoned {
+  border-color: #d6c7b8;
+  border-left-color: #8b5e3c;
+  background-color: #f7f1ea;
+}
+.nbox-abandoned .nbox-icon { background-color: #8b5e3c; }
+.nbox-abandoned .nbox-icon::before { content: "\231B\FE0E"; }
+
+.nbox-note {
+  border-color: #ddd6fe;
+  border-left-color: #8b5cf6;
+  background-color: #f5f3ff;
+}
+.nbox-note .nbox-icon { background-color: #8b5cf6; }
+.nbox-note .nbox-icon::before { content: "\2712\FE0E"; }
+
+.nbox-tip {
+  border-color: #99f6e4;
+  border-left-color: #0d9488;
+  background-color: #f0fdfa;
+}
+.nbox-tip .nbox-icon { background-color: #0d9488; }
+.nbox-tip .nbox-icon::before { content: "\2605"; }
+
+.nbox-success {
+  border-color: #bbf7d0;
+  border-left-color: #16a34a;
+  background-color: #f0fdf4;
+}
+.nbox-success .nbox-icon { background-color: #16a34a; }
+.nbox-success .nbox-icon::before { content: "\2714\FE0E"; }
+
+.nbox-question {
+  border-color: #a5f3fc;
+  border-left-color: #0891b2;
+  background-color: #ecfeff;
+}
+.nbox-question .nbox-icon { background-color: #0891b2; }
+.nbox-question .nbox-icon::before { content: "?"; }
+
+.nbox-event {
+  border-color: #fbcfe8;
+  border-left-color: #db2777;
+  background-color: #fdf2f8;
+}
+.nbox-event .nbox-icon { background-color: #db2777; }
+.nbox-event .nbox-icon::before { content: "\2691\FE0E"; }
+
+.nbox-spoiler {
+  border-color: #c7d2fe;
+  border-left-color: #3730a3;
+  background-color: #eef2ff;
+}
+.nbox-spoiler .nbox-icon { background-color: #3730a3; }
+.nbox-spoiler .nbox-icon::before { content: "\25C9"; }
+
+.nbox-danger {
+  border-color: #fca5a5;
+  border-left-color: #991b1b;
+  background-color: #fee2e2;
+}
+.nbox-danger .nbox-icon { background-color: #991b1b; }
+.nbox-danger .nbox-icon::before { content: "\2716\FE0E"; }
+
+/* custom icon: |icon= */
+.nbox .nbox-icon.nbox-icon-custom { background-color: transparent; color: inherit; font-size: 20px; }
+.nbox .nbox-icon.nbox-icon-custom::before { content: none; }</style></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="Main_Page.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Items</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><div class="nbox nbox-info"><div class="nbox-icon "></div><div class="nbox-body  "><div class="nbox-title">Work in progress</div><div class="nbox-text ">This page is a work in progress and may contain incomplete information.</div></div></div>
+<nav class="toc" id="toc"><details open><summary>Contents</summary><ul><li style="margin-left:0em"><a href="#Enemy_Drops">Enemy Drops</a></li><li style="margin-left:0em"><a href="#Consumables">Consumables</a></li><li style="margin-left:0em"><a href="#Miscellaneous">Miscellaneous</a></li><li style="margin-left:1em"><a href="#Cooking_Ingredients">Cooking Ingredients</a></li><li style="margin-left:1em"><a href="#Plants">Plants</a></li><li style="margin-left:1em"><a href="#Ores">Ores</a></li><li style="margin-left:1em"><a href="#Abyss_Drops">Abyss Drops</a></li><li style="margin-left:1em"><a href="#Others">Others</a></li></ul></details></nav><div class="mw-heading mw-heading2"><h2 id="Enemy_Drops">Enemy Drops</h2></div>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Slime_Condensate.html" title="Slime Condensate"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/1a/Slime_Condensate_icon.png" alt="Slime Condensate" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Slime_Condensate.html" title="Slime Condensate">Slime Condensate</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Slime_Secretions.html" title="Slime Secretions"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/ff/Slime_Secretions_icon.webp" alt="Slime Secretions" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Slime_Secretions.html" title="Slime Secretions">Slime Secretions</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Slime_Concentrate.html" title="Slime Concentrate"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/3e/Slime_Concentrate_icon.webp" alt="Slime Concentrate" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Slime_Concentrate.html" title="Slime Concentrate">Slime Concentrate</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Damaged_Mask.html" title="Damaged Mask"><img src="https://static.wikitide.net/dawnwineryrpgwiki/5/5d/Damaged_Mask_icon.png" alt="Damaged Mask" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Damaged_Mask.html" title="Damaged Mask">Damaged Mask</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/4/4f/Stained_Mask_icon.png" alt="Stained Mask" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Stained Mask (page does not exist)">Stained Mask</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/3c/Ominous_Mask_icon.png" alt="Ominous Mask" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Ominous Mask (page does not exist)">Ominous Mask</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/2/22/Divining_Scroll_icon.webp" alt="Divining Scroll" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Divining Scroll (page does not exist)">Divining Scroll</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/9/94/Sealed_Scroll_icon.png" alt="Sealed Scroll" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Sealed Scroll (page does not exist)">Sealed Scroll</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bf/Forbidden_Curse_Scroll_icon.webp" alt="Forbidden Curse Scroll" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Forbidden Curse Scroll (page does not exist)">Forbidden Curse Scroll</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/eb/Heavy_Horn_icon.png" alt="Heavy Horn" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Heavy Horn (page does not exist)">Heavy Horn</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/fa/Black_Bronze_Horn_icon.webp" alt="Black Bronze Horn" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Black Bronze Horn (page does not exist)">Black Bronze Horn</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/be/Treasure_Hoarder_Insignia_icon.webp" alt="Treasure Hoarder Insignia" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Treasure Hoarder Insignia (page does not exist)">Treasure Hoarder Insignia</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/1d/Silver_Raven_Insignia_icon.webp" alt="Silver Raven Insignia" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Silver Raven Insignia (page does not exist)">Silver Raven Insignia</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/6/60/Item_Chaos_Device.webp" alt="Chaos Device" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Chaos Device (page does not exist)">Chaos Device</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/6/6a/Item_Chaos_Circuit.webp" alt="Chaos Circuit" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Chaos Circuit (page does not exist)">Chaos Circuit</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/7/73/Hunter%27s_Sacrificial_Knife_icon.webp" alt="Hunter's Sacrificial Knife" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Hunter's Sacrificial Knife (page does not exist)">Hunter's Sacrificial Knife</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/6/6a/Agent%27s_Sacrificial_Knife_icon.webp" alt="Agent's Sacrificial Knife" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Agent's Sacrificial Knife (page does not exist)">Agent's Sacrificial Knife</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/d/de/Dismal_Prism_icon.webp" alt="Dismal Prism" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Dismal Prism (page does not exist)">Dismal Prism</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/10/Crystal_Prism_icon.webp" alt="Crystal Prism" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Crystal Prism (page does not exist)">Crystal Prism</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/3c/Polarizing_Prism_icon.png" alt="Polarizing Prism" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Polarizing Prism (page does not exist)">Polarizing Prism</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/16/Item_Whopperflower_Nectar.webp" alt="Whopperflower Nectar" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Whopperflower Nectar (page does not exist)">Whopperflower Nectar</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/eb/Item_Shimmering_Nectar.webp" alt="Shimmering Nectar" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Shimmering Nectar (page does not exist)">Shimmering Nectar</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/f8/Item_Fragile_Bone_Shard.webp" alt="Fragile Bone Shard" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Fragile Bone Shard (page does not exist)">Fragile Bone Shard</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/1e/Item_Sturdy_Bone_Shard.webp" alt="Sturdy Bone Shard" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Sturdy Bone Shard (page does not exist)">Sturdy Bone Shard</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/9/92/Item_Kageuchi_Handguard.webp" alt="Kageuchi Handguard" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Kageuchi Handguard (page does not exist)">Kageuchi Handguard</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/c/c0/Item_Famed_Handguard.webp" alt="Famed Handguard" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Famed Handguard (page does not exist)">Famed Handguard</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Item_Dormant_Fungal_Nucleus.webp" alt="Dormant Fungal Nucleus" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Dormant Fungal Nucleus (page does not exist)">Dormant Fungal Nucleus</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/4/4d/Item_Robust_Fungal_Nucleus.webp" alt="Robust Fungal Nucleus" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Robust Fungal Nucleus (page does not exist)">Robust Fungal Nucleus</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/36/Item_Trimmed_Red_Silk.webp" alt="Trimmed Red Silk" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Trimmed Red Silk (page does not exist)">Trimmed Red Silk</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/4/47/Item_Rich_Red_Brocade.webp" alt="Rich Red Brocade" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Rich Red Brocade (page does not exist)">Rich Red Brocade</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/0/0a/Vayuda_Turquoise_Sliver_icon.webp" alt="Vayuda Turquoise Sliver" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Vayuda Turquoise Sliver (page does not exist)">Vayuda Turquoise Sliver</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/35/Vayuda_Turquoise_Fragment_icon.webp" alt="Vayuda Turquoise Fragment" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Vayuda Turquoise Fragment (page does not exist)">Vayuda Turquoise Fragment</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/7/7d/Vayuda_Turquoise_Chunk_icon.png" alt="Vayuda Turquoise Chunk" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Vayuda Turquoise Chunk (page does not exist)">Vayuda Turquoise Chunk</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/3b/Item_Tail_of_Boreas.webp" alt="Tail of Boreas" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Tail of Boreas (page does not exist)">Tail of Boreas</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/c/ca/Item_Bloodjade_Branch.webp" alt="Bloodjade Branch" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Bloodjade Branch (page does not exist)">Bloodjade Branch</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/0/06/Item_Prithiva_Topaz_Sliver.webp" alt="Prithiva Topaz Sliver" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Prithiva Topaz Sliver (page does not exist)">Prithiva Topaz Sliver</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b7/Item_Prithiva_Topaz_Fragment.webp" alt="Prithiva Topaz Fragment" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Prithiva Topaz Fragment (page does not exist)">Prithiva Topaz Fragment</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/d/d7/Item_Dvalins_Sigh.webp" alt="Dvalin's Sigh" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Dvalin's Sigh (page does not exist)">Dvalin's Sigh</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/2/22/Item_Dvalins_Plume.webp" alt="Dvalin's Plume" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Dvalin's Plume (page does not exist)">Dvalin's Plume</a></span></span>
+</li></ol>
+<div class="mw-heading mw-heading2"><h2 id="Consumables">Consumables</h2></div>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Apple.html" title="Apple"><img src="https://static.wikitide.net/dawnwineryrpgwiki/4/4a/Item_Apple.webp" alt="Apple" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Apple.html" title="Apple">Apple</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Raw_Meat.html" title="Raw Meat"><img src="https://static.wikitide.net/dawnwineryrpgwiki/6/62/Item_Raw_Meat.webp" alt="Raw Meat" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Raw_Meat.html" title="Raw Meat">Raw Meat</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Adeptus'_Temptation.html" title="Adeptus' Temptation"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/3a/Item_Adeptus_Temptation.webp" alt="Adeptus' Temptation" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Adeptus'_Temptation.html" title="Adeptus' Temptation">Adeptus' Temptation</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Almond_Tofu.html" title="Almond Tofu"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/1c/Item_Almond_Tofu.webp" alt="Almond Tofu" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Almond_Tofu.html" title="Almond Tofu">Almond Tofu</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Berries_and_Fried_Meat.html" title="Berries and Fried Meat"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b1/Item_Berries_and_Fried_Meat.webp" alt="Berries and Fried Meat" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Berries_and_Fried_Meat.html" title="Berries and Fried Meat">Berries and Fried Meat</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/f9/Item_Biryani.webp" alt="Biryani" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Biryani (page does not exist)">Biryani</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/f9/Item_Borscht.webp" alt="Borscht" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Borscht (page does not exist)">Borscht</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/d/d4/Item_Butter_Chicken.webp" alt="Butter Chicken" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Butter Chicken (page does not exist)">Butter Chicken</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Chicken_Mushroom_Skewer.html" title="Chicken Mushroom Skewer"><img src="https://static.wikitide.net/dawnwineryrpgwiki/5/5b/Item_Chicken-Mushroom_Skewer.webp" alt="Chicken Mushroom Skewer" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Chicken_Mushroom_Skewer.html" title="Chicken Mushroom Skewer">Chicken Mushroom Skewer</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/0/0b/Item_Consomme.webp" alt="Consommé" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Consommé (page does not exist)">Consommé</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/5/5d/Item_Mondstadt_Grilled_Fish.webp" alt="Mondstadt Grilled Fish" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Mondstadt Grilled Fish (page does not exist)">Mondstadt Grilled Fish</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/2/2a/Item_Radish_Veggie_Soup.webp" alt="Radish Veggie Soup" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Radish Veggie Soup (page does not exist)">Radish Veggie Soup</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Steak.html" title="Steak"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/1a/Item_Steak.webp" alt="Steak" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Steak.html" title="Steak">Steak</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Sticky_Honey_Roast.html" title="Sticky Honey Roast"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/ea/Item_Sticky_Honey_Roast.webp" alt="Sticky Honey Roast" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Sticky_Honey_Roast.html" title="Sticky Honey Roast">Sticky Honey Roast</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Sweet_Madame.html" title="Sweet Madame"><img src="https://static.wikitide.net/dawnwineryrpgwiki/4/4a/Item_Sweet_Madame.webp" alt="Sweet Madame" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Sweet_Madame.html" title="Sweet Madame">Sweet Madame</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Tea_Break_Pancake.html" title="Tea Break Pancake"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/3b/Item_Tea_Break_Pancake.webp" alt="Tea Break Pancake" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Tea_Break_Pancake.html" title="Tea Break Pancake">Tea Break Pancake</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Teyvat_Fried_Egg.html" title="Teyvat Fried Egg"><img src="https://static.wikitide.net/dawnwineryrpgwiki/9/92/Item_Teyvat_Fried_Egg.webp" alt="Teyvat Fried Egg" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Teyvat_Fried_Egg.html" title="Teyvat Fried Egg">Teyvat Fried Egg</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/0/07/Item_A_Jug_of_Wine.webp" alt="A Jug of Wine" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="A Jug of Wine (page does not exist)">A Jug of Wine</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Barbatos_Ratatouille.html" title="Barbatos Ratatouille"><img src="https://static.wikitide.net/dawnwineryrpgwiki/d/d8/Item_Barbatos_Ratatouille.webp" alt="Barbatos Ratatouille" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Barbatos_Ratatouille.html" title="Barbatos Ratatouille">Barbatos Ratatouille</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Calla_Lily_Seafood_Soup.html" title="Calla Lily Seafood Soup"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/14/Item_Calla_Lily_Seafood_Soup.webp" alt="Calla Lily Seafood Soup" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Calla_Lily_Seafood_Soup.html" title="Calla Lily Seafood Soup">Calla Lily Seafood Soup</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Cream_Stew.html" title="Cream Stew"><img src="https://static.wikitide.net/dawnwineryrpgwiki/a/aa/Item_Cream_Stew.webp" alt="Cream Stew" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Cream_Stew.html" title="Cream Stew">Cream Stew</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Moon_Pie.html" title="Moon Pie"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/3d/Item_Moon_Pie.webp" alt="Moon Pie" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Moon_Pie.html" title="Moon Pie">Moon Pie</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Mushroom_Pizza.html" title="Mushroom Pizza"><img src="https://static.wikitide.net/dawnwineryrpgwiki/0/0b/Item_Mushroom_Pizza.webp" alt="Mushroom Pizza" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Mushroom_Pizza.html" title="Mushroom Pizza">Mushroom Pizza</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Sunset_Berry_Tea.html" title="Sunset Berry Tea"><img src="https://static.wikitide.net/dawnwineryrpgwiki/8/88/Item_Sunset_Berry_Tea.webp" alt="Sunset Berry Tea" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Sunset_Berry_Tea.html" title="Sunset Berry Tea">Sunset Berry Tea</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/0/05/Item_Unmoving_Essential_Oil.webp" alt="Unmoving Essential Oil" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Unmoving Essential Oil (page does not exist)">Unmoving Essential Oil</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/d/df/Item_Gushing_Essential_Oil.webp" alt="Gushing Essential Oil" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Gushing Essential Oil (page does not exist)">Gushing Essential Oil</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/e5/Item_Frosting_Essential_Oil.webp" alt="Frosting Essential Oil" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Frosting Essential Oil (page does not exist)">Frosting Essential Oil</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/7/70/Item_Streaming_Essential_Oil.webp" alt="Streaming Essential Oil" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Streaming Essential Oil (page does not exist)">Streaming Essential Oil</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/a/ac/Item_Flaming_Essential_Oil.webp" alt="Flaming Essential Oil" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Flaming Essential Oil (page does not exist)">Flaming Essential Oil</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/ff/Item_Shocking_Essential_Oil.webp" alt="Shocking Essential Oil" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Shocking Essential Oil (page does not exist)">Shocking Essential Oil</a></span></span>
+</li></ol>
+<div class="mw-heading mw-heading2"><h2 id="Miscellaneous">Miscellaneous</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Cooking_Ingredients">Cooking Ingredients</h3></div>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/0/00/Item_Almond.webp" alt="Almond" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Almond (page does not exist)">Almond</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/5/55/Item_Berry.webp" alt="Berry" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Berry (page does not exist)">Berry</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/4/46/Item_Carrot.webp" alt="Carrot" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Carrot (page does not exist)">Carrot</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/8/87/Item_Matsutake.webp" alt="Matsutake" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Matsutake (page does not exist)">Matsutake</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/eb/Mushroom_icon.webp" alt="Mushroom" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Mushroom (page does not exist)">Mushroom</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/ef/Item_Radish.webp" alt="Radish" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Radish (page does not exist)">Radish</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/4/45/Item_Sunsettia.webp" alt="Sunsettia" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Sunsettia (page does not exist)">Sunsettia</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/f3/Item_Sweet_Flower.webp" alt="Sweet Flower" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Sweet Flower (page does not exist)">Sweet Flower</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/9/93/Bird_Egg_icon.webp" alt="Bird Egg" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Bird Egg (page does not exist)">Bird Egg</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/4/4d/Chilled_Meat_icon.webp" alt="Chilled Meat" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Chilled Meat (page does not exist)">Chilled Meat</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/8/84/Item_Crab.webp" alt="Crab" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Crab (page does not exist)">Crab</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/5/50/Item_Fish.webp" alt="Fish" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Fish (page does not exist)">Fish</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/17/Item_Fowl.webp" alt="Fowl" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Fowl (page does not exist)">Fowl</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/e1/Item_Butter.webp" alt="Butter" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Butter (page does not exist)">Butter</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/0/07/Item_Flour.webp" alt="Flour" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Flour (page does not exist)">Flour</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/e4/Item_Milk.webp" alt="Milk" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Milk (page does not exist)">Milk</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/35/Item_Pepper.webp" alt="Pepper" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Pepper (page does not exist)">Pepper</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/15/Item_Sugar.webp" alt="Sugar" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Sugar (page does not exist)">Sugar</a></span></span>
+</li></ol>
+<div class="mw-heading mw-heading3"><h3 id="Plants">Plants</h3></div>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Calla_Lily.html" title="Calla Lily"><img src="https://static.wikitide.net/dawnwineryrpgwiki/7/77/Item_Calla_Lily.webp" alt="Calla Lily" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Calla_Lily.html" title="Calla Lily">Calla Lily</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Cecilia.html" title="Cecilia"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/e3/Cecilia_icon.webp" alt="Cecilia" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Cecilia.html" title="Cecilia">Cecilia</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Small_Lamp_Grass.html" title="Small Lamp Grass"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/f5/Small_Lamp_Grass_icon.png" alt="Small Lamp Grass" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Small_Lamp_Grass.html" title="Small Lamp Grass">Small Lamp Grass</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Valberry.html" title="Valberry"><img src="https://static.wikitide.net/dawnwineryrpgwiki/5/5c/Valberry_icon.webp" alt="Valberry" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Valberry.html" title="Valberry">Valberry</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Windwheel_Aster.html" title="Windwheel Aster"><img src="https://static.wikitide.net/dawnwineryrpgwiki/d/dd/Windwheel_Aster_icon.png" alt="Windwheel Aster" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Windwheel_Aster.html" title="Windwheel Aster">Windwheel Aster</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Wolfhook.html" title="Wolfhook"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/fb/Wolfhook_icon.webp" alt="Wolfhook" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Wolfhook.html" title="Wolfhook">Wolfhook</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/d/df/Item_Jueyun_Chili.webp" alt="Jueyun Chili" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Jueyun Chili (page does not exist)">Jueyun Chili</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/a/af/Item_Silk_Flower.webp" alt="Silk Flower" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Silk Flower (page does not exist)">Silk Flower</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/7/78/Item_Qingxin.webp" alt="Qingxin" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Qingxin (page does not exist)">Qingxin</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/35/Item_Naku_Weed.webp" alt="Naku Weed" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Naku Weed (page does not exist)">Naku Weed</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/6/6a/Item_Sakura_Bloom.webp" alt="Sakura Bloom" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Sakura Bloom (page does not exist)">Sakura Bloom</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/ed/Item_Kalpalata_Lotus.webp" alt="Kalpalata Lotus" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Kalpalata Lotus (page does not exist)">Kalpalata Lotus</a></span></span>
+</li></ol>
+<div class="mw-heading mw-heading3"><h3 id="Ores">Ores</h3></div>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b7/Iron_Chunk_icon.png" alt="Iron Chunk" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Iron Chunk (page does not exist)">Iron Chunk</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/6/6d/Crystal_Chunk_icon.png" alt="Crystal Chunk" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Crystal Chunk (page does not exist)">Crystal Chunk</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/7/73/Noctilucous_Jade_icon.webp" alt="Noctilucous Jade" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Noctilucous Jade (page does not exist)">Noctilucous Jade</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/d/d8/Item_Cor_Lapis.webp" alt="Cor Lapis" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Cor Lapis (page does not exist)">Cor Lapis</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/6/6c/Item_Amethyst_Lump.webp" alt="Amethyst Lump" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Amethyst Lump (page does not exist)">Amethyst Lump</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/fc/Item_Magical_Crystal_Chunk.webp" alt="Magical Crystal Chunk" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Magical Crystal Chunk (page does not exist)">Magical Crystal Chunk</a></span></span>
+</li></ol>
+<div class="mw-heading mw-heading3"><h3 id="Abyss_Drops">Abyss Drops</h3></div>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Domain_Reliquary.html" title="Domain Reliquary"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/38/Item_Domain_Reliquary_-_Tier_III.webp" alt="Domain Reliquary" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Domain_Reliquary.html" title="Domain Reliquary">Domain Reliquary</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><a href="Fractured_Bit.html" title="Fractured Bit"><img src="https://static.wikitide.net/dawnwineryrpgwiki/6/63/Item_Fractured_Fruit_Bit.webp" alt="Fractured Bit" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a href="Fractured_Bit.html" title="Fractured Bit">Fractured Bit</a></span></span>
+</li></ol>
+<div class="mw-heading mw-heading3"><h3 id="Others">Others</h3></div>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/15/Item_Crimson_Agate.webp" alt="Crimson Agate" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Crimson Agate (page does not exist)">Crimson Agate</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/6/6f/Item_Electro_Sigil.webp" alt="Electro Sigil" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Electro Sigil (page does not exist)">Electro Sigil</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/0/0e/Cecilia_Seed_icon.webp" alt="Cecilia Seed" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Cecilia Seed (page does not exist)">Cecilia Seed</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/1d/Carrot_Seed_icon.png" alt="Carrot Seed" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Carrot Seed (page does not exist)">Carrot Seed</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/a/ad/Item_Naku_Weed_Seed.webp" alt="Naku Weed Seed" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Naku Weed Seed (page does not exist)">Naku Weed Seed</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/f9/Item_Qingxin_Seed.webp" alt="Qingxin Seed" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Qingxin Seed (page does not exist)">Qingxin Seed</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/2/2c/Item_Silk_Flower_Seed.webp" alt="Silk Flower Seed" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Silk Flower Seed (page does not exist)">Silk Flower Seed</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/c/c3/Small_Lamp_Grass_Seed_icon.webp" alt="Small Lamp Grass Seed" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Small Lamp Grass Seed (page does not exist)">Small Lamp Grass Seed</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/13/Sweet_Flower_Seed_icon.png" alt="Sweet Flower Seed" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Sweet Flower Seed (page does not exist)">Sweet Flower Seed</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/19/Item_Valberry_Seed.webp" alt="Valberry Seed" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Valberry Seed (page does not exist)">Valberry Seed</a></span></span>
+</li></ol>
+<p><span style="display:inline-block;vertical-align:top;box-sizing:border-box;width:60px;margin:1px -2px 1px 1px;padding:5px 3px 4px;text-align:center;background:#fff;color:#2b3440;border:1px solid</p>
+<ol><li>
+dbe4ec;border-radius:10px;-webkit-text-size-adjust:100%;text-size-adjust:95%;"><span style="display:flex;align-items:center;justify-content:center;height:40px;padding:3px 0;background:
+</li><li>
+eef2f6;border-radius:8px;line-height:0;"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/17/Windwheel_Aster_Seed_icon.png" alt="Windwheel Aster Seed" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span><span style="display:block;margin-top:5px;height:3.6em;overflow:hidden;font-size:10px;font-weight:600;line-height:1.2;overflow-wrap:break-word;"><a class="new" title="Windwheel Aster Seed (page does not exist)">Windwheel Aster Seed</a></span></span>
+</li></ol></div></div><div class="catlinks">Categories: <a href="Category-Work_in_progress.html">Work in progress</a> · <a href="Category-Main.html">Main</a></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Items";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

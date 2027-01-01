@@ -115,7 +115,7 @@
       "dialogues": [
         {
           "speaker": "📦 Obtained",
-          "text": "15x [img:../Textures/Items/Item_Raw_Meat.webp]'''Raw Meat'''",
+          "text": "15x [img:../Textures/Items/Item_Raw_Meat.webp]'''[[Raw Meat]]'''",
           "collapsed": false
         }
       ],

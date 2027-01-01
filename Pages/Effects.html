@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Effects – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"><style>/* Template:CBtop/styles.css */
+.cb-box {
+    display: table;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 260px;
+    max-width: 100%;
+    margin: .6em 0;
+    background: #fff;
+    border: 1px solid #d0d7de;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+}
+.cb-box > tbody > tr:first-child > th {
+    padding: .6em .9em;
+    text-align: left;
+    font-weight: 600;
+    color: #202122;
+    border-radius: 11px 11px 0 0;
+}
+.cb-box.mw-collapsed > tbody > tr:first-child > th {
+    border-radius: 11px;
+}
+.cb-title {
+    margin-right: 1.2em;
+    font-size: 105%;
+}
+.cb-box > tbody > tr > td {
+    border-top: 1px solid #e3e7eb;
+    border-radius: 0 0 11px 11px;
+}
+.cb-box .mw-collapsible-toggle {
+    float: right;
+    margin-left: 1em;
+    padding: 1px 12px;
+    font-size: 80%;
+    font-weight: normal;
+    background: rgba(255, 255, 255, .75);
+    border: 1px solid rgba(0, 0, 0, .15);
+    border-radius: 999px;
+}
+.cb-box .mw-collapsible-toggle:before,
+.cb-box .mw-collapsible-toggle:after,
+.cb-box .mw-collapsible-toggle a:before,
+.cb-box .mw-collapsible-toggle a:after {
+    content: none;
+}
+
+/* Scroll container: wide tables scroll inside the box */
+.cb-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+/* Remove gap under header */
+.cb-box > tbody > tr > td > :first-child,
+.cb-scroll > :first-child {
+    margin-top: 0;
+}
+.cb-scroll > p:empty {
+    display: none;
+}
+.cb-scroll > p:first-child > br:only-child {
+    display: none;
+}
+
+.cb-thumb {
+    float: right;
+    margin: 0 0 .4em .8em;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.cb-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cb-thumb + *,
+.cb-thumb + * > :first-child,
+.cb-thumb + * > :first-child > :first-child {
+    margin-top: 0;
+}
+/* Template:Table top/styles.css */
+/* Template:Table top/styles.css. Loaded automatically by Template:Table top. */
+
+/* optional wrapper so wide tables scroll sideways on phones */
+.nt-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  min-width: 0;
+  margin: 6px 0 16px;
+}
+
+.nice-table {
+  display: table; /* undo skin's display:block so columns stretch to full width */
+  border-collapse: collapse;
+  width: 100%;
+  margin: 6px 0 16px;
+  font-size: 0.92em;
+  background-color: #fff;
+  border: 1px solid #cfd9e3;
+}
+.nt-scroll .nice-table { margin: 0; }
+
+.nice-table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  padding: 4px 2px 6px;
+}
+.nice-table th {
+  background-color: #eef2f6;
+  color: #3a4656;
+  font-size: 0.9em;
+  font-weight: 700;
+  text-align: left;
+  padding: 6px 10px;
+  border: 1px solid #cfd9e3;
+}
+.nice-table td {
+  padding: 6px 10px;
+  border: 1px solid #dde4ec;
+  vertical-align: top;
+  line-height: 1.4;
+}
+.nice-table tr:nth-child(even) td { background-color: #f8fafc; }
+
+/* sortable headers: keep room on the right so the sort arrow never covers the text */
+.nice-table.sortable th.headerSort {
+  cursor: pointer;
+  padding-right: 24px;
+  background-repeat: no-repeat;
+  background-position: center right 6px;
+  background-size: 11px 15px;
+}
+
+/* extras: add these next to nice-table, for example class="nice-table nt-center" */
+.nice-table.nt-center th,
+.nice-table.nt-center td { text-align: center; }
+.nice-table.nt-firstbold td:first-child { font-weight: 700; }
+.nice-table.nt-compact th,
+.nice-table.nt-compact td { padding: 3px 6px; }
+.nice-table.nt-compact.sortable th.headerSort { padding-right: 20px; }
+.nice-table ul {
+  margin: 0;
+  padding-left: 1.1em;
+  text-align: left;
+}
+.nice-table img { vertical-align: middle; }
+
+@media (max-width: 640px) {
+  .nice-table { font-size: 0.85em; }
+  .nice-table th,
+  .nice-table td { padding: 5px 6px; }
+}</style></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="Main_Page.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Effects</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><p><b>Duration and stacking</b>:<br>
+Info shows every timer; the effects card shows timers for named conditions. Reusing the same item refreshes its timer. Attack Up, Damage Up, Dexterity Up, Warmth and Tipsy replace another effect of the same kind; flat stat buffs and oils from different sources can coexist. The strongest percentage ATK bonus applies.</p>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>⚔️ Attack Up (Flat)</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<nav class="toc" id="toc"><details open><summary>Contents</summary><ul><li style="margin-left:0em"><a href="#%E2%9A%94%EF%B8%8F_Attack_Up_(Flat)">⚔️ Attack Up (Flat)</a></li><li style="margin-left:0em"><a href="#%E2%9A%94%EF%B8%8F_Attack_Up_(%25)">⚔️ Attack Up (%)</a></li><li style="margin-left:0em"><a href="#%F0%9F%8C%91_Bad_Omen">🌑 Bad Omen</a></li><li style="margin-left:0em"><a href="#%E2%9D%84%EF%B8%8F_Chilled">❄️ Chilled</a></li><li style="margin-left:0em"><a href="#%F0%9F%8E%AF_Critical_Rate_Up">🎯 Critical Rate Up</a></li><li style="margin-left:0em"><a href="#%F0%9F%92%9C_Cursed">💜 Cursed</a></li><li style="margin-left:0em"><a href="#%F0%9F%92%A5_Damage_Up">💥 Damage Up</a></li><li style="margin-left:0em"><a href="#%F0%9F%9B%A1%EF%B8%8F_Defence_Rate_Up">🛡️ Defence Rate Up</a></li><li style="margin-left:0em"><a href="#%F0%9F%92%A8_Dexterity_Up">💨 Dexterity Up</a></li><li style="margin-left:0em"><a href="#%F0%9F%8C%80_Anemo_Damage_Up">🌀 Anemo Damage Up</a></li><li style="margin-left:0em"><a href="#%F0%9F%92%A0_Cryo_Damage_Up">💠 Cryo Damage Up</a></li><li style="margin-left:0em"><a href="#%F0%9F%8C%BF_Dendro_Damage_Up">🌿 Dendro Damage Up</a></li><li style="margin-left:0em"><a href="#%E2%9A%A1_Electro_Damage_Up">⚡ Electro Damage Up</a></li><li style="margin-left:0em"><a href="#%F0%9F%94%B6_Geo_Damage_Up">🔶 Geo Damage Up</a></li><li style="margin-left:0em"><a href="#%F0%9F%92%A7_Hydro_Damage_Up">💧 Hydro Damage Up</a></li><li style="margin-left:0em"><a href="#%F0%9F%8C%8B_Pyro_Damage_Up">🌋 Pyro Damage Up</a></li><li style="margin-left:0em"><a href="#%F0%9F%92%8E_Crystallize">💎 Crystallize</a></li><li style="margin-left:0em"><a href="#%F0%9F%94%8C_Electro-Charged">🔌 Electro-Charged</a></li><li style="margin-left:0em"><a href="#%F0%9F%A7%A8_Overloaded">🧨 Overloaded</a></li><li style="margin-left:0em"><a href="#%F0%9F%8C%B1_Quicken">🌱 Quicken</a></li><li style="margin-left:0em"><a href="#%F0%9F%A7%B2_Superconduct">🧲 Superconduct</a></li><li style="margin-left:0em"><a href="#%E2%9C%A8_Empowered">✨ Empowered</a></li><li style="margin-left:0em"><a href="#%F0%9F%98%A8_Fear">😨 Fear</a></li><li style="margin-left:0em"><a href="#%E2%9D%84%EF%B8%8F_Frozen">❄️ Frozen</a></li><li style="margin-left:0em"><a href="#%E2%9A%A1_Haste">⚡ Haste</a></li><li style="margin-left:0em"><a href="#%F0%9F%94%AE_Hexed">🔮 Hexed</a></li><li style="margin-left:0em"><a href="#%E2%9C%B4%EF%B8%8F_Marked">✴️ Marked</a></li><li style="margin-left:0em"><a href="#%E2%9D%A4%EF%B8%8F_Max_HP_Up">❤️ Max HP Up</a></li><li style="margin-left:0em"><a href="#%F0%9F%92%9C_Overhealed">💜 Overhealed</a></li><li style="margin-left:0em"><a href="#%F0%9F%A7%AA_Plagued">🧪 Plagued</a></li><li style="margin-left:0em"><a href="#%E2%98%A0%EF%B8%8F_Poisoned">☠️ Poisoned</a></li><li style="margin-left:0em"><a href="#%F0%9F%90%8C_Sluggish">🐌 Sluggish</a></li><li style="margin-left:0em"><a href="#%E2%9A%A1_Stunned">⚡ Stunned</a></li><li style="margin-left:0em"><a href="#%F0%9F%8D%B7_Tipsy">🍷 Tipsy</a></li><li style="margin-left:0em"><a href="#%F0%9F%94%A5_Warmth">🔥 Warmth</a></li><li style="margin-left:0em"><a href="#%E2%AC%87%EF%B8%8F_Weakened">⬇️ Weakened</a></li><li style="margin-left:0em"><a href="#%F0%9F%98%87_Goodwill">😇 Goodwill</a></li><li style="margin-left:0em"><a href="#%F0%9F%98%88_Evildoer">😈 Evildoer</a></li></ul></details></nav><div class="mw-heading mw-heading3"><h3 id="⚔️_Attack_Up_(Flat)">⚔️ Attack Up (Flat)</h3></div>
+<p><b>Effect</b>:<br>
+Adds the listed amount to both ends of your attack range. The duration and strength depend on the food or potion.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Sticky_Honey_Roast.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/ea/Item_Sticky_Honey_Roast.webp" alt="Item Sticky Honey Roast.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Suspicious <a href="Sticky_Honey_Roast.html" title="Sticky Honey Roast">Sticky Honey Roast</a></p>
+</td>
+<td>
+<p>+12, 20 min</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Sticky_Honey_Roast.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/ea/Item_Sticky_Honey_Roast.webp" alt="Item Sticky Honey Roast.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Sticky_Honey_Roast.html" title="Sticky Honey Roast">Sticky Honey Roast</a></p>
+</td>
+<td>
+<p>+22, 30 min</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Sticky_Honey_Roast.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/ea/Item_Sticky_Honey_Roast.webp" alt="Item Sticky Honey Roast.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Perfect <a href="Sticky_Honey_Roast.html" title="Sticky Honey Roast">Sticky Honey Roast</a></p>
+</td>
+<td>
+<p>+35, 30 min</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Barbatos_Ratatouille.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/d/d8/Item_Barbatos_Ratatouille.webp" alt="Item Barbatos Ratatouille.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Barbatos_Ratatouille.html" title="Barbatos Ratatouille">Barbatos Ratatouille</a></p>
+</td>
+<td>
+<p>+5, 30 min</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Sunset_Berry_Tea.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/8/88/Item_Sunset_Berry_Tea.webp" alt="Item Sunset Berry Tea.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Sunset_Berry_Tea.html" title="Sunset Berry Tea">Sunset Berry Tea</a></p>
+</td>
+<td>
+<p>+100, 10 min</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Mondstadt_Grilled_Fish.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/5/5d/Item_Mondstadt_Grilled_Fish.webp" alt="Item Mondstadt Grilled Fish.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Perfect <a class="new" title="Mondstadt Grilled Fish (page does not exist)">Mondstadt Grilled Fish</a></p>
+</td>
+<td>
+<p>+20, 30 min</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>⚔️ Attack Up (%)</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="⚔️_Attack_Up_(%)">⚔️ Attack Up (%)</h3></div>
+<p><b>Effect</b>:<br>
+Increases ATK by the listed percentage for the listed duration. Another serving refreshes the timer without stacking. The strongest percentage ATK bonus applies while wine is also active.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Adeptus_Temptation.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/3a/Item_Adeptus_Temptation.webp" alt="Item Adeptus Temptation.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Suspicious <a href="Adeptus'_Temptation.html" title="Adeptus' Temptation">Adeptus' Temptation</a></p>
+</td>
+<td>
+<p>+8%, 60 min</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Adeptus_Temptation.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/3a/Item_Adeptus_Temptation.webp" alt="Item Adeptus Temptation.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Adeptus'_Temptation.html" title="Adeptus' Temptation">Adeptus' Temptation</a></p>
+</td>
+<td>
+<p>+17%, 60 min</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Adeptus_Temptation.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/3a/Item_Adeptus_Temptation.webp" alt="Item Adeptus Temptation.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Perfect <a href="Adeptus'_Temptation.html" title="Adeptus' Temptation">Adeptus' Temptation</a></p>
+</td>
+<td>
+<p>+25%, 60 min</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>🌑 Bad Omen</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="🌑_Bad_Omen">🌑 Bad Omen</h3></div>
+<p><b>Effect</b>:<br>
+Lowers max HP by the listed amount (never below 1) for the listed duration. Samachurls have a 30% chance to inflict it on a hit. Getting hit again refreshes the timer without stacking. <a class="new" title="Mondstadt Grilled Fish (page does not exist)">Mondstadt Grilled Fish</a> clears it.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Anemo_Samachurl_icon.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/9/94/Anemo_Samachurl_icon.webp" alt="Anemo Samachurl icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Anemo_Samachurl.html" title="Anemo Samachurl">Anemo Samachurl</a></p>
+</td>
+<td>
+<p>-10% max HP, 3 hours</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Cryo_Samachurl_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/5/5e/Cryo_Samachurl_icon.png" alt="Cryo Samachurl icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Cryo_Samachurl.html" title="Cryo Samachurl">Cryo Samachurl</a></p>
+</td>
+<td>
+<p>-10% max HP, 3 hours</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Electro_Samachurl_icon.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/7/74/Electro_Samachurl_icon.webp" alt="Electro Samachurl icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Electro_Samachurl.html" title="Electro Samachurl">Electro Samachurl</a></p>
+</td>
+<td>
+<p>-10% max HP, 3 hours</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Geo_Samachurl_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/7/7d/Geo_Samachurl_icon.png" alt="Geo Samachurl icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Geo_Samachurl.html" title="Geo Samachurl">Geo Samachurl</a></p>
+</td>
+<td>
+<p>-10% max HP, 3 hours</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Hydro_Samachurl_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/f0/Hydro_Samachurl_icon.png" alt="Hydro Samachurl icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Hydro_Samachurl.html" title="Hydro Samachurl">Hydro Samachurl</a></p>
+</td>
+<td>
+<p>-10% max HP, 3 hours</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>❄️ Chilled</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="❄️_Chilled">❄️ Chilled</h3></div>
+<p><b>Effect</b>:<br>
+<a href="Locations.html#Dragonspine" title="Locations#Dragonspine">Dragonspine</a> cold drains 1% of max HP per minute instead of allowing passive recovery. Leave the region or use <a href="#%F0%9F%94%A5_Warmth" title="#🔥_Warmth">Warmth</a> to stop the drain.</p>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>🎯 Critical Rate Up</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="🎯_Critical_Rate_Up">🎯 Critical Rate Up</h3></div>
+<p><b>Effect</b>:<br>
+Changes your chance to land a critical hit by the listed percentage points. Positive modifiers increase it; negative modifiers reduce it.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Moon_Pie.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/3d/Item_Moon_Pie.webp" alt="Item Moon Pie.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Moon_Pie.html" title="Moon Pie">Moon Pie</a></p>
+</td>
+<td>
+<p>+10%, 10 min</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>💜 Cursed</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="💜_Cursed">💜 Cursed</h3></div>
+<p><b>Effect</b>:<br>
+The next incoming attack is multiplied by 1.5 per Curse stack, up to 5 stacks. The attack consumes every stack, even if dodged.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><a href="Skills.html#%F0%9F%9F%A3_Curse" title="Skills#🟣_Curse">Curse</a> skill</p>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mirror_Maiden_icon.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/0/07/Mirror_Maiden_icon.webp" alt="Mirror Maiden icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Mirror_Maiden.html" title="Mirror Maiden">Mirror Maiden</a>*</p>
+</td>
+<td>
+</td>
+</tr>
+</table>
+</div>
+<p><small>*If the Mirror Maiden copies the highest-ATK player on the team that's using the Curse skill.</small></p>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>💥 Damage Up</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="💥_Damage_Up">💥 Damage Up</h3></div>
+<p><b>Effect</b>:<br>
+Increases damage dealt to all enemies by the listed percentage for the listed duration.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Butter_Chicken.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/d/d4/Item_Butter_Chicken.webp" alt="Item Butter Chicken.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Suspicious <a class="new" title="Butter Chicken (page does not exist)">Butter Chicken</a></p>
+</td>
+<td>
+<p>+3%, 30 min</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Butter_Chicken.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/d/d4/Item_Butter_Chicken.webp" alt="Item Butter Chicken.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a class="new" title="Butter Chicken (page does not exist)">Butter Chicken</a></p>
+</td>
+<td>
+<p>+5%, 30 min</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Butter_Chicken.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/d/d4/Item_Butter_Chicken.webp" alt="Item Butter Chicken.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Perfect <a class="new" title="Butter Chicken (page does not exist)">Butter Chicken</a></p>
+</td>
+<td>
+<p>+8%, 30 min</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>🛡️ Defence Rate Up</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="🛡️_Defence_Rate_Up">🛡️ Defence Rate Up</h3></div>
+<p><b>Effect</b>:<br>
+Changes your chance to defend an incoming attack by the listed percentage points for the listed duration. Positive modifiers increase it; negative modifiers reduce it.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Calla_Lily_Seafood_Soup.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/14/Item_Calla_Lily_Seafood_Soup.webp" alt="Item Calla Lily Seafood Soup.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Calla_Lily_Seafood_Soup.html" title="Calla Lily Seafood Soup">Calla Lily Seafood Soup</a></p>
+</td>
+<td>
+<p>+10%, 30 min</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>💨 Dexterity Up</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="💨_Dexterity_Up">💨 Dexterity Up</h3></div>
+<p><b>Effect</b>:<br>
+Changes your chance to avoid incoming attacks by the listed percentage points for the listed duration. Positive modifiers increase it; negative modifiers reduce it.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Biryani.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/f9/Item_Biryani.webp" alt="Item Biryani.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Suspicious <a class="new" title="Biryani (page does not exist)">Biryani</a></p>
+</td>
+<td>
+<p>+5%, 60 min</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Biryani.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/f9/Item_Biryani.webp" alt="Item Biryani.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a class="new" title="Biryani (page does not exist)">Biryani</a></p>
+</td>
+<td>
+<p>+10%, 60 min</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Biryani.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/f9/Item_Biryani.webp" alt="Item Biryani.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Perfect <a class="new" title="Biryani (page does not exist)">Biryani</a></p>
+</td>
+<td>
+<p>+15%, 60 min</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>🌀 Anemo Damage Up</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="🌀_Anemo_Damage_Up">🌀 Anemo Damage Up</h3></div>
+<p><b>Effect</b>:<br>
+Increases damage dealt to <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Anemo.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/9/9d/Element_Anemo.webp" alt="Element Anemo.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Anemo enemies by the listed percentage for the listed duration.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Gushing_Essential_Oil.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/d/df/Item_Gushing_Essential_Oil.webp" alt="Item Gushing Essential Oil.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a class="new" title="Gushing Essential Oil (page does not exist)">Gushing Essential Oil</a></p>
+</td>
+<td>
+<p>+20%, 30 min</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>💠 Cryo Damage Up</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="💠_Cryo_Damage_Up">💠 Cryo Damage Up</h3></div>
+<p><b>Effect</b>:<br>
+Increases damage dealt to <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Cryo.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/1f/Element_Cryo.webp" alt="Element Cryo.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Cryo enemies by the listed percentage for the listed duration.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Frosting_Essential_Oil.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/e5/Item_Frosting_Essential_Oil.webp" alt="Item Frosting Essential Oil.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a class="new" title="Frosting Essential Oil (page does not exist)">Frosting Essential Oil</a></p>
+</td>
+<td>
+<p>+20%, 30 min</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>🌿 Dendro Damage Up</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="🌿_Dendro_Damage_Up">🌿 Dendro Damage Up</h3></div>
+<p><b>Effect</b>:<br>
+Increases damage dealt to <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Dendro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/9/98/Element_Dendro.webp" alt="Element Dendro.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Dendro enemies by 20% for 30 minutes.</p>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>⚡ Electro Damage Up</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="⚡_Electro_Damage_Up">⚡ Electro Damage Up</h3></div>
+<p><b>Effect</b>:<br>
+Increases damage dealt to <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Electro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b3/Element_Electro.webp" alt="Element Electro.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Electro enemies by the listed percentage for the listed duration.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Shocking_Essential_Oil.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/ff/Item_Shocking_Essential_Oil.webp" alt="Item Shocking Essential Oil.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a class="new" title="Shocking Essential Oil (page does not exist)">Shocking Essential Oil</a></p>
+</td>
+<td>
+<p>+20%, 30 min</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>🔶 Geo Damage Up</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="🔶_Geo_Damage_Up">🔶 Geo Damage Up</h3></div>
+<p><b>Effect</b>:<br>
+Increases damage dealt to <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Geo.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/7/78/Element_Geo.webp" alt="Element Geo.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Geo enemies by the listed percentage for the listed duration.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Unmoving_Essential_Oil.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/0/05/Item_Unmoving_Essential_Oil.webp" alt="Item Unmoving Essential Oil.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a class="new" title="Unmoving Essential Oil (page does not exist)">Unmoving Essential Oil</a></p>
+</td>
+<td>
+<p>+20%, 30 min</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>💧 Hydro Damage Up</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="💧_Hydro_Damage_Up">💧 Hydro Damage Up</h3></div>
+<p><b>Effect</b>:<br>
+Increases damage dealt to <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Hydro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/36/Element_Hydro.webp" alt="Element Hydro.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Hydro enemies by the listed percentage for the listed duration.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Streaming_Essential_Oil.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/7/70/Item_Streaming_Essential_Oil.webp" alt="Item Streaming Essential Oil.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a class="new" title="Streaming Essential Oil (page does not exist)">Streaming Essential Oil</a></p>
+</td>
+<td>
+<p>+20%, 30 min</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>🌋 Pyro Damage Up</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="🌋_Pyro_Damage_Up">🌋 Pyro Damage Up</h3></div>
+<p><b>Effect</b>:<br>
+Increases damage dealt to <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Pyro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/5/57/Element_Pyro.webp" alt="Element Pyro.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Pyro enemies by the listed percentage for the listed duration.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Flaming_Essential_Oil.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/a/ac/Item_Flaming_Essential_Oil.webp" alt="Item Flaming Essential Oil.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a class="new" title="Flaming Essential Oil (page does not exist)">Flaming Essential Oil</a></p>
+</td>
+<td>
+<p>+20%, 30 min</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>💎 Crystallize</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="💎_Crystallize">💎 Crystallize</h3></div>
+<p><b>Effect</b>:<br>
+Triggers when <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Cryo.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/1f/Element_Cryo.webp" alt="Element Cryo.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Cryo/<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Pyro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/5/57/Element_Pyro.webp" alt="Element Pyro.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Pyro/<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Electro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b3/Element_Electro.webp" alt="Element Electro.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Electro/<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Hydro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/36/Element_Hydro.webp" alt="Element Hydro.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Hydro enemies are hit with <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Geo.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/7/78/Element_Geo.webp" alt="Element Geo.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Geo. The next hit against this enemy deals bonus damage by the listed percentage, then consumes the effect. <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Geo.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/7/78/Element_Geo.webp" alt="Element Geo.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Statue_of_the_Seven.html#Geo" title="Statue_of_the_Seven#Geo">Geo Resonance</a> increases the bonus as resonance grows.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Geo.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/7/78/Element_Geo.webp" alt="Element Geo.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Statue_of_the_Seven.html#Geo" title="Statue_of_the_Seven#Geo">Geo</a></p>
+</td>
+<td>
+<ul><li>
+10% initially
+</li><li>
+20% at 20 resonance
+</li><li>
+30% at 60 resonance
+</li></ul>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>🔌 Electro-Charged</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="🔌_Electro-Charged">🔌 Electro-Charged</h3></div>
+<p><b>Effect</b>:<br>
+Triggers when <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Hydro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/36/Element_Hydro.webp" alt="Element Hydro.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Hydro enemies are hit with <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Electro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b3/Element_Electro.webp" alt="Element Electro.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Electro. Deals the listed percentage of your attack roll as <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Electro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b3/Element_Electro.webp" alt="Element Electro.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Electro damage to <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Hydro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/36/Element_Hydro.webp" alt="Element Hydro.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Hydro enemies at the start of their next turn. Refreshes without stacking.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Electro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b3/Element_Electro.webp" alt="Element Electro.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Statue_of_the_Seven.html#Electro" title="Statue_of_the_Seven#Electro">Electro</a></p>
+</td>
+<td>
+<ul><li>
+5% initially
+</li><li>
+15% at 20 resonance
+</li><li>
+25% at 60 resonance
+</li></ul>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>🧨 Overloaded</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="🧨_Overloaded">🧨 Overloaded</h3></div>
+<p><b>Effect</b>:<br>
+Triggers when <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Pyro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/5/57/Element_Pyro.webp" alt="Element Pyro.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Pyro enemies are hit with <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Electro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b3/Element_Electro.webp" alt="Element Electro.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Electro. Deals the listed percentage of your attack roll as <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Pyro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/5/57/Element_Pyro.webp" alt="Element Pyro.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Pyro damage to the target, and half that to every other enemy. The target skips its next turn.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Electro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b3/Element_Electro.webp" alt="Element Electro.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Statue_of_the_Seven.html#Electro" title="Statue_of_the_Seven#Electro">Electro</a></p>
+</td>
+<td>
+<ul><li>
+10% initially
+</li><li>
+20% at 20 resonance
+</li><li>
+30% at 60 resonance
+</li></ul>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>🌱 Quicken</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="🌱_Quicken">🌱 Quicken</h3></div>
+<p><b>Effect</b>:<br>
+Triggers when <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Dendro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/9/98/Element_Dendro.webp" alt="Element Dendro.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Dendro enemies are hit with <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Electro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b3/Element_Electro.webp" alt="Element Electro.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Electro. No immediate damage. For 2 target turns, later <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Electro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b3/Element_Electro.webp" alt="Element Electro.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Electro (Aggravate) or <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Dendro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/9/98/Element_Dendro.webp" alt="Element Dendro.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Dendro (Spread) attacks add the listed percentage of their attack roll.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Electro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b3/Element_Electro.webp" alt="Element Electro.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Statue_of_the_Seven.html#Electro" title="Statue_of_the_Seven#Electro">Electro</a></p>
+</td>
+<td>
+<ul><li>
+15% initially
+</li><li>
+25% at 20 resonance
+</li><li>
+35% at 60 resonance
+</li></ul>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>🧲 Superconduct</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="🧲_Superconduct">🧲 Superconduct</h3></div>
+<p><b>Effect</b>:<br>
+Triggers when <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Cryo.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/1f/Element_Cryo.webp" alt="Element Cryo.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Cryo enemies are hit with <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Electro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b3/Element_Electro.webp" alt="Element Electro.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Electro. Deals the listed percentage of your attack roll as <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Cryo.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/1f/Element_Cryo.webp" alt="Element Cryo.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Cryo damage to the target only. It takes the listed percentage more Physical attack damage for 2 of its turns.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Element_Electro.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b3/Element_Electro.webp" alt="Element Electro.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Statue_of_the_Seven.html#Electro" title="Statue_of_the_Seven#Electro">Electro</a></p>
+</td>
+<td>
+<ul><li>
+Initially: 5% damage, 30% more Physical damage
+</li><li>
+At 20 resonance: 15% damage, 40% more Physical damage
+</li><li>
+At 60 resonance: 25% damage, 50% more Physical damage
+</li></ul>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>✨ Empowered</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="✨_Empowered">✨ Empowered</h3></div>
+<p><b>Effect</b>:<br>
+The next outgoing attack deals more damage by the listed multiplier.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Anemo_Samachurl_icon.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/9/94/Anemo_Samachurl_icon.webp" alt="Anemo Samachurl icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Anemo_Samachurl.html" title="Anemo Samachurl">Anemo Samachurl</a></p>
+</td>
+<td>
+<p>Empower: ×1.5</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Cryo_Samachurl_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/5/5e/Cryo_Samachurl_icon.png" alt="Cryo Samachurl icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Cryo_Samachurl.html" title="Cryo Samachurl">Cryo Samachurl</a></p>
+</td>
+<td>
+<p>Empower: ×1.5</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Electro_Samachurl_icon.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/7/74/Electro_Samachurl_icon.webp" alt="Electro Samachurl icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Electro_Samachurl.html" title="Electro Samachurl">Electro Samachurl</a></p>
+</td>
+<td>
+<p>Empower: ×1.5</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Geo_Samachurl_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/7/7d/Geo_Samachurl_icon.png" alt="Geo Samachurl icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Geo_Samachurl.html" title="Geo Samachurl">Geo Samachurl</a></p>
+</td>
+<td>
+<p>Empower: ×1.5</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Hydro_Samachurl_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/f0/Hydro_Samachurl_icon.png" alt="Hydro Samachurl icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Hydro_Samachurl.html" title="Hydro Samachurl">Hydro Samachurl</a></p>
+</td>
+<td>
+<p>Empower: ×1.5</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Azhdaha_Icon.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/ec/Azhdaha_Icon.webp" alt="Azhdaha Icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Azhdaha.html" title="Azhdaha">Azhdaha</a></p>
+</td>
+<td>
+<p>Devour the Leylines: ×1.5</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>😨 Fear</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="😨_Fear">😨 Fear</h3></div>
+<p><b>Effect</b>:<br>
+Your attacks deal less damage by the listed percentage for the listed duration. Getting hit again refreshes the timer without stacking. <a class="new" title="Mondstadt Grilled Fish (page does not exist)">Mondstadt Grilled Fish</a> clears it.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Frostarm_Lawachurl_Icon.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bb/Frostarm_Lawachurl_Icon.webp" alt="Frostarm Lawachurl Icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Frostarm_Lawachurl.html" title="Frostarm Lawachurl">Frostarm Lawachurl</a></p>
+</td>
+<td>
+<p>-20%, 2 hours (30% chance on hit)</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Stonehide_Lawachurl_icon.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/3f/Stonehide_Lawachurl_icon.webp" alt="Stonehide Lawachurl icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Stonehide_Lawachurl.html" title="Stonehide Lawachurl">Stonehide Lawachurl</a></p>
+</td>
+<td>
+<p>-20%, 2 hours (30% chance on hit)</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>❄️ Frozen</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="❄️_Frozen">❄️ Frozen</h3></div>
+<p><b>Effect</b>:<br>
+Freezes the target by the listed chance for the listed duration. When the target's turn comes, it is skipped. The duration decreases by 1 after each turn, and Frozen from enemies stack. This ends within the battle.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><a href="Skills.html#%F0%9F%A7%8A_Icicle" title="Skills#🧊_Icicle">Icicle</a> skill</p>
+</td>
+<td>
+<ul><li>
+Level 1: 10% chance
+</li><li>
+Level 2: 20% chance
+</li><li>
+Level 3: 30% chance
+</li><li>
+Level 4: TBD
+</li><li>
+Level 5: TBD
+</li></ul>
+</td>
+</tr>
+<tr>
+<td>
+<p><a href="Skills.html#%F0%9F%A7%8A_Cold_Snap" title="Skills#🧊_Cold_Snap">Cold Snap</a> skill</p>
+</td>
+<td>
+<ul><li>
+Level 1: 5% chance
+</li><li>
+Level 2: TBD
+</li><li>
+Level 3: TBD
+</li></ul>
+</td>
+</tr>
+<tr>
+<td>
+<p><a href="Skills.html#%F0%9F%A7%8A_Frozen_Hell" title="Skills#🧊_Frozen_Hell">Frozen Hell</a> skill</p>
+</td>
+<td>
+<ul><li>
+Level 1: 55% chance
+</li><li>
+Level 2: 65% chance
+</li><li>
+Level 3: 75% chance
+</li></ul>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Cryo_20Slime_icon.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/e4/Cryo_20Slime_icon.webp" alt="Cryo 20Slime icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Cryo_Slime.html" title="Cryo Slime">Cryo Slime</a></p>
+</td>
+<td>
+<p>20% chance, 1 turn</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Cryo_Hilichurl_icon.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/6/60/Cryo_Hilichurl_icon.webp" alt="Cryo Hilichurl icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Cryo_Hilichurl.html" title="Cryo Hilichurl">Cryo Hilichurl</a></p>
+</td>
+<td>
+<p>20% chance, 1 turn</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Cryo_Samachurl_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/5/5e/Cryo_Samachurl_icon.png" alt="Cryo Samachurl icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Cryo_Samachurl.html" title="Cryo Samachurl">Cryo Samachurl</a></p>
+</td>
+<td>
+<p>20% chance, 1 turn</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Frostarm_Lawachurl_Icon.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bb/Frostarm_Lawachurl_Icon.webp" alt="Frostarm Lawachurl Icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Frostarm_Lawachurl.html" title="Frostarm Lawachurl">Frostarm Lawachurl</a></p>
+</td>
+<td>
+<p>20% chance, 1 turn</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Treasure_Hoarder_Cryo_Potioneer_Icon.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/a/a0/Treasure_Hoarder_Cryo_Potioneer_Icon.webp" alt="Treasure Hoarder Cryo Potioneer Icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Treasure_Hoarder_Cryo_Potioneer.html" title="Treasure Hoarder Cryo Potioneer">Treasure Hoarder Cryo Potioneer</a></p>
+</td>
+<td>
+<p>20% chance, 1 turn</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Cryo_Whopperflower_Icon.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/2/28/Cryo_Whopperflower_Icon.webp" alt="Cryo Whopperflower Icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Cryo_Whopperflower.html" title="Cryo Whopperflower">Cryo Whopperflower</a></p>
+</td>
+<td>
+<p>20% chance, 1 turn</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Geovishap_Icon.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/6/65/Geovishap_Icon.webp" alt="Geovishap Icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Geovishap.html" title="Geovishap">Geovishap</a></p>
+</td>
+<td>
+<p>20% chance, 1 turn (Cryo variant only)</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Geovishap_Hatchling_Icon.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/3b/Geovishap_Hatchling_Icon.webp" alt="Geovishap Hatchling Icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Geovishap_Hatchling.html" title="Geovishap Hatchling">Geovishap Hatchling</a></p>
+</td>
+<td>
+<p>20% chance, 1 turn (Cryo variant only)</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Snowboar_icon.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/a/a4/Snowboar_icon.webp" alt="Snowboar icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Snowboar.html" title="Snowboar">Snowboar</a></p>
+</td>
+<td>
+<p>20% chance, 1 turn</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Great_Snowboar_King_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/8/8b/Great_Snowboar_King_icon.png" alt="Great Snowboar King icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Snowboar_King.html" title="Snowboar King">Snowboar King</a></p>
+</td>
+<td>
+<p>20% chance, 1 turn</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Andrius_Icon.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/1a/Andrius_Icon.webp" alt="Andrius Icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Andrius.html" title="Andrius">Andrius</a></p>
+</td>
+<td>
+<p>20% chance, 1 turn (1st phase only)</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>⚡ Haste</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="⚡_Haste">⚡ Haste</h3></div>
+<p><b>Effect</b>:<br>
+Reduces Hunt, Explore, Forage, Fish and Mine cooldowns by the listed percentage for the listed duration. <a class="new" title="Radish Veggie Soup (page does not exist)">Radish Veggie Soup</a> can be used 3 times per week per RPG profile, resetting with the weekly quests. Another serving refreshes Haste without stacking. Existing timers are reduced on activation, not on refresh.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Radish_Veggie_Soup.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/2/2a/Item_Radish_Veggie_Soup.webp" alt="Item Radish Veggie Soup.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Suspicious <a class="new" title="Radish Veggie Soup (page does not exist)">Radish Veggie Soup</a></p>
+</td>
+<td>
+<p>+50%, 60 min</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Radish_Veggie_Soup.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/2/2a/Item_Radish_Veggie_Soup.webp" alt="Item Radish Veggie Soup.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a class="new" title="Radish Veggie Soup (page does not exist)">Radish Veggie Soup</a></p>
+</td>
+<td>
+<p>+50%, 120 min</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Radish_Veggie_Soup.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/2/2a/Item_Radish_Veggie_Soup.webp" alt="Item Radish Veggie Soup.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Perfect <a class="new" title="Radish Veggie Soup (page does not exist)">Radish Veggie Soup</a></p>
+</td>
+<td>
+<p>+50%, 180 min</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>🔮 Hexed</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="🔮_Hexed">🔮 Hexed</h3></div>
+<p><b>Effect</b>:<br>
+The next outgoing attack deals less damage by the displayed percentage.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><a href="Skills.html#%F0%9F%94%AE_Hex" title="Skills#🔮_Hex">Hex</a> skill</p>
+</td>
+<td>
+<ul><li>
+Level 1: 20%
+</li><li>
+Level 2: 40%
+</li><li>
+Level 3: 60%
+</li><li>
+Level 4: 80%
+</li><li>
+Level 5: 90%
+</li></ul>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>✴️ Marked</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="✴️_Marked">✴️ Marked</h3></div>
+<p><b>Effect</b>:<br>
+<a href="Tulaytullah's_Remembrance.html" title="Tulaytullah's Remembrance">Tulaytullah's Remembrance</a> marks an enemy. When truly defeated, it joins the marking player's team at full HP for that battle.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Weapon_Tulaytullahs_Remembrance.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/a/a2/Weapon_Tulaytullahs_Remembrance.webp" alt="Weapon Tulaytullahs Remembrance.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Tulaytullah's_Remembrance.html" title="Tulaytullah's Remembrance">Tulaytullah's Remembrance</a></p>
+</td>
+<td>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>❤️ Max HP Up</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="❤️_Max_HP_Up">❤️ Max HP Up</h3></div>
+<p><b>Effect</b>:<br>
+Changes maximum HP by the listed amount for the listed duration. Positive modifiers increase it; negative modifiers reduce it. It does not restore HP by itself.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Almond_Tofu.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/1c/Item_Almond_Tofu.webp" alt="Item Almond Tofu.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Suspicious <a href="Almond_Tofu.html" title="Almond Tofu">Almond Tofu</a></p>
+</td>
+<td>
+<p>+50, 60 min</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Almond_Tofu.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/1c/Item_Almond_Tofu.webp" alt="Item Almond Tofu.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Almond_Tofu.html" title="Almond Tofu">Almond Tofu</a></p>
+</td>
+<td>
+<p>+100, 120 min</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Almond_Tofu.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/1c/Item_Almond_Tofu.webp" alt="Item Almond Tofu.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Perfect <a href="Almond_Tofu.html" title="Almond Tofu">Almond Tofu</a></p>
+</td>
+<td>
+<p>+150, 120 min</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Cream_Stew.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/a/aa/Item_Cream_Stew.webp" alt="Item Cream Stew.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Cream_Stew.html" title="Cream Stew">Cream Stew</a></p>
+</td>
+<td>
+<p>+50, 30 min</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>💜 Overhealed</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="💜_Overhealed">💜 Overhealed</h3></div>
+<p><b>Effect</b>:<br>
+HP above your maximum turns your health bar purple. Your attacks deal 50% less damage until HP falls to your maximum or below.</p>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>🧪 Plagued</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="🧪_Plagued">🧪 Plagued</h3></div>
+<p><b>Effect</b>:<br>
+The next incoming attack is multiplied by 1.2 per Plague stack, up to 5 stacks. The attack consumes this target's stacks, even if dodged. Other targets keep their stacks.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><a href="Skills.html#%F0%9F%A6%A0_Plague" title="Skills#🦠_Plague">Plague</a> skill</p>
+</td>
+<td>
+<ul><li>
+Level 1: ×1.2 per stack
+</li><li>
+Level 2: TBD
+</li><li>
+Level 3: TBD
+</li><li>
+Level 4: TBD
+</li><li>
+Level 5: TBD
+</li></ul>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>☠️ Poisoned</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="☠️_Poisoned">☠️ Poisoned</h3></div>
+<p><b>Effect</b>:<br>
+Lose the listed percentage of max HP at the start of each combat turn for the listed duration. <a class="new" title="Mondstadt Grilled Fish (page does not exist)">Mondstadt Grilled Fish</a> clears it.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Treasure_Hoarder_Cryo_Potioneer_Icon.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/a/a0/Treasure_Hoarder_Cryo_Potioneer_Icon.webp" alt="Treasure Hoarder Cryo Potioneer Icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Treasure_Hoarder_Cryo_Potioneer.html" title="Treasure Hoarder Cryo Potioneer">Treasure Hoarder Cryo Potioneer</a></p>
+</td>
+<td>
+<p>5% max HP per turn, 60 min (30% chance to inflict)</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>🐌 Sluggish</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="🐌_Sluggish">🐌 Sluggish</h3></div>
+<p><b>Effect</b>:<br>
+Carrying 80% or more of your inventory's weight capacity reduces travel speed by 50%, doubling travel time, and reduces damage dealt by 10%. Includes carried and equipped gear and Silver beyond your purse allowance. Clears below 80%. Travel is calculated when starting a journey and stacks with Tipsy and travel skills. Combat snapshots Sluggish when the battle starts. Teleportation is unaffected.</p>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>⚡ Stunned</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="⚡_Stunned">⚡ Stunned</h3></div>
+<p><b>Effect</b>:<br>
+Skip the listed number of turns after a stun. This ends within the battle.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><a href="Skills.html#%F0%9F%A9%B8_Sting" title="Skills#🩸_Sting">Sting</a> skill</p>
+</td>
+<td>
+<p>Skips 1 turn</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Azhdaha_Icon.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/ec/Azhdaha_Icon.webp" alt="Azhdaha Icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Azhdaha.html" title="Azhdaha">Azhdaha</a></p>
+</td>
+<td>
+<p>Seismic Roar: Skips 1 turn</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Geovishap_Icon.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/6/65/Geovishap_Icon.webp" alt="Geovishap Icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a href="Geovishap.html" title="Geovishap">Geovishap</a></p>
+</td>
+<td>
+<p>Quake Slam: Skips 1 turn</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>🍷 Tipsy</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="🍷_Tipsy">🍷 Tipsy</h3></div>
+<p><b>Effect</b>:<br>
+Grants ATK by the listed percentage, but reduces travel speed by 20% for the listed duration. Speed returns to normal when it expires, even during a journey. Another jug refreshes the timer without stacking. Teleportation is unaffected.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_A_Jug_of_Wine.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/0/07/Item_A_Jug_of_Wine.webp" alt="Item A Jug of Wine.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a class="new" title="A Jug of Wine (page does not exist)">A Jug of Wine</a></p>
+</td>
+<td>
+<p>+5%, 180 min</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>🔥 Warmth</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="🔥_Warmth">🔥 Warmth</h3></div>
+<p><b>Effect</b>:<br>
+Prevents <a href="#%E2%9D%84%EF%B8%8F_Chilled" title="#❄️_Chilled">Chilled</a> HP drain for the listed duration. Warmth does not restore HP by itself.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Borscht.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/f9/Item_Borscht.webp" alt="Item Borscht.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Suspicious <a class="new" title="Borscht (page does not exist)">Borscht</a></p>
+</td>
+<td>
+<p>30 min</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Borscht.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/f9/Item_Borscht.webp" alt="Item Borscht.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a class="new" title="Borscht (page does not exist)">Borscht</a></p>
+</td>
+<td>
+<p>60 min</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Borscht.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/f9/Item_Borscht.webp" alt="Item Borscht.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Perfect <a class="new" title="Borscht (page does not exist)">Borscht</a></p>
+</td>
+<td>
+<p>90 min</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>⬇️ Weakened</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="⬇️_Weakened">⬇️ Weakened</h3></div>
+<p><b>Effect</b>:<br>
+The next incoming attack deals less damage by the listed percentage.</p>
+<p><b>Sources</b>:</p>
+<div class="nt-scroll">
+<table class="nice-table sortable">
+<tr>
+<th>
+<p>Name</p>
+</th>
+<th>
+<p>Effect and duration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><a href="Skills.html#%F0%9F%A9%B8_Parasite" title="Skills#🩸_Parasite">Parasite</a> skill</p>
+</td>
+<td>
+<ul><li>
+Level 1: 15%
+</li><li>
+Level 2: 20%
+</li><li>
+Level 3: 25%
+</li><li>
+Level 4: 30%
+</li><li>
+Level 5: 35%
+</li></ul>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>😇 Goodwill</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="😇_Goodwill">😇 Goodwill</h3></div>
+<p><b>Effect</b>:<br>
+Permanent Good alignment, chosen at the Cathedral from World Level 6. Unlocks Good Unique Skills and Good quest branches. Cannot expire or be cleansed.</p>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title"><b>😈 Evildoer</b></span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="😈_Evildoer">😈 Evildoer</h3></div>
+<p><b>Effect</b>:<br>
+Permanent Evil alignment, chosen at the Cathedral from World Level 6. Ordinary NPC shop purchases cost twice as much, and Treasure Hoarders do not steal your Silver on defeat. Unlocks Evil Unique Skills and Evil quest branches. Cannot expire or be cleansed.</p>
+</div>
+</td>
+</tr>
+</table></div></div><div class="catlinks">Categories: <a href="Category-Main.html">Main</a></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Effects";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

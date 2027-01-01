@@ -111,7 +111,7 @@
           "label": "Here. Ten Slime Concentrate",
           "next": "Here__Ten_Slime_Concentrate",
           "best": true,
-          "itemReq": "Need 10x[img:../Textures/Items/Slime%20Concentrate_icon.webp]'''Slime Concentrate'''"
+          "itemReq": "Need 10x[img:../Textures/Items/Slime%20Concentrate_icon.webp]'''[[Slime Concentrate]]'''"
         },
         {
           "label": "Not yet. Still working on it",
@@ -151,7 +151,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "10x [img:../Textures/Items/Slime%20Concentrate_icon.webp]'''Slime Concentrate'''",
+          "text": "10x [img:../Textures/Items/Slime%20Concentrate_icon.webp]'''[[Slime Concentrate]]'''",
           "collapsed": false
         }
       ],

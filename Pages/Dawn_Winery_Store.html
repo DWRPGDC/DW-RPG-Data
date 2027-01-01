@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dawn Winery Store – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"><style>/* Template:ShopMenu/styles.css */
+/* maroon backdrop */
+.menu-board {
+  box-sizing: border-box;
+  padding: 12px;
+  background: #4a1020;
+  background: repeating-linear-gradient(90deg, #4a1020 0px, #4a1020 3px, #561828 3px, #561828 6px);
+  border-radius: 6px;
+}
+
+/* cream paper */
+.menu-paper {
+  padding: 8px;
+  background: #f1e3b8;
+  background: radial-gradient(ellipse at 50% 40%, #f8efd2 0%, #efdfae 100%);
+  border-radius: 5px;
+}
+
+/* double gold frame: thick outer line + thin inner line */
+.menu-frame {
+  position: relative;
+  padding: 14px 10px;
+  border: 3px solid #c9a55a;
+}
+.menu-frame::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  right: 5px;
+  bottom: 5px;
+  border: 1px solid #c9a55a;
+}
+
+/* corner diamonds */
+.menu-d {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #c9a55a;
+  transform: rotate(45deg);
+}
+.menu-d1 { top: -5px; left: -5px; }
+.menu-d2 { top: -5px; right: -5px; }
+.menu-d3 { bottom: -5px; left: -5px; }
+.menu-d4 { bottom: -5px; right: -5px; }
+
+/* two columns with a divider line */
+.menu-list {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+}
+.menu-list::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 50%;
+  width: 1px;
+  background: #d2bd8a;
+}
+
+.menuitem {
+  box-sizing: border-box;
+  position: relative;
+  width: 50%;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  font-family: "ZhCN", Georgia, "Palatino Linotype", serif;
+}
+
+.menuitem-icon {
+  flex: none;
+  width: 64px;
+  text-align: center;
+  line-height: 0;
+}
+.menuitem-icon img {
+  max-width: 100%;
+  height: auto;
+}
+
+.menuitem-body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* name ..... price coin */
+.menuitem-head {
+  display: flex;
+  align-items: flex-end;
+  line-height: 1.15;
+}
+.menuitem-name {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #3b2410;
+}
+.menuitem-name a,
+.menuitem-name a:visited { color: #3b2410; }
+
+.menuitem-dots {
+  flex: 1;
+  min-width: 12px;
+  margin: 0 6px 5px;
+  border-bottom: 2px dotted #b9a273;
+}
+
+.menuitem-price {
+  margin-right: 4px;
+  font-size: 1.45em;
+  font-weight: bold;
+  color: #7a1a2a;
+  white-space: nowrap;
+}
+.menuitem-head img {
+  flex: none;
+  margin-bottom: 3px;
+}
+
+.menuitem-desc {
+  margin-top: 2px;
+  font-size: 0.85em;
+  font-weight: bold;
+  line-height: 1.25;
+  color: #8a5a3a;
+}
+
+/* phones: one column */
+@media (max-width: 600px) {
+  .menu-board { padding: 8px; }
+  .menu-paper { padding: 6px; }
+  .menu-frame { padding: 8px 2px; }
+  .menu-frame::before {
+    top: 3px;
+    left: 3px;
+    right: 3px;
+    bottom: 3px;
+  }
+  .menu-list::before { display: none; }
+  .menuitem {
+    width: 100%;
+    min-height: 0;
+    gap: 8px;
+    padding: 8px 8px;
+  }
+  .menuitem-icon { width: 48px; }
+  .menuitem-name { font-size: 1em; }
+  .menuitem-price { font-size: 1.25em; }
+  .menuitem-desc { font-size: 0.78em; }
+}
+/* Template:ShopCard/styles.css */
+/* wooden wall + floor: wrap cards in <div class="shopcard-board"> */
+.shopcard-board {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  padding: 18px 12px 14px;
+  background: #4b2f1b;
+  background: repeating-linear-gradient(90deg, #4b2f1b 0px, #5a3a22 38px, #3f2615 38px, #3f2615 41px);
+  border-bottom: 14px solid #3a332e;
+  border-radius: 6px;
+}
+
+.shopcard {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 132px;
+  font-family: "ZhCN", Georgia, "Palatino Linotype", serif;
+  text-align: center;
+}
+
+/* item sits on the roof, drawn above the crate */
+.shopcard-icon {
+  flex: none;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 52px;
+  margin-bottom: -15px;
+  line-height: 0;
+}
+
+/* slanted roof: narrow at the back, full width at the front */
+.shopcard-rim {
+  flex: none;
+  box-sizing: content-box;
+  width: calc(100% - 24px);
+  height: 0;
+  margin: 0 auto;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-bottom: 16px solid #9a6a38;
+}
+
+/* crate front, stretches to match the tallest card in the row */
+.shopcard-box {
+  flex: 1;
+  display: flex;
+  padding: 12px 6px;
+  background: #b3804a;
+  background: linear-gradient(180deg, #b07c46 0%, #c28c52 100%);
+  border-left: 7px solid #8a5a2c;
+  border-right: 7px solid #8a5a2c;
+}
+
+/* chalkboard sign */
+.shopcard-sign {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 3px 7px;
+  background: #343a3a;
+  border: 3px solid #96642f;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px #262b2b;
+  line-height: 1.2;
+}
+
+/* fixed 2-line name area, text starts at the top */
+.shopcard-name {
+  height: 2.4em;
+  overflow: hidden;
+  font-size: 0.85em;
+  font-weight: bold;
+  color: #f3efe4;
+}
+.shopcard-name a,
+.shopcard-name a:visited { color: #f3efe4; }
+
+/* "Price:" label */
+.shopcard-label {
+  margin-top: 2px;
+  font-size: 0.8em;
+  font-weight: bold;
+  color: #f3efe4;
+}
+
+/* price range + coin, always one line */
+.shopcard-price {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 1.6em;
+  margin-top: 2px;
+  font-size: 1em;
+  font-weight: bold;
+  color: #f3efe4;
+  white-space: nowrap;
+}
+.shopcard-price img { flex: none; }
+
+.shopcard-stock {
+  margin-top: 3px;
+  font-size: 0.72em;
+  font-weight: bold;
+  color: #b9bdb5;
+  white-space: nowrap;
+}
+
+/* phones: 4 cards per row */
+@media (max-width: 600px) {
+  .shopcard-board { gap: 6px; padding: 12px 6px 8px; border-bottom-width: 10px; }
+  .shopcard { width: calc((100% - 18px) / 4); }
+  .shopcard-icon { height: 36px; margin-bottom: -10px; }
+  .shopcard-icon img { width: 36px; height: 36px; }
+  .shopcard-rim {
+    width: calc(100% - 12px);
+    border-left-width: 6px;
+    border-right-width: 6px;
+    border-bottom-width: 10px;
+  }
+  .shopcard-box { padding: 6px 2px; border-width: 0 4px; }
+  .shopcard-sign { padding: 4px 1px 5px; border-width: 2px; }
+  .shopcard-name {
+    height: 3.6em;
+    font-size: 0.6em;
+  }
+  .shopcard-label {
+    font-size: 0.55em;
+    letter-spacing: -0.3px;
+  }
+  .shopcard-price {
+    gap: 2px;
+    font-size: 0.6em;
+    letter-spacing: -0.5px;
+  }
+  .shopcard-price img { width: 10px; height: auto; }
+  .shopcard-stock {
+    font-size: 0.5em;
+    letter-spacing: -0.3px;
+  }
+}
+
+/* ===== black market theme =====
+   wrap cards in <div class="shopcard-board shopcard-board-black">
+   and add theme=black to each {{ShopCard}} */
+.shopcard-board-black {
+  background: #1d1c21;
+  background: repeating-linear-gradient(90deg, #1d1c21 0px, #232227 38px, #17161b 38px, #17161b 41px);
+  border-bottom-color: #2b2830;
+}
+
+.shopcard-black .shopcard-rim {
+  border-bottom-color: #221f27;
+}
+
+.shopcard-black .shopcard-box {
+  background: #514c59;
+  background: linear-gradient(180deg, #514c59 0%, #58535f 100%);
+  border-left-color: #433e4b;
+  border-right-color: #433e4b;
+}
+
+.shopcard-black .shopcard-sign {
+  background: #262529;
+  border-color: #6d6077;
+  box-shadow: inset 0 0 0 2px #1b1a1e;
+}
+
+.shopcard-black .shopcard-stock {
+  color: #b3afba;
+}</style></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="Main_Page.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Dawn Winery Store</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><p>Unlocked through the <a href="../Quests/Dilucs_Hobby.html" title="Diluc's Hobby">Diluc's Hobby</a> quest found in <a href="Locations.html#Dawn_Winery" title="Locations#Dawn_Winery">Dawn Winery</a></p>
+<p><b>Note</b>: Choosing Evil alignment doubles the menu and store prices.</p>
+<div class="mw-heading mw-heading2"><h2 id="Menu">Menu</h2></div>
+<p>The Menu sells food items that grant various buffs, along with one healing dish available for Silver.</p>
+<div class="menu-board"><div class="menu-paper"><div class="menu-frame"><div class="menu-d menu-d1"></div><div class="menu-d menu-d2"></div><div class="menu-d menu-d3"></div><div class="menu-d menu-d4"></div><div class="menu-list">
+<div class="menuitem">
+<div class="menuitem-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/2/2a/Item_Radish_Veggie_Soup.webp" alt="Item Radish Veggie Soup.webp" width="64" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="menuitem-body">
+<div class="menuitem-head"><span class="menuitem-name"><a class="new" title="Radish Veggie Soup (page does not exist)">Radish Veggie Soup</a></span><span class="menuitem-dots"></span><span class="menuitem-price" style="color:#7a1a2a;">200</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="menuitem-desc">Haste: 50% shorter action cooldowns for 2h; 3 uses/week</div>
+</div>
+</div>
+<div class="menuitem">
+<div class="menuitem-icon"><span typeof="mw:File"><a href="Barbatos_Ratatouille.html" title="Barbatos Ratatouille"><img src="https://static.wikitide.net/dawnwineryrpgwiki/d/d8/Item_Barbatos_Ratatouille.webp" alt="Item Barbatos Ratatouille.webp" width="64" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="menuitem-body">
+<div class="menuitem-head"><span class="menuitem-name"><a href="Barbatos_Ratatouille.html" title="Barbatos Ratatouille">Barbatos Ratatouille</a></span><span class="menuitem-dots"></span><span class="menuitem-price" style="color:#7a1a2a;">30</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="menuitem-desc">+5 ATK for 30m</div>
+</div>
+</div>
+<div class="menuitem">
+<div class="menuitem-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/ee/Item_Goulash.webp" alt="Item Goulash.webp" width="64" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="menuitem-body">
+<div class="menuitem-head"><span class="menuitem-name"><a class="new" title="Goulash (page does not exist)">Goulash</a></span><span class="menuitem-dots"></span><span class="menuitem-price" style="color:#7a1a2a;">1000</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="menuitem-desc">Speed up the current ongoing Anvil time by 35%; 2 uses/week</div>
+</div>
+</div>
+<div class="menuitem">
+<div class="menuitem-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/0/07/Item_A_Jug_of_Wine.webp" alt="Item A Jug of Wine.webp" width="64" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="menuitem-body">
+<div class="menuitem-head"><span class="menuitem-name"><a class="new" title="A Jug of Wine (page does not exist)">A Jug of Wine</a></span><span class="menuitem-dots"></span><span class="menuitem-price" style="color:#7a1a2a;">100</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="menuitem-desc">Tipsy: +5% ATK, 20% slower travel for 3h</div>
+</div>
+</div>
+<div class="menuitem">
+<div class="menuitem-icon"><span typeof="mw:File"><a href="Moon_Pie.html" title="Moon Pie"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/3d/Item_Moon_Pie.webp" alt="Item Moon Pie.webp" width="64" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="menuitem-body">
+<div class="menuitem-head"><span class="menuitem-name"><a href="Moon_Pie.html" title="Moon Pie">Moon Pie</a></span><span class="menuitem-dots"></span><span class="menuitem-price" style="color:#7a1a2a;">75</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="menuitem-desc">+10% Crit Rate for 10m</div>
+</div>
+</div>
+<div class="menuitem">
+<div class="menuitem-icon"><span typeof="mw:File"><a href="Mushroom_Pizza.html" title="Mushroom Pizza"><img src="https://static.wikitide.net/dawnwineryrpgwiki/0/0b/Item_Mushroom_Pizza.webp" alt="Item Mushroom Pizza.webp" width="64" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="menuitem-body">
+<div class="menuitem-head"><span class="menuitem-name"><a href="Mushroom_Pizza.html" title="Mushroom Pizza">Mushroom Pizza</a></span><span class="menuitem-dots"></span><span class="menuitem-price" style="color:#7a1a2a;">50</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="menuitem-desc">Restores 20% HP</div>
+</div>
+</div>
+<div class="menuitem">
+<div class="menuitem-icon"><span typeof="mw:File"><a href="Cream_Stew.html" title="Cream Stew"><img src="https://static.wikitide.net/dawnwineryrpgwiki/a/aa/Item_Cream_Stew.webp" alt="Item Cream Stew.webp" width="64" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="menuitem-body">
+<div class="menuitem-head"><span class="menuitem-name"><a href="Cream_Stew.html" title="Cream Stew">Cream Stew</a></span><span class="menuitem-dots"></span><span class="menuitem-price" style="color:#7a1a2a;">100</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="menuitem-desc">+50 Max HP for 30m</div>
+</div>
+</div>
+<div class="menuitem">
+<div class="menuitem-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/5/5d/Item_Mondstadt_Grilled_Fish.webp" alt="Item Mondstadt Grilled Fish.webp" width="64" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="menuitem-body">
+<div class="menuitem-head"><span class="menuitem-name"><a class="new" title="Mondstadt Grilled Fish (page does not exist)">Mondstadt Grilled Fish</a></span><span class="menuitem-dots"></span><span class="menuitem-price" style="color:#7a1a2a;">50</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="menuitem-desc">Restores 15% HP, removes Poisoned, Bad Omen and Fear</div>
+</div>
+</div>
+<div class="menuitem">
+<div class="menuitem-icon"><span typeof="mw:File"><a href="Calla_Lily_Seafood_Soup.html" title="Calla Lily Seafood Soup"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/14/Item_Calla_Lily_Seafood_Soup.webp" alt="Item Calla Lily Seafood Soup.webp" width="64" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="menuitem-body">
+<div class="menuitem-head"><span class="menuitem-name"><a href="Calla_Lily_Seafood_Soup.html" title="Calla Lily Seafood Soup">Calla Lily Seafood Soup</a></span><span class="menuitem-dots"></span><span class="menuitem-price" style="color:#7a1a2a;">80</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="menuitem-desc">+10% DEF Rate for 30m</div>
+</div>
+</div>
+</div></div></div></div>
+<br>
+<div class="mw-heading mw-heading2"><h2 id="Store">Store</h2></div>
+<p>The Store sells various items for Silver, offering 3 at a time. Offers reset daily at <span class="local-time" data-utc="07:00+07:00" data-tz="0">7:00 AM (UTC+07)</span> (converted to your local timezone).</p>
+<p><b><big>List of items and their price range:</big></b><sup class="reference" id="cite_ref-1-0"><a href="#cite_note-1">[1]</a></sup></p>
+<div class="shopcard-board">
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><a href="Slime_Condensate.html" title="Slime Condensate"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/1a/Slime_Condensate_icon.png" alt="Slime Condensate icon.png" width="52" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a href="Slime_Condensate.html" title="Slime Condensate">Slime Condensate</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>4–10</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 20–50</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><a href="Slime_Secretions.html" title="Slime Secretions"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/ff/Slime_Secretions_icon.webp" alt="Slime Secretions icon.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a href="Slime_Secretions.html" title="Slime Secretions">Slime Secretions</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>8–14</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 15–35</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><a href="Slime_Concentrate.html" title="Slime Concentrate"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/3e/Slime_Concentrate_icon.webp" alt="Slime Concentrate icon.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a href="Slime_Concentrate.html" title="Slime Concentrate">Slime Concentrate</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>10–18</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 10–25</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><a href="Damaged_Mask.html" title="Damaged Mask"><img src="https://static.wikitide.net/dawnwineryrpgwiki/5/5d/Damaged_Mask_icon.png" alt="Damaged Mask icon.png" width="52" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a href="Damaged_Mask.html" title="Damaged Mask">Damaged Mask</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>2–8</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 30–60</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/4/4f/Stained_Mask_icon.png" alt="Stained Mask icon.png" width="52" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a class="new" title="Stained Mask (page does not exist)">Stained Mask</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>6–14</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 12–30</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/3c/Ominous_Mask_icon.png" alt="Ominous Mask icon.png" width="52" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a class="new" title="Ominous Mask (page does not exist)">Ominous Mask</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>8–16</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 10–25</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/eb/Heavy_Horn_icon.png" alt="Heavy Horn icon.png" width="52" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a class="new" title="Heavy Horn (page does not exist)">Heavy Horn</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>6–12</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 15–40</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/fa/Black_Bronze_Horn_icon.webp" alt="Black Bronze Horn icon.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a class="new" title="Black Bronze Horn (page does not exist)">Black Bronze Horn</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>10–20</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 10–30</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/be/Treasure_Hoarder_Insignia_icon.webp" alt="Treasure Hoarder Insignia icon.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a class="new" title="Treasure Hoarder Insignia (page does not exist)">Treasure Hoarder Insignia</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>4–10</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 20–50</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/1d/Silver_Raven_Insignia_icon.webp" alt="Silver Raven Insignia icon.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a class="new" title="Silver Raven Insignia (page does not exist)">Silver Raven Insignia</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>8–16</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 15–35</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/6/60/Item_Chaos_Device.webp" alt="Item Chaos Device.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a class="new" title="Chaos Device (page does not exist)">Chaos Device</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>4–10</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 20–50</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/6/6a/Item_Chaos_Circuit.webp" alt="Item Chaos Circuit.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a class="new" title="Chaos Circuit (page does not exist)">Chaos Circuit</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>8–16</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 15–35</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/7/73/Hunter%27s_Sacrificial_Knife_icon.webp" alt="Hunter's Sacrificial Knife icon.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a class="new" title="Hunter's Sacrificial Knife (page does not exist)">Hunter's Sacrificial Knife</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>6–12</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 15–40</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/6/6a/Agent%27s_Sacrificial_Knife_icon.webp" alt="Agent's Sacrificial Knife icon.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a class="new" title="Agent's Sacrificial Knife (page does not exist)">Agent's Sacrificial Knife</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>10–20</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 10–30</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/d/de/Dismal_Prism_icon.webp" alt="Dismal Prism icon.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a class="new" title="Dismal Prism (page does not exist)">Dismal Prism</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>6–12</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 15–40</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/10/Crystal_Prism_icon.webp" alt="Crystal Prism icon.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a class="new" title="Crystal Prism (page does not exist)">Crystal Prism</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>10–20</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 10–30</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/16/Item_Whopperflower_Nectar.webp" alt="Item Whopperflower Nectar.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a class="new" title="Whopperflower Nectar (page does not exist)">Whopperflower Nectar</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>6–12</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 15–40</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/eb/Item_Shimmering_Nectar.webp" alt="Item Shimmering Nectar.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a class="new" title="Shimmering Nectar (page does not exist)">Shimmering Nectar</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>10–20</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 10–30</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Item_Dormant_Fungal_Nucleus.webp" alt="Item Dormant Fungal Nucleus.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a class="new" title="Dormant Fungal Nucleus (page does not exist)">Dormant Fungal Nucleus</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>10–10</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 15–15</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/4/4d/Item_Robust_Fungal_Nucleus.webp" alt="Item Robust Fungal Nucleus.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a class="new" title="Robust Fungal Nucleus (page does not exist)">Robust Fungal Nucleus</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>18–22</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 18–25</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/9/92/Item_Kageuchi_Handguard.webp" alt="Item Kageuchi Handguard.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a class="new" title="Kageuchi Handguard (page does not exist)">Kageuchi Handguard</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>10–12</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 27–34</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/36/Item_Trimmed_Red_Silk.webp" alt="Item Trimmed Red Silk.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a class="new" title="Trimmed Red Silk (page does not exist)">Trimmed Red Silk</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>14–14</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 27–27</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/4/47/Item_Rich_Red_Brocade.webp" alt="Item Rich Red Brocade.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a class="new" title="Rich Red Brocade (page does not exist)">Rich Red Brocade</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>16–20</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 14–25</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><a href="Calla_Lily.html" title="Calla Lily"><img src="https://static.wikitide.net/dawnwineryrpgwiki/7/77/Item_Calla_Lily.webp" alt="Item Calla Lily.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a href="Calla_Lily.html" title="Calla Lily">Calla Lily</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>4–10</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 20–45</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><a href="Cecilia.html" title="Cecilia"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/e3/Cecilia_icon.webp" alt="Cecilia icon.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a href="Cecilia.html" title="Cecilia">Cecilia</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>4–5</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 20–45</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><a href="Small_Lamp_Grass.html" title="Small Lamp Grass"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/f5/Small_Lamp_Grass_icon.png" alt="Small Lamp Grass icon.png" width="52" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a href="Small_Lamp_Grass.html" title="Small Lamp Grass">Small Lamp Grass</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>4–10</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 20–45</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><a href="Valberry.html" title="Valberry"><img src="https://static.wikitide.net/dawnwineryrpgwiki/5/5c/Valberry_icon.webp" alt="Valberry icon.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a href="Valberry.html" title="Valberry">Valberry</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>4–10</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 20–45</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><a href="Windwheel_Aster.html" title="Windwheel Aster"><img src="https://static.wikitide.net/dawnwineryrpgwiki/d/dd/Windwheel_Aster_icon.png" alt="Windwheel Aster icon.png" width="52" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a href="Windwheel_Aster.html" title="Windwheel Aster">Windwheel Aster</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>4–5</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 20–45</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><a href="Wolfhook.html" title="Wolfhook"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/fb/Wolfhook_icon.webp" alt="Wolfhook icon.webp" width="52" class="mw-file-element" loading="lazy" decoding="async"></a></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a href="Wolfhook.html" title="Wolfhook">Wolfhook</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>4–10</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 20–45</div>
+</div></div>
+</div>
+<div class="shopcard shopcard-default">
+<div class="shopcard-icon"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b7/Iron_Chunk_icon.png" alt="Iron Chunk icon.png" width="52" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-rim"></div>
+<div class="shopcard-box"><div class="shopcard-sign">
+<div class="shopcard-name"><a class="new" title="Iron Chunk (page does not exist)">Iron Chunk</a></div>
+<div class="shopcard-label">Price:</div>
+<div class="shopcard-price"><span>6–14</span><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="18" class="mw-file-element" loading="lazy" decoding="async"></span></div>
+<div class="shopcard-stock">Stock: 15–40</div>
+</div></div>
+</div>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ol class="references"><li id="cite_note-1"><a href="#cite_ref-1-0">↑</a> Data compiled from all Dawn Winery Store messages up until 26 Oct 2026.</li></ol></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Dawn Winery Store";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

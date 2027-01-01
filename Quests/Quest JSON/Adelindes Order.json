@@ -143,7 +143,7 @@
           "label": "Got em all!",
           "next": "got_em_all",
           "best": true,
-          "itemReq": "Need 12x[img:../Textures/Items/Item_Sweet_Flower.webp]'''Sweet Flower''', 8x[img:../Textures/Items/Item_Calla_Lily.webp]'''Calla Lily''', 5x[img:../Textures/Items/Cecilia_icon.webp]'''Cecilia''', 8x[img:../Textures/Items/Windwheel%20Aster_icon.png]'''Windwheel Aster''', 8x[img:../Textures/Items/Small%20Lamp%20Grass_icon.png]'''Small Lamp Grass'''"
+          "itemReq": "Need 12x[img:../Textures/Items/Item_Sweet_Flower.webp]'''[[Sweet Flower]]''', 8x[img:../Textures/Items/Item_Calla_Lily.webp]'''[[Calla Lily]]''', 5x[img:../Textures/Items/Cecilia_icon.webp]'''[[Cecilia]]''', 8x[img:../Textures/Items/Windwheel%20Aster_icon.png]'''[[Windwheel Aster]]''', 8x[img:../Textures/Items/Small%20Lamp%20Grass_icon.png]'''[[Small Lamp Grass]]'''"
         },
         {
           "label": "Still working on it",
@@ -183,7 +183,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "12x [img:../Textures/Items/Item_Sweet_Flower.webp]'''Sweet Flower'''\n8x [img:../Textures/Items/Item_Calla_Lily.webp]'''Calla Lily'''\n5x [img:../Textures/Items/Cecilia_icon.webp]'''Cecilia'''\n8x [img:../Textures/Items/Windwheel%20Aster_icon.png]'''Windwheel Aster'''\n8x [img:../Textures/Items/Small%20Lamp%20Grass_icon.png]'''Small Lamp Grass'''",
+          "text": "12x [img:../Textures/Items/Item_Sweet_Flower.webp]'''[[Sweet Flower]]'''\n8x [img:../Textures/Items/Item_Calla_Lily.webp]'''[[Calla Lily]]'''\n5x [img:../Textures/Items/Cecilia_icon.webp]'''[[Cecilia]]'''\n8x [img:../Textures/Items/Windwheel%20Aster_icon.png]'''[[Windwheel Aster]]'''\n8x [img:../Textures/Items/Small%20Lamp%20Grass_icon.png]'''[[Small Lamp Grass]]'''",
           "collapsed": false
         }
       ],

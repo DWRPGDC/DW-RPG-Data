@@ -111,7 +111,7 @@
           "label": "Twenty Chaos Devices, as requested",
           "next": "Twenty_Chaos_Devices__as_requested",
           "best": true,
-          "itemReq": "Need 20x[img:../Textures/Items/Item_Chaos_Device.webp]'''Chaos Device'''"
+          "itemReq": "Need 20x[img:../Textures/Items/Item_Chaos_Device.webp]'''[[Chaos Device]]'''"
         },
         {
           "label": "Still hunting Ruin Guards",
@@ -151,7 +151,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "20x [img:../Textures/Items/Item_Chaos_Device.webp]'''Chaos Device'''",
+          "text": "20x [img:../Textures/Items/Item_Chaos_Device.webp]'''[[Chaos Device]]'''",
           "collapsed": false
         },
         {
@@ -270,7 +270,7 @@
           "label": "Ten Chaos Circuits, as you need",
           "next": "Ten_Chaos_Circuits__as_you_need_",
           "best": true,
-          "itemReq": "Need 10x[img:../Textures/Items/Item_Chaos_Circuit.webp]'''Chaos Circuit'''"
+          "itemReq": "Need 10x[img:../Textures/Items/Item_Chaos_Circuit.webp]'''[[Chaos Circuit]]'''"
         },
         {
           "label": "Still stripping them from Ruin Guards",
@@ -310,7 +310,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "10x [img:../Textures/Items/Item_Chaos_Circuit.webp]'''Chaos Circuit'''",
+          "text": "10x [img:../Textures/Items/Item_Chaos_Circuit.webp]'''[[Chaos Circuit]]'''",
           "collapsed": false
         },
         {

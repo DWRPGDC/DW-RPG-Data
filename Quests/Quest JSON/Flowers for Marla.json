@@ -72,7 +72,7 @@
       "dialogues": [
         {
           "speaker": "📦 Obtained",
-          "text": "1x [img:../Textures/Items/Item_Sweet_Flower.webp]'''Golden Poppy'''",
+          "text": "1x [img:../Textures/Items/Item Little Dried Flower.webp]'''[[Golden Poppy]]'''",
           "collapsed": false
         },
         {
@@ -200,7 +200,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "1x [img:../Textures/Items/Item_Sweet_Flower.webp]'''Golden Poppy'''",
+          "text": "1x [img:../Textures/Items/Item Little Dried Flower.webp]'''[[Golden Poppy]]'''",
           "collapsed": false
         }
       ],
@@ -285,7 +285,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "1x [img:../Textures/Items/Item_Sweet_Flower.webp]'''Golden Poppy'''",
+          "text": "1x [img:../Textures/Items/Item Little Dried Flower.webp]'''[[Golden Poppy]]'''",
           "collapsed": false
         }
       ],
@@ -327,7 +327,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "1x [img:../Textures/Items/Item_Sweet_Flower.webp]'''Golden Poppy'''",
+          "text": "1x [img:../Textures/Items/Item Little Dried Flower.webp]'''[[Golden Poppy]]'''",
           "collapsed": false
         }
       ],

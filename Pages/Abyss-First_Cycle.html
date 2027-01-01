@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Abyss/First Cycle – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"><style>/* Template:Notice box/styles.css */
+/* Template:Notice box/styles.css. Loaded automatically by Template:Notice box. */
+
+.nbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 10px 0 18px;
+  padding: 12px 16px;
+  border: 1px solid #cfd9e3;
+  border-left-width: 4px;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  color: #1f2937;
+  font-size: 0.95em;
+  line-height: 1.5;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.nbox-icon {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background-color: #3b82f6;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 26px;
+  text-align: center;
+}
+.nbox-icon::before { content: "i"; }
+
+.nbox-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.nbox-title {
+  margin-bottom: 2px;
+  font-size: 1.05em;
+  font-weight: 700;
+}
+
+/* types: use {{Notice box|type=...}} */
+.nbox-info {
+  border-color: #bfdbfe;
+  border-left-color: #3b82f6;
+  background-color: #eff6ff;
+}
+
+.nbox-stub {
+  border-color: #fde68a;
+  border-left-color: #f59e0b;
+  background-color: #fffbeb;
+}
+.nbox-stub .nbox-icon { background-color: #f59e0b; }
+.nbox-stub .nbox-icon::before { content: "\270E"; }
+
+.nbox-warning {
+  border-color: #fecaca;
+  border-left-color: #ef4444;
+  background-color: #fef2f2;
+}
+.nbox-warning .nbox-icon { background-color: #ef4444; }
+.nbox-warning .nbox-icon::before { content: "!"; }
+
+.nbox-ended {
+  border-color: #cfd9e3;
+  border-left-color: #64748b;
+  background-color: #f1f5f9;
+}
+.nbox-ended .nbox-icon { background-color: #64748b; }
+.nbox-ended .nbox-icon::before { content: "\2713"; }
+
+/* collapsible option: collapsible=yes / collapsed=yes */
+.nbox-body .mw-collapsible-toggle {
+  float: right;
+  margin-left: 12px;
+  font-size: 0.85em;
+  font-weight: 400;
+}
+.nbox-body.mw-collapsible .nbox-title { margin-bottom: 0; }
+.nbox-body.mw-collapsible .mw-collapsible-content { margin-top: 4px; }
+
+/* extra types */
+
+.nbox-abandoned {
+  border-color: #d6c7b8;
+  border-left-color: #8b5e3c;
+  background-color: #f7f1ea;
+}
+.nbox-abandoned .nbox-icon { background-color: #8b5e3c; }
+.nbox-abandoned .nbox-icon::before { content: "\231B\FE0E"; }
+
+.nbox-note {
+  border-color: #ddd6fe;
+  border-left-color: #8b5cf6;
+  background-color: #f5f3ff;
+}
+.nbox-note .nbox-icon { background-color: #8b5cf6; }
+.nbox-note .nbox-icon::before { content: "\2712\FE0E"; }
+
+.nbox-tip {
+  border-color: #99f6e4;
+  border-left-color: #0d9488;
+  background-color: #f0fdfa;
+}
+.nbox-tip .nbox-icon { background-color: #0d9488; }
+.nbox-tip .nbox-icon::before { content: "\2605"; }
+
+.nbox-success {
+  border-color: #bbf7d0;
+  border-left-color: #16a34a;
+  background-color: #f0fdf4;
+}
+.nbox-success .nbox-icon { background-color: #16a34a; }
+.nbox-success .nbox-icon::before { content: "\2714\FE0E"; }
+
+.nbox-question {
+  border-color: #a5f3fc;
+  border-left-color: #0891b2;
+  background-color: #ecfeff;
+}
+.nbox-question .nbox-icon { background-color: #0891b2; }
+.nbox-question .nbox-icon::before { content: "?"; }
+
+.nbox-event {
+  border-color: #fbcfe8;
+  border-left-color: #db2777;
+  background-color: #fdf2f8;
+}
+.nbox-event .nbox-icon { background-color: #db2777; }
+.nbox-event .nbox-icon::before { content: "\2691\FE0E"; }
+
+.nbox-spoiler {
+  border-color: #c7d2fe;
+  border-left-color: #3730a3;
+  background-color: #eef2ff;
+}
+.nbox-spoiler .nbox-icon { background-color: #3730a3; }
+.nbox-spoiler .nbox-icon::before { content: "\25C9"; }
+
+.nbox-danger {
+  border-color: #fca5a5;
+  border-left-color: #991b1b;
+  background-color: #fee2e2;
+}
+.nbox-danger .nbox-icon { background-color: #991b1b; }
+.nbox-danger .nbox-icon::before { content: "\2716\FE0E"; }
+
+/* custom icon: |icon= */
+.nbox .nbox-icon.nbox-icon-custom { background-color: transparent; color: inherit; font-size: 20px; }
+.nbox .nbox-icon.nbox-icon-custom::before { content: none; }
+/* Template:CBtop/styles.css */
+.cb-box {
+    display: table;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 260px;
+    max-width: 100%;
+    margin: .6em 0;
+    background: #fff;
+    border: 1px solid #d0d7de;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+}
+.cb-box > tbody > tr:first-child > th {
+    padding: .6em .9em;
+    text-align: left;
+    font-weight: 600;
+    color: #202122;
+    border-radius: 11px 11px 0 0;
+}
+.cb-box.mw-collapsed > tbody > tr:first-child > th {
+    border-radius: 11px;
+}
+.cb-title {
+    margin-right: 1.2em;
+    font-size: 105%;
+}
+.cb-box > tbody > tr > td {
+    border-top: 1px solid #e3e7eb;
+    border-radius: 0 0 11px 11px;
+}
+.cb-box .mw-collapsible-toggle {
+    float: right;
+    margin-left: 1em;
+    padding: 1px 12px;
+    font-size: 80%;
+    font-weight: normal;
+    background: rgba(255, 255, 255, .75);
+    border: 1px solid rgba(0, 0, 0, .15);
+    border-radius: 999px;
+}
+.cb-box .mw-collapsible-toggle:before,
+.cb-box .mw-collapsible-toggle:after,
+.cb-box .mw-collapsible-toggle a:before,
+.cb-box .mw-collapsible-toggle a:after {
+    content: none;
+}
+
+/* Scroll container: wide tables scroll inside the box */
+.cb-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+/* Remove gap under header */
+.cb-box > tbody > tr > td > :first-child,
+.cb-scroll > :first-child {
+    margin-top: 0;
+}
+.cb-scroll > p:empty {
+    display: none;
+}
+.cb-scroll > p:first-child > br:only-child {
+    display: none;
+}
+
+.cb-thumb {
+    float: right;
+    margin: 0 0 .4em .8em;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.cb-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cb-thumb + *,
+.cb-thumb + * > :first-child,
+.cb-thumb + * > :first-child > :first-child {
+    margin-top: 0;
+}</style></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="Main_Page.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Abyss/First Cycle</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><div class="nbox nbox-ended"><div class="nbox-icon "></div><div class="nbox-body  "><div class="nbox-title">Cycle ended</div><div class="nbox-text ">This page covers the Abyss' First Cycle, now concluded. Since this cycle is closed, the data here is final (and may be incomplete).</div></div></div>
+<p>Abyss information as of the First Cycle's release date on <span class="local-time" data-utc="2026-07-06T02:50:00Z" data-tz="0">July 6, 2026 at 9:50 AM</span> (<span class="local-time" data-utc="2026-07-06T02:50:00Z" data-tz="0" data-style="R">3 weeks ago</span>) (converted to your local timezone).</p>
+<p>Completing any chamber will have a chance to additionally get <a href="Dark_Iron_Sword.html" title="Dark Iron Sword">Dark Iron Sword</a>, <a href="Pocket_Grimoire.html" title="Pocket Grimoire">Pocket Grimoire</a>, <a href="Halberd.html" title="Halberd">Halberd</a>, <a href="Alley_Hunter.html" title="Alley Hunter">Alley Hunter</a>, and/or <a href="Amenoma_Kageuchi.html" title="Amenoma Kageuchi">Amenoma Kageuchi</a>.</p>
+<p>Failing the battle will put you on a 3-hour cooldown.</p>
+<p><b>Abyssal Pressure</b> reduces the damage you deal by an equal percentage (2% Pressure = -2% damage).</p>
+<nav class="toc" id="toc"><details open><summary>Contents</summary><ul><li style="margin-left:0em"><a href="#Floor_1">Floor 1</a></li><li style="margin-left:1em"><a href="#Floor_1-1">Floor 1-1</a></li><li style="margin-left:1em"><a href="#Floor_1-2">Floor 1-2</a></li><li style="margin-left:1em"><a href="#Floor_1-3">Floor 1-3</a></li><li style="margin-left:0em"><a href="#Floor_2">Floor 2</a></li><li style="margin-left:1em"><a href="#Floor_2-1">Floor 2-1</a></li><li style="margin-left:1em"><a href="#Floor_2-2">Floor 2-2</a></li><li style="margin-left:1em"><a href="#Floor_2-3">Floor 2-3</a></li><li style="margin-left:0em"><a href="#Floor_3">Floor 3</a></li><li style="margin-left:1em"><a href="#Floor_3-1">Floor 3-1</a></li><li style="margin-left:1em"><a href="#Floor_3-2">Floor 3-2</a></li><li style="margin-left:1em"><a href="#Floor_3-3">Floor 3-3</a></li><li style="margin-left:0em"><a href="#Floor_4">Floor 4</a></li><li style="margin-left:1em"><a href="#Floor_4-1">Floor 4-1</a></li><li style="margin-left:1em"><a href="#Floor_4-2">Floor 4-2</a></li><li style="margin-left:1em"><a href="#Floor_4-3">Floor 4-3</a></li><li style="margin-left:0em"><a href="#Floor_5">Floor 5</a></li><li style="margin-left:1em"><a href="#Floor_5-1">Floor 5-1</a></li><li style="margin-left:1em"><a href="#Floor_5-2">Floor 5-2</a></li><li style="margin-left:1em"><a href="#Floor_5-3">Floor 5-3</a></li><li style="margin-left:0em"><a href="#Floor_6">Floor 6</a></li><li style="margin-left:1em"><a href="#Floor_6-1">Floor 6-1</a></li><li style="margin-left:1em"><a href="#Floor_6-2">Floor 6-2</a></li><li style="margin-left:1em"><a href="#Floor_6-3">Floor 6-3</a></li><li style="margin-left:0em"><a href="#Floor_7">Floor 7</a></li><li style="margin-left:1em"><a href="#Floor_7-1">Floor 7-1</a></li><li style="margin-left:1em"><a href="#Floor_7-2">Floor 7-2</a></li><li style="margin-left:1em"><a href="#Floor_7-3">Floor 7-3</a></li><li style="margin-left:0em"><a href="#Floor_8">Floor 8</a></li><li style="margin-left:1em"><a href="#Floor_8-1">Floor 8-1</a></li><li style="margin-left:1em"><a href="#Floor_8-2">Floor 8-2</a></li><li style="margin-left:1em"><a href="#Floor_8-3">Floor 8-3</a></li><li style="margin-left:0em"><a href="#Floor_9">Floor 9</a></li><li style="margin-left:1em"><a href="#Floor_9-1">Floor 9-1</a></li><li style="margin-left:1em"><a href="#Floor_9-2">Floor 9-2</a></li><li style="margin-left:1em"><a href="#Floor_9-3">Floor 9-3</a></li><li style="margin-left:0em"><a href="#Floor_10">Floor 10</a></li><li style="margin-left:1em"><a href="#Floor_10-1">Floor 10-1</a></li><li style="margin-left:1em"><a href="#Floor_10-2">Floor 10-2</a></li><li style="margin-left:1em"><a href="#Floor_10-3">Floor 10-3</a></li><li style="margin-left:0em"><a href="#Floor_11">Floor 11</a></li><li style="margin-left:1em"><a href="#Floor_11-1">Floor 11-1</a></li><li style="margin-left:1em"><a href="#Floor_11-2">Floor 11-2</a></li><li style="margin-left:1em"><a href="#Floor_11-3">Floor 11-3</a></li></ul></details></nav><div class="mw-heading mw-heading2"><h2 id="Floor_1">Floor 1</h2></div>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title">Abyss Floor 1-1 to 1-3</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="Floor_1-1">Floor 1-1</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 1<br>
+<b>Enemies</b>: 1x <a href="Anemo_Slime.html" title="Anemo Slime">Anemo Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>25 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_1-2">Floor 1-2</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 1<br>
+<b>Enemies</b>: 1x <a href="Pyro_Slime.html" title="Pyro Slime">Pyro Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>25 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_1-3">Floor 1-3</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 1<br>
+<b>Enemies</b>: 1x <a href="Hilichurl.html" title="Hilichurl">Hilichurl</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>25 Mora, 1x <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Domain_Reliquary_-_Tier_III.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/38/Item_Domain_Reliquary_-_Tier_III.webp" alt="Item Domain Reliquary - Tier III.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Domain_Reliquary.html" title="Domain Reliquary">Domain Reliquary</a></p>
+</div>
+</td>
+</tr>
+</table>
+<br>
+<hr>
+<div class="mw-heading mw-heading2"><h2 id="Floor_2">Floor 2</h2></div>
+<p><b>Abyssal Pressure</b>: 2%</p>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title">Abyss Floor 2-1 to 2-3</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="Floor_2-1">Floor 2-1</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 1<br>
+<b>Enemies</b>: 1x <a href="Anemo_Slime.html" title="Anemo Slime">Anemo Slime</a>, 1x <a href="Cryo_Slime.html" title="Cryo Slime">Cryo Slime</a>, 1x <a href="Pyro_Slime.html" title="Pyro Slime">Pyro Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>50 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_2-2">Floor 2-2</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 1<br>
+<b>Enemies</b>: 2x <a href="Hilichurl.html" title="Hilichurl">Hilichurl</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>50 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_2-3">Floor 2-3</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 1<br>
+<b>Enemies</b>: 1x <a href="Hilichurl.html" title="Hilichurl">Hilichurl</a>, 2x <a href="Anemo_Slime.html" title="Anemo Slime">Anemo Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>50 Mora, 1x <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Domain_Reliquary_-_Tier_III.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/38/Item_Domain_Reliquary_-_Tier_III.webp" alt="Item Domain Reliquary - Tier III.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Domain_Reliquary.html" title="Domain Reliquary">Domain Reliquary</a></p>
+</div>
+</td>
+</tr>
+</table>
+<br>
+<hr>
+<div class="mw-heading mw-heading2"><h2 id="Floor_3">Floor 3</h2></div>
+<p><b>Abyssal Pressure</b>: 4%</p>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title">Abyss Floor 3-1 to 3-3</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="Floor_3-1">Floor 3-1</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 2<br>
+<b>Enemies</b>: 1x <a href="Anemo_Slime.html" title="Anemo Slime">Anemo Slime</a>, 1x <a href="Cryo_Slime.html" title="Cryo Slime">Cryo Slime</a>, 1x <a href="Pyro_Slime.html" title="Pyro Slime">Pyro Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>75 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_3-2">Floor 3-2</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 2<br>
+<b>Enemies</b>: 2x <a href="Hilichurl.html" title="Hilichurl">Hilichurl</a>, 1x <a href="Pyro_Slime.html" title="Pyro Slime">Pyro Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>75 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_3-3">Floor 3-3</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 2<br>
+<b>Enemies</b>: 1x <a href="Hilichurl_Berserker.html" title="Hilichurl Berserker">Hilichurl Berserker</a>, 1x <a href="Electro_Slime.html" title="Electro Slime">Electro Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>75 Mora, 1x <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Domain_Reliquary_-_Tier_III.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/38/Item_Domain_Reliquary_-_Tier_III.webp" alt="Item Domain Reliquary - Tier III.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Domain_Reliquary.html" title="Domain Reliquary">Domain Reliquary</a></p>
+</div>
+</td>
+</tr>
+</table>
+<br>
+<hr>
+<div class="mw-heading mw-heading2"><h2 id="Floor_4">Floor 4</h2></div>
+<p><b>Abyssal Pressure</b>: 6%<br>
+<b>Floor Effect</b>: Leech does not work</p>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title">Abyss Floor 4-1 to 4-3</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="Floor_4-1">Floor 4-1</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 2<br>
+<b>Enemies</b>: 2x <a href="Hydro_Slime.html" title="Hydro Slime">Hydro Slime</a>, 2x <a href="Electro_Slime.html" title="Electro Slime">Electro Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>150 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_4-2">Floor 4-2</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 2<br>
+<b>Enemies</b>: 1x <a href="Cryo_Hilichurl.html" title="Cryo Hilichurl">Cryo Hilichurl</a>, 1x <a href="Hilichurl_Berserker.html" title="Hilichurl Berserker">Hilichurl Berserker</a>, 1x <a href="Pyro_Slime.html" title="Pyro Slime">Pyro Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>150 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_4-3">Floor 4-3</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 2<br>
+<b>Enemies</b>: 1x <a href="Cryo_Hilichurl.html" title="Cryo Hilichurl">Cryo Hilichurl</a>, 1x <a href="Hilichurl_Berserker.html" title="Hilichurl Berserker">Hilichurl Berserker</a>, 2x <a href="Anemo_Slime.html" title="Anemo Slime">Anemo Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>150 Mora, 1x <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Domain_Reliquary_-_Tier_III.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/38/Item_Domain_Reliquary_-_Tier_III.webp" alt="Item Domain Reliquary - Tier III.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Domain_Reliquary.html" title="Domain Reliquary">Domain Reliquary</a></p>
+</div>
+</td>
+</tr>
+</table>
+<br>
+<hr>
+<div class="mw-heading mw-heading2"><h2 id="Floor_5">Floor 5</h2></div>
+<p><b>Abyssal Pressure</b>: 8%<br>
+<b>Floor Effect</b>: Defence does not work</p>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title">Abyss Floor 5-1 to 5-3</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="Floor_5-1">Floor 5-1</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 2<br>
+<b>Enemies</b>: 1x <a href="Hilichurl_Berserker.html" title="Hilichurl Berserker">Hilichurl Berserker</a>, 1x <a href="Cryo_Hilichurl.html" title="Cryo Hilichurl">Cryo Hilichurl</a>, 1x <a href="Hydro_Slime.html" title="Hydro Slime">Hydro Slime</a>, 1x <a href="Electro_Slime.html" title="Electro Slime">Electro Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>200 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_5-2">Floor 5-2</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 2<br>
+<b>Enemies</b>: 1x <a href="Cryo_Hilichurl.html" title="Cryo Hilichurl">Cryo Hilichurl</a>, 2x <a href="Electro_Slime.html" title="Electro Slime">Electro Slime</a>, 1x <a href="Pyro_Slime.html" title="Pyro Slime">Pyro Slime</a>, 1x <a href="Anemo_Slime.html" title="Anemo Slime">Anemo Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>200 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_5-3">Floor 5-3</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 2<br>
+<b>Enemies</b>: 1x <a href="Hilichurl_Berserker.html" title="Hilichurl Berserker">Hilichurl Berserker</a>, 1x <a href="Cryo_Hilichurl.html" title="Cryo Hilichurl">Cryo Hilichurl</a>, 1x <a href="Pyro_Slime.html" title="Pyro Slime">Pyro Slime</a>, 1x <a href="Hydro_Slime.html" title="Hydro Slime">Hydro Slime</a>, 1x <a href="Anemo_Slime.html" title="Anemo Slime">Anemo Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>200 Mora, 1x <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Domain_Reliquary_-_Tier_III.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/38/Item_Domain_Reliquary_-_Tier_III.webp" alt="Item Domain Reliquary - Tier III.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Domain_Reliquary.html" title="Domain Reliquary">Domain Reliquary</a></p>
+</div>
+</td>
+</tr>
+</table>
+<br>
+<hr>
+<div class="mw-heading mw-heading2"><h2 id="Floor_6">Floor 6</h2></div>
+<p><b>Abyssal Pressure</b>: 10%<br>
+<b>Floor Effect</b>: Crits do not work</p>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title">Abyss Floor 6-1 to 6-3</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="Floor_6-1">Floor 6-1</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 3<br>
+<b>Enemies</b>: 5x <a href="Hydro_Slime.html" title="Hydro Slime">Hydro Slime</a>, 1x <a href="Large_Anemo_Slime.html" title="Large Anemo Slime">Large Anemo Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>250 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_6-2">Floor 6-2</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 3<br>
+<b>Enemies</b>: 6x <a href="Geo_Slime.html" title="Geo Slime">Geo Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>250 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_6-3">Floor 6-3</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 3<br>
+<b>Enemies</b>: 4x <a href="Cryo_Samachurl.html" title="Cryo Samachurl">Cryo Samachurl</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>250 Mora, 1x <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Domain_Reliquary_-_Tier_III.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/38/Item_Domain_Reliquary_-_Tier_III.webp" alt="Item Domain Reliquary - Tier III.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Domain_Reliquary.html" title="Domain Reliquary">Domain Reliquary</a></p>
+</div>
+</td>
+</tr>
+</table>
+<br>
+<hr>
+<div class="mw-heading mw-heading2"><h2 id="Floor_7">Floor 7</h2></div>
+<p><b>Abyssal Pressure</b>: 12%<br>
+<b>Floor Effect</b>: Vigilance does not work</p>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title">Abyss Floor 7-1 to 7-3</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="Floor_7-1">Floor 7-1</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 3<br>
+<b>Enemies</b>: 4x <a href="Hilichurl_Berserker.html" title="Hilichurl Berserker">Hilichurl Berserker</a>, 1x <a href="Cryo_Hilichurl.html" title="Cryo Hilichurl">Cryo Hilichurl</a>, 1x <a href="Pyro_Slime.html" title="Pyro Slime">Pyro Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>350 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_7-2">Floor 7-2</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 3<br>
+<b>Enemies</b>: 2x <a href="Anemo_Samachurl.html" title="Anemo Samachurl">Anemo Samachurl</a>, 2x <a href="Cryo_Samachurl.html" title="Cryo Samachurl">Cryo Samachurl</a>, 1x <a href="Large_Anemo_Slime.html" title="Large Anemo Slime">Large Anemo Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>350 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_7-3">Floor 7-3</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 3<br>
+<b>Enemies</b>: 3x <a href="Ruin_Guard.html" title="Ruin Guard">Ruin Guard</a>, 1x <a href="Cryo_Samachurl.html" title="Cryo Samachurl">Cryo Samachurl</a>, 1x <a href="Hilichurl_Berserker.html" title="Hilichurl Berserker">Hilichurl Berserker</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>350 Mora, 1x <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Domain_Reliquary_-_Tier_III.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/38/Item_Domain_Reliquary_-_Tier_III.webp" alt="Item Domain Reliquary - Tier III.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Domain_Reliquary.html" title="Domain Reliquary">Domain Reliquary</a></p>
+</div>
+</td>
+</tr>
+</table>
+<br>
+<hr>
+<div class="mw-heading mw-heading2"><h2 id="Floor_8">Floor 8</h2></div>
+<p><b>Abyssal Pressure</b>: 14%<br>
+<b>Floor Effect</b>: Crits do not work</p>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title">Abyss Floor 8-1 to 8-3</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="Floor_8-1">Floor 8-1</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 3<br>
+<b>Enemies</b>: 2x <a href="Hilichurl.html" title="Hilichurl">Hilichurl</a>, 2x <a href="Large_Anemo_Slime.html" title="Large Anemo Slime">Large Anemo Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>450 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_8-2">Floor 8-2</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 3<br>
+<b>Enemies</b>: 2x <a href="Pyro_Slime.html" title="Pyro Slime">Pyro Slime</a> 2x <a href="Cryo_Slime.html" title="Cryo Slime">Cryo Slime</a>, 1x <a href="Electro_Slime.html" title="Electro Slime">Electro Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>450 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_8-3">Floor 8-3</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 3<br>
+<b>Enemies</b>: 2x <a href="Hilichurl.html" title="Hilichurl">Hilichurl</a>, 1x <a href="Hilichurl_Berserker.html" title="Hilichurl Berserker">Hilichurl Berserker</a>, 2x <a href="Hydro_Slime.html" title="Hydro Slime">Hydro Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>450 Mora, 1x <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Domain_Reliquary_-_Tier_III.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/38/Item_Domain_Reliquary_-_Tier_III.webp" alt="Item Domain Reliquary - Tier III.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Domain_Reliquary.html" title="Domain Reliquary">Domain Reliquary</a></p>
+</div>
+</td>
+</tr>
+</table>
+<br>
+<hr>
+<div class="mw-heading mw-heading2"><h2 id="Floor_9">Floor 9</h2></div>
+<p><b>Abyssal Pressure</b>: 16%<br>
+<b>Floor Effect</b>: Enemies always go first</p>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title">Abyss Floor 9-1 to 9-3</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="Floor_9-1">Floor 9-1</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 4<br>
+<b>Enemies</b>: 5x <a href="Treasure_Hoarder_Crusher.html" title="Treasure Hoarder Crusher">Treasure Hoarder Crusher</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>600 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_9-2">Floor 9-2</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 4<br>
+<b>Enemies</b>: 1x <a href="Ruin_Cruiser.html" title="Ruin Cruiser">Ruin Cruiser</a>, 2x <a href="Anemo_Samachurl.html" title="Anemo Samachurl">Anemo Samachurl</a>, 2x <a href="Large_Pyro_Slime.html" title="Large Pyro Slime">Large Pyro Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>600 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_9-3">Floor 9-3</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 4<br>
+<b>Enemies</b>: 4x <a href="Ruin_Guard.html" title="Ruin Guard">Ruin Guard</a>, 1x <a href="Large_Pyro_Slime.html" title="Large Pyro Slime">Large Pyro Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>600 Mora, 1x <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Domain_Reliquary_-_Tier_III.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/38/Item_Domain_Reliquary_-_Tier_III.webp" alt="Item Domain Reliquary - Tier III.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Domain_Reliquary.html" title="Domain Reliquary">Domain Reliquary</a></p>
+</div>
+</td>
+</tr>
+</table>
+<br>
+<hr>
+<div class="mw-heading mw-heading2"><h2 id="Floor_10">Floor 10</h2></div>
+<p><b>Abyssal Pressure</b>: 18%<br>
+<b>Floor Effect</b>: Leech does not work</p>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title">Abyss Floor 10-1 to 10-3</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="Floor_10-1">Floor 10-1</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 3<br>
+<b>Enemies</b>: 3x <a href="Cryo_Samachurl.html" title="Cryo Samachurl">Cryo Samachurl</a>, 3x <a href="Large_Pyro_Slime.html" title="Large Pyro Slime">Large Pyro Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>850 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_10-2">Floor 10-2</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 4<br>
+<b>Enemies</b>: 4x <a href="Electro_Slime.html" title="Electro Slime">Electro Slime</a>, 1x <a href="Large_Pyro_Slime.html" title="Large Pyro Slime">Large Pyro Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>850 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_10-3">Floor 10-3</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 4<br>
+<b>Enemies</b>: 2x <a href="Ruin_Guard.html" title="Ruin Guard">Ruin Guard</a>, 2x <a href="Ruin_Cruiser.html" title="Ruin Cruiser">Ruin Cruiser</a>, 1x <a href="Cryo_Slime.html" title="Cryo Slime">Cryo Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>850 Mora, 1x <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Domain_Reliquary_-_Tier_III.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/38/Item_Domain_Reliquary_-_Tier_III.webp" alt="Item Domain Reliquary - Tier III.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Domain_Reliquary.html" title="Domain Reliquary">Domain Reliquary</a></p>
+</div>
+</td>
+</tr>
+</table>
+<br>
+<hr>
+<div class="mw-heading mw-heading2"><h2 id="Floor_11">Floor 11</h2></div>
+<p><b>Abyssal Pressure</b>: 20%<br>
+<b>Floor Effect</b>: Curse does not work</p>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#F0F2F5">
+<p><span class="cb-title">Abyss Floor 11-1 to 11-3</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<div class="mw-heading mw-heading3"><h3 id="Floor_11-1">Floor 11-1</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 4<br>
+<b>Enemies</b>: 1x <a href="Eye_of_the_Storm.html" title="Eye of the Storm">Eye of the Storm</a>, 2x <a href="Ruin_Guard.html" title="Ruin Guard">Ruin Guard</a>, 2x <a href="Cryo_Samachurl.html" title="Cryo Samachurl">Cryo Samachurl</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>1100 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_11-2">Floor 11-2</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 4<br>
+<b>Enemies</b>: 3x <a href="Ruin_Guard.html" title="Ruin Guard">Ruin Guard</a>, 2x <a href="Ruin_Cruiser.html" title="Ruin Cruiser">Ruin Cruiser</a>, 2x <a href="Large_Pyro_Slime.html" title="Large Pyro Slime">Large Pyro Slime</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>1100 Mora<br></p>
+<div class="mw-heading mw-heading3"><h3 id="Floor_11-3">Floor 11-3</h3></div>
+<hr>
+<p><b>Enemy WL</b>: 4<br>
+<b>Enemies</b>: 3x <a href="Eye_of_the_Storm.html" title="Eye of the Storm">Eye of the Storm</a>, 2x <a href="Ruin_Cruiser.html" title="Ruin Cruiser">Ruin Cruiser</a><br>
+<b>Rewards</b>: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Mora_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/11/Mora_icon.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>1100 Mora, 1x <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Domain_Reliquary_-_Tier_III.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/38/Item_Domain_Reliquary_-_Tier_III.webp" alt="Item Domain Reliquary - Tier III.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Domain_Reliquary.html" title="Domain Reliquary">Domain Reliquary</a></p>
+</div>
+</td>
+</tr>
+</table>
+<br></div></div><div class="catlinks">Categories: <a href="Category-Abyss_past_cycles.html">Abyss past cycles</a></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Abyss/First Cycle";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

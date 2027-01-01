@@ -202,6 +202,35 @@ summary::-webkit-details-marker{display:none}
 .tsub summary::before{content:"▸ ";font-size:9px}
 .tsub[open] summary::before{content:"▾ "}
 .tsub-inner{margin-top:4px}
+.sbr-node{margin:0}
+.sbr-inline{margin-top:5px}
+.sbr-group{margin:5px 0 0 8px;padding-left:10px;position:relative}
+.sbr-kid{position:relative;padding-top:6px}
+.sbr-kid:first-child{padding-top:0}
+.sbr-kid::before{z-index:1;content:"";position:absolute;left:-10px;top:0;bottom:0;border-left:3px solid var(--border2);pointer-events:none}
+.sbr-kid:first-child::before{top:-5px}
+.sbr-kid:last-child::before{bottom:auto;height:23px}
+.sbr-kid::after{z-index:0;content:"";position:absolute;left:-10px;top:21px;width:10px;border-top:2px solid var(--border2);pointer-events:none}
+.sbr-kid:first-child::after{top:15px}
+.sbr-kid:first-child:last-child::before{height:17px}
+.sbr-cont>.sbr-kid::before{border-left:2px dashed #1a5a8a}
+.sbr-cont>.sbr-kid::after{border-top:2px dashed #1a5a8a}
+.sbr-lbl{font-size:12px;font-weight:700;color:var(--text);background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:5px 10px;margin-bottom:3px;white-space:normal;word-break:break-word}
+.sbr-lbl-cont{border-style:dashed}
+.sbr-lbl-best{background:#fff0ee;border-color:#e03020}
+.sbr-group>.sbr-kid-red::before{border-left-color:#e03020;border-left-style:solid;border-left-width:3px}
+.sbr-group>.sbr-kid-best::before{border-left:3px solid;border-image:linear-gradient(to bottom,#e03020 23px,var(--border2) 23px) 1}
+.sbr-group>.sbr-kid-best:first-child::before{border-image:linear-gradient(to bottom,#e03020 21px,var(--border2) 21px) 1}
+.sbr-group>.sbr-kid-best:last-child::before{border-image:linear-gradient(#e03020,#e03020) 1}
+.sbr-group>.sbr-kid-best::after{border-top:2px solid #e03020}
+.sbr-visited{font-size:11px;color:var(--text3);font-style:italic;padding:3px 0;cursor:pointer;text-decoration:underline;text-underline-offset:2px;display:block}
+.sbr-visited:hover{color:var(--gold)}
+.sbr-ref{font-size:10px;font-weight:700;color:#7a5a18;text-transform:uppercase;letter-spacing:.04em;background:#fffaf0;border:1px solid #e3d3a8;border-radius:5px;padding:5px 9px}
+.sbr-scard{display:flex;align-items:center;gap:6px;padding:6px 9px;background:var(--bg2);border:1px solid var(--border2);border-radius:5px;cursor:pointer}
+.sbr-scard:hover{border-color:var(--gold)}
+.sbr-missing{font-size:11px;color:var(--red);padding:3px;font-style:italic}
+.sbr-orphans{margin-top:10px;padding-top:8px;border-top:1px dashed #d4b870;display:flex;flex-direction:column;gap:8px}
+.sbr-orphans-label{font-size:10px;font-weight:700;color:#7a5a18;text-transform:uppercase;letter-spacing:.04em}
 .subchoices{display:flex;flex-direction:column;gap:4px;margin-top:5px}
 .subchoice{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:5px 8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px}
 .subchoice-label{flex:1;min-width:100px;color:var(--text);font-weight:700;word-break:break-word}
@@ -320,7 +349,7 @@ summary::-webkit-details-marker{display:none}
   </div>
 </div>
 <script>
-const scenes={"start":{"id":"start","type":"start","title":"Forged in Fire","text":"''Near the edge of Springvale, past the last row of farmhouses, an old man is seated beside a low fence with a pickaxe resting in his lap. He is staring at the ground in front of him, worry and stubbornness mixed on his weathered face.''\n\n''He is thin. Frail-looking. But his grip on the pickaxe handle is steady.''\n\nGregory: ''glances up'' Oh. Traveller. Don't mind me. Just thinking about rocks.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"What kind of rocks?","next":"what_kind_of_rocks"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"what_kind_of_rocks":{"id":"what_kind_of_rocks","type":"scene","title":"","text":"Gregory: ''taps the pickaxe against his knee'' Crystal Chunk. ''says it carefully, like a name he has been turning over for years'' Rare ore. Hard, clear, catches the light wrong. Most folk don't bother with it. Takes too long to chip out.\n\n''He looks toward the treeline north of the village.''\n\nGregory: But I'm not looking for most ores.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Why Crystal Chunk specifically?","next":"y_crys_chunk"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"y_crys_chunk":{"id":"y_crys_chunk","type":"scene","title":"","text":"Gregory: ''a small, private smile''\n\nGregory: Got a friend in Mondstadt. Blacksmith named Emre. He's been wanting a proper batch for years, for something called the reforge oven. Needs the right crystal to burn properly, apparently. ''quietly'' I told him I'd find some. That was... a while ago.\n\n''He shifts on the fence.''\n\nGregory: They say there's an abandoned mine up in Stormbearer Mountains. Old seam. Crystal Chunk runs thick in there, or so I'm told. My legs don't carry me that far anymore, and I haven't been able to get enough on my own.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"I can gather some. What do you need?","next":"can_gather"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"can_gather":{"id":"can_gather","type":"scene","title":"","text":"Gregory: ''looks at you properly now, weighing something''\n\nGregory: Ten Crystal Chunks. You'll know them when you see them, pale and clear, sort of wrong in the light. ''pauses'' If you know how to mine, I've heard Stormbearer Mountains is where folk find them. Abandoned section, deep in the rock. Might be a ways off for you yet.\n\n''He settles back against the fence.''\n\nGregory: Bring me ten when you have them. I'll be here in Springvale.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Gather 10 Crystal Chunks and bring them to Gregory in Springvale","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"u_bring","label":"Do /rpg again and click on Bring Gregory the Crystal Chunks","best":false}],"subScenes":[],"gateSubScenes":false},"u_bring":{"id":"u_bring","type":"scene","title":"","text":"''Gregory is in the same spot, pickaxe across his knees. He looks up as you approach.''\n\nGregory: Back already.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"I brought ten Crystal Chunks","next":"brought_10","best":true,"itemReq":"Need 10x[img:../Textures/Items/Crystal%20Chunk_icon.png]'''Crystal Chunk'''"},{"label":"Not quite yet. Still gathering","next":"not_yet"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"not_yet":{"id":"not_yet","type":"scene","title":"","text":"Gregory: ''nods, unhurried''\n\nGregory: No rush. ''rests the pickaxe on the fence'' I'll be here. Stormbearer can wait until you're ready for it.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Gather 10 Crystal Chunks and bring them to Gregory in Springvale","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"brought_10":{"id":"brought_10","type":"scene","title":"","text":"''You hold out the crystals. Gregory sets the pickaxe down and takes them one by one, turning each over slowly between his thumb and forefinger.''\n\nGregory: ''quietly'' Yes. Yes, that's them. ''taps a facet with his nail, listening to the tone'' Good ones, too. ''he looks up'' You found a proper seam.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Took a while, but I got them","next":"took_a_while"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"took_a_while":{"id":"took_a_while","type":"scene","title":"","text":"Gregory: ''nods, satisfied''\n\n''He wraps the crystals carefully in a worn cloth, handling them with more gentleness than he gave the fence post.''\n\nGregory: These need to get to my friend in Mondstadt. Emre. He runs the forge near the market district. ''pauses'' I'd bring them myself, but my legs have their own opinions about Mondstadt these days. Too many stairs. Too much cobblestone.\n\n''He looks at you sideways.''\n\nGregory: You look like someone who walks a lot.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"I know Emre. I can bring them to him","next":"ik_emre"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"ik_emre":{"id":"ik_emre","type":"scene","title":"","text":"''Gregory is still for a moment. Then he hands the wrapped bundle back to you, slowly, like something he has been carrying a long time.''\n\nGregory: ''quietly'' Tell him old Gregory still comes good. He'll know what that means.\n\n''He picks up the pickaxe. Then sets it down again.''\n\nGregory: He's been waiting on a proper batch to start the reforge oven up properly. Temperamental thing, apparently. Needs the right crystals or it just smoulders.\n\n''He waves you off, not unkindly.''\n\nGregory: Go on. I'll keep an eye on Springvale.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Bring the Crystal Chunks to Emre at his forge in Mondstadt","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"go_to_emre","label":"Go to Mondstadt City (Mondstadt), do /rpg and then click on Deliver Crystal Chunks to Emre","best":false}],"subScenes":[],"gateSubScenes":false},"go_to_emre":{"id":"go_to_emre","type":"scene","title":"","text":"''Emre is at his bench, turning a piece of metal stock over in his hands with the studied expression of someone who has already decided what it's going to become. He looks up as you approach.''\n\nEmre: ''sets the stock down'' Something I can do for you?","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Gregory asked me to bring you something","next":"gregory_asked"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"gregory_asked":{"id":"gregory_asked","type":"scene","title":"","text":"''Emre goes still.''\n\nEmre: Gregory.\n\n''It isn't a question. He comes around the bench and takes the wrapped cloth carefully, already unwrapping it before he gets back to his side of the forge.''\n\nEmre: ''turning a crystal in the light'' Ten. ''exhales once, something between a laugh and relief'' The old man actually came through.\n\n''He sets them on the bench and runs a hand across them like he's checking for flaws, but he's not really looking for flaws.''\n\nEmre: How is he?","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Still sitting by the fence in Springvale with that pickaxe","next":"still_sitting"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"still_sitting":{"id":"still_sitting","type":"scene","title":"","text":"''Emre shakes his head, but there is something fond in it.''\n\nEmre: Of course he is. ''looks at the crystals'' He told me three years ago he'd find me a proper batch for the reforge oven. I stopped believing him after year two. ''quietly'' I should not have done that.\n\n''He begins sorting the crystals into a small metal tray beside the forge.''\n\nEmre: The oven needs the crystal to hold heat properly. Without a good batch it just smoulders. Ruins the metal. I've been doing plain work while I waited.\n\n''He looks up.''\n\nEmre: Tell him the forge is running.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"\"He said to tell you old Gregory still comes good.\"","next":"oven_running"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"oven_running":{"id":"oven_running","type":"ending","title":"Oven Running","text":"''Emre is quiet. He turns to the oven and opens the grate, checking the coals.''\n\nEmre: ''to himself'' Old Gregory still comes good. ''a short sound, almost a laugh''\n\n''He feeds the crystals into the fire chamber one by one, carefully, and something in the oven changes. The colour of the heat shifts slightly, deepens.''\n\nEmre: ''without looking up'' That's what I've been waiting for.\n\n''He closes the grate and straightens.''\n\nEmre: The reforge oven is yours to use, traveller. Any weapon you want reshaped, bring it here. ''touches the bench'' And if you see Gregory in Springvale again... tell the old man thank you.\n\n''The forge has a different quality now. Something older in it. Something ready.''","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📦 Gave","text":"10x [img:../Textures/Items/Crystal%20Chunk_icon.png]'''Crystal Chunk'''","collapsed":false}],"choices":[],"rewards":[{"item":"Silver","qty":50,"icon":""},{"item":"AEXP","qty":100,"icon":""}],"unlocks":"[[Blacksmith#Reforge|Reforge]]","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false}};
+const scenes={"start":{"id":"start","type":"start","title":"Forged in Fire","text":"''Near the edge of Springvale, past the last row of farmhouses, an old man is seated beside a low fence with a pickaxe resting in his lap. He is staring at the ground in front of him, worry and stubbornness mixed on his weathered face.''\n\n''He is thin. Frail-looking. But his grip on the pickaxe handle is steady.''\n\nGregory: ''glances up'' Oh. Traveller. Don't mind me. Just thinking about rocks.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"What kind of rocks?","next":"what_kind_of_rocks"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"what_kind_of_rocks":{"id":"what_kind_of_rocks","type":"scene","title":"","text":"Gregory: ''taps the pickaxe against his knee'' Crystal Chunk. ''says it carefully, like a name he has been turning over for years'' Rare ore. Hard, clear, catches the light wrong. Most folk don't bother with it. Takes too long to chip out.\n\n''He looks toward the treeline north of the village.''\n\nGregory: But I'm not looking for most ores.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Why Crystal Chunk specifically?","next":"y_crys_chunk"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"y_crys_chunk":{"id":"y_crys_chunk","type":"scene","title":"","text":"Gregory: ''a small, private smile''\n\nGregory: Got a friend in Mondstadt. Blacksmith named Emre. He's been wanting a proper batch for years, for something called the reforge oven. Needs the right crystal to burn properly, apparently. ''quietly'' I told him I'd find some. That was... a while ago.\n\n''He shifts on the fence.''\n\nGregory: They say there's an abandoned mine up in Stormbearer Mountains. Old seam. Crystal Chunk runs thick in there, or so I'm told. My legs don't carry me that far anymore, and I haven't been able to get enough on my own.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"I can gather some. What do you need?","next":"can_gather"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"can_gather":{"id":"can_gather","type":"scene","title":"","text":"Gregory: ''looks at you properly now, weighing something''\n\nGregory: Ten Crystal Chunks. You'll know them when you see them, pale and clear, sort of wrong in the light. ''pauses'' If you know how to mine, I've heard Stormbearer Mountains is where folk find them. Abandoned section, deep in the rock. Might be a ways off for you yet.\n\n''He settles back against the fence.''\n\nGregory: Bring me ten when you have them. I'll be here in Springvale.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Gather 10 Crystal Chunks and bring them to Gregory in Springvale","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"u_bring","label":"Do /rpg again and click on Bring Gregory the Crystal Chunks","best":false}],"subScenes":[],"gateSubScenes":false},"u_bring":{"id":"u_bring","type":"scene","title":"","text":"''Gregory is in the same spot, pickaxe across his knees. He looks up as you approach.''\n\nGregory: Back already.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"I brought ten Crystal Chunks","next":"brought_10","best":true,"itemReq":"Need 10x[img:../Textures/Items/Crystal%20Chunk_icon.png]'''[[Crystal Chunk]]'''"},{"label":"Not quite yet. Still gathering","next":"not_yet"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"not_yet":{"id":"not_yet","type":"scene","title":"","text":"Gregory: ''nods, unhurried''\n\nGregory: No rush. ''rests the pickaxe on the fence'' I'll be here. Stormbearer can wait until you're ready for it.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Gather 10 Crystal Chunks and bring them to Gregory in Springvale","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"brought_10":{"id":"brought_10","type":"scene","title":"","text":"''You hold out the crystals. Gregory sets the pickaxe down and takes them one by one, turning each over slowly between his thumb and forefinger.''\n\nGregory: ''quietly'' Yes. Yes, that's them. ''taps a facet with his nail, listening to the tone'' Good ones, too. ''he looks up'' You found a proper seam.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Took a while, but I got them","next":"took_a_while"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"took_a_while":{"id":"took_a_while","type":"scene","title":"","text":"Gregory: ''nods, satisfied''\n\n''He wraps the crystals carefully in a worn cloth, handling them with more gentleness than he gave the fence post.''\n\nGregory: These need to get to my friend in Mondstadt. Emre. He runs the forge near the market district. ''pauses'' I'd bring them myself, but my legs have their own opinions about Mondstadt these days. Too many stairs. Too much cobblestone.\n\n''He looks at you sideways.''\n\nGregory: You look like someone who walks a lot.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"I know Emre. I can bring them to him","next":"ik_emre"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"ik_emre":{"id":"ik_emre","type":"scene","title":"","text":"''Gregory is still for a moment. Then he hands the wrapped bundle back to you, slowly, like something he has been carrying a long time.''\n\nGregory: ''quietly'' Tell him old Gregory still comes good. He'll know what that means.\n\n''He picks up the pickaxe. Then sets it down again.''\n\nGregory: He's been waiting on a proper batch to start the reforge oven up properly. Temperamental thing, apparently. Needs the right crystals or it just smoulders.\n\n''He waves you off, not unkindly.''\n\nGregory: Go on. I'll keep an eye on Springvale.","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📌 Objective","text":"Bring the Crystal Chunks to Emre at his forge in Mondstadt","collapsed":false}],"choices":[],"rewards":[],"unlocks":"","requirement":"","continues":[{"next":"go_to_emre","label":"Go to Mondstadt City (Mondstadt), do /rpg and then click on Deliver Crystal Chunks to Emre","best":false}],"subScenes":[],"gateSubScenes":false},"go_to_emre":{"id":"go_to_emre","type":"scene","title":"","text":"''Emre is at his bench, turning a piece of metal stock over in his hands with the studied expression of someone who has already decided what it's going to become. He looks up as you approach.''\n\nEmre: ''sets the stock down'' Something I can do for you?","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Gregory asked me to bring you something","next":"gregory_asked"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"gregory_asked":{"id":"gregory_asked","type":"scene","title":"","text":"''Emre goes still.''\n\nEmre: Gregory.\n\n''It isn't a question. He comes around the bench and takes the wrapped cloth carefully, already unwrapping it before he gets back to his side of the forge.''\n\nEmre: ''turning a crystal in the light'' Ten. ''exhales once, something between a laugh and relief'' The old man actually came through.\n\n''He sets them on the bench and runs a hand across them like he's checking for flaws, but he's not really looking for flaws.''\n\nEmre: How is he?","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"Still sitting by the fence in Springvale with that pickaxe","next":"still_sitting"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"still_sitting":{"id":"still_sitting","type":"scene","title":"","text":"''Emre shakes his head, but there is something fond in it.''\n\nEmre: Of course he is. ''looks at the crystals'' He told me three years ago he'd find me a proper batch for the reforge oven. I stopped believing him after year two. ''quietly'' I should not have done that.\n\n''He begins sorting the crystals into a small metal tray beside the forge.''\n\nEmre: The oven needs the crystal to hold heat properly. Without a good batch it just smoulders. Ruins the metal. I've been doing plain work while I waited.\n\n''He looks up.''\n\nEmre: Tell him the forge is running.","embedUrl":"","embedLabel":"","dialogues":[],"choices":[{"label":"\"He said to tell you old Gregory still comes good.\"","next":"oven_running"}],"rewards":[],"unlocks":"","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false},"oven_running":{"id":"oven_running","type":"ending","title":"Oven Running","text":"''Emre is quiet. He turns to the oven and opens the grate, checking the coals.''\n\nEmre: ''to himself'' Old Gregory still comes good. ''a short sound, almost a laugh''\n\n''He feeds the crystals into the fire chamber one by one, carefully, and something in the oven changes. The colour of the heat shifts slightly, deepens.''\n\nEmre: ''without looking up'' That's what I've been waiting for.\n\n''He closes the grate and straightens.''\n\nEmre: The reforge oven is yours to use, traveller. Any weapon you want reshaped, bring it here. ''touches the bench'' And if you see Gregory in Springvale again... tell the old man thank you.\n\n''The forge has a different quality now. Something older in it. Something ready.''","embedUrl":"","embedLabel":"","dialogues":[{"speaker":"📦 Gave","text":"10x [img:../Textures/Items/Crystal%20Chunk_icon.png]'''[[Crystal Chunk]]'''","collapsed":false}],"choices":[],"rewards":[{"item":"Silver","qty":50,"icon":""},{"item":"AEXP","qty":100,"icon":""}],"unlocks":"[[Blacksmith#Reforge|Reforge]]","requirement":"","continues":[],"subScenes":[],"gateSubScenes":false}};
 const questMeta={"requirement":"Explore Springvale (20%+ exploration) to trigger this quest.","locations":["[[Locations#Springvale|Springvale]]"],"questType":"special","customTabs":[{"id":"tip1","label":"TIP","color":"#ff0000","content":"You can click the '''Collapse''' button and the '''Best Route''' → '''Important Only''' button at the top to minimize it.\n''Some quests will not have a Best Route choice, because the best choice is subjective or not yet found.''\n\nYou can also click the '''Endings''' button at the top to view all possible endings, and clicking an ending will show the options needed to reach that ending.","collapsible":true}],"tabOrder":[]};
 const ICONS_OBJ={};
 var WIKI_BASE="https://dawnwineryrpg.miraheze.org/wiki/";
@@ -347,8 +376,89 @@ function rewardItemsHtml(rewards,imgW){var h="";(rewards||[]).forEach(function(r
 function getSubNodesJs(sub){if(!Array.isArray(sub.nodes)){sub.nodes=[{id:"node_"+Math.random().toString(36).slice(2,8),text:sub.text||"",dialogues:Array.isArray(sub.dialogues)?sub.dialogues:[],choices:Array.isArray(sub.choices)?sub.choices:[]}];}return sub.nodes;}
 function subNodeLabelJs(node,ix){return (node.name&&node.name.trim())?node.name:"Node "+(ix+1);}
 function subChoicesHtml(node){var out="";if(node.choices&&node.choices.length){out+="<div class=\"bchoices\" style=\"margin-top:6px\">";node.choices.forEach(function(ch){out+="<div class=\"bchoice\"><span class=\"bchoice-arrow\">→</span><span class=\"bchoice-label\">"+(wl(ch.label)||"...")+"</span></div>";});out+="</div>";}if(node.continues&&node.continues.length){out+="<div class=\"bchoices\" style=\"margin-top:6px\">";node.continues.forEach(function(cn){out+="<div class=\"bchoice\" style=\"opacity:.8;border-style:dashed\"><span class=\"bchoice-arrow\">→</span><span class=\"bchoice-label\">"+(wl(cn.label)||"Continue")+"</span></div>";});out+="</div>";}return out;}
-function subScenesCardHtml(s){if(!s.subScenes||!s.subScenes.length)return "";var out="<div class=\"bsubs\">";s.subScenes.forEach(function(sub){var nodes=getSubNodesJs(sub);out+="<details class=\"bsub\" onclick=\"event.stopPropagation()\"><summary class=\"bsub-title\">"+eh(sub.title||"Sub-Scene")+"</summary><div class=\"bsub-inner bsub-nodes\">";nodes.forEach(function(node){out+="<div class=\"bsub-node\">";if(node.name&&node.name.trim())out+="<div class=\"bsub-node-name\">"+eh(node.name)+"</div>";if(node.text)out+="<div class=\"bsub-text\">"+wl(node.text)+"</div>";(node.dialogues||[]).forEach(function(d){out+="<div class=\"dlg-visible\" style=\"margin-top:3px\"><span class=\"dlg-vis-spk\">"+eh(d.speaker||"Objective")+"</span><div class=\"dlg-text\" style=\"border-top:none;padding-top:0\">"+wl(d.text||"")+"</div></div>";});out+="</div>";out+=subChoicesHtml(node);});out+="</div></details>";});out+="</div>";return out;}
-function subScenesTreeHtml(s){if(!s.subScenes||!s.subScenes.length)return "";var out="";s.subScenes.forEach(function(sub){var nodes=getSubNodesJs(sub);out+="<details class=\"tsub\" onclick=\"event.stopPropagation()\"><summary class=\"tsub-title\">"+eh(sub.title||"Sub-Scene")+"</summary><div class=\"tsub-inner tsub-nodes\">";nodes.forEach(function(node){out+="<div class=\"tsub-node\">";if(node.name&&node.name.trim())out+="<div class=\"tsub-node-name\">"+eh(node.name)+"</div>";if(node.text)out+="<div class=\"tsub-text\">"+wl(node.text)+"</div>";(node.dialogues||[]).forEach(function(d){out+="<div class=\"tdlg\" style=\"margin-top:3px\"><span class=\"tdlg-spk\">"+eh(d.speaker||"Objective")+"</span><span class=\"tdlg-txt\">"+wl(d.text||"")+"</span></div>";});out+="</div>";out+=subChoicesHtml(node);});out+="</div></details>";});return out;}
+function subBranchHtml(s,sub,nodeFn,vk){
+var nodes=getSubNodesJs(sub),byId={},seenN={},seenS={},seenU={};
+nodes.forEach(function(n){byId[n.id]=n;});
+function uid(k,x){return ("sbr-"+vk+"-"+k+"-"+(s.id||"")+"-"+(sub.id||"")+"-"+x).replace(/[^\w-]/g,"_");}
+function ref(n){return (n.name&&n.name.trim())?n.name:"Node "+(nodes.indexOf(n)+1);}
+function same(first,id){return "<div class='sbr-visited' onclick='event.stopPropagation();subScroll(&quot;"+id+"&quot;)'>↑ Same as: "+first+"</div>";}
+function lbl(label,isCont,best){return "<div class='sbr-lbl"+(isCont?" sbr-lbl-cont":"")+(best?" sbr-lbl-best":"")+"'>"+label+(best?" <span class='best-route-badge'>⭐ Best Route</span>":"")+"</div>";}
+function miss(t){return "<div class='sbr-missing'>"+t+"</div>";}
+function target(ch,label){
+var t=ch.targetType||"scene";
+if(t==="node"){
+var tn=byId[ch.target];
+if(!tn)return miss("(missing node)");
+if(seenN[tn.id]!==undefined)return "<div class='sbr-ref'>"+eh(ref(tn))+"</div>"+same(seenN[tn.id]||eh(ref(tn)),uid("n",tn.id));
+return branch(tn,label);
+}
+if(t==="sub"){
+var ts=(s.subScenes||[]).filter(function(x){return x.id===ch.target;})[0];
+if(!ts)return miss("(missing sub-scene)");
+if(seenU[ts.id]!==undefined)return "<div class='sbr-scard'><span class='bbadge b-scene'>Sub-scene</span><span class='ttitle'>"+eh(ts.title||"Sub-Scene")+"</span></div>"+same(seenU[ts.id]||eh(ts.title||"Sub-Scene"),uid("u",ts.id));
+seenU[ts.id]=label;
+return "<div class='sbr-scard' id='"+uid("u",ts.id)+"'><span class='bbadge b-scene'>Sub-scene</span><span class='ttitle'>"+eh(ts.title||"Sub-Scene")+"</span></div>";
+}
+var d=ch.target&&scenes[ch.target];
+if(!d)return miss("(no destination)");
+var bc=d.type==="start"?"b-start":d.type==="ending"?"b-ending":"b-scene";
+var bl=d.type==="start"?"Start":d.type==="ending"?"Ending":"Scene";
+var card="<div class='sbr-scard'"+(seenS[d.id]===undefined?" id='"+uid("s",d.id)+"'":"")+" "+subLinkAttr(d.id)+"><span class='bbadge "+bc+"'>"+bl+"</span><span class='ttitle'>"+eh(d.title||d.id)+"</span></div>";
+if(seenS[d.id]!==undefined)return card+same(seenS[d.id]||eh(d.title||d.id),uid("s",d.id));
+seenS[d.id]=label;
+return card;
+}
+function group(list,isCont){
+if(!list.length)return "";
+if(bestRouteMode>0&&list.some(function(c){return c.best;}))list=list.filter(function(c){return c.best;});
+var items=list.map(function(c){
+var l=isCont?(c.label?wl(c.label):"Continue"):(wl(c.label)||"...");
+return lbl(l,isCont,c.best)+target(c,l);
+});
+var cls=isCont?" sbr-cont":"";var bi=-1;list.forEach(function(c,i){if(bi<0&&c.best)bi=i;});
+if(items.length===1)return "<div class='sbr-inline"+cls+"'>"+items[0]+"</div>";
+return "<div class='sbr-group"+cls+"'>"+items.map(function(h,i){return "<div class='sbr-kid"+(i<bi?" sbr-kid-red":(i===bi?" sbr-kid-best":""))+"'>"+h+"</div>";}).join("")+"</div>";
+}
+function branch(node,label){
+seenN[node.id]=label||"";
+var inner=nodeFn(node)+group(node.choices||[],false)+group(node.continues||[],true);
+return "<div class='sbr-node' id='"+uid("n",node.id)+"'>"+inner+"</div>";
+}
+var out="";
+if(nodes.length)out+=branch(nodes[0],"");
+var rest="";
+nodes.forEach(function(n){if(seenN[n.id]===undefined)rest+=branch(n,"");});
+if(rest)out+="<div class='sbr-orphans'><div class='sbr-orphans-label'>Not reached from the first node</div>"+rest+"</div>";
+return out;
+}
+function subLinkAttr(id){return "onclick='event.stopPropagation();go(&quot;"+eh(id)+"&quot;)'";}
+function subScroll(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"nearest"});}
+function subNodeBox(node,k){
+var out="<div class='"+k+"sub-node'>";
+if(node.name&&node.name.trim())out+="<div class='"+k+"sub-node-name'>"+eh(node.name)+"</div>";
+if(node.text)out+="<div class='"+k+"sub-text'>"+wl(node.text)+"</div>";
+(node.dialogues||[]).forEach(function(d){
+if(k==="b")out+="<div class='dlg-visible' style='margin-top:3px'><span class='dlg-vis-spk'>"+eh(d.speaker||"Objective")+"</span><div class='dlg-text' style='border-top:none;padding-top:0'>"+wl(d.text||"")+"</div></div>";
+else out+="<div class='tdlg' style='margin-top:3px'><span class='tdlg-spk'>"+eh(d.speaker||"Objective")+"</span><span class='tdlg-txt'>"+wl(d.text||"")+"</span></div>";
+});
+return out+"</div>";
+}
+function subScenesCardHtml(s){
+if(!s.subScenes||!s.subScenes.length)return "";
+var out="<div class='bsubs'>";
+s.subScenes.forEach(function(sub){
+out+="<details class='bsub' onclick='event.stopPropagation()'><summary class='bsub-title'>"+eh(sub.title||"Sub-Scene")+"</summary><div class='bsub-inner bsub-nodes'>"+subBranchHtml(s,sub,function(n){return subNodeBox(n,"b");},"b")+"</div></details>";
+});
+return out+"</div>";
+}
+function subScenesTreeHtml(s){
+if(!s.subScenes||!s.subScenes.length)return "";
+var out="";
+s.subScenes.forEach(function(sub){
+out+="<details class='tsub' onclick='event.stopPropagation()'><summary class='tsub-title'>"+eh(sub.title||"Sub-Scene")+"</summary><div class='tsub-inner tsub-nodes'>"+subBranchHtml(s,sub,function(n){return subNodeBox(n,"t");},"t")+"</div></details>";
+});
+return out;
+}
 function openPlay(){go(currentPlayId);document.getElementById("sim-modal").classList.add("open");}
 function closePlay(){document.getElementById("sim-modal").classList.remove("open");}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closePlay();});
@@ -740,8 +850,10 @@ function openSub(sceneId,i,nodeId){
   document.getElementById("reward-box").style.display="none";
   document.getElementById("unlocks-box").style.display="none";
   var cEl=document.getElementById("choices");cEl.innerHTML="";
-  (node.choices||[]).forEach(function(ch){
-    var chBtn=document.createElement("button");chBtn.className="choice-btn";
+  var _nb=(node.choices||[]).filter(function(c){return c.best;});
+  var _nv=(bestRouteMode>0&&_nb.length>0)?_nb:(node.choices||[]);
+  _nv.forEach(function(ch){
+    var chBtn=document.createElement("button");chBtn.className="choice-btn"+(ch.best?" best":"");
     var t=ch.targetType||"scene";
     if(t==="node"){
       var targetNode=nodes.filter(function(n){return n.id===ch.target;})[0];
@@ -770,28 +882,31 @@ function openSub(sceneId,i,nodeId){
     } else {
       chBtn.innerHTML="<span class=\"choice-btn-label\">"+(wl(ch.label)||"...")+"</span> <span style=\"font-size:11px\">(no destination)</span>";chBtn.disabled=true;chBtn.style.opacity=".4";
     }
+    if(ch.best&&!chBtn.disabled){chBtn.innerHTML+="<span class=\"choice-btn-badge\">⭐ Best Route</span>";}
     cEl.appendChild(chBtn);
   });
-  (node.continues||[]).forEach(function(cn){
+  var _ncb=(node.continues||[]).filter(function(c){return c.best;});
+  var _ncv=(bestRouteMode>0&&_ncb.length>0)?_ncb:(node.continues||[]);
+  _ncv.forEach(function(cn){
     var ct=cn.targetType||"scene";
-    var cntBtn=document.createElement("button");cntBtn.className="choice-btn";cntBtn.style.cssText="background:#f0f0f0;border-style:dashed";
+    var cntBtn=document.createElement("button");cntBtn.className="choice-btn"+(cn.best?" best":"");cntBtn.style.cssText=cn.best?"border-style:dashed":"background:#f0f0f0;border-style:dashed";
     var clbl=cn.label?wl(cn.label):"Continue";
     if(ct==="node"){
       var cTargetNode=nodes.filter(function(n){return n.id===cn.target;})[0];
       if(cTargetNode){
-        cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>";
+        cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>"+(cn.best?"<span class=\"choice-btn-badge\">⭐ Best Route</span>":"");
         cntBtn.onclick=function(){openSub(sceneId,i,cTargetNode.id);};
         cEl.appendChild(cntBtn);
       }
     } else if(ct==="sub"){
       var cSIdx=-1;(s.subScenes||[]).forEach(function(x,xi){if(x.id===cn.target)cSIdx=xi;});
       if(cSIdx>=0){
-        cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>";
+        cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>"+(cn.best?"<span class=\"choice-btn-badge\">⭐ Best Route</span>":"");
         cntBtn.onclick=function(){openSub(sceneId,cSIdx);};
         cEl.appendChild(cntBtn);
       }
     } else if(cn.target&&scenes[cn.target]){
-      cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>";
+      cntBtn.innerHTML="<span class=\"choice-btn-label\">\u2192 "+clbl+"</span>"+(cn.best?"<span class=\"choice-btn-badge\">⭐ Best Route</span>":"");
       cntBtn.onclick=function(){
         if(!subVisited[sceneId])subVisited[sceneId]={};
         subVisited[sceneId][sub.id]=true;
@@ -963,7 +1078,38 @@ function buildTreeNode(id,isLast,isBestDest,incomingLabel){
     if(s.type==="ending"&&s.unlocks){html+="<div class=\"tunlocks-inline\">🔓 Unlocks: "+wl(s.unlocks)+"</div>";}
     html+="</div>";
   }
-  if(s.choices&&s.choices.length){
+var _mxBest=s.choices?s.choices.filter(function(c){return c.best;}):[];
+var _mxVis=(s.choices&&s.choices.length)?((bestRouteMode>0&&_mxBest.length>0)?_mxBest:s.choices):[];
+var _mxCA=(s.continues||[]).filter(function(c){return c.next&&scenes[c.next];});
+var _mxCB=_mxCA.filter(function(c){return c.best;});
+var _mxC=((bestRouteMode>0)&&_mxCB.length>0)?_mxCB:_mxCA;
+var _mixed=_mxVis.length>0&&_mxC.length>0;
+if(_mixed){
+  var _mItems=[];
+  _mxVis.forEach(function(c){_mItems.push({c:c,k:"choice"});});
+  _mxC.forEach(function(c){_mItems.push({c:c,k:"cont"});});
+  var _mBest=-1;
+  _mItems.forEach(function(it,i){if(it.c.best)_mBest=i;});
+  html+="<div class=\"tchoices"+(_mBest>=0?" has-best":"")+"\">";
+  _mItems.forEach(function(it,i){
+    var c=it.c,last=i===_mItems.length-1;
+    html+="<div class=\"tchoice"+(last?" tchoice-last":"")+(c.best?" best-branch":"")+(it.k==="cont"?" tcont-item":"")+"\">";
+    if(it.k==="cont"){
+      html+="<div class=\"tcontinue-label"+(c.best?" tchoice-best":"")+"\"><span class=\"tcontinue-label-text\">"+(c.label?wl(c.label):"Continues to")+"</span>"+(c.best?" <span class=\"best-route-badge\">⭐ Best Route</span>":"")+"</div>";
+      html+=buildTreeNode(c.next,last,isBestDest||c.best,c.label);
+    } else {
+      var mObjs=(c.objectives&&c.objectives.length)?c.objectives.map(function(obj){return obj.collapsed?"<details style=\"background:var(--bg3);border:1px solid var(--border);border-radius:3px;margin-top:4px;overflow:hidden\"><summary style=\"padding:4px 7px;font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.04em;list-style:none\">"+eh(obj.speaker||"Objective")+"</summary><span style=\"display:block;padding:3px 7px 5px;font-size:11px;color:var(--text2)\">"+wl(obj.text||"")+"</span></details>":"<div class=\"tdlg\" style=\"margin-top:4px\"><span class=\"tdlg-spk\">"+eh(obj.speaker||"Objective")+"</span><span class=\"tdlg-txt\">"+wl(obj.text||"")+"</span></div>";}).join(""):"";
+      html+="<div class=\"tchoice-label"+(c.best?" tchoice-best":"")+"\"><span class=\"tchoice-label-text\">"+(wl(c.label)||"...")+"</span>"+(c.best?" <span class=\"best-route-badge\">⭐ Best Route</span>":"")+((c.itemReq&&c.itemReq.trim())?" <span class=\"tchoice-itemreq\">🔒 "+wl(c.itemReq)+"</span>":"")+"</div>";
+      if(mObjs)html+="<div style=\"margin:2px 0 4px\">"+mObjs+"</div>";
+      if(c.next&&scenes[c.next]){html+=buildTreeNode(c.next,last,c.best,c.label);}
+      else if(c.responseText){html+="<div style=\"font-size:13px;color:var(--text2);padding:3px 4px;line-height:1.5\">"+wl(c.responseText)+"</div>";}
+      else{html+="<div class=\"tmissing\">(no destination)</div>";}
+    }
+    html+="</div>";
+  });
+  html+="</div>";
+}
+  if(!_mixed&&s.choices&&s.choices.length){
     var bestChoices=s.choices.filter(function(c){return c.best;});
     var visibleChoices=bestRouteMode>0&&bestChoices.length>0?bestChoices:s.choices;
     if(visibleChoices.length===1){
@@ -997,7 +1143,7 @@ function buildTreeNode(id,isLast,isBestDest,incomingLabel){
   var _visLen=(s.choices&&s.choices.length)?(bestRouteMode>0&&_bestC.length>0?_bestC.length:s.choices.length):0;
   var _contsAll=(s.continues||[]).filter(function(c){return c.next&&scenes[c.next];});
   var _contsBest=_contsAll.filter(function(c){return c.best;});
-  var _conts=(bestRouteMode>0)&&_contsBest.length>0?_contsBest:_contsAll;
+  var _conts=_mixed?[]:((bestRouteMode>0)&&_contsBest.length>0?_contsBest:_contsAll);
   if(_conts.length>1){
     html+="<div class=\"tchoices tcontinues\" style=\"margin-top:8px\">";
     _conts.forEach(function(c,ci){
@@ -1025,7 +1171,7 @@ function drawTreeLines(){
     });
     var choices=Array.from(group.querySelectorAll(":scope>.tchoice"));
     if(!choices.length)return;
-    var isDashed=group.classList.contains("tcontinues");
+    var groupDashed=group.classList.contains("tcontinues");
     var bestIdx=-1;
     choices.forEach(function(ch,i){if(ch.classList.contains("best-branch"))bestIdx=i;});
     var groupRect=group.getBoundingClientRect();
@@ -1033,6 +1179,7 @@ function drawTreeLines(){
     choices.forEach(function(ch,i){
       var chRect=ch.getBoundingClientRect();
       var stubY=chRect.top-groupRect.top+19;
+      var isDashed=groupDashed||ch.classList.contains("tcont-item");
       var vertColor=isDashed?((bestIdx>=0&&i<=bestIdx)?RED:BLUE):((bestIdx>=0&&i<=bestIdx)?RED:GREY);
       var horizColor=isDashed?((i===bestIdx)?RED:BLUE):((i===bestIdx)?RED:GREY);
       var horizH=(i===bestIdx&&!isDashed)?4:2;

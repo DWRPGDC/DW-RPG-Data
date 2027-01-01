@@ -246,7 +246,7 @@
           "label": "Yes. The jade and the tails",
           "next": "Stone_Heart__Blessed_by_the_Geo_Archon",
           "best": true,
-          "itemReq": "Need 20x[img:../Textures/Items/Noctilucous%20Jade_icon.webp]'''Noctilucous Jade''', 5x[img:../Textures/Items/Item_Tail_of_Boreas.webp]'''Tail of Boreas'''"
+          "itemReq": "Need 20x[img:../Textures/Items/Noctilucous%20Jade_icon.webp]'''[[Noctilucous Jade]]''', 5x[img:../Textures/Items/Item_Tail_of_Boreas.webp]'''[[Tail of Boreas]]'''"
         },
         {
           "label": "Not yet. Still gathering",
@@ -286,7 +286,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "20x [img:../Textures/Items/Noctilucous%20Jade_icon.webp]'''Noctilucous Jade'''\n5x [img:../Textures/Items/Item_Tail_of_Boreas.webp]'''Tail of Boreas'''",
+          "text": "20x [img:../Textures/Items/Noctilucous%20Jade_icon.webp]'''[[Noctilucous Jade]]'''\n5x [img:../Textures/Items/Item_Tail_of_Boreas.webp]'''[[Tail of Boreas]]'''",
           "collapsed": false
         }
       ],

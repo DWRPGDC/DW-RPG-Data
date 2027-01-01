@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bosses/AI – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"><style>/* Template:Table top/styles.css */
+/* Template:Table top/styles.css. Loaded automatically by Template:Table top. */
+
+/* optional wrapper so wide tables scroll sideways on phones */
+.nt-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  min-width: 0;
+  margin: 6px 0 16px;
+}
+
+.nice-table {
+  display: table; /* undo skin's display:block so columns stretch to full width */
+  border-collapse: collapse;
+  width: 100%;
+  margin: 6px 0 16px;
+  font-size: 0.92em;
+  background-color: #fff;
+  border: 1px solid #cfd9e3;
+}
+.nt-scroll .nice-table { margin: 0; }
+
+.nice-table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  padding: 4px 2px 6px;
+}
+.nice-table th {
+  background-color: #eef2f6;
+  color: #3a4656;
+  font-size: 0.9em;
+  font-weight: 700;
+  text-align: left;
+  padding: 6px 10px;
+  border: 1px solid #cfd9e3;
+}
+.nice-table td {
+  padding: 6px 10px;
+  border: 1px solid #dde4ec;
+  vertical-align: top;
+  line-height: 1.4;
+}
+.nice-table tr:nth-child(even) td { background-color: #f8fafc; }
+
+/* sortable headers: keep room on the right so the sort arrow never covers the text */
+.nice-table.sortable th.headerSort {
+  cursor: pointer;
+  padding-right: 24px;
+  background-repeat: no-repeat;
+  background-position: center right 6px;
+  background-size: 11px 15px;
+}
+
+/* extras: add these next to nice-table, for example class="nice-table nt-center" */
+.nice-table.nt-center th,
+.nice-table.nt-center td { text-align: center; }
+.nice-table.nt-firstbold td:first-child { font-weight: 700; }
+.nice-table.nt-compact th,
+.nice-table.nt-compact td { padding: 3px 6px; }
+.nice-table.nt-compact.sortable th.headerSort { padding-right: 20px; }
+.nice-table ul {
+  margin: 0;
+  padding-left: 1.1em;
+  text-align: left;
+}
+.nice-table img { vertical-align: middle; }
+
+@media (max-width: 640px) {
+  .nice-table { font-size: 0.85em; }
+  .nice-table th,
+  .nice-table td { padding: 5px 6px; }
+}
+/* Template:CBtop/styles.css */
+.cb-box {
+    display: table;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 260px;
+    max-width: 100%;
+    margin: .6em 0;
+    background: #fff;
+    border: 1px solid #d0d7de;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+}
+.cb-box > tbody > tr:first-child > th {
+    padding: .6em .9em;
+    text-align: left;
+    font-weight: 600;
+    color: #202122;
+    border-radius: 11px 11px 0 0;
+}
+.cb-box.mw-collapsed > tbody > tr:first-child > th {
+    border-radius: 11px;
+}
+.cb-title {
+    margin-right: 1.2em;
+    font-size: 105%;
+}
+.cb-box > tbody > tr > td {
+    border-top: 1px solid #e3e7eb;
+    border-radius: 0 0 11px 11px;
+}
+.cb-box .mw-collapsible-toggle {
+    float: right;
+    margin-left: 1em;
+    padding: 1px 12px;
+    font-size: 80%;
+    font-weight: normal;
+    background: rgba(255, 255, 255, .75);
+    border: 1px solid rgba(0, 0, 0, .15);
+    border-radius: 999px;
+}
+.cb-box .mw-collapsible-toggle:before,
+.cb-box .mw-collapsible-toggle:after,
+.cb-box .mw-collapsible-toggle a:before,
+.cb-box .mw-collapsible-toggle a:after {
+    content: none;
+}
+
+/* Scroll container: wide tables scroll inside the box */
+.cb-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+/* Remove gap under header */
+.cb-box > tbody > tr > td > :first-child,
+.cb-scroll > :first-child {
+    margin-top: 0;
+}
+.cb-scroll > p:empty {
+    display: none;
+}
+.cb-scroll > p:first-child > br:only-child {
+    display: none;
+}
+
+.cb-thumb {
+    float: right;
+    margin: 0 0 .4em .8em;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.cb-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cb-thumb + *,
+.cb-thumb + * > :first-child,
+.cb-thumb + * > :first-child > :first-child {
+    margin-top: 0;
+}</style></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="Main_Page.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Bosses/AI</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><nav class="toc" id="toc"><details open><summary>Contents</summary><ul><li style="margin-left:0em"><a href="#Focus">Focus</a></li><li style="margin-left:1em"><a href="#Overview">Overview</a></li><li style="margin-left:1em"><a href="#Threat">Threat</a></li><li style="margin-left:1em"><a href="#Who_gets_focused">Who gets focused</a></li><li style="margin-left:1em"><a href="#Dodge_chance">Dodge chance</a></li><li style="margin-left:1em"><a href="#Fatigue">Fatigue</a></li><li style="margin-left:1em"><a href="#Damage_on_a_hit">Damage on a hit</a></li><li style="margin-left:1em"><a href="#Tips">Tips</a></li><li style="margin-left:1em"><a href="#Code">Code</a></li><li style="margin-left:0em"><a href="#References">References</a></li></ul></details></nav><div class="mw-heading mw-heading2"><h2 id="Focus">Focus</h2></div>
+<p>Some bosses <b>focus</b> the strongest member of the party. A focused player is dodged more often, but dodging makes the boss tired.</p>
+<div class="mw-heading mw-heading3"><h3 id="Overview">Overview</h3></div>
+<p>Focus is a boss mechanic. Each round the boss checks who is doing the most damage and causing the most <a href="#Threat" title="#Threat">threat</a>. If one player stands out, the boss starts focusing them.</p>
+<ul><li>
+The focused player's attacks are dodged more often.
+</li><li>
+The other players' attacks are dodged less often.
+</li><li>
+Every dodge makes the boss tired. A tired boss dodges less, and an exhausted boss is very easy to hit.
+</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Threat">Threat</h3></div>
+<p>Threat is a number every player has. It is not shown in game.</p>
+<ul><li>
+Dealing damage adds threat. A bigger hit adds more threat.
+</li><li>
+A dodged attack still adds some threat, but less.
+</li><li>
+Support actions (healing, reviving, curse, taunt) also add threat.
+</li><li>
+Threat goes down a little every round.
+</li><li>
+Threat has a maximum.
+</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Who_gets_focused">Who gets focused</h3></div>
+<p>Each player gets a score from two parts:</p>
+<ul><li>
+Their share of the party's damage output (attack, crit and vigilance bonus)
+</li><li>
+Their share of the party's threat
+</li></ul>
+<p>The player with the highest score is the leader.</p>
+<ul><li>
+<b>Sticky target:</b> the boss keeps its current target unless the leader's score is clearly higher. This stops the boss from switching every turn.
+</li><li>
+<b>Dominance:</b> how far the target's score is above the average of the other players.
+</li><li>
+<b>Focus strength:</b> grows when dominance is high. It changes slowly, so focus builds up and fades over several rounds.
+</li><li>
+If the party is too small, or the focus strength is too low, there is no focus.
+</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Dodge_chance">Dodge chance</h3></div>
+<div class="nt-scroll">
+<table class="nice-table ">
+<tr>
+<th>
+<p>Player</p>
+</th>
+<th>
+<p>Effect on boss dodge chance</p>
+</th>
+</tr>
+<tr>
+<td>
+<p>Focused player</p>
+</td>
+<td>
+<p>Dodge chance goes up</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Other players</p>
+</td>
+<td>
+<p>Dodge chance goes down</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Other players with low threat</p>
+</td>
+<td>
+<p>Lose the most dodge chance</p>
+</td>
+</tr>
+</table>
+</div>
+<p>Dodge chance has a minimum and a maximum, so it never becomes 0% or 100% because of focus.</p>
+<div class="mw-heading mw-heading3"><h3 id="Fatigue">Fatigue</h3></div>
+<p>Fatigue is the boss's counter to its own focus.</p>
+<ul><li>
+Each dodge adds fatigue. Dodging the focused player adds more.
+</li><li>
+More fatigue means a lower dodge chance for everyone.
+</li><li>
+Fatigue recovers slowly each round. A strong focus makes it recover even slower.
+</li><li>
+When fatigue gets too high the boss becomes <b>exhausted</b> for a few rounds. Its dodge chance drops a lot. After this, fatigue is set to a lower value.
+</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Damage_on_a_hit">Damage on a hit</h3></div>
+<ol><li>
+The boss rolls to dodge. If it dodges, the hit deals 0 damage.
+</li><li>
+Damage is a random roll between the attacker's minimum and maximum ATK.
+</li><li>
+A crit multiplies the damage.
+</li><li>
+The boss's defense reduces the damage (up to a maximum reduction).
+</li><li>
+Damage is at least a minimum amount.
+</li></ol>
+<div class="mw-heading mw-heading3"><h3 id="Tips">Tips</h3></div>
+<ul><li>
+One strong player doing everything makes the boss focus them and dodge them more.
+</li><li>
+Spreading the damage between players keeps the focus low.
+</li><li>
+If the boss gets exhausted, attack with everything.
+</li><li>
+Healers and supports gain threat too, so they can be focused.
+</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Code">Code</h3></div>
+<p>This is the real code behind focus and dodge, shared by the developer badgaooooo.<sup class="reference" id="cite_ref-1-0"><a href="#cite_note-1">[1]</a></sup> Click a box to open it.</p>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#eef2f7">
+<p><span class="cb-title">Dodge roll (when a player attacks)</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<p>The boss rolls against the attacker's dodge chance. A dodge means 0 damage, a little threat, and the boss gets tired.
+<pre class="mw-highlight lang-typescript"><code>const dodgeChance = this.dodge.get(attacker.id) ?? cfg.baseDodge;
+const dodged = this.rng() &lt; dodgeChance;
+...
+const damage = dodged ? 0 : potential;
+...
+if (dodged) {
+  this.addThreat(attacker.id, potential * cfg.dodgedThreatShare);
+  this.tire(attacker.id);
+} else {
+  this.addThreat(attacker.id, damage);
+}</code></pre></p>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#eef2f7">
+<p><span class="cb-title">Dodge table (start of every round)</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<p>Everyone starts at the base dodge chance. The other players give up some of it, and the focused player receives it. Players with less threat give up more.
+<pre class="mw-highlight lang-typescript"><code>buildDodgeTable(living: readonly Profile[]): void {
+  const cfg = this.cfg;
+  this.dodge.clear();
+  living.forEach((p) =&gt; this.dodge.set(p.id, cfg.baseDodge));
+
+  if (this.focusTargetId !== undefined) {
+    const targetId = this.focusTargetId;
+    const others = living.filter((p) =&gt; p.id !== targetId);
+    const meanThreat = mean(...others.map((p) =&gt; p.threatScore)) || 1;
+    const weights = others.map((p) =&gt; 1 / (1 + p.threatScore / meanThreat));
+    const weightMean = mean(...weights);
+
+    const gives = weights.map((w) =&gt;
+      Math.min(
+        cfg.baseDodge * cfg.maxStealFraction * this.focusStrength * (w / weightMean),
+        cfg.baseDodge - cfg.dodgeFloor,
+      ),
+    );
+    const pool = gives.reduce((sum, g) =&gt; sum + g, 0);
+    const headroom = cfg.dodgeCeil - cfg.baseDodge;
+    const refund = pool &gt; headroom ? headroom / pool : 1;
+
+    this.dodge.set(targetId, cfg.baseDodge + pool * refund);
+    others.forEach((p, i) =&gt; this.dodge.set(p.id, cfg.baseDodge - gives[i]! * refund));
+  }
+}</code></pre></p>
+<ul><li>
+<code>gives</code>: how much dodge chance each other player gives up. It never goes below the dodge floor.
+</li><li>
+<code>pool</code>: all the given dodge chance added together. The focused player gets it.
+</li><li>
+<code>refund</code>: if the pool would go over the dodge ceiling, everyone gives back a proportional part.
+</li></ul>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#eef2f7">
+<p><span class="cb-title">Choosing the focus target</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<p><pre class="mw-highlight lang-typescript"><code>electTarget(living: readonly Profile[]): void {
+  const cfg = this.cfg;
+  this.scoreParty(living);
+
+  if (living.length &lt; cfg.minFocusPartySize) {
+    this.focusTargetId = undefined;
+    this.focusStrength = 0;
+    this.dominance = 1;
+  } else {
+    const scoreOf = (id: string): number =&gt; this.scores.get(id) ?? 0;
+    const leader = [...living].sort((a, b) =&gt; scoreOf(b.id) - scoreOf(a.id))[0]!;
+    const incumbent = living.find((p) =&gt; p.id === this.focusTargetId);
+    const holdsOn =
+      incumbent !== undefined &amp;&amp;
+      scoreOf(leader.id) &lt; scoreOf(incumbent.id) * cfg.switchMargin;
+    const target = holdsOn ? incumbent : leader;
+    const switched = target.id !== this.focusTargetId;
+
+    const others = living.filter((p) =&gt; p.id !== target.id);
+    const othersMean = mean(...others.map((p) =&gt; scoreOf(p.id)));
+    this.dominance = othersMean &gt; 0 ? scoreOf(target.id) / othersMean : 1;
+
+    const raw =
+      this.dominance &lt;= cfg.focusTrigger
+        ? 0
+        : 1 - Math.exp(-(this.dominance - cfg.focusTrigger) / cfg.focusScale);
+    const carried = switched ? 0 : this.focusStrength;
+    this.focusStrength =
+      carried * (1 - cfg.strengthSmoothing) + raw * cfg.strengthSmoothing;
+    this.focusTargetId =
+      this.focusStrength &gt; cfg.minFocusStrength ? target.id : undefined;
+  }
+}</code></pre></p>
+<ul><li>
+<code>holdsOn</code>: the boss keeps its current target unless the leader's score is clearly higher.
+</li><li>
+<code>dominance</code>: the target's score divided by the average score of the others.
+</li><li>
+<code>focusStrength</code>: moves slowly toward the new value, so focus builds up and fades over several rounds.
+</li></ul>
+</div>
+</td>
+</tr>
+</table>
+<table class="cb-box mw-collapsible mw-collapsed" style="width:100%;">
+<tr>
+<th style="background-color:#eef2f7">
+<p><span class="cb-title">Fatigue</span></p>
+</th>
+</tr>
+<tr>
+<td style="padding:12px 16px">
+<div class="cb-scroll">
+<p><pre class="mw-highlight lang-typescript"><code>// Each dodge makes the boss tired (more if the attacker is the focus target)
+tire(attackerId: string): void {
+  const cfg = this.cfg;
+  const onFocus = attackerId === this.focusTargetId;
+  const cost = cfg.fatiguePerDodge * (onFocus ? 1 + this.focusStrength * cfg.focusFatigueBias : 1);
+  this.fatigue = Math.min(cfg.fatigueCap, this.fatigue + cost);
+
+  if (this.exhaustedTurns === 0 &amp;&amp; this.fatigue &gt;= cfg.fatigueCap * cfg.exhaustionThreshold) {
+    this.exhaustedTurns = cfg.exhaustionTurns;
+    this.fatigue = cfg.fatigueCap * cfg.exhaustionResetFraction;
+    this.scaleDodge(cfg.exhaustedDodgeFactor);
+  }
+}
+
+// Fatigue lowers everyone's dodge chance
+applyFatigue(): void {
+  const cfg = this.cfg;
+  const wear = (this.fatigue / cfg.fatigueCap) * cfg.fatigueDodgePenalty;
+  this.scaleDodge(1 - wear);
+  if (this.exhaustedTurns &gt; 0) this.scaleDodge(cfg.exhaustedDodgeFactor);
+}
+
+// Fatigue recovers each round (slower if the focus is strong, none while exhausted)
+recoverBreath(): void {
+  const cfg = this.cfg;
+  if (this.exhaustedTurns &gt; 0) {
+    this.exhaustedTurns -= 1;
+  } else {
+    const slowed = 1 - this.focusStrength * cfg.focusRecoveryPenalty;
+    this.fatigue = Math.max(0, this.fatigue - cfg.fatigueRecovery * slowed);
+  }
+}</code></pre></p>
+</div>
+</td>
+</tr>
+</table>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ol class="references"><li id="cite_note-1"><a href="#cite_ref-1-0">↑</a> Code shared by badgaooooo (developer) on Discord, <span class="local-time" data-utc="2026-11-22T20:11:23Z" data-style="f" data-tz="0">22 November 2026 at 8:11 PM</span>. <a class="external" rel="nofollow" target="_blank" href="https://discord.com/channels/1116542113274929233/1517873226116628612/1574155355162935347">Message link</a></li></ol></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Bosses/AI";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

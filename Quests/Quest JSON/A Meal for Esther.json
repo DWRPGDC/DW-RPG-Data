@@ -72,7 +72,7 @@
       "dialogues": [
         {
           "speaker": "📦 Obtained",
-          "text": "2x [img:../Textures/Items/Chilled%20Meat_icon.webp]'''Chilled Meat'''",
+          "text": "2x [img:../Textures/Items/Chilled%20Meat_icon.webp]'''[[Chilled Meat]]'''",
           "collapsed": false
         },
         {
@@ -105,7 +105,7 @@
           "label": "I'll cook it in Springvale. (2 Chilled Meat)",
           "next": "I_ll_cook_it_in_Springvale___2_Chilled_Meat_",
           "best": true,
-          "itemReq": "Need 2x[img:../Textures/Items/Chilled%20Meat_icon.webp]'''Chilled Meat'''"
+          "itemReq": "Need 2x[img:../Textures/Items/Chilled%20Meat_icon.webp]'''[[Chilled Meat]]'''"
         },
         {
           "label": "I still need to gather the meat",
@@ -173,7 +173,7 @@
           "label": "Cook Northern Apple Stew. (2 Chilled Meat)",
           "next": "Cook_the_Chilled_Meat_into_Northern_Apple_Stew_at_Springvale",
           "best": true,
-          "itemReq": "Need 2x[img:../Textures/Items/Chilled%20Meat_icon.webp]'''Chilled Meat'''"
+          "itemReq": "Need 2x[img:../Textures/Items/Chilled%20Meat_icon.webp]'''[[Chilled Meat]]'''"
         },
         {
           "label": "I still need the Chilled Meat",
@@ -213,12 +213,12 @@
       "dialogues": [
         {
           "speaker": "📦 Obtained",
-          "text": "1x [img:../Textures/Items/Foods/Item_Northern_Apple_Stew.webp]'''Northern Apple Stew'''",
+          "text": "1x [img:../Textures/Items/Foods/Item_Northern_Apple_Stew.webp]'''[[Northern Apple Stew]]'''",
           "collapsed": false
         },
         {
           "speaker": "📦 Gave",
-          "text": "2x [img:../Textures/Items/Chilled%20Meat_icon.webp]'''Chilled Meat'''",
+          "text": "2x [img:../Textures/Items/Chilled%20Meat_icon.webp]'''[[Chilled Meat]]'''",
           "collapsed": false
         },
         {
@@ -251,7 +251,7 @@
           "label": "Protect the stew. Fight",
           "next": "Protect_the_stew__Fight_",
           "best": true,
-          "itemReq": "Need 1x[img:../Textures/Items/Foods/Item_Northern_Apple_Stew.webp]'''Northern Apple Stew'''"
+          "itemReq": "Need 1x[img:../Textures/Items/Foods/Item_Northern_Apple_Stew.webp]'''[[Northern Apple Stew]]'''"
         },
         {
           "label": "I still need the stew",
@@ -316,7 +316,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "1x [img:../Textures/Items/Foods/Item_Northern_Apple_Stew.webp]'''Northern Apple Stew'''",
+          "text": "1x [img:../Textures/Items/Foods/Item_Northern_Apple_Stew.webp]'''[[Northern Apple Stew]]'''",
           "collapsed": false
         }
       ],

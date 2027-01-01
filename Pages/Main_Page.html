@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Main Page – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"><style>/* Template:MenuBox/styles.css */
+/* Template:MenuBox/styles.css - shared by Template:MenuBox and Template:MenuButton */
+
+/* ---------- buttons (Discord style) ---------- */
+.mbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    vertical-align: top;
+    margin: 0 6px 6px 0;
+    padding: 9px 16px;
+    background: #17181a;
+    border: 2px solid #2e2f33;
+    border-radius: 12px;
+    color: #e3e5e8;
+    font-size: 150%;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: background-color .15s, border-color .15s;
+}
+.mbtn a,
+.mbtn a:visited,
+.mbtn a:hover {
+    color: inherit;
+    text-decoration: none;
+}
+/* make the whole button clickable (icon and padding too) */
+.mbtn a::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: 10px;
+}
+.mw-parser-output .mbtn a.external,
+.mbtn a.external {
+    background-image: none !important;
+    padding-right: 0;
+}
+.mbtn a.external::after {
+    content: none !important;
+    display: none !important;
+}
+.mbtn img {
+    display: block;
+    max-width: none;
+}
+.mbtn-label {
+    display: inline-block;
+}
+.mbtn:hover { background: #232428; border-color: #3c3d42; }
+
+.mbtn-primary { background: #5865f2; border-color: #7983f5; color: #fff; }
+.mbtn-primary:hover { background: #4752c4; border-color: #6571e0; }
+
+.mbtn-light { background: #f2f3f5; border-color: #dbe4ec; color: #2b3440; }
+.mbtn-light:hover { background: #e3e5e8; border-color: #c9d3dc; }
+
+.mbtn-success { background: #248046; border-color: #3ba55d; color: #fff; }
+.mbtn-success:hover { background: #1a6334; border-color: #2d8a4c; }
+
+.mbtn-danger { background: #da373c; border-color: #ed5a5e; color: #fff; }
+.mbtn-danger:hover { background: #a12d2f; border-color: #c24246; }
+
+/* ---------- box that holds the buttons ---------- */
+.mbox {
+    margin: 10px 0;
+    background: #fff;
+    border: 1px solid #dbe4ec;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.mbox-title {
+    padding: 8px 14px;
+    background: #eef2f6;
+    border-bottom: 1px solid #dbe4ec;
+    color: #2b3440;
+    font-weight: 700;
+}
+.mbox-intro {
+    padding: 12px 14px 0;
+    line-height: 1.5;
+}
+.mbox-intro:last-child {
+    padding-bottom: 12px;
+}
+.mbox-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 12px;
+}
+/* MediaWiki wraps the buttons in a paragraph; let them be the grid items */
+.mbox-body p {
+    display: contents;
+}
+.mbox-body br {
+    display: none;
+}
+/* buttons inside a box: all the same size, fill their cell */
+.mbox-body .mbtn {
+    display: flex;
+    box-sizing: border-box;
+    min-height: 52px;
+    margin: 0;
+}
+.mbox-body .mbtn-label {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+/* wide button (|wide=yes): stretches across the whole row, content centered */
+.mbox-body .mbtn-wide {
+    grid-column: 1 / -1;
+    justify-content: center;
+}
+.mbox-body .mbtn-wide .mbtn-label {
+    flex: 0 1 auto;
+}
+/* landscape / PC: 2 columns */
+@media (min-width: 600px) {
+    .mbox-body {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* box colors (same names as EnemyInfo); gray is the default */
+.mbox-theme-green { border-color: #cde5d6; }
+.mbox-theme-green .mbox-title { background: #e8f5ec; border-bottom-color: #cde5d6; }
+.mbox-theme-purple { border-color: #ddd1ee; }
+.mbox-theme-purple .mbox-title { background: #f0eaf8; border-bottom-color: #ddd1ee; }
+.mbox-theme-blue { border-color: #cfdff0; }
+.mbox-theme-blue .mbox-title { background: #e7f0fa; border-bottom-color: #cfdff0; }
+.mbox-theme-gold { border-color: #eadfbd; }
+.mbox-theme-gold .mbox-title { background: #faf3e0; border-bottom-color: #eadfbd; }
+.mbox-theme-red { border-color: #efd2cf; }
+.mbox-theme-red .mbox-title { background: #faeceb; border-bottom-color: #efd2cf; }
+.mbox-theme-orange { border-color: #efdcc4; }
+.mbox-theme-orange .mbox-title { background: #fbeedf; border-bottom-color: #efdcc4; }
+.mbox-theme-pink { border-color: #eed0e0; }
+.mbox-theme-pink .mbox-title { background: #f9e9f1; border-bottom-color: #eed0e0; }</style></head><body class="skin-citizen mediawiki action-view page-Main_Page"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="Main_Page.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Main Page</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><div class="mbox mbox-theme-blue"><div class="mbox-title">Welcome to Dawn Winery RPG!</div><div class="mbox-intro">Dawn Winery RPG is a text-based RPG in the <a class="external" rel="nofollow" target="_blank" href="https://discord.com/invite/dawnwinery">Dawn Winery Discord</a> server. The main command is <code>/rpg</code> which can be run in one of the two RPG channels in the server.</div><div class="mbox-body"><span class="mbtn mbtn-light mbtn-wide"><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/4/4c/Discord-Symbol-Blurple.svg" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a class="external" rel="nofollow" target="_blank" href="https://discord.com/invite/dawnwinery">Join the Discord Server</a></span></span></div></div>
+<div class="mbox mbox-theme-blue"><div class="mbox-title">Database</div><div class="mbox-body"><span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/4/4f/Scroll_1f4dc.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Quests.html" title="Quests">Quests</a></span></span>
+<p><span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/5/5b/Hibiscus_1f33a.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Artifacts.html" title="Artifacts">Artifacts</a></span></span>
+<span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/f4/Crossed-swords_2694-fe0f.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Weapons.html" title="Weapons">Weapons</a></span></span>
+<span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/13/World-map_1f5fa-fe0f.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Locations.html" title="Locations">Locations</a></span></span>
+<span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/2/2d/Backpack_1f392.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Items.html" title="Items">Items</a></span></span>
+<span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/1/15/Church_26ea.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Skills.html" title="Skills">Skills</a></span></span>
+<span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/6/65/Goblin_1f47a.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Enemies.html" title="Enemies">Enemies</a></span></span></p>
+<span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/9/99/Ogre_1f479.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Bosses.html" title="Bosses">Bosses</a></span></span></div></div>
+<div class="mbox mbox-theme-gray"><div class="mbox-title">Gameplay Mechanics</div><div class="mbox-body"><span class="mbtn mbtn-light "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/2/2d/Backpack_1f392.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Inventory.html" title="Inventory">Inventory</a></span></span>
+<p><span class="mbtn mbtn-light "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/9/9c/Package_1f4e6.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Storage.html" title="Storage">Storage</a></span></span>
+<span class="mbtn mbtn-light "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/2/2b/Sparkles_2728.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Effects.html" title="Effects">Effects</a></span></span>
+<span class="mbtn mbtn-light "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bc/Currency-exchange_1f4b1.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Trading.html" title="Trading">Trading</a></span></span>
+<span class="mbtn mbtn-light "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/7/7e/Sparkling-heart_1f496.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="NPC_Interaction.html" title="NPC Interaction">NPC Interaction</a></span></span></p>
+<span class="mbtn mbtn-light "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/7/7c/Direct-hit_1f3af.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Bounty.html" title="Bounty">Bounty</a></span></span></div></div>
+<div class="mbox mbox-theme-gold"><div class="mbox-title">Crafting & Gathering</div><div class="mbox-body"><span class="mbtn mbtn-dark "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/f3/Cooking_1f373.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Cooking.html" title="Cooking">Cooking</a></span></span>
+<p><span class="mbtn mbtn-dark "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/ed/Herb_1f33f.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Foraging.html" title="Foraging">Foraging</a></span></span>
+<span class="mbtn mbtn-dark "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/0/06/Hammer_1f528.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Blacksmith.html" title="Blacksmith">Blacksmith</a></span></span>
+<span class="mbtn mbtn-dark "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/3/3d/Fishing-pole_1f3a3.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Fishing.html" title="Fishing">Fishing</a></span></span>
+<span class="mbtn mbtn-dark "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/6/62/Alembic_2697-fe0f.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Alchemy.html" title="Alchemy">Alchemy</a></span></span></p>
+<span class="mbtn mbtn-dark "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/5/5d/Seedling_1f331.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Farm.html" title="Farm">Farm</a></span></span></div></div>
+<div class="mbox mbox-theme-green"><div class="mbox-title">Shops & Services</div><div class="mbox-body"><span class="mbtn mbtn-success "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/4/4f/Scroll_1f4dc.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Adventurer's_Guild.html" title="Adventurer's Guild">Adventurer's Guild</a></span></span>
+<p><span class="mbtn mbtn-success "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/2/24/Shopping-cart_1f6d2.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Dawn_Winery_Store.html" title="Dawn Winery Store">Dawn Winery Store</a></span></span>
+<span class="mbtn mbtn-success "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/4/44/Basket_1f9fa.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a class="new" title="Farmer's Market (page does not exist)">Farmer's Market</a></span></span>
+<span class="mbtn mbtn-success "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/2/20/Classical-building_1f3db-fe0f.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a class="new" title="Northland Bank (page does not exist)">Northland Bank</a></span></span>
+<span class="mbtn mbtn-success "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/7/71/Salt_1f9c2.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Klaus's_Supplies.html" title="Klaus's Supplies">Klaus's Supplies</a></span></span>
+<span class="mbtn mbtn-success "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/eb/Hammer-and-wrench_1f6e0-fe0f.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Workshop.html" title="Workshop">Workshop</a></span></span>
+<span class="mbtn mbtn-success "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/9/92/Test-tube_1f9ea.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Bubu_Pharmacy.html" title="Bubu Pharmacy">Bubu Pharmacy</a></span></span>
+<span class="mbtn mbtn-success "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/2/24/Shopping-cart_1f6d2.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Jasper's_Market_(Shop).html" title="Jasper's Market (Shop)">Jasper's Market</a></span></span></p>
+<span class="mbtn mbtn-success "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/e/e8/Candle_1f56f-fe0f.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Black_Market.html" title="Black Market">Black Market</a></span></span></div></div>
+<div class="mbox mbox-theme-purple"><div class="mbox-title">Shrines & Blessings</div><div class="mbox-body"><span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/9/98/Moai_1f5ff.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Statue_of_the_Seven.html" title="Statue of the Seven">Statue of the Seven</a></span></span>
+<p><span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/c/c7/Evergreen-tree_1f332.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Frostbearing_Tree.html" title="Frostbearing Tree">Frostbearing Tree</a></span></span></p>
+<span class="mbtn mbtn-primary "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/f/fa/Cherry-blossom_1f338.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Sacred_Sakura.html" title="Sacred Sakura">Sacred Sakura</a></span></span></div></div>
+<div class="mbox mbox-theme-red"><div class="mbox-title">Challenges</div><div class="mbox-body"><span class="mbtn mbtn-danger "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/2/20/Classical-building_1f3db-fe0f.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Domains.html" title="Domains">Domains</a></span></span>
+<span class="mbtn mbtn-danger "><span typeof="mw:File"><img src="https://static.wikitide.net/dawnwineryrpgwiki/0/09/Cyclone_1f300.png" alt="" width="32" class="mw-file-element" loading="lazy" decoding="async"></span><span class="mbtn-label"><a href="Abyss.html" title="Abyss">Abyss</a></span></span></div></div></div></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Main Page";WIKI.main=true</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

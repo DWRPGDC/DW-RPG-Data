@@ -244,7 +244,7 @@
           "label": "Yes. I have twenty Calla Lilies",
           "next": "blessed",
           "best": true,
-          "itemReq": "Need 20x[img:../Textures/Items/Item_Calla_Lily.webp]'''Calla Lily'''"
+          "itemReq": "Need 20x[img:../Textures/Items/Item_Calla_Lily.webp]'''[[Calla Lily]]'''"
         },
         {
           "label": "Not yet. Still looking",
@@ -284,7 +284,7 @@
       "dialogues": [
         {
           "speaker": "📦 Gave",
-          "text": "20x [img:../Textures/Items/Item_Calla_Lily.webp]'''Calla Lily'''",
+          "text": "20x [img:../Textures/Items/Item_Calla_Lily.webp]'''[[Calla Lily]]'''",
           "collapsed": false
         }
       ],

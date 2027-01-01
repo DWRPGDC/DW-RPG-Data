@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Storage – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"><style>/* Template:Table top/styles.css */
+/* Template:Table top/styles.css. Loaded automatically by Template:Table top. */
+
+/* optional wrapper so wide tables scroll sideways on phones */
+.nt-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  min-width: 0;
+  margin: 6px 0 16px;
+}
+
+.nice-table {
+  display: table; /* undo skin's display:block so columns stretch to full width */
+  border-collapse: collapse;
+  width: 100%;
+  margin: 6px 0 16px;
+  font-size: 0.92em;
+  background-color: #fff;
+  border: 1px solid #cfd9e3;
+}
+.nt-scroll .nice-table { margin: 0; }
+
+.nice-table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  padding: 4px 2px 6px;
+}
+.nice-table th {
+  background-color: #eef2f6;
+  color: #3a4656;
+  font-size: 0.9em;
+  font-weight: 700;
+  text-align: left;
+  padding: 6px 10px;
+  border: 1px solid #cfd9e3;
+}
+.nice-table td {
+  padding: 6px 10px;
+  border: 1px solid #dde4ec;
+  vertical-align: top;
+  line-height: 1.4;
+}
+.nice-table tr:nth-child(even) td { background-color: #f8fafc; }
+
+/* sortable headers: keep room on the right so the sort arrow never covers the text */
+.nice-table.sortable th.headerSort {
+  cursor: pointer;
+  padding-right: 24px;
+  background-repeat: no-repeat;
+  background-position: center right 6px;
+  background-size: 11px 15px;
+}
+
+/* extras: add these next to nice-table, for example class="nice-table nt-center" */
+.nice-table.nt-center th,
+.nice-table.nt-center td { text-align: center; }
+.nice-table.nt-firstbold td:first-child { font-weight: 700; }
+.nice-table.nt-compact th,
+.nice-table.nt-compact td { padding: 3px 6px; }
+.nice-table.nt-compact.sortable th.headerSort { padding-right: 20px; }
+.nice-table ul {
+  margin: 0;
+  padding-left: 1.1em;
+  text-align: left;
+}
+.nice-table img { vertical-align: middle; }
+
+@media (max-width: 640px) {
+  .nice-table { font-size: 0.85em; }
+  .nice-table th,
+  .nice-table td { padding: 5px 6px; }
+}</style></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="Main_Page.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Storage</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><p>The <b>Storage</b> holds items you leave behind, with a much larger maximum weight than the <a href="Inventory.html" title="Inventory">Inventory</a>. It can only be accessed at certain locations, and each location has its own separate Storage. Capacity can be increased as shown in <a href="#Capacity" title="#Capacity">Capacity</a> below.</p>
+<nav class="toc" id="toc"><details open><summary>Contents</summary><ul><li style="margin-left:0em"><a href="#Access">Access</a></li><li style="margin-left:0em"><a href="#Usage">Usage</a></li><li style="margin-left:0em"><a href="#Capacity">Capacity</a></li><li style="margin-left:1em"><a href="#Mondstadt_City">Mondstadt City</a></li><li style="margin-left:1em"><a href="#Liyue_Harbor">Liyue Harbor</a></li><li style="margin-left:1em"><a href="#Inazuma_City">Inazuma City</a></li><li style="margin-left:0em"><a href="#Weapon_Storage">Weapon Storage</a></li><li style="margin-left:1em"><a href="#Upgrades">Upgrades</a></li></ul></details></nav><div class="mw-heading mw-heading2"><h2 id="Access">Access</h2></div>
+<p>Storage can be accessed in the following locations. Items stored in one location are not shared with the others.</p>
+<ul><li>
+<a href="Locations.html#Mondstadt_City" title="Locations#Mondstadt City">Mondstadt City</a>
+</li><li>
+<a href="Locations.html#Liyue_Harbor" title="Locations#Liyue Harbor">Liyue Harbor</a>
+</li><li>
+<a href="Locations.html#Inazuma_City" title="Locations#Inazuma City">Inazuma City</a>
+</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Usage">Usage</h2></div>
+<p>While at a location with Storage:</p>
+<ul><li>
+Use <code>/rpg</code> and click the <b>Storage</b> button to view stored items.
+</li><li>
+Use <code>/rpg action:Deposit</code> to deposit items.
+</li><li>
+Use <code>/rpg action:Withdraw</code> to withdraw items.
+</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Capacity">Capacity</h2></div>
+<p>Each location's Storage has its own capacity, which can be increased by completing certain <a href="Quests.html" title="Quests">quests</a>.</p>
+<div class="mw-heading mw-heading3"><h3 id="Mondstadt_City">Mondstadt City</h3></div>
+<div class="nt-scroll">
+<table class="nice-table ">
+<tr>
+<th>
+<p>Capacity</p>
+</th>
+<th>
+<p>Quest Unlock</p>
+</th>
+<th>
+<p>Quest Location</p>
+</th>
+<th>
+<p>Exploration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p>50 kg</p>
+</td>
+<td>
+<p>Default</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>100 kg</p>
+</td>
+<td>
+<p><a href="../Quests/The_Stash.html" title="The Stash">The Stash</a></p>
+</td>
+<td>
+<p><a href="Locations.html#Wolvendom" title="Locations#Wolvendom">Wolvendom</a></p>
+</td>
+<td>
+<p>1-5%</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>300 kg</p>
+</td>
+<td>
+<p><a class="new" title="The Examination (page does not exist)">The Examination</a></p>
+</td>
+<td>
+<p><a href="Locations.html#Lingju_Pass" title="Locations#Lingju Pass">Lingju Pass</a></p>
+</td>
+<td>
+<p>11-20%</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="mw-heading mw-heading3"><h3 id="Liyue_Harbor">Liyue Harbor</h3></div>
+<div class="nt-scroll">
+<table class="nice-table ">
+<tr>
+<th>
+<p>Capacity</p>
+</th>
+<th>
+<p>Quest Unlock</p>
+</th>
+<th>
+<p>Quest Location</p>
+</th>
+<th>
+<p>Exploration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p>50 kg</p>
+</td>
+<td>
+<p>Default</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>250 kg</p>
+</td>
+<td>
+<p><a class="new" title="The Examination (page does not exist)">The Examination</a></p>
+</td>
+<td>
+<p><a href="Locations.html#Lingju_Pass" title="Locations#Lingju Pass">Lingju Pass</a></p>
+</td>
+<td>
+<p>11-20%</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="mw-heading mw-heading3"><h3 id="Inazuma_City">Inazuma City</h3></div>
+<div class="nt-scroll">
+<table class="nice-table ">
+<tr>
+<th>
+<p>Capacity</p>
+</th>
+<th>
+<p>Quest Unlock</p>
+</th>
+<th>
+<p>Quest Location</p>
+</th>
+<th>
+<p>Exploration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p>50 kg</p>
+</td>
+<td>
+<p>Default</p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>—</p>
+</td>
+</tr>
+</table>
+</div>
+<p>Inazuma City's Storage cannot be upgraded yet.</p>
+<hr>
+<div class="mw-heading mw-heading2"><h2 id="Weapon_Storage">Weapon Storage</h2></div>
+<p><b>Weapon Storage</b> is a special storage that can only hold <a href="Weapons.html" title="Weapons">weapons</a>. It works like regular Storage and is unlocked by completing the quest <a class="new" title="The Weapons Closet (page does not exist)">The Weapons Closet</a>.</p>
+<div class="nt-scroll">
+<table class="nice-table ">
+<tr>
+<th>
+<p>Quest Unlock</p>
+</th>
+<th>
+<p>Quest Location</p>
+</th>
+<th>
+<p>Exploration</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><a class="new" title="The Weapons Closet (page does not exist)">The Weapons Closet</a></p>
+</td>
+<td>
+<p><a href="Locations.html#Wangshu_Inn" title="Locations#Wangshu Inn">Wangshu Inn</a></p>
+</td>
+<td>
+<p>31-40%</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="mw-heading mw-heading3"><h3 id="Upgrades">Upgrades</h3></div>
+<p>Weapon Storage starts at Level 1 and can be upgraded up to Level 10 by submitting items. Each level adds 1 more weapon slot.</p>
+<div class="nt-scroll">
+<table class="nice-table ">
+<tr>
+<th>
+<p>Level</p>
+</th>
+<th>
+<p>Requirements</p>
+</th>
+<th>
+<p>Slots</p>
+</th>
+</tr>
+<tr>
+<td>
+<p>1</p>
+</td>
+<td>
+<p>Unlocked by <a class="new" title="The Weapons Closet (page does not exist)">The Weapons Closet</a></p>
+</td>
+<td>
+<p>1</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>2</p>
+</td>
+<td>
+<ul><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Iron_Coin.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Silver x250
+</li><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Iron_Chunk_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b7/Iron_Chunk_icon.png" alt="Iron Chunk icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a class="new" title="Iron Chunk (page does not exist)">Iron Chunk</a> x20
+</li></ul>
+</td>
+<td>
+<p>2</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>3</p>
+</td>
+<td>
+<ul><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Iron_Coin.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Silver x250
+</li><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Iron_Chunk_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b7/Iron_Chunk_icon.png" alt="Iron Chunk icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a class="new" title="Iron Chunk (page does not exist)">Iron Chunk</a> x20
+</li></ul>
+</td>
+<td>
+<p>3</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>4</p>
+</td>
+<td>
+<ul><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Iron_Coin.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Silver x250
+</li><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Iron_Chunk_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b7/Iron_Chunk_icon.png" alt="Iron Chunk icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a class="new" title="Iron Chunk (page does not exist)">Iron Chunk</a> x20
+</li></ul>
+</td>
+<td>
+<p>4</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>5</p>
+</td>
+<td>
+<ul><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Iron_Coin.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Silver x250
+</li><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Iron_Chunk_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b7/Iron_Chunk_icon.png" alt="Iron Chunk icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a class="new" title="Iron Chunk (page does not exist)">Iron Chunk</a> x20
+</li></ul>
+</td>
+<td>
+<p>5</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>6</p>
+</td>
+<td>
+<ul><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Iron_Coin.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Silver x250
+</li><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Iron_Chunk_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b7/Iron_Chunk_icon.png" alt="Iron Chunk icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a class="new" title="Iron Chunk (page does not exist)">Iron Chunk</a> x20
+</li></ul>
+</td>
+<td>
+<p>6</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>7</p>
+</td>
+<td>
+<ul><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Iron_Coin.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Silver x250
+</li><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Iron_Chunk_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b7/Iron_Chunk_icon.png" alt="Iron Chunk icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a class="new" title="Iron Chunk (page does not exist)">Iron Chunk</a> x20
+</li></ul>
+</td>
+<td>
+<p>7</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>8</p>
+</td>
+<td>
+<ul><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Iron_Coin.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Silver x250
+</li><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Iron_Chunk_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b7/Iron_Chunk_icon.png" alt="Iron Chunk icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a class="new" title="Iron Chunk (page does not exist)">Iron Chunk</a> x20
+</li></ul>
+</td>
+<td>
+<p>8</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>9</p>
+</td>
+<td>
+<ul><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Iron_Coin.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Silver x250
+</li><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Iron_Chunk_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b7/Iron_Chunk_icon.png" alt="Iron Chunk icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a class="new" title="Iron Chunk (page does not exist)">Iron Chunk</a> x20
+</li></ul>
+</td>
+<td>
+<p>9</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>10</p>
+</td>
+<td>
+<ul><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Item_Iron_Coin.webp" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/bd/Item_Iron_Coin.webp" alt="Item Iron Coin.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Silver x250
+</li><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="https://dawnwineryrpg.miraheze.org/wiki/File:Iron_Chunk_icon.png" class="mw-file-description"><img src="https://static.wikitide.net/dawnwineryrpgwiki/b/b7/Iron_Chunk_icon.png" alt="Iron Chunk icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> <a class="new" title="Iron Chunk (page does not exist)">Iron Chunk</a> x20
+</li></ul>
+</td>
+<td>
+<p>10</p>
+</td>
+</tr>
+</table>
+</div></div></div><div class="catlinks">Categories: <a href="Category-Main.html">Main</a></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Storage";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

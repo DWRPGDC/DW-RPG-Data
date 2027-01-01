@@ -66,12 +66,7 @@
           "collapsed": false
         }
       ],
-      "choices": [
-        {
-          "label": "",
-          "next": ""
-        }
-      ],
+      "choices": [],
       "rewards": [],
       "unlocks": "",
       "requirement": "",
@@ -79,6 +74,10 @@
         {
           "next": "Submit_a_fish_to_Bram",
           "label": "Do /rpg again and then click on Submit a fish to Bram"
+        },
+        {
+          "next": "__A_Fisherman_s_Challenge__Time_Ran_Out",
+          "label": "If you take longer than 12 hours.\nDo /rpg again and then click on Submit a Fish to Bram (Cold)"
         }
       ]
     },
@@ -90,8 +89,92 @@
       "embedUrl": "",
       "embedLabel": "",
       "dialogues": [],
+      "choices": [
+        {
+          "label": "Keep fishing",
+          "next": "Keep_fishing"
+        }
+      ],
+      "rewards": [],
+      "unlocks": "",
+      "requirement": "",
+      "continues": [
+        {
+          "next": "__A_Fisherman_s_Challenge__Fishing_Battle_Lost",
+          "label": "If you submitted fish shorter than his"
+        },
+        {
+          "next": "____A_Fisherman_s_Challenge__Fishing_Battle_Won",
+          "label": "If you submitted fish longer than his"
+        }
+      ]
+    },
+    "Keep_fishing": {
+      "id": "Keep_fishing",
+      "type": "scene",
+      "title": "",
+      "text": "Bram: Take your time, you've still got some left.",
+      "embedUrl": "",
+      "embedLabel": "",
+      "dialogues": [
+        {
+          "speaker": "📌 Objective",
+          "text": "Submit your biggest fish to Bram within twelve hours",
+          "collapsed": false
+        }
+      ],
       "choices": [],
       "rewards": [],
+      "unlocks": "",
+      "requirement": ""
+    },
+    "__A_Fisherman_s_Challenge__Time_Ran_Out": {
+      "id": "__A_Fisherman_s_Challenge__Time_Ran_Out",
+      "type": "ending",
+      "title": "Time Ran Out",
+      "text": "Bram: You're late, it's been twelve hours already. I'll have to count that as a loss.",
+      "embedUrl": "",
+      "embedLabel": "",
+      "dialogues": [],
+      "choices": [],
+      "rewards": [],
+      "unlocks": "",
+      "requirement": ""
+    },
+    "__A_Fisherman_s_Challenge__Fishing_Battle_Lost": {
+      "id": "__A_Fisherman_s_Challenge__Fishing_Battle_Lost",
+      "type": "ending",
+      "title": "Fishing Battle Lost",
+      "text": "''Bram lays your fish against his measuring rail.''\n\nBram: Ah, mine's bigger. Better luck next time.",
+      "embedUrl": "",
+      "embedLabel": "",
+      "dialogues": [],
+      "choices": [],
+      "rewards": [],
+      "unlocks": "",
+      "requirement": ""
+    },
+    "____A_Fisherman_s_Challenge__Fishing_Battle_Won": {
+      "id": "____A_Fisherman_s_Challenge__Fishing_Battle_Won",
+      "type": "ending",
+      "title": "Fishing Battle Won",
+      "text": "''Bram lays your fish against his measuring rail.''\n\nBram: Well, yours has mine beat, so here's your prize.",
+      "embedUrl": "",
+      "embedLabel": "",
+      "dialogues": [],
+      "choices": [],
+      "rewards": [
+        {
+          "item": "Silver",
+          "qty": 50,
+          "icon": ""
+        },
+        {
+          "item": "AEXP",
+          "qty": 100,
+          "icon": ""
+        }
+      ],
       "unlocks": "",
       "requirement": ""
     }
