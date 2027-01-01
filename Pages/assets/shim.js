@@ -130,7 +130,39 @@
       a.href = '#' + encodeURI(it.id); a.textContent = it.text; a.style.paddingLeft = (10 + it.indent * 14) + 'px';
       a.tocTarget = it.id;
       li.appendChild(a); list.appendChild(li);
+      li.tocIndent = it.indent;
     });
+    /* headings with sub headings get an arrow that shows or hides them */
+    var stack = [];
+    [].forEach.call(list.children, function (li) {
+      while (stack.length && stack[stack.length - 1].tocIndent >= li.tocIndent) stack.pop();
+      var up = stack[stack.length - 1];
+      if (up) {
+        li.tocUp = up;
+        if (!up.tocArrow) {
+          var t = up.tocArrow = document.createElement('button');
+          t.type = 'button'; t.className = 'toc-arrow'; t.setAttribute('aria-label', 'Show or hide ' + up.firstChild.textContent);
+          t.addEventListener('click', function () { up.tocChoice = !isOpen(up); fold(); });
+          up.appendChild(t);
+        }
+      }
+      stack.push(li);
+    });
+    var currentLi;
+    /* open if you opened it, otherwise only while you are reading inside it */
+    function isOpen(li) {
+      if (li.tocChoice !== undefined) return li.tocChoice;
+      for (var x = currentLi; x; x = x.tocUp) if (x === li) return true;
+      return false;
+    }
+    function fold() {
+      [].forEach.call(list.children, function (li) {
+        var hide = false;
+        for (var up = li.tocUp; up; up = up.tocUp) if (!isOpen(up)) hide = true;
+        li.hidden = hide;
+        if (li.tocArrow) li.tocArrow.setAttribute('aria-expanded', isOpen(li));
+      });
+    }
     box.appendChild(list); nav.appendChild(box); nav.appendChild(btn); document.body.appendChild(nav);
     document.body.classList.add('has-float-toc');
     function open(v) { nav.classList.toggle('open', v); btn.setAttribute('aria-expanded', v); if (v) spy(); }
@@ -181,6 +213,8 @@
       if (best === current) return;
       if (current) current.classList.remove('active');
       current = best; best.classList.add('active');
+      currentLi = best.parentNode; fold();
+      btn.textContent = best.tocTarget ? best.textContent : '☰ Contents';
       var top = best.offsetTop - box.clientHeight / 2;
       box.scrollTop = top;
     }

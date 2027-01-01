@@ -105,6 +105,13 @@ main{max-width:var(--page-w,1000px)}
 .catlinks a.cat-pill.new{color:#bf2c47;border-style:dashed}
 .catlinks a.cat-pill:hover,.catlinks a.cat-pill:active{background:var(--color-progressive);border-color:var(--color-progressive);color:#fff}
 .catlinks a.cat-pill.new:hover,.catlinks a.cat-pill.new:active{background:#bf2c47;border-color:#bf2c47}
+/* Contents list: arrows for sub headings */
+.float-toc li{position:relative}.float-toc li[hidden]{display:none}
+.float-toc li a{margin-left:24px}
+.float-toc .toc-arrow{position:absolute;left:0;top:0;width:26px;height:100%;min-height:26px;padding:0;border:0;border-radius:4px;background:none;box-shadow:none;display:block}
+.toc-arrow::before{content:'';display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.toc-arrow[aria-expanded="true"]::before{transform:rotate(135deg)}
+.float-toc>button{max-width:min(240px,60vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* CSS placed here will be applied to all skins */
 
