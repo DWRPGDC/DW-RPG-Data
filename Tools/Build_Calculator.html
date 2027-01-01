@@ -2093,7 +2093,7 @@
           <li><strong>Anvil Star</strong> is a separate multiplier stacked on top of the prefix, also applied to that piece's own rolls. It has 4 levels: OFF, ✪, ✪✪, and ✪✪✪ — weapons and artifacts both scale 1.5x / 2x / 2.5x per star.</li>
           <li><strong>Evolve</strong> is an on/off toggle under the Anvil Star control. When on, the stars become ⍟ and scale 3x / 4x / 5x instead. You can only evolve an item if you're at least 2 WL above it (an ascended weapon counts at its ascended WL, so a WL7 weapon needs you at WL9). An evolved item also counts as +2 WL to use, so lower-WL players can't use it. Turn on <strong>Settings → WL Unlock</strong> to skip both checks.</li>
           <li><strong>Not sure which Prefix to use?</strong> Open the optimizer under <strong>Show Avg DPS</strong> and tap <strong>Suggest Best Prefix</strong>. It tries every prefix on each weapon and artifact piece (equipped and in your Bag) using the goal you picked there, and lists the best 3 for each. Tap one to apply it. For a single equipped weapon or artifact, tap the small <strong>Prefix</strong> button next to <strong>Save to Bag</strong> on its panel.</li>
-          <li><strong>Enchants</strong> (Tamaki's <code>/rpg enchant</code>) add a flat bonus to a stat the piece already has: ATK +10, DV +5, DR +1%, HP +20, CV +2, CR +1%, DEX +1 each, up to 10 per piece. Set them in the <strong>Enchants</strong> box on a weapon or artifact; the bonus is added after Prefix / Anvil / Evolve, not multiplied by them.</li>
+          <li><strong>Enchants</strong> (Tamaki's <code>/rpg enchant</code>) add a flat bonus to a stat the piece already has: ATK +30, DV +30, DR +2%, HP +60, CV +4, CR +2%, DEX +2 each, up to 10 per piece. Set them in the <strong>Enchants</strong> box on a weapon or artifact; the bonus is added after Prefix / Anvil / Evolve, not multiplied by them.</li>
           <li><strong>Crimson Moon's Semblance Souls:</strong> type your Souls (or the Soul ATK if that's all you know) in the <strong>Souls</strong> box. Souls buy ATK in tiers: 1 Soul per +1 ATK up to +1000, 2 up to +2000, 3 up to +4000, 4 up to +8000, and so on. It's a flat ATK bonus added after Prefix / Anvil / Evolve.</li>
           <li>Change how you set the Anvil Star level in <strong>Settings → Anvil Star Control</strong>: <strong>Tap to Cycle</strong> (tap through OFF → ✪ → ✪✪ → ✪✪✪ → back to OFF), <strong>Dropdown</strong> (pick a level directly), or <strong>+ / − Buttons</strong> (step one level at a time).</li>
         </ul>
@@ -2147,6 +2147,9 @@
 // Newest first. Add an entry here with each update; the first one is the version shown in Settings.
 const CHANGELOG = [
   // One version per week of updates, grouped by feature.
+  ['5.1', '1 Jan 2027', {
+    'Gear': ['Bigger enchant bonuses: ATK +30, DV +30, DR +2%, HP +60, CV +4, CR +2%, DEX +2']
+  }],
   ['5.0', '22–27 Dec 2026', {
     'Damage': ['Next Upgrades ranking, with try and preview', 'Damage by HP chart', 'Stat breakdown', 'Lock slots in the Bag Optimizer'],
     'Bag': ['Select several items', 'Sort, filter and Equipped tag', 'Backup import is safer and skips items you already have'],
@@ -2286,8 +2289,8 @@ function starMult(v){ return (isEvolved(v) ? EVOLVED_STAR_MULTS : STAR_MULTS)[st
 // ---------- Enchanting (Tamaki, /rpg enchant) ----------
 // Each enchant adds a FLAT amount of one stat the piece already has; max 10 enchants per piece.
 // The bonus is added AFTER Prefix x Anvil/Evolve multipliers (it is not multiplied by them): a ⍟⍟ (4x)
-// Broken Rime's Echo showing +50 DEX is 10 (max roll) x 4 + 10 enchants x 1.
-const ENCHANT_ADD = { HP:20, ATK:10, CR:1, CV:2, DR:1, DV:5, DODGE:1 };
+// Broken Rime's Echo showing +50 DEX is 10 (max roll) x 4 + 10 enchants, at the old +1 DEX each.
+const ENCHANT_ADD = { HP:60, ATK:30, CR:2, CV:4, DR:2, DV:30, DODGE:2 };
 const ENCHANT_ORDER = ['HP','ATK','CR','CV','DR','DV','DODGE'];
 const ENCHANT_LABELS = { HP:'HP', ATK:'ATK', CR:'CR', CV:'CV', DR:'DR', DV:'DV', DODGE:'DEX' };
 const ENCHANT_PCT = { CR:true, DR:true };
