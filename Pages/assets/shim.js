@@ -216,12 +216,48 @@
       s.addEventListener('keydown', function (e) { var a = document.querySelector('#search-results a'); if (e.key === 'Enter' && a) location.href = a.href; });
     }
     citizenBar();
+    footer();
     var $c = $('#mw-content-text');
     mw.util.$content = $c;
     collapsibles($c); sortables();
     mw.hook('wikipage.content').fire($c);
     floatingToc();
   });
+  /* ---------- Citizen-like footer, with the mobile / desktop view switch ---------- */
+  function setView() {
+    var m = document.querySelector('meta[name="viewport"]');
+    if (m) m.content = mw.storage.get('view') === 'desktop' ? 'width=1120,initial-scale=' + Math.min(1, screen.width / 1120).toFixed(3) : 'width=device-width,initial-scale=1';
+  }
+  function footer() {
+    var W = window.WIKI || {};
+    var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+    var name = esc(W.site || 'Wiki');
+    var wiki = W.wiki || '';
+    var link = function (href, text) { return '<a href="' + esc(href) + '">' + text + '</a>'; };
+    var desktop = mw.storage.get('view') === 'desktop';
+    var links = [link((W.base || '') + 'index.html', 'Main Page')];
+    if (wiki) links.push(link(wiki, 'Original wiki'));
+    links.push(link('https://creativecommons.org/licenses/by-sa/4.0/', 'License'), link('https://miraheze.org/donate', 'Donate to Miraheze'));
+    // The switch only does something on touch devices, where the viewport can be changed
+    if (desktop || matchMedia('(pointer:coarse)').matches) links.push('<button type="button" class="view-switch">' + (desktop ? 'Mobile view' : 'Desktop view') + '</button>');
+    var f = document.createElement('footer');
+    f.className = 'wiki-footer';
+    f.innerHTML = '<section><h2>Copyright</h2><p>Content is available under ' +
+      link('https://creativecommons.org/licenses/by-sa/4.0/', 'Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)') +
+      ' unless otherwise noted.</p></section><div class="footer-site"><span class="footer-logo">◆</span><strong>' + name + '</strong></div>' +
+      '<ul>' + links.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>' +
+      '<div class="footer-badges"><span>Hosted on GitHub Pages</span><span>CC BY-SA 4.0</span></div>';
+    document.body.appendChild(f);
+    var sw = f.querySelector('.view-switch');
+    if (sw) sw.addEventListener('click', function () { mw.storage.set('view', desktop ? 'mobile' : 'desktop'); location.reload(); });
+    var top = document.createElement('button');
+    top.type = 'button'; top.className = 'to-top'; top.hidden = true; top.setAttribute('aria-label', 'Back to top');
+    top.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M6 17l6-6 6 6"/></svg>';
+    top.addEventListener('click', function () { scrollTo({ top: 0, behavior: pref('perf') === '1' ? 'auto' : 'smooth' }); });
+    document.body.appendChild(top);
+    addEventListener('scroll', function () { top.hidden = scrollY < 500; }, { passive: true });
+  }
+
   /* ---------- Citizen-like bar and appearance panel ---------- */
   var darkQuery = matchMedia('(prefers-color-scheme: dark)');
   var DEFAULTS = { theme: 'auto', text: '16', width: '1000px', autohide: '1', perf: '0' };
@@ -308,5 +344,6 @@
     }, { passive: true });
   }
   apply();
+  setView();
   darkQuery.addEventListener('change', apply);
 })();
