@@ -113,6 +113,81 @@
       });
     });
   }
+  /* floating contents list, like the Citizen skin */
+  function floatingToc() {
+    var src = document.querySelector('nav.toc');
+    if (!src) return;
+    var items = [].map.call(src.querySelectorAll('li'), function (li) {
+      var a = li.querySelector('a');
+      return { id: decodeURIComponent(a.getAttribute('href').slice(1)), text: a.textContent, indent: parseFloat(li.style.marginLeft) || 0 };
+    });
+    [].forEach.call(document.querySelectorAll('#mw-content-text > .mw-parser-output > h2[id], #content > h2[id]'), function (h) { items.push({ id: h.id, text: h.textContent, indent: 0 }); });
+    var nav = document.createElement('nav'), btn = document.createElement('button'), box = document.createElement('div'), list = document.createElement('ul');
+    nav.className = 'float-toc'; btn.type = 'button'; btn.textContent = '☰ Contents'; btn.setAttribute('aria-expanded', 'false');
+    box.className = 'float-toc-box';
+    [{ id: '', text: 'Beginning', indent: 0 }].concat(items).forEach(function (it) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + encodeURI(it.id); a.textContent = it.text; a.style.paddingLeft = (10 + it.indent * 14) + 'px';
+      a.tocTarget = it.id;
+      li.appendChild(a); list.appendChild(li);
+    });
+    box.appendChild(list); nav.appendChild(box); nav.appendChild(btn); document.body.appendChild(nav);
+    document.body.classList.add('has-float-toc');
+    function open(v) { nav.classList.toggle('open', v); btn.setAttribute('aria-expanded', v); if (v) spy(); }
+    btn.addEventListener('click', function () { open(!nav.classList.contains('open')); });
+    list.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (!a) return;
+      open(false);
+      if (!a.tocTarget) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); }
+      else setTimeout(function () { reveal(a.tocTarget); }, 30);
+    });
+    document.addEventListener('click', function (e) { if (!nav.contains(e.target)) open(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+    /* a heading may sit in a closed box or another tab: open those, then go there */
+    function reveal(id) {
+      var h = document.getElementById(id);
+      if (!h) return;
+      var chain = [];
+      for (var el = h.parentElement; el; el = el.parentElement) chain.unshift(el);
+      chain.forEach(function (el) {
+        if (el.matches('.tabber-toc-panel:not(.tabber-toc-panel-active)')) {
+          var tab = el.closest('.tabber-toc').querySelector('.tabber-toc-tab[data-tab="' + el.getAttribute('data-panel') + '"]');
+          if (tab) tab.click();
+        }
+        if (el.classList.contains('mw-collapsible') && el.classList.contains('mw-collapsed')) {
+          var t = el.querySelector('.mw-collapsible-toggle') || document.querySelector('.mw-customtoggle-' + (el.id || '').replace(/^mw-customcollapsible-/, ''));
+          if (t) t.click();
+        }
+      });
+      h.scrollIntoView();
+      spy();
+    }
+    var current;
+    function spy() {
+      var best = list.querySelector('a');
+      [].forEach.call(list.querySelectorAll('a'), function (a) {
+        var h = a.tocTarget && document.getElementById(a.tocTarget);
+        if (!h || h.closest('.tabber-toc-panel:not(.tabber-toc-panel-active), .tabber__panel[hidden]')) return;
+        /* inside a closed box: go by where the box is */
+        while (h && !h.getClientRects().length) h = h.parentElement;
+        if (h && h.getBoundingClientRect().top < 110) best = a;
+      });
+      /* the last sections may be too low to reach the top: trust the one that was picked */
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+        var picked = decodeURIComponent(location.hash.slice(1));
+        [].forEach.call(list.querySelectorAll('a'), function (a) { if (a.tocTarget && a.tocTarget === picked) best = a; });
+      }
+      if (best === current) return;
+      if (current) current.classList.remove('active');
+      current = best; best.classList.add('active');
+      var top = best.offsetTop - box.clientHeight / 2;
+      box.scrollTop = top;
+    }
+    var waiting = false;
+    addEventListener('scroll', function () { if (waiting) return; waiting = true; requestAnimationFrame(function () { waiting = false; spy(); }); }, { passive: true });
+    spy();
+  }
   document.addEventListener('click', function (e) {
     var tab = e.target.closest('.tabber__tab');
     if (!tab) return;
@@ -149,6 +224,7 @@
     mw.util.$content = $c;
     collapsibles($c); sortables();
     mw.hook('wikipage.content').fire($c);
+    floatingToc();
   });
   function setTheme(dark) {
     var c = document.documentElement.classList;
