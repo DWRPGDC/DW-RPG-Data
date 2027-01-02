@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Help:Commands – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"><style>/* Template:Table top/styles.css */
+/* Template:Table top/styles.css. Loaded automatically by Template:Table top. */
+
+/* optional wrapper so wide tables scroll sideways on phones */
+.nt-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  min-width: 0;
+  margin: 6px 0 16px;
+}
+
+.nice-table {
+  display: table; /* undo skin's display:block so columns stretch to full width */
+  border-collapse: collapse;
+  width: 100%;
+  margin: 6px 0 16px;
+  font-size: 0.92em;
+  background-color: #fff;
+  border: 1px solid #cfd9e3;
+}
+.nt-scroll .nice-table { margin: 0; }
+
+.nice-table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  padding: 4px 2px 6px;
+}
+.nice-table th {
+  background-color: #eef2f6;
+  color: #3a4656;
+  font-size: 0.9em;
+  font-weight: 700;
+  text-align: left;
+  padding: 6px 10px;
+  border: 1px solid #cfd9e3;
+}
+.nice-table td {
+  padding: 6px 10px;
+  border: 1px solid #dde4ec;
+  vertical-align: top;
+  line-height: 1.4;
+}
+.nice-table tr:nth-child(even) td { background-color: #f8fafc; }
+
+/* sortable headers: keep room on the right so the sort arrow never covers the text */
+.nice-table.sortable th.headerSort {
+  cursor: pointer;
+  padding-right: 24px;
+  background-repeat: no-repeat;
+  background-position: center right 6px;
+  background-size: 11px 15px;
+}
+
+/* extras: add these next to nice-table, for example class="nice-table nt-center" */
+.nice-table.nt-center th,
+.nice-table.nt-center td { text-align: center; }
+.nice-table.nt-firstbold td:first-child { font-weight: 700; }
+.nice-table.nt-compact th,
+.nice-table.nt-compact td { padding: 3px 6px; }
+.nice-table.nt-compact.sortable th.headerSort { padding-right: 20px; }
+.nice-table ul {
+  margin: 0;
+  padding-left: 1.1em;
+  text-align: left;
+}
+.nice-table img { vertical-align: middle; }
+
+@media (max-width: 640px) {
+  .nice-table { font-size: 0.85em; }
+  .nice-table th,
+  .nice-table td { padding: 5px 6px; }
+}</style></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Help:Commands</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><p>This page lists the RPG commands. Words in [brackets] are for you to fill in, and you don't type the brackets.</p>
+<nav class="toc" id="toc"><details open><summary>Contents</summary><ul><li style="margin-left:0em"><a href="#Basics">Basics</a></li><li style="margin-left:0em"><a href="#Traveling">Traveling</a></li><li style="margin-left:0em"><a href="#Exploring_and_fighting">Exploring and fighting</a></li><li style="margin-left:0em"><a href="#Fishing_and_cooking">Fishing and cooking</a></li><li style="margin-left:0em"><a href="#Inventory_and_equipment">Inventory and equipment</a></li><li style="margin-left:0em"><a href="#Storage">Storage</a></li><li style="margin-left:0em"><a href="#Blacksmith">Blacksmith</a></li><li style="margin-left:0em"><a href="#Trading">Trading</a></li></ul></details></nav>
+<div class="mw-heading mw-heading2"><h2 id="Basics">Basics</h2></div>
+<div class="nt-scroll">
+<table class="nice-table ">
+<tr>
+<th>
+<p>Command</p>
+</th>
+<th>
+<p>Other way to type it</p>
+</th>
+<th>
+<p>What it does</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><code>rpg</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Shows your RPG profile.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg tutorial</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Shows a short step-by-step guide. Finishing it gets you 500 Silver.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg settings</code></p>
+</td>
+<td>
+<p><code>rpg options</code> (text command only)</p>
+</td>
+<td>
+<p>Opens your settings: Auto Battle, Inventory Warning, Autojoin Club, Show Tips and Use Text-Based Embeds.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg profile</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>View your profile, make a new one or switch profiles (up to 3).</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg profile [number]</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Switches to that profile.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg info</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Opens RPG Info: Locations, Monsters, Weapons, Artifacts, Items, Fish, Effects and Mutations.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg info [name]</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Shows info on that thing, for example <code>rpg info Apam Woods</code>.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg quests</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Shows your current objectives, completed quests and sometimes quests you can find.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg ascend</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Raises your World Level once you have the max AR and EXP for your current one. WL 6 to 7 needs a quest first.</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="Traveling">Traveling</h2></div>
+<div class="nt-scroll">
+<table class="nice-table ">
+<tr>
+<th>
+<p>Command</p>
+</th>
+<th>
+<p>Other way to type it</p>
+</th>
+<th>
+<p>What it does</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><code>rpg travel</code></p>
+</td>
+<td>
+<p><code>rpg go</code> (text command only)</p>
+</td>
+<td>
+<p>Shows a map of the locations in your area and their travel times.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg travel [location]</code></p>
+</td>
+<td>
+<p><code>rpg go [location]</code> (text command only)</p>
+</td>
+<td>
+<p>Travels to that location.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg teleport [location]</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Teleports you there. Needs a Teleport Scroll (from apology letters or the 7-day claim) or the ancient nodes quest.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg exploration</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Shows your exploration % for each location.</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="Exploring_and_fighting">Exploring and fighting</h2></div>
+<div class="nt-scroll">
+<table class="nice-table ">
+<tr>
+<th>
+<p>Command</p>
+</th>
+<th>
+<p>Other way to type it</p>
+</th>
+<th>
+<p>What it does</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><code>rpg explore</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Gather items and equipment, or find quests.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg hunt</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Find enemies to fight, in locations that allow hunting.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg forage</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Gather plants, in some locations.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg mine</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Mine ores, in some locations.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg cooldowns</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Shows cooldowns for hunting, foraging, exploring, mining, the Frostbearing Tree, Sacred Sakura and Tree of Dreams, plus the domain reset time, which domains you've done, and bosses.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg trials</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Shows trials with their requirements, rewards and completion status.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg skills</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Shows your learned skills and lets you choose which to use.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg restore</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Sacrifice equipment to restore a little HP. Only for the Iron Stomach skill.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg recharge</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Pick items to sacrifice to recharge Mana. Only useful after learning an alignment skill.</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="Fishing_and_cooking">Fishing and cooking</h2></div>
+<div class="nt-scroll">
+<table class="nice-table ">
+<tr>
+<th>
+<p>Command</p>
+</th>
+<th>
+<p>Other way to type it</p>
+</th>
+<th>
+<p>What it does</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><code>rpg fish</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Fish in certain locations, with a fishing rod equipped.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg fishstore</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Opens the <a href="Fishing.html#Fisherman's_Store" title="Fishing#Fisherman's Store">Fisherman's Store</a> at Falcon Coast, after you unlock it.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg fishbook</code></p>
+</td>
+<td>
+<p><code>rpg encyclopedia</code></p>
+</td>
+<td>
+<p>Opens the Fish section of RPG Info: fishing spots, caught fish, and the rod and bait they need.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg cook</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Cook food.</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="Inventory_and_equipment">Inventory and equipment</h2></div>
+<div class="nt-scroll">
+<table class="nice-table ">
+<tr>
+<th>
+<p>Command</p>
+</th>
+<th>
+<p>Other way to type it</p>
+</th>
+<th>
+<p>What it does</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><code>rpg inventory</code></p>
+</td>
+<td>
+<p><code>rpg bag</code></p>
+</td>
+<td>
+<p>Shows your inventory.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg find [item]</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Shows where an item is, in your inventory or a storage.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg use</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Use food, potions and other usable items.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg equip</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Equips a weapon or artifact.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg unequip</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Takes off a weapon or artifact.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg loadouts</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Save your current build, and equip or delete saved builds.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg inspect [weapon/artifact]</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Shows its current stats and bonuses.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg rename [weapon]</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Renames a weapon.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg favorite [weapon/artifact]</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Favorites it so you can't melt or trade it. Use it again to unfavorite.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg discard</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Select items to throw away. <b>They are deleted permanently.</b></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg discard [item]</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Discard all of that item, or type a quantity.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg discard [item] [quantity]</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Discards that quantity.</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="Storage">Storage</h2></div>
+<p>Deposit and withdraw only work in some locations. They are also used for the fish box (fish only, unlocked by a quest) and the weapon storage at Wangshu Inn.</p>
+<div class="nt-scroll">
+<table class="nice-table ">
+<tr>
+<th>
+<p>Command</p>
+</th>
+<th>
+<p>Other way to type it</p>
+</th>
+<th>
+<p>What it does</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><code>rpg deposit</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Select items to store. All of each selected item is moved.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg deposit [item]</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Deposit all of that item, or type a quantity in the pop-up.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg deposit [item] [quantity]</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Deposits that quantity.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg withdraw</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Select items to take out. All of each selected item is moved.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg withdraw [item]</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Withdraw all of that item, or type a quantity in the pop-up.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg withdraw [item] [quantity]</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Withdraws that quantity.</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="Blacksmith">Blacksmith</h2></div>
+<div class="nt-scroll">
+<table class="nice-table ">
+<tr>
+<th>
+<p>Command</p>
+</th>
+<th>
+<p>Other way to type it</p>
+</th>
+<th>
+<p>What it does</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><code>rpg crucible</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Select items to melt. Use it again when melting is done to claim the Silver.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg crucible [weapon/artifact]</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Melts that item.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg reforge</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Collects the reforged item.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg reforge [weapon/artifact]</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Uses Reforge on that item.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg anvil</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Collects your finished anvil item.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg anvil [weapon/artifact]</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Uses Anvil on that item.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg enchant</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Collects your finished enchant item.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg enchant [weapon/artifact]</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Uses Enchant on that item.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg evolve</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Collects your finished evolve item.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg evolve [weapon/artifact]</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Uses Evolve on that item.</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="Trading">Trading</h2></div>
+<div class="nt-scroll">
+<table class="nice-table ">
+<tr>
+<th>
+<p>Command</p>
+</th>
+<th>
+<p>Other way to type it</p>
+</th>
+<th>
+<p>What it does</p>
+</th>
+</tr>
+<tr>
+<td>
+<p><code>rpg trade</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Trade with another player at the same location. Both need a <a href="Trading.html" title="Trading">trading license</a>.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><code>rpg trade [user]</code></p>
+</td>
+<td>
+<p>—</p>
+</td>
+<td>
+<p>Trade with that player at the same location. Both need a <a href="Trading.html" title="Trading">trading license</a>.</p>
+</td>
+</tr>
+</table>
+</div></div></div><div class="catlinks"><b>Categories:</b><a class="cat-pill new" href="Category-Main.html">Main</a></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Help:Commands";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>

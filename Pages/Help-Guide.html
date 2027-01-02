@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Help:Guide – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"><style>/* Template:MenuBox/styles.css */
+/* Template:MenuBox/styles.css - shared by Template:MenuBox and Template:MenuButton */
+
+/* ---------- buttons (Discord style) ---------- */
+.mbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    vertical-align: top;
+    margin: 0 6px 6px 0;
+    padding: 9px 16px;
+    background: #17181a;
+    border: 2px solid #2e2f33;
+    border-radius: 12px;
+    color: #e3e5e8;
+    font-size: 150%;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: background-color .15s, border-color .15s;
+}
+.mbtn a,
+.mbtn a:visited,
+.mbtn a:hover {
+    color: inherit;
+    text-decoration: none;
+}
+/* make the whole button clickable (icon and padding too) */
+.mbtn a::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: 10px;
+}
+.mw-parser-output .mbtn a.external,
+.mbtn a.external {
+    background-image: none !important;
+    padding-right: 0;
+}
+.mbtn a.external::after {
+    content: none !important;
+    display: none !important;
+}
+.mbtn img {
+    display: block;
+    max-width: none;
+}
+.mbtn-label {
+    display: inline-block;
+}
+.mbtn:hover { background: #232428; border-color: #3c3d42; }
+
+.mbtn-primary { background: #5865f2; border-color: #7983f5; color: #fff; }
+.mbtn-primary:hover { background: #4752c4; border-color: #6571e0; }
+
+.mbtn-light { background: #f2f3f5; border-color: #dbe4ec; color: #2b3440; }
+.mbtn-light:hover { background: #e3e5e8; border-color: #c9d3dc; }
+
+.mbtn-success { background: #248046; border-color: #3ba55d; color: #fff; }
+.mbtn-success:hover { background: #1a6334; border-color: #2d8a4c; }
+
+.mbtn-danger { background: #da373c; border-color: #ed5a5e; color: #fff; }
+.mbtn-danger:hover { background: #a12d2f; border-color: #c24246; }
+
+/* ---------- box that holds the buttons ---------- */
+.mbox {
+    margin: 10px 0;
+    background: #fff;
+    border: 1px solid #dbe4ec;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.mbox-title {
+    padding: 8px 14px;
+    background: #eef2f6;
+    border-bottom: 1px solid #dbe4ec;
+    color: #2b3440;
+    font-weight: 700;
+}
+.mbox-intro {
+    padding: 12px 14px 0;
+    line-height: 1.5;
+}
+.mbox-intro:last-child {
+    padding-bottom: 12px;
+}
+.mbox-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 12px;
+}
+/* MediaWiki wraps the buttons in a paragraph; let them be the grid items */
+.mbox-body p {
+    display: contents;
+}
+.mbox-body br {
+    display: none;
+}
+/* buttons inside a box: all the same size, fill their cell */
+.mbox-body .mbtn {
+    display: flex;
+    box-sizing: border-box;
+    min-height: 52px;
+    margin: 0;
+}
+.mbox-body .mbtn-label {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+/* wide button (|wide=yes): stretches across the whole row, content centered */
+.mbox-body .mbtn-wide {
+    grid-column: 1 / -1;
+    justify-content: center;
+}
+.mbox-body .mbtn-wide .mbtn-label {
+    flex: 0 1 auto;
+}
+/* landscape / PC: 2 columns */
+@media (min-width: 600px) {
+    .mbox-body {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* box colors (same names as EnemyInfo); gray is the default */
+.mbox-theme-green { border-color: #cde5d6; }
+.mbox-theme-green .mbox-title { background: #e8f5ec; border-bottom-color: #cde5d6; }
+.mbox-theme-purple { border-color: #ddd1ee; }
+.mbox-theme-purple .mbox-title { background: #f0eaf8; border-bottom-color: #ddd1ee; }
+.mbox-theme-blue { border-color: #cfdff0; }
+.mbox-theme-blue .mbox-title { background: #e7f0fa; border-bottom-color: #cfdff0; }
+.mbox-theme-gold { border-color: #eadfbd; }
+.mbox-theme-gold .mbox-title { background: #faf3e0; border-bottom-color: #eadfbd; }
+.mbox-theme-red { border-color: #efd2cf; }
+.mbox-theme-red .mbox-title { background: #faeceb; border-bottom-color: #efd2cf; }
+.mbox-theme-orange { border-color: #efdcc4; }
+.mbox-theme-orange .mbox-title { background: #fbeedf; border-bottom-color: #efdcc4; }
+.mbox-theme-pink { border-color: #eed0e0; }
+.mbox-theme-pink .mbox-title { background: #f9e9f1; border-bottom-color: #eed0e0; }
+/* Template:Tabber start/styles.css */
+.tabber-toc {
+    margin: 0.5em 0 1em 0;
+}
+
+.tabber-toc-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #c8ccd1;
+    margin-bottom: 0.75em;
+}
+
+.tabber-toc-tab {
+    outline: none;
+    padding: 0.6em 1.1em;
+    cursor: pointer;
+    color: #54595d;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.tabber-toc-tab:hover {
+    color: #202122;
+}
+
+.tabber-toc-tab-active {
+    color: #202122;
+    border-bottom: 3px solid #202122;
+}
+
+.tabber-toc-panels > .tabber-toc-panel {
+    display: none;
+    padding: 0.25em 0.1em;
+}
+
+.tabber-toc-panels > .tabber-toc-panel-active {
+    display: block;
+}
+
+.tabber-toc-panel > :first-child,
+.tabber-toc-panel > .mw-heading:first-child,
+.tabber-toc-panel > h2:first-child {
+    margin-top: 0;
+}
+
+.tabber-toc-panel .mw-heading,
+.tabber-toc-panel h2 {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.tabber-toc-panel > p:empty {
+    display: none;
+}</style></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Help:Guide</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><div class="mbox mbox-theme-blue"><div class="mbox-title">Welcome, new player!</div><div class="mbox-intro">Start here. All commands are in <a href="Help-Commands.html" title="Help:Commands">Help:Commands</a>.</div></div>
+<div class="tabber-toc" id="tabber-toc-guide">
+<div class="tabber-toc-tabs">
+<div class="tabber-toc-tab tabber-toc-tab-active" data-tab="1">Beginner</div>
+<div class="tabber-toc-tab" data-tab="2">Intermediate</div>
+<div class="tabber-toc-tab" data-tab="3">Advanced</div>
+</div>
+<div class="tabber-toc-panels">
+<div class="tabber-toc-panel tabber-toc-panel-active" data-panel="1">
+<nav class="toc" id="toc"><details open><summary>Contents</summary><ul><li style="margin-left:0em"><a href="#Beginner">Beginner</a></li><li style="margin-left:1em"><a href="#Start_here">Start here</a></li><li style="margin-left:1em"><a href="#Do_these_quests_early">Do these quests early</a></li><li style="margin-left:1em"><a href="#Ascend_to_the_next_World_Level">Ascend to the next World Level</a></li><li style="margin-left:1em"><a href="#Handy_to_know">Handy to know</a></li><li style="margin-left:1em"><a href="#Gather_and_cook">Gather and cook</a></li><li style="margin-left:1em"><a href="#Extra_tips">Extra tips</a></li><li style="margin-left:0em"><a href="#Intermediate">Intermediate</a></li><li style="margin-left:1em"><a href="#Heal_and_fight">Heal and fight</a></li><li style="margin-left:1em"><a href="#Upgrade_your_stuff">Upgrade your stuff</a></li><li style="margin-left:1em"><a href="#Side_stuff">Side stuff</a></li><li style="margin-left:0em"><a href="#Advanced">Advanced</a></li><li style="margin-left:1em"><a href="#Stronger_gear">Stronger gear</a></li><li style="margin-left:1em"><a href="#Bosses">Bosses</a></li><li style="margin-left:1em"><a href="#Convenience">Convenience</a></li><li style="margin-left:1em"><a href="#Endgame">Endgame</a></li></ul></details></nav><div class="mw-heading mw-heading2"><h2 id="Beginner">Beginner</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Start_here">Start here</h3></div>
+<p>Type <code>/rpg</code> or just <code>rpg</code>. You begin in <a href="Locations.html#Mondstadt_City" title="Locations#Mondstadt City">Mondstadt City</a>.</p>
+<ol><li>
+Do <code>rpg tutorial</code>. It walks you through these:
+<ul><li>
+<code>rpg travel springvale</code>
+</li><li>
+<code>rpg explore</code>
+</li><li>
+<code>rpg hunt</code>
+</li><li>
+<code>rpg forage</code>
+</li><li>
+<code>rpg cd</code> (shows your cooldowns)
+</li></ul>
+</li><li>
+You get <b>500 Silver</b>. It's heavy, so go to <a href="Locations.html#Mondstadt_City" title="Locations#Mondstadt City">Mondstadt City</a>, where the <a href="Storage.html" title="Storage">Storage</a> is, and <code>rpg deposit</code> some.
+</li><li>
+Keep exploring, hunting and foraging. Each has a <b>30-minute</b> cooldown.
+</li><li>
+Do the quests you find, then repeat.
+</li></ol>
+<p>Yes, it's grindy and repetitive. That's the game!</p>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Do_these_quests_early">Do these quests early</h3></div>
+<ul><li>
+Quest <a href="../Quests/Skills_and_Prayers.html" title="Skills and Prayers">Skills and Prayers</a> (<a href="Locations.html#Springvale" title="Locations#Springvale">Springvale</a>, 1-5%): unlocks <a href="Skills.html" title="Skills">Skills</a>.
+</li><li>
+Quest <a href="../Quests/The_Hikers.html" title="The Hikers">The Hikers</a> (<a href="Locations.html#Dawn_Winery" title="Locations#Dawn Winery">Dawn Winery</a>, AR 5, 1-5%): 20kg bag.
+</li><li>
+Quest <a href="../Quests/The_Stash.html" title="The Stash">The Stash</a> (<a href="Locations.html#Wolvendom" title="Locations#Wolvendom">Wolvendom</a>, AR 10, 1-5%): 100kg storage in Mondstadt City.
+</li><li>
+Quest <a href="../Quests/Dilucs_Hobby.html" title="Diluc's Hobby">Diluc's Hobby</a> (<a href="Locations.html#Dawn_Winery" title="Locations#Dawn Winery">Dawn Winery</a>, AR 5, 6-10%): unlocks the <a href="Dawn_Winery_Store.html" title="Dawn Winery Store">Dawn Winery Store</a>.
+</li></ul>
+<p>Stuck at 20% exploration? Finish that area's <a href="Quests.html" title="Quests">Quests</a>.</p>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Ascend_to_the_next_World_Level">Ascend to the next World Level</h3></div>
+<p>Each World Level has a max AR. Once you reach it and fill its max EXP, you stop earning EXP until you ascend.</p>
+<ul><li>
+For <b>WL 1</b>, max out <b>AR 4</b> and its EXP.
+</li><li>
+Type <code>rpg ascend</code> to move to <b>WL 2</b>. You can then earn EXP again.
+</li><li>
+Later levels work the same way, but WL 6 to 7 needs a quest first.
+</li></ul>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Handy_to_know">Handy to know</h3></div>
+<ul><li>
+<code>rpg quests</code>: what to do next.
+</li><li>
+<code>rpg inventory</code>: what you're carrying.
+</li><li>
+<code>rpg info</code>: enemies you've faced, places you've visited, and every weapon and artifact.
+</li><li>
+<code>rpg equip</code> your weapons and artifacts.
+</li><li>
+<code>rpg favorite</code> the gear you want to keep safe.
+</li><li>
+<code>rpg discard</code> deletes items <b>forever</b>.
+</li><li>
+<code>rpg travel</code> moves you around.
+</li><li>
+For storage, use <code>rpg</code> and click <b>Storage</b> where there is one.
+</li></ul>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Gather_and_cook">Gather and cook</h3></div>
+<ul><li>
+<b>Forage</b> for plants. See <a href="Foraging.html" title="Foraging">Foraging</a> for all spots.
+</li><li>
+<b>Mine</b> for ores with <code>rpg mine</code>:
+<ul><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Iron%20Chunk_icon.png" class="mw-file-description"><img src="../Textures/Items/Iron%20Chunk_icon.png" alt="Iron Chunk icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Iron Chunk (page does not exist)">Iron Chunk</a>: Whispering Woods
+</li><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Crystal%20Chunk_icon.png" class="mw-file-description"><img src="../Textures/Items/Crystal%20Chunk_icon.png" alt="Crystal Chunk icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Crystal Chunk (page does not exist)">Crystal Chunk</a>: Stormbearer Mountains
+</li><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Noctilucous%20Jade_icon.webp" class="mw-file-description"><img src="../Textures/Items/Noctilucous%20Jade_icon.webp" alt="Noctilucous Jade icon.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Noctilucous Jade (page does not exist)">Noctilucous Jade</a>: Sal Terrae
+</li><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Item_Cor_Lapis.webp" class="mw-file-description"><img src="../Textures/Items/Item_Cor_Lapis.webp" alt="Item Cor Lapis.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Cor Lapis (page does not exist)">Cor Lapis</a>: Mt. Aocang
+</li><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Item_Amethyst_Lump.webp" class="mw-file-description"><img src="../Textures/Items/Item_Amethyst_Lump.webp" alt="Item Amethyst Lump.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Amethyst Lump (page does not exist)">Amethyst Lump</a>: Kannazuka, Yashiori Island
+</li></ul>
+</li><li>
+<b>Cook</b> with <code>rpg cook</code> and eat with <code>rpg use</code>. See <a href="Cooking.html" title="Cooking">Cooking</a>.
+</li></ul>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Extra_tips">Extra tips</h3></div>
+<ul><li>
+Need Silver? Sell to the <a href="Adventurer's_Guild.html" title="Adventurer's Guild">Adventurer's Guild</a>.
+</li><li>
+You can have up to 3 profiles (<code>rpg profile</code>).
+</li><li>
+Ask for help in the <a class="external" rel="nofollow" target="_blank" href="https://discord.com/channels/1116542113274929233/1517873226116628612">RPG club channel</a>.
+</li></ul>
+</div><div class="tabber-toc-panel" data-panel="2">
+<div class="mw-heading mw-heading2"><h2 id="Intermediate">Intermediate</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Heal_and_fight">Heal and fight</h3></div>
+<ul><li>
+<b>Statue:</b> do the quest <a href="../Quests/Elemental_Powers.html" title="Elemental Powers">Elemental Powers</a> (<a href="Locations.html#Windrise" title="Locations#Windrise">Windrise</a>, AR 5, 1-5%). Pay 50 Silver to heal 50% of your max HP, once an hour. Other <a href="Statue_of_the_Seven.html" title="Statue of the Seven">statues</a> have other requirements but share that cooldown.
+</li><li>
+<b>Domains:</b> your source of <a href="Artifacts.html" title="Artifacts">Artifacts</a>. Up to 10 a day, each one once.
+</li><li>
+<b>First boss:</b> <a href="Eye_of_the_Storm.html" title="Eye of the Storm">Eye of the Storm</a> at WL 2. Bring up to 2 friends.
+</li><li>
+<b><a href="Effects.html" title="Effects">Effects</a>:</b> food, potions and enemies give them. Some help, some hurt.
+</li></ul>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Upgrade_your_stuff">Upgrade your stuff</h3></div>
+<ul><li>
+<b>Blacksmith:</b> do the quest <a href="../Quests/A_New_Blacksmith.html" title="A New Blacksmith">A New Blacksmith</a> (Springvale, 11-20%). Melt spare gear for Silver, or re-roll stats for 100 Silver (they can get worse).
+</li><li>
+<b><a href="Alchemy.html" title="Alchemy">Alchemy</a>:</b> do the quest <a href="../Quests/The_Golden.html" title="The Golden">The Golden</a> (<a href="Locations.html#Wyrmrest_Valley" title="Locations#Wyrmrest Valley">Wyrmrest Valley</a>, 1-5%). Turn 3 materials into 1 higher tier, or break 1 into 2 lower tier for 10 Silver.
+</li></ul>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Side_stuff">Side stuff</h3></div>
+<ul><li>
+<b>Trading:</b> quest <a href="../Quests/A_Whole_Wide_World.html" title="A Whole Wide World">A Whole Wide World</a> (Windrise, 11-20%). Have 20 Slime Secretions and 20 Stained Masks ready.
+</li><li>
+<b>Fishing:</b> quest <a href="../Quests/A_Fishermans_Favor.html" title="A Fisherman's Favor">A Fisherman's Favor</a> (<a href="Locations.html#Falcon_Coast" title="Locations#Falcon Coast">Falcon Coast</a>, 1-5%) gets you a rod.
+</li><li>
+<b>Club:</b> don't want to be in a club? From WL 2, turn off club auto join in <code>rpg settings</code>. While it's on, leaving just gets you forced back in.
+</li></ul>
+</div><div class="tabber-toc-panel" data-panel="3">
+<div class="mw-heading mw-heading2"><h2 id="Advanced">Advanced</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Stronger_gear">Stronger gear</h3></div>
+<ul><li>
+<b>Reforge:</b> quest <a href="../Quests/Forged_in_Fire.html" title="Forged in Fire">Forged in Fire</a> (Springvale, 21-30%). Adds a prefix, which can be good or bad.
+</li><li>
+<b>Anvil:</b> quest <a href="../Quests/The_Third_Strike.html" title="The Third Strike">The Third Strike</a> (<a href="Locations.html#Mingyun_Village" title="Locations#Mingyun Village">Mingyun Village</a>, 21-30%). Merges 3 copies to add a star. See <a href="Blacksmith.html#Anvil" title="Blacksmith#Anvil">costs</a>.
+</li></ul>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Bosses">Bosses</h3></div>
+<ul><li>
+<b>World:</b> once a day.
+</li><li>
+<b>Weekly:</b> once a week.
+</li><li>
+<b><a href="Bosses.html#Local_Legend" title="Bosses#Local Legend">Local Legends</a>:</b> once a day, found by exploring. Start the fight within 10 minutes.
+</li></ul>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Convenience">Convenience</h3></div>
+<ul><li>
+<b>Teleport:</b> use a Teleport Scroll, or do the quest <a href="Ancient_Nodes.html" title="Ancient Nodes">Ancient Nodes</a> (<a href="Locations.html#Sal_Terrae" title="Locations#Sal Terrae">Sal Terrae</a>, 21-30%). The quest <a class="new" title="Teleport Sick (page does not exist)">Teleport Sick</a> (<a href="Locations.html#Jueyun_Karst" title="Locations#Jueyun Karst">Jueyun Karst</a>, 11-20%) then gives you more teleports.
+</li><li>
+<b>Bank:</b> stores Silver and can be upgraded. Do the quest <a class="new" title="Frozen Assets (page does not exist)">Frozen Assets</a> (<a href="Locations.html#Lingju_Pass" title="Locations#Lingju Pass">Lingju Pass</a>, 21-30%) after the quest <a class="new" title="Lantern Rite Festival (page does not exist)">Lantern Rite Festival</a> (<a href="Locations.html#Springvale" title="Locations#Springvale">Springvale</a>, 61-70%).
+</li><li>
+<b><a href="Bounty.html" title="Bounty">Bounty</a>:</b> daily tasks for Mora at <a href="Locations.html#Liyue_Harbor" title="Locations#Liyue Harbor">Liyue Harbor</a>. Needs the quest <a class="new" title="Open for Business (page does not exist)">Open for Business</a>.
+</li><li>
+<b><a href="Frostbearing_Tree.html" title="Frostbearing Tree">Frostbearing Tree</a>:</b> do the quest <a class="new" title="Frostbearing Roots (page does not exist)">Frostbearing Roots</a> (<a href="Locations.html#Wyrmrest_Valley" title="Locations#Wyrmrest Valley">Wyrmrest Valley</a>, 21-30%), then offer <a class="new" title="Crimson Agate (page does not exist)">Crimson Agate</a> for more max HP.
+</li></ul>
+<hr>
+<div class="mw-heading mw-heading3"><h3 id="Endgame">Endgame</h3></div>
+<ul><li>
+<b><a href="Abyss.html" title="Abyss">Abyss</a>:</b> do the quest <a class="new" title="Beyond the Shore (page does not exist)">Beyond the Shore</a> (<a href="Locations.html#Thousand_Winds_Temple" title="Locations#Thousand Winds Temple">Thousand Winds Temple</a>, 21-30%). It runs in cycles, and entering locks out your other profiles.
+</li><li>
+<b><a href="Workshop.html" title="Workshop">Workshop</a>:</b> do the quest <a class="new" title="Domain Reliquaries (page does not exist)">Domain Reliquaries</a> (Thousand Winds Temple, 31-40%). At Springvale, open Abyss reliquaries for 100 Silver each to get a random artifact for your WL. It's the only way to get a <a href="Tiara.html" title="Tiara">Tiara</a>.
+</li></ul>
+</div></div></div></div></div><div class="catlinks"><b>Categories:</b><a class="cat-pill new" href="Category-Main.html">Main</a></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="Help:Guide";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>
