@@ -1149,7 +1149,11 @@
   letter-spacing: 1.5px;
   color: #5b6b78;
 }
-.boss-wl:empty { display: none; }</style></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Bosses</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><div class="nbox nbox-info"><div class="nbox-icon "></div><div class="nbox-body  "><div class="nbox-title">Work in progress</div><div class="nbox-text ">This page is a work in progress and may contain incomplete information.</div></div></div>
+.boss-wl:empty { display: none; }
+
+/* abilities in 2 columns */
+.boss-abilities ul { column-count: 2; column-gap: 16px; }
+.boss-abilities li { break-inside: avoid; }</style></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">Bosses</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><div class="nbox nbox-info"><div class="nbox-icon "></div><div class="nbox-body  "><div class="nbox-title">Work in progress</div><div class="nbox-text ">This page is a work in progress and may contain incomplete information.</div></div></div>
 <div class="nbox nbox-info"><div class="nbox-icon "></div><div class="nbox-body  "><div class="nbox-title">Note</div><div class="nbox-text ">Bosses focus the strongest player in a party and dodge them more often. See <a href="Bosses-AI.html#Focus" title="Bosses/AI#Focus">Bosses' AI</a>.</div></div></div>
 <hr>
 <div class="tabber-toc" id="tabber-toc-Bosses">
@@ -1190,11 +1194,11 @@
 </li><li>
 <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Vayuda_Turquoise_Chunk_icon.png" class="mw-file-description"><img src="../Textures/Items/Vayuda_Turquoise_Chunk_icon.png" alt="Vayuda Turquoise Chunk icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Vayuda Turquoise Chunk (page does not exist)">Vayuda Turquoise Chunk</a>
 </li><li>
-<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Wiki/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Wiki/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets, favoring <a href="Viridescent_Venerer_Set.html" title="Viridescent Venerer Set">Viridescent Venerer</a>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Artifacts/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Artifacts/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets, favoring <a href="Viridescent_Venerer_Set.html" title="Viridescent Venerer Set">Viridescent Venerer</a> and <a href="Gilded_Dreams_Set.html" title="Gilded Dreams Set">Gilded Dreams</a>
 </li></ul>
 <p><b>Note</b>: Items are rolled for each player.</p>
 </div></div>
-<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val">
+<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val boss-abilities">
 <p>—</p>
 </div></div>
 </div>
@@ -1226,11 +1230,11 @@
 </li><li>
 <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Artifacts/WT_Flower.webp" class="mw-file-description"><img src="../Textures/Artifacts/WT_Flower.webp" alt="WT Flower.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Wanderer's_Troupe_Set.html" title="Wanderer's Troupe Set">Wanderer's Troupe</a> (Random piece, replaces the random artifact when it drops)
 </li><li>
-<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Wiki/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Wiki/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets, favoring <a href="Viridescent_Venerer_Set.html" title="Viridescent Venerer Set">Viridescent Venerer</a>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Artifacts/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Artifacts/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets, favoring <a href="Viridescent_Venerer_Set.html" title="Viridescent Venerer Set">Viridescent Venerer</a> and <a href="Gilded_Dreams_Set.html" title="Gilded Dreams Set">Gilded Dreams</a>
 </li></ul>
 <p><b>Note</b>: Items are rolled for each player.</p>
 </div></div>
-<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val">
+<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val boss-abilities">
 <p>—</p>
 </div></div>
 </div>
@@ -1262,11 +1266,11 @@
 </li><li>
 <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Artifacts/Gladiator_Flower.webp" class="mw-file-description"><img src="../Textures/Artifacts/Gladiator_Flower.webp" alt="Gladiator Flower.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Gladiator's_Finale_Set.html" title="Gladiator's Finale Set">Gladiator's Finale</a> (Random piece, replaces the random artifact when it drops)
 </li><li>
-<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Wiki/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Wiki/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets, favoring <a href="Pale_Flame_Set.html" title="Pale Flame Set">Pale Flame</a>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Artifacts/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Artifacts/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets, favoring <a href="Pale_Flame_Set.html" title="Pale Flame Set">Pale Flame</a> and <a href="Gilded_Dreams_Set.html" title="Gilded Dreams Set">Gilded Dreams</a>
 </li></ul>
 <p><b>Note</b>: Items are rolled for each player.</p>
 </div></div>
-<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val">
+<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val boss-abilities">
 <ul><li>
 Slash Attack
 </li><li>
@@ -1294,11 +1298,11 @@ Howl
 </li><li>
 <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Item_Hoarfrost_Core.webp" class="mw-file-description"><img src="../Textures/Items/Item_Hoarfrost_Core.webp" alt="Item Hoarfrost Core.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Hoarfrost Core (page does not exist)">Hoarfrost Core</a>
 </li><li>
-<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Wiki/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Wiki/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets, favoring <a href="Blizzard_Strayer_Set.html" title="Blizzard Strayer Set">Blizzard Strayer</a>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Artifacts/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Artifacts/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets, favoring <a href="Blizzard_Strayer_Set.html" title="Blizzard Strayer Set">Blizzard Strayer</a> and <a href="Deepwood_Memories_Set.html" title="Deepwood Memories Set">Deepwood Memories</a>
 </li></ul>
 <p><b>Note</b>: Items are rolled for each player.</p>
 </div></div>
-<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val">
+<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val boss-abilities">
 <ul><li>
 Cold Air
 </li></ul>
@@ -1326,12 +1330,14 @@ Cold Air
 </li><li>
 <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Artifacts/Blizzard_Flower.webp" class="mw-file-description"><img src="../Textures/Artifacts/Blizzard_Flower.webp" alt="Blizzard Flower.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Blizzard_Strayer_Set.html" title="Blizzard Strayer Set">Blizzard Strayer</a> (Random piece, replaces the random artifact when it drops)
 </li><li>
-<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Wiki/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Wiki/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets.
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Artifacts/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Artifacts/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets.
 </li></ul>
 <p><b>Note</b>: Items are rolled for each player.</p>
 </div></div>
-<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val">
-<p>Slam Attack</p>
+<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val boss-abilities">
+<ul><li>
+Slam Attack
+</li></ul>
 </div></div>
 </div>
 <div class="arti-set boss-card arti-theme-gold">
@@ -1362,11 +1368,11 @@ Cold Air
 </li><li>
 <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Artifacts/WT_Flower.webp" class="mw-file-description"><img src="../Textures/Artifacts/WT_Flower.webp" alt="WT Flower.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Wanderer's_Troupe_Set.html" title="Wanderer's Troupe Set">Wanderer's Troupe</a> (Random piece, replaces the random artifact when it drops)
 </li><li>
-<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Wiki/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Wiki/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets, favoring <a href="Archaic_Petra_Set.html" title="Archaic Petra Set">Archaic Petra</a> and <a href="Husk_of_Opulent_Dreams_Set.html" title="Husk of Opulent Dreams Set">Husk of Opulent Dreams</a>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Artifacts/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Artifacts/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets, favoring <a href="Archaic_Petra_Set.html" title="Archaic Petra Set">Archaic Petra</a>, <a href="Husk_of_Opulent_Dreams_Set.html" title="Husk of Opulent Dreams Set">Husk of Opulent Dreams</a>, <a href="Deepwood_Memories_Set.html" title="Deepwood Memories Set">Deepwood Memories</a> and <a href="Vourukasha's_Glow_Set.html" title="Vourukasha's Glow Set">Vourukasha's Glow</a>
 </li></ul>
 <p><b>Note</b>: Items are rolled for each player.</p>
 </div></div>
-<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val">
+<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val boss-abilities">
 <p>—</p>
 </div></div>
 </div>
@@ -1390,13 +1396,15 @@ Cold Air
 </li><li>
 <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Item_Everflame_Seed.webp" class="mw-file-description"><img src="../Textures/Items/Item_Everflame_Seed.webp" alt="Item Everflame Seed.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Everflame Seed (page does not exist)">Everflame Seed</a>
 </li><li>
-<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Wiki/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Wiki/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets, favoring <a href="Crimson_Witch_of_Flames_Set.html" title="Crimson Witch of Flames Set">Crimson Witch of Flames</a>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Artifacts/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Artifacts/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets, favoring <a href="Crimson_Witch_of_Flames_Set.html" title="Crimson Witch of Flames Set">Crimson Witch of Flames</a> and <a href="Gilded_Dreams_Set.html" title="Gilded Dreams Set">Gilded Dreams</a>
 </li></ul>
 <p><b>Note</b>: Items are rolled for each player.</p>
 </div></div>
-<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val">
+<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val boss-abilities">
 <ul><li>
 Burn Breath
+</li><li>
+Petal Shield
 </li></ul>
 </div></div>
 </div>
@@ -1428,13 +1436,17 @@ Burn Breath
 </li><li>
 <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Item_Fragile_Bone_Shard.webp" class="mw-file-description"><img src="../Textures/Items/Item_Fragile_Bone_Shard.webp" alt="Item Fragile Bone Shard.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Fragile Bone Shard (page does not exist)">Fragile Bone Shard</a>
 </li><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Item_Prithiva_Topaz_Fragment.webp" class="mw-file-description"><img src="../Textures/Items/Item_Prithiva_Topaz_Fragment.webp" alt="Item Prithiva Topaz Fragment.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Prithiva Topaz Fragment (page does not exist)">Prithiva Topaz Fragment</a>
+</li><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Item_Prithiva_Topaz_Chunk.webp" class="mw-file-description"><img src="../Textures/Items/Item_Prithiva_Topaz_Chunk.webp" alt="Item Prithiva Topaz Chunk.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Prithiva Topaz Chunk (page does not exist)">Prithiva Topaz Chunk</a>
+</li><li>
 <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Item_Fossilized_Bone_Shard.webp" class="mw-file-description"><img src="../Textures/Items/Item_Fossilized_Bone_Shard.webp" alt="Item Fossilized Bone Shard.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Fossilized Bone Shard (page does not exist)">Fossilized Bone Shard</a>
 </li><li>
-<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Wiki/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Wiki/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets, favoring <a href="Archaic_Petra_Set.html" title="Archaic Petra Set">Archaic Petra</a> and <a href="Husk_of_Opulent_Dreams_Set.html" title="Husk of Opulent Dreams Set">Husk of Opulent Dreams</a>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Artifacts/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Artifacts/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets, favoring <a href="Archaic_Petra_Set.html" title="Archaic Petra Set">Archaic Petra</a>, <a href="Husk_of_Opulent_Dreams_Set.html" title="Husk of Opulent Dreams Set">Husk of Opulent Dreams</a>, <a href="Deepwood_Memories_Set.html" title="Deepwood Memories Set">Deepwood Memories</a> and <a href="Vourukasha's_Glow_Set.html" title="Vourukasha's Glow Set">Vourukasha's Glow</a>
 </li></ul>
 <p><b>Note</b>: Items are rolled for each player.</p>
 </div></div>
-<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val">
+<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val boss-abilities">
 <ul><li>
 Elemental Rend
 </li><li>
@@ -1442,14 +1454,14 @@ Tectonic Slam
 </li><li>
 Seismic Roar
 </li><li>
-Devour
+Devour the Leylines
 </li></ul>
 </div></div>
 </div>
 </div>
 </div><div class="tabber-toc-panel" data-panel="2">
 <div class="mw-heading mw-heading2"><h2 id="Weekly_Boss">Weekly Boss</h2></div>
-<p>Weekly bosses can be challenged once weekly, and resets every <span class="local-time" data-utc="Sun 07:00+07:00" data-tz="0">Every Sunday at 7:00 AM</span> (converted to your local timezone).</p>
+<p>Weekly bosses can be challenged once weekly, and resets <span class="local-time" data-utc="Sun 07:00+07:00" data-tz="0">Every Sunday at 7:00 AM</span> (converted to your local timezone).</p>
 <p>You can challenge a weekly boss with other players from the same world level as you or higher. All players must be in the same location as the weekly boss to challenge it. Weekly bosses reward Mora as well as artifacts and special drops.</p>
 <p>After a defeat, you can challenge the weekly boss again in 3 hours.</p>
 <p><b>Note</b>: Players whose World Level differs from the host's will receive no rewards from the fight.</p>
@@ -1478,11 +1490,11 @@ Devour
 </li><li>
 <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Item_Dvalins_Claw.webp" class="mw-file-description"><img src="../Textures/Items/Item_Dvalins_Claw.webp" alt="Item Dvalins Claw.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Dvalin's Claw (page does not exist)">Dvalin's Claw</a>
 </li><li>
-<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Wiki/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Wiki/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets, favoring <a href="Viridescent_Venerer_Set.html" title="Viridescent Venerer Set">Viridescent Venerer</a>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Artifacts/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Artifacts/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets, favoring <a href="Viridescent_Venerer_Set.html" title="Viridescent Venerer Set">Viridescent Venerer</a> and <a href="Gilded_Dreams_Set.html" title="Gilded Dreams Set">Gilded Dreams</a>
 </li></ul>
 <p><b>Note</b>: Items are rolled for each player.</p>
 </div></div>
-<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val">
+<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val boss-abilities">
 <ul><li>
 Head Swipe
 </li><li>
@@ -1517,29 +1529,86 @@ Tempest Overload
 <div class="boss-row"><div class="boss-label">Drops</div><div class="boss-val">
 <p>—</p>
 </div></div>
-<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val">
+<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val boss-abilities">
 <p>—</p>
 </div></div>
 </div>
 <div class="arti-set boss-card arti-theme-red">
-<div class="arti-set-head"><div class="boss-wl">7</div><div class="boss-icon"><span typeof="mw:File"><img src="../Textures/Enemies/La_Signora_Icon.webp" alt="La Signora Icon.webp" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></div><div class="boss-head-text"><div class="arti-set-sub">Weekly Boss</div><div class="arti-set-title"><a class="new" title="La Signora (page does not exist)">La Signora</a></div></div></div>
+<div class="arti-set-head"><div class="boss-wl">7</div><div class="boss-icon"><span typeof="mw:File"><a href="La_Signora.html" title="La Signora"><img src="../Textures/Enemies/La_Signora_Icon.webp" alt="La Signora Icon.webp" width="40" class="mw-file-element" loading="lazy" decoding="async"></a></span></div><div class="boss-head-text"><div class="arti-set-sub">Weekly Boss</div><div class="arti-set-title"><a href="La_Signora.html" title="La Signora">La Signora</a></div></div></div>
 <div class="boss-row"><div class="boss-label">Element</div><div class="boss-val">
-<p>TBD</p>
+<ul><li>
+1st phase: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Pyro.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Pyro.webp" alt="Element Pyro.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Pyro
+</li><li>
+2nd phase: <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Cryo.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Cryo.webp" alt="Element Cryo.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Cryo
+</li></ul>
 </div></div>
 <div class="boss-row"><div class="boss-label">Max Players</div><div class="boss-val">
 <p>6</p>
 </div></div>
 <div class="boss-row"><div class="boss-label">Location</div><div class="boss-val">
-<p>—</p>
+<p><a href="Locations.html#Inazuma_City" title="Locations#Inazuma_City">Inazuma City</a></p>
 </div></div>
 <div class="boss-row"><div class="boss-label">Quest</div><div class="boss-val">
 <p>—</p>
 </div></div>
 <div class="boss-row"><div class="boss-label">Drops</div><div class="boss-val">
-<p>—</p>
+<ul><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/mora.png" class="mw-file-description"><img src="../Textures/mora.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Mora (page does not exist)">Mora</a>
+</li><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Item_Molten_Moment.webp" class="mw-file-description"><img src="../Textures/Items/Item_Molten_Moment.webp" alt="Item Molten Moment.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Molten Moment (page does not exist)">Molten Moment</a>
+</li><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Item_Hellfire_Butterfly.webp" class="mw-file-description"><img src="../Textures/Items/Item_Hellfire_Butterfly.webp" alt="Item Hellfire Butterfly.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Hellfire Butterfly (page does not exist)">Hellfire Butterfly</a>
+</li><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Item_Ashen_Heart.webp" class="mw-file-description"><img src="../Textures/Items/Item_Ashen_Heart.webp" alt="Item Ashen Heart.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Ashen Heart (page does not exist)">Ashen Heart</a>
+</li><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Artifacts/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Artifacts/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets, favoring <a href="Crimson_Witch_of_Flames_Set.html" title="Crimson Witch of Flames Set">Crimson Witch of Flames</a>, <a href="Blizzard_Strayer_Set.html" title="Blizzard Strayer Set">Blizzard Strayer</a> and <a href="Gilded_Dreams_Set.html" title="Gilded Dreams Set">Gilded Dreams</a> (WL8)
+</li></ul>
+<p><b>Note</b>: Items are rolled for each player.</p>
 </div></div>
-<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val">
-<p>—</p>
+<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val boss-abilities">
+<ul><li>
+Ladies First
+</li><li>
+Shatter Curse
+</li><li>
+Heal
+</li><li>
+Rewind
+</li><li>
+Reflect
+</li><li>
+Seal
+</li><li>
+Confiscate
+</li><li>
+Puppeteer
+</li><li>
+Puppet Thread
+</li><li>
+Invert Heal
+</li><li>
+"Not Yet"
+</li><li>
+"Not Finished"
+</li><li>
+Blazing Fan
+</li><li>
+Ember Butterflies
+</li><li>
+Scorching Embrace
+</li><li>
+Crimson Pyre
+</li><li>
+Frost Lash
+</li><li>
+Icicle Rain
+</li><li>
+Glacial Waltz
+</li><li>
+Absolute Zero
+</li><li>
+Summon
+</li></ul>
 </div></div>
 </div>
 </div>
@@ -1566,13 +1635,15 @@ Tempest Overload
 </div></div>
 <div class="boss-row"><div class="boss-label">Drops</div><div class="boss-val">
 <ul><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/mora.png" class="mw-file-description"><img src="../Textures/mora.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Mora (page does not exist)">Mora</a>
+</li><li>
 <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Item_Fractured_Fruit_Bit.webp" class="mw-file-description"><img src="../Textures/Items/Item_Fractured_Fruit_Bit.webp" alt="Item Fractured Fruit Bit.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Fractured_Bit.html" title="Fractured Bit">Fractured Bit</a>
 </li><li>
-<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Wiki/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Wiki/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets.
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Artifacts/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Artifacts/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets.
 </li></ul>
 <p><b>Note</b>: Items are rolled for each player.</p>
 </div></div>
-<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val">
+<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val boss-abilities">
 <p>—</p>
 </div></div>
 </div>
@@ -1592,13 +1663,15 @@ Tempest Overload
 </div></div>
 <div class="boss-row"><div class="boss-label">Drops</div><div class="boss-val">
 <ul><li>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/mora.png" class="mw-file-description"><img src="../Textures/mora.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Mora (page does not exist)">Mora</a>
+</li><li>
 <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Item_Fractured_Fruit_Bit.webp" class="mw-file-description"><img src="../Textures/Items/Item_Fractured_Fruit_Bit.webp" alt="Item Fractured Fruit Bit.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Fractured_Bit.html" title="Fractured Bit">Fractured Bit</a>
 </li><li>
-<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Wiki/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Wiki/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets.
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Artifacts/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Artifacts/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random artifact</a> from your World Level's sets.
 </li></ul>
 <p><b>Note</b>: Items are rolled for each player.</p>
 </div></div>
-<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val">
+<div class="boss-row"><div class="boss-label">Abilities</div><div class="boss-val boss-abilities">
 <p>—</p>
 </div></div>
 </div>

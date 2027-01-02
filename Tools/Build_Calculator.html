@@ -1076,7 +1076,7 @@
     </div>
     <div class="frost-block" id="frostBlock">
       <div class="frost-head">
-        <span class="frost-title">🌲 Frostbearing Tree</span>
+        <span class="frost-title">🪾 Frostbearing Tree</span>
         <span class="frost-total-badge" id="frostBonusBadge">+0 Max HP</span>
       </div>
       <div class="frost-lv-row">
@@ -1104,7 +1104,7 @@
     </div>
     <div class="frost-block" id="dreamBlock">
       <div class="frost-head">
-        <span class="frost-title">🌳 Tree of Dreams</span>
+        <span class="frost-title">🌲 Tree of Dreams</span>
         <span class="frost-total-badge" id="dreamBonusBadge">+0 DV</span>
       </div>
       <div class="frost-lv-row">
@@ -2147,7 +2147,8 @@
 // Newest first. Add an entry here with each update; the first one is the version shown in Settings.
 const CHANGELOG = [
   // One version per week of updates, grouped by feature.
-  ['5.1', '1 Jan 2027', {
+  ['5.1', '1–2 Jan 2027', {
+    'Looks': ['New tree icons: 🪾 Frostbearing Tree, 🌲 Tree of Dreams'],
     'Gear': ['Bigger enchant bonuses: ATK +30, DV +30, DR +2%, HP +60, CV +4, CR +2%, DEX +2']
   }],
   ['5.0', '22–27 Dec 2026', {
@@ -9445,7 +9446,7 @@ function getShareData(){
 
   if(frostTreeUnlocked() && (state.frostTreeLevel || 0) > 0){
     data.trees.push(`Frostbearing Tree Lv${state.frostTreeLevel} (+${frostTreeBonusHP(state.frostTreeLevel)} Max HP)`);
-    data.treeCards.push({ emoji: '🌲', lv: state.frostTreeLevel, bonus: `+${frostTreeBonusHP(state.frostTreeLevel)} HP` });
+    data.treeCards.push({ emoji: '🪾', lv: state.frostTreeLevel, bonus: `+${frostTreeBonusHP(state.frostTreeLevel)} HP` });
   }
   if(sakuraTreeUnlocked() && (state.sakuraTreeLevel || 0) > 0){
     data.trees.push(`Sacred Sakura Lv${state.sakuraTreeLevel} (+${sakuraTreeBonusATK(state.sakuraTreeLevel)} ATK)`);
@@ -9454,7 +9455,7 @@ function getShareData(){
   if(dreamTreeUnlocked() && (state.dreamTreeLevel || 0) > 0){
     const bonus = `+${dreamTreeBonusDV(state.dreamTreeLevel)} DV`;
     data.trees.push(`Tree of Dreams Lv${state.dreamTreeLevel} (${bonus})`);
-    data.treeCards.push({ emoji: '🌳', lv: state.dreamTreeLevel, bonus });
+    data.treeCards.push({ emoji: '🌲', lv: state.dreamTreeLevel, bonus });
   }
   return data;
 }
@@ -9581,7 +9582,9 @@ async function renderShareImage(d, withIcons){
     ctx.fillStyle = C.bg; shareRoundRect(ctx, tx, ly - 2, TW, TH, 8); ctx.fill();
     ctx.strokeStyle = C.line; ctx.lineWidth = 1; shareRoundRect(ctx, tx, ly - 2, TW, TH, 8); ctx.stroke();
     ctx.font = `28px ${EMOJI}`; ctx.textAlign = 'center'; ctx.fillStyle = C.ink;
-    ctx.fillText(t.emoji, tx + TW / 2, ly + 6);
+    const tim = botEmojiImgs[t.emoji];
+    if(tim) ctx.drawImage(tim, tx + TW / 2 - 15, ly - 1, 30, 30);
+    else ctx.fillText(t.emoji, tx + TW / 2, ly + 6);
     ctx.font = `600 9px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = C.dim;
     ctx.fillText(`Lv ${t.lv}`, tx + 6, ly + 38);
     ctx.font = `600 10px ${MONO}`; ctx.textAlign = 'center'; ctx.fillStyle = C.ink;
@@ -9761,6 +9764,7 @@ async function renderShareImage(d, withIcons){
 // Put the bot's font file somewhere and set this path (e.g. '../Fonts/MyFont.ttf'). Empty = use Fredoka.
 const BOT_EMOJI_SRC = {
   '🍷': '../Textures/Emoji/1f377.png',
+  '🪾': '../Textures/Emoji/1fabe.png', // drawn from UI Svg/tree-bare.svg: many phones have no glyph for this one yet
   '🔥': '../Textures/Emoji/1f525.png', // the bot's emoji (Noto Color Emoji, older flat style) so the card matches the real profile
   '🌋': '../Textures/Emoji/1f30b.png',
   '💧': '../Textures/Emoji/1f4a7.png',

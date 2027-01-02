@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-theme-clientpref-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La Signora – Dawn Winery RPG</title><link rel="stylesheet" href="assets/site.css"><style>/* Template:ArtifactSet/styles.css */
+/* ---------- set infobox: wide on desktop, stacked on phones ---------- */
+.arti-set {
+  box-sizing: border-box;
+  margin: 0 0 16px;
+  overflow: hidden;
+  font-family: "ZhCN", "Segoe UI", Roboto, Arial, sans-serif;
+  color: #2b3440;
+  background: #ffffff;
+  border: 1px solid #dbe4ec;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(40, 70, 90, 0.12);
+}
+
+.arti-set-head {
+  padding: 14px 18px 12px;
+  background: #e4f5ef;
+  background: linear-gradient(135deg, #dcf3ec 0%, #edf7fb 100%);
+  border-bottom: 2px solid #5ec8b0;
+}
+.arti-set-sub {
+  font-size: 0.7em;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #2f9a85;
+}
+.arti-set-title {
+  font-size: 1.6em;
+  font-weight: bold;
+  line-height: 1.15;
+  color: #1f3a3a;
+}
+
+/* left = gallery, right = bonuses + chips + obtain */
+.arti-set-body {
+  display: flex;
+}
+.arti-set-left {
+  flex: 0 0 52%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f8fa;
+}
+.arti-set-right {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0 8px;
+}
+
+/* gallery of the five pieces */
+.arti-set-gallery {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 8px;
+}
+.arti-set-gallery:empty { display: none; }
+.arti-set ul.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.arti-set li.gallerybox {
+  flex: 0 0 20%;
+  width: auto !important;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 2px;
+}
+.arti-set .gallerybox div {
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  background: transparent;
+  border: 0;
+}
+.arti-set .gallerybox .thumb {
+  width: auto !important;
+  height: auto !important;
+}
+.arti-set .gallerybox img {
+  max-width: 100%;
+  height: auto;
+}
+.arti-set .gallerytext {
+  padding: 2px 0 0;
+  font-size: 0.7em;
+  text-align: center;
+  color: #6b7a88;
+}
+.arti-set .gallerytext p { margin: 0; }
+
+/* 2-piece / 4-piece bonuses */
+.arti-bonus {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px 0;
+}
+.arti-tag {
+  flex: none;
+  box-sizing: border-box;
+  min-width: 68px;
+  padding: 3px 6px;
+  font-size: 0.72em;
+  font-weight: bold;
+  text-align: center;
+  white-space: nowrap;
+  color: #1f6f5e;
+  background: #d5f0e8;
+  border-radius: 10px;
+}
+.arti-bonus-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.92em;
+  line-height: 1.35;
+  color: #2b3440;
+}
+
+/* world level + crucible chips */
+.arti-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 18px 0;
+}
+.arti-chip {
+  padding: 3px 9px;
+  font-size: 0.8em;
+  font-weight: bold;
+  color: #2b3440;
+  background: #eef3f7;
+  border-radius: 8px;
+}
+.arti-chip::before {
+  margin-right: 5px;
+  font-weight: normal;
+  color: #7b8a98;
+}
+.arti-chip-wl::before { content: "World Level"; }
+.arti-chip-cr::before { content: "Crucible"; }
+.arti-chip:empty { display: none; }
+
+/* where to get it */
+.arti-obtain {
+  padding: 10px 18px 8px;
+  font-size: 0.88em;
+  line-height: 1.5;
+  color: #2b3440;
+}
+.arti-obtain::before {
+  content: "Obtained from";
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.75em;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #7b8a98;
+}
+.arti-obtain:empty { display: none; }
+.arti-obtain p { margin: 0; }
+
+/* ---------- piece cards: 2 per row, a lone last card is centered ---------- */
+.arti-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.arti-piece {
+  box-sizing: border-box;
+  flex: 0 0 calc(50% - 6px);
+  min-width: 0;
+  padding: 12px;
+  font-family: "ZhCN", "Segoe UI", Roboto, Arial, sans-serif;
+  color: #2b3440;
+  background: #ffffff;
+  border: 1px solid #dbe4ec;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(40, 70, 90, 0.1);
+}
+
+.arti-piece-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.arti-piece-icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  line-height: 0;
+  background: #eef5f8;
+  border-radius: 10px;
+}
+.arti-piece-icon img {
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+}
+.arti-piece-title {
+  flex: 1;
+  min-width: 0;
+}
+.arti-slot {
+  font-size: 0.7em;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #2f9a85;
+}
+.arti-piece-name {
+  font-size: 1em;
+  font-weight: bold;
+  line-height: 1.2;
+  color: #1f2a33;
+}
+.arti-weight {
+  flex: none;
+  text-align: right;
+  font-size: 0.8em;
+  font-weight: bold;
+  color: #2b3440;
+}
+.arti-weight::before {
+  content: "Weight";
+  display: block;
+  font-size: 0.75em;
+  font-weight: normal;
+  color: #7b8a98;
+}
+.arti-weight:empty { display: none; }
+
+/* stat chips: label on top, range below, colored left edge */
+.arti-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.arti-stat {
+  box-sizing: border-box;
+  min-width: 78px;
+  padding: 4px 10px 5px;
+  font-size: 0.88em;
+  font-weight: bold;
+  line-height: 1.25;
+  color: #1f2a33;
+  background: #f1f6f9;
+  border-left: 3px solid #5ec8b0;
+  border-radius: 0 8px 8px 0;
+}
+.arti-stat::before {
+  display: block;
+  font-size: 0.72em;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #7b8a98;
+}
+.arti-stat:empty { display: none; }
+
+.arti-s-hp { border-left-color: #58b368; }
+.arti-s-hp::before { content: "HP"; }
+.arti-s-atk { border-left-color: #f0814f; }
+.arti-s-atk::before { content: "ATK"; }
+.arti-s-cr { border-left-color: #e8b130; }
+.arti-s-cr::before { content: "CR"; }
+.arti-s-cv { border-left-color: #ee9433; }
+.arti-s-cv::before { content: "CV"; }
+.arti-s-dr { border-left-color: #4a9ee8; }
+.arti-s-dr::before { content: "DR"; }
+.arti-s-dv { border-left-color: #7c78e0; }
+.arti-s-dv::before { content: "DV"; }
+.arti-s-dodge { border-left-color: #2ec4c0; }
+.arti-s-dodge::before { content: "DEX"; }
+
+/* phones: everything stacks, one piece per row */
+@media (max-width: 600px) {
+  .arti-set-body { display: block; }
+  .arti-set-left { display: block; }
+  .arti-set-right { padding-bottom: 6px; }
+  .arti-bonus { padding-left: 16px; padding-right: 16px; }
+  .arti-chips { padding-left: 16px; padding-right: 16px; }
+  .arti-obtain { padding-left: 16px; padding-right: 16px; }
+  .arti-pieces { gap: 10px; }
+  .arti-piece { flex: 0 0 100%; padding: 10px; }
+  .arti-stat { flex: 0 0 calc((100% - 12px) / 3); min-width: 0; padding: 3px 6px 4px 8px; font-size: 0.82em; }
+}
+
+/* weight is fixed per slot, so it fills itself in from the slot name */
+.arti-slot-Flower .arti-weight:empty,
+.arti-slot-Plume .arti-weight:empty,
+.arti-slot-Sands .arti-weight:empty,
+.arti-slot-Goblet .arti-weight:empty,
+.arti-slot-Circlet .arti-weight:empty { display: block; }
+.arti-slot-Flower .arti-weight:empty::after { content: "0.5 kg"; }
+.arti-slot-Plume .arti-weight:empty::after { content: "0.3 kg"; }
+.arti-slot-Sands .arti-weight:empty::after { content: "0.25 kg"; }
+.arti-slot-Goblet .arti-weight:empty::after { content: "0.4 kg"; }
+.arti-slot-Circlet .arti-weight:empty::after { content: "0.15 kg"; }
+
+/* ---------- color themes: green is the default, others via color= ---------- */
+
+/* purple */
+.arti-theme-purple.arti-set { border-color: #e2daf0; }
+.arti-theme-purple .arti-set-head {
+  background: #ece3fb;
+  background: linear-gradient(135deg, #ece3fb 0%, #f3eefc 100%);
+  border-bottom-color: #b08cf0;
+}
+.arti-theme-purple .arti-set-sub,
+.arti-theme-purple .arti-slot { color: #7a4fd0; }
+.arti-theme-purple .arti-tag { background: #e8def9; color: #5a37a8; }
+.arti-theme-purple .arti-set-left { background: #f7f4fc; }
+.arti-theme-purple .arti-chip { background: #f1edf8; }
+.arti-theme-purple .arti-piece { border-color: #e2daf0; }
+.arti-theme-purple .arti-piece-icon { background: #f1edf9; }
+.arti-theme-purple .arti-stat { background: #f5f2fa; }
+
+/* blue */
+.arti-theme-blue.arti-set { border-color: #d6e2f0; }
+.arti-theme-blue .arti-set-head {
+  background: #dcebfb;
+  background: linear-gradient(135deg, #dcebfb 0%, #eef5fc 100%);
+  border-bottom-color: #6aa9ee;
+}
+.arti-theme-blue .arti-set-sub,
+.arti-theme-blue .arti-slot { color: #2f78c8; }
+.arti-theme-blue .arti-tag { background: #d9e9fa; color: #1f5a9a; }
+.arti-theme-blue .arti-set-left { background: #f3f7fc; }
+.arti-theme-blue .arti-chip { background: #edf2f9; }
+.arti-theme-blue .arti-piece { border-color: #d6e2f0; }
+.arti-theme-blue .arti-piece-icon { background: #edf3fa; }
+.arti-theme-blue .arti-stat { background: #f1f5fa; }
+
+/* gold */
+.arti-theme-gold.arti-set { border-color: #ebe0c4; }
+.arti-theme-gold .arti-set-head {
+  background: #f8efcf;
+  background: linear-gradient(135deg, #f8efcf 0%, #fcf7e6 100%);
+  border-bottom-color: #e0b550;
+}
+.arti-theme-gold .arti-set-sub,
+.arti-theme-gold .arti-slot { color: #a77a14; }
+.arti-theme-gold .arti-tag { background: #f7ecc6; color: #7d5a0c; }
+.arti-theme-gold .arti-set-left { background: #fcf9f0; }
+.arti-theme-gold .arti-chip { background: #f6f1e3; }
+.arti-theme-gold .arti-piece { border-color: #ebe0c4; }
+.arti-theme-gold .arti-piece-icon { background: #f7f2e4; }
+.arti-theme-gold .arti-stat { background: #faf6ea; }
+
+/* red */
+.arti-theme-red.arti-set { border-color: #ecd6d3; }
+.arti-theme-red .arti-set-head {
+  background: #fadedb;
+  background: linear-gradient(135deg, #fadedb 0%, #fcefee 100%);
+  border-bottom-color: #e57a74;
+}
+.arti-theme-red .arti-set-sub,
+.arti-theme-red .arti-slot { color: #c0392f; }
+.arti-theme-red .arti-tag { background: #f9dcd9; color: #9a2a22; }
+.arti-theme-red .arti-set-left { background: #fcf5f4; }
+.arti-theme-red .arti-chip { background: #f6ecea; }
+.arti-theme-red .arti-piece { border-color: #ecd6d3; }
+.arti-theme-red .arti-piece-icon { background: #f7edeb; }
+.arti-theme-red .arti-stat { background: #faf1f0; }
+
+/* orange */
+.arti-theme-orange.arti-set { border-color: #ecdccb; }
+.arti-theme-orange .arti-set-head {
+  background: #fbe6d2;
+  background: linear-gradient(135deg, #fbe6d2 0%, #fdf3e9 100%);
+  border-bottom-color: #f0a05a;
+}
+.arti-theme-orange .arti-set-sub,
+.arti-theme-orange .arti-slot { color: #c76a14; }
+.arti-theme-orange .arti-tag { background: #fbe3cc; color: #9a4e0a; }
+.arti-theme-orange .arti-set-left { background: #fcf6f0; }
+.arti-theme-orange .arti-chip { background: #f7eee6; }
+.arti-theme-orange .arti-piece { border-color: #ecdccb; }
+.arti-theme-orange .arti-piece-icon { background: #f8efe7; }
+.arti-theme-orange .arti-stat { background: #faf2eb; }
+
+/* pink */
+.arti-theme-pink.arti-set { border-color: #edd8e3; }
+.arti-theme-pink .arti-set-head {
+  background: #fbe0ed;
+  background: linear-gradient(135deg, #fbe0ed 0%, #fdf0f6 100%);
+  border-bottom-color: #ee9bbf;
+}
+.arti-theme-pink .arti-set-sub,
+.arti-theme-pink .arti-slot { color: #c94a86; }
+.arti-theme-pink .arti-tag { background: #fbdcea; color: #9c2f62; }
+.arti-theme-pink .arti-set-left { background: #fcf5f9; }
+.arti-theme-pink .arti-chip { background: #f7edf2; }
+.arti-theme-pink .arti-piece { border-color: #edd8e3; }
+.arti-theme-pink .arti-piece-icon { background: #f8eef3; }
+.arti-theme-pink .arti-stat { background: #faf1f6; }
+
+/* ===== extra colors (same pieces as the themes above) ===== */
+
+/* greens */
+
+.arti-theme-grass.arti-set { border-color: #d4ebd0; }
+.arti-theme-grass .arti-set-head {
+  background: #d6f7cf;
+  background: linear-gradient(135deg, #d6f7cf 0%, #e6fae2 100%);
+  border-bottom-color: #4cc23c;
+}
+.arti-theme-grass .arti-set-sub,
+.arti-theme-grass .arti-slot { color: #2f8a24; }
+.arti-theme-grass .arti-tag { background: #d6f5cf; color: #226b19; }
+.arti-theme-grass .arti-set-left { background: #f4fbf2; }
+.arti-theme-grass .arti-chip { background: #ecf6ea; }
+.arti-theme-grass .arti-piece { border-color: #d4ebd0; }
+.arti-theme-grass .arti-piece-icon { background: #eaf6e8; }
+.arti-theme-grass .arti-stat,
+.arti-theme-grass .arti-effect { background: #eff8ed; }
+
+.arti-theme-lime.arti-set { border-color: #e3ecbf; }
+.arti-theme-lime .arti-set-head {
+  background: #f0fbc4;
+  background: linear-gradient(135deg, #f0fbc4 0%, #f6fddc 100%);
+  border-bottom-color: #a6cc28;
+}
+.arti-theme-lime .arti-set-sub,
+.arti-theme-lime .arti-slot { color: #6f8c0c; }
+.arti-theme-lime .arti-tag { background: #eaf6b8; color: #556b08; }
+.arti-theme-lime .arti-set-left { background: #fafdee; }
+.arti-theme-lime .arti-chip { background: #f3f8df; }
+.arti-theme-lime .arti-piece { border-color: #e3ecbf; }
+.arti-theme-lime .arti-piece-icon { background: #f3f8e0; }
+.arti-theme-lime .arti-stat,
+.arti-theme-lime .arti-effect { background: #f6fae8; }
+
+.arti-theme-mint.arti-set { border-color: #cfeee0; }
+.arti-theme-mint .arti-set-head {
+  background: #e2fbf1;
+  background: linear-gradient(135deg, #e2fbf1 0%, #eefdf7 100%);
+  border-bottom-color: #5fd3a5;
+}
+.arti-theme-mint .arti-set-sub,
+.arti-theme-mint .arti-slot { color: #23946a; }
+.arti-theme-mint .arti-tag { background: #d4f5e6; color: #176b4a; }
+.arti-theme-mint .arti-set-left { background: #f3fcf8; }
+.arti-theme-mint .arti-chip { background: #e8f7f0; }
+.arti-theme-mint .arti-piece { border-color: #cfeee0; }
+.arti-theme-mint .arti-piece-icon { background: #e8f7f0; }
+.arti-theme-mint .arti-stat,
+.arti-theme-mint .arti-effect { background: #eef9f4; }
+
+.arti-theme-teal.arti-set { border-color: #c9e5e3; }
+.arti-theme-teal .arti-set-head {
+  background: #d2f3f1;
+  background: linear-gradient(135deg, #d2f3f1 0%, #e4f8f7 100%);
+  border-bottom-color: #2fa9a2;
+}
+.arti-theme-teal .arti-set-sub,
+.arti-theme-teal .arti-slot { color: #1b807a; }
+.arti-theme-teal .arti-tag { background: #cdeeec; color: #12615c; }
+.arti-theme-teal .arti-set-left { background: #f1fafa; }
+.arti-theme-teal .arti-chip { background: #e5f3f2; }
+.arti-theme-teal .arti-piece { border-color: #c9e5e3; }
+.arti-theme-teal .arti-piece-icon { background: #e5f3f2; }
+.arti-theme-teal .arti-stat,
+.arti-theme-teal .arti-effect { background: #ecf6f5; }
+
+/* blues */
+
+.arti-theme-cyan.arti-set { border-color: #c9e8f0; }
+.arti-theme-cyan .arti-set-head {
+  background: #d5f6fc;
+  background: linear-gradient(135deg, #d5f6fc 0%, #e6fafd 100%);
+  border-bottom-color: #2bbcd6;
+}
+.arti-theme-cyan .arti-set-sub,
+.arti-theme-cyan .arti-slot { color: #168aa0; }
+.arti-theme-cyan .arti-tag { background: #cdf1f8; color: #0f6677; }
+.arti-theme-cyan .arti-set-left { background: #f1fbfd; }
+.arti-theme-cyan .arti-chip { background: #e5f5f9; }
+.arti-theme-cyan .arti-piece { border-color: #c9e8f0; }
+.arti-theme-cyan .arti-piece-icon { background: #e5f5f9; }
+.arti-theme-cyan .arti-stat,
+.arti-theme-cyan .arti-effect { background: #ecf8fb; }
+
+.arti-theme-ice.arti-set { border-color: #dbe8f2; }
+.arti-theme-ice .arti-set-head {
+  background: #e3f0fa;
+  background: linear-gradient(135deg, #e3f0fa 0%, #eef6fc 100%);
+  border-bottom-color: #a9cde8;
+}
+.arti-theme-ice .arti-set-sub,
+.arti-theme-ice .arti-slot { color: #5a8bb0; }
+.arti-theme-ice .arti-tag { background: #e0eef9; color: #3f6d92; }
+.arti-theme-ice .arti-set-left { background: #f7fbfe; }
+.arti-theme-ice .arti-chip { background: #eef5fa; }
+.arti-theme-ice .arti-piece { border-color: #dbe8f2; }
+.arti-theme-ice .arti-piece-icon { background: #eef5fa; }
+.arti-theme-ice .arti-stat,
+.arti-theme-ice .arti-effect { background: #f2f7fb; }
+
+.arti-theme-sky.arti-set { border-color: #d3e5f6; }
+.arti-theme-sky .arti-set-head {
+  background: #e3f1ff;
+  background: linear-gradient(135deg, #e3f1ff 0%, #eef7ff 100%);
+  border-bottom-color: #5aa5e6;
+}
+.arti-theme-sky .arti-set-sub,
+.arti-theme-sky .arti-slot { color: #2a7bc2; }
+.arti-theme-sky .arti-tag { background: #d8eafc; color: #1b5a95; }
+.arti-theme-sky .arti-set-left { background: #f3f9ff; }
+.arti-theme-sky .arti-chip { background: #e9f2fb; }
+.arti-theme-sky .arti-piece { border-color: #d3e5f6; }
+.arti-theme-sky .arti-piece-icon { background: #e9f2fb; }
+.arti-theme-sky .arti-stat,
+.arti-theme-sky .arti-effect { background: #eff6fc; }
+
+.arti-theme-navy.arti-set { border-color: #ccd3e6; }
+.arti-theme-navy .arti-set-head {
+  background: #c9d4ec;
+  background: linear-gradient(135deg, #c9d4ec 0%, #dfe5f4 100%);
+  border-bottom-color: #3b4f8a;
+}
+.arti-theme-navy .arti-set-sub,
+.arti-theme-navy .arti-slot { color: #2d3f78; }
+.arti-theme-navy .arti-tag { background: #d0d8ee; color: #1f2e5c; }
+.arti-theme-navy .arti-set-left { background: #f3f5fa; }
+.arti-theme-navy .arti-chip { background: #e8ebf4; }
+.arti-theme-navy .arti-piece { border-color: #ccd3e6; }
+.arti-theme-navy .arti-piece-icon { background: #e8ebf4; }
+.arti-theme-navy .arti-stat,
+.arti-theme-navy .arti-effect { background: #eef0f7; }
+
+/* purples */
+
+.arti-theme-indigo.arti-set { border-color: #d9d9f0; }
+.arti-theme-indigo .arti-set-head {
+  background: #dcdcf7;
+  background: linear-gradient(135deg, #dcdcf7 0%, #eaeafa 100%);
+  border-bottom-color: #5757c9;
+}
+.arti-theme-indigo .arti-set-sub,
+.arti-theme-indigo .arti-slot { color: #4343b0; }
+.arti-theme-indigo .arti-tag { background: #dcdcf6; color: #2f2f88; }
+.arti-theme-indigo .arti-set-left { background: #f6f6fc; }
+.arti-theme-indigo .arti-chip { background: #ececf8; }
+.arti-theme-indigo .arti-piece { border-color: #d9d9f0; }
+.arti-theme-indigo .arti-piece-icon { background: #ececf8; }
+.arti-theme-indigo .arti-stat,
+.arti-theme-indigo .arti-effect { background: #f1f1fa; }
+
+.arti-theme-violet.arti-set { border-color: #e0d4f2; }
+.arti-theme-violet .arti-set-head {
+  background: #e9dcf8;
+  background: linear-gradient(135deg, #e9dcf8 0%, #f2eafb 100%);
+  border-bottom-color: #8a52d6;
+}
+.arti-theme-violet .arti-set-sub,
+.arti-theme-violet .arti-slot { color: #6f3cb8; }
+.arti-theme-violet .arti-tag { background: #e5d7f7; color: #50288f; }
+.arti-theme-violet .arti-set-left { background: #f8f4fd; }
+.arti-theme-violet .arti-chip { background: #f0eaf9; }
+.arti-theme-violet .arti-piece { border-color: #e0d4f2; }
+.arti-theme-violet .arti-piece-icon { background: #f0eaf9; }
+.arti-theme-violet .arti-stat,
+.arti-theme-violet .arti-effect { background: #f4eff9; }
+
+.arti-theme-lavender.arti-set { border-color: #e6def4; }
+.arti-theme-lavender .arti-set-head {
+  background: #f3eefb;
+  background: linear-gradient(135deg, #f3eefb 0%, #f8f5fd 100%);
+  border-bottom-color: #b49ee0;
+}
+.arti-theme-lavender .arti-set-sub,
+.arti-theme-lavender .arti-slot { color: #8369bd; }
+.arti-theme-lavender .arti-tag { background: #ece4f8; color: #62499a; }
+.arti-theme-lavender .arti-set-left { background: #fbf9fe; }
+.arti-theme-lavender .arti-chip { background: #f4f0fa; }
+.arti-theme-lavender .arti-piece { border-color: #e6def4; }
+.arti-theme-lavender .arti-piece-icon { background: #f4f0fa; }
+.arti-theme-lavender .arti-stat,
+.arti-theme-lavender .arti-effect { background: #f7f4fb; }
+
+.arti-theme-magenta.arti-set { border-color: #f0d3e8; }
+.arti-theme-magenta .arti-set-head {
+  background: #fbdcf3;
+  background: linear-gradient(135deg, #fbdcf3 0%, #fdeaf8 100%);
+  border-bottom-color: #d53db1;
+}
+.arti-theme-magenta .arti-set-sub,
+.arti-theme-magenta .arti-slot { color: #b0258e; }
+.arti-theme-magenta .arti-tag { background: #f9d6ef; color: #86196c; }
+.arti-theme-magenta .arti-set-left { background: #fdf4fa; }
+.arti-theme-magenta .arti-chip { background: #f8eaf4; }
+.arti-theme-magenta .arti-piece { border-color: #f0d3e8; }
+.arti-theme-magenta .arti-piece-icon { background: #f8eaf4; }
+.arti-theme-magenta .arti-stat,
+.arti-theme-magenta .arti-effect { background: #faeff6; }
+
+/* reds / pinks / oranges */
+
+.arti-theme-rose.arti-set { border-color: #f2d6dd; }
+.arti-theme-rose .arti-set-head {
+  background: #ffe4ea;
+  background: linear-gradient(135deg, #ffe4ea 0%, #ffeff2 100%);
+  border-bottom-color: #ee6f8d;
+}
+.arti-theme-rose .arti-set-sub,
+.arti-theme-rose .arti-slot { color: #cc3f63; }
+.arti-theme-rose .arti-tag { background: #fddde5; color: #a02a48; }
+.arti-theme-rose .arti-set-left { background: #fef5f7; }
+.arti-theme-rose .arti-chip { background: #f9ecef; }
+.arti-theme-rose .arti-piece { border-color: #f2d6dd; }
+.arti-theme-rose .arti-piece-icon { background: #f9ecef; }
+.arti-theme-rose .arti-stat,
+.arti-theme-rose .arti-effect { background: #fbf1f3; }
+
+.arti-theme-crimson.arti-set { border-color: #ebcdd1; }
+.arti-theme-crimson .arti-set-head {
+  background: #f7cfd3;
+  background: linear-gradient(135deg, #f7cfd3 0%, #fae2e5 100%);
+  border-bottom-color: #b8283a;
+}
+.arti-theme-crimson .arti-set-sub,
+.arti-theme-crimson .arti-slot { color: #a01e2f; }
+.arti-theme-crimson .arti-tag { background: #f5d0d4; color: #7a1521; }
+.arti-theme-crimson .arti-set-left { background: #fcf3f4; }
+.arti-theme-crimson .arti-chip { background: #f6e8ea; }
+.arti-theme-crimson .arti-piece { border-color: #ebcdd1; }
+.arti-theme-crimson .arti-piece-icon { background: #f6e8ea; }
+.arti-theme-crimson .arti-stat,
+.arti-theme-crimson .arti-effect { background: #f9eef0; }
+
+.arti-theme-coral.arti-set { border-color: #f2d9d1; }
+.arti-theme-coral .arti-set-head {
+  background: #ffe1d8;
+  background: linear-gradient(135deg, #ffe1d8 0%, #ffede8 100%);
+  border-bottom-color: #ef735a;
+}
+.arti-theme-coral .arti-set-sub,
+.arti-theme-coral .arti-slot { color: #cc4a30; }
+.arti-theme-coral .arti-tag { background: #fddcd2; color: #a03520; }
+.arti-theme-coral .arti-set-left { background: #fef5f2; }
+.arti-theme-coral .arti-chip { background: #f9ede8; }
+.arti-theme-coral .arti-piece { border-color: #f2d9d1; }
+.arti-theme-coral .arti-piece-icon { background: #f9ede8; }
+.arti-theme-coral .arti-stat,
+.arti-theme-coral .arti-effect { background: #fbf2ee; }
+
+.arti-theme-peach.arti-set { border-color: #f2e3d4; }
+.arti-theme-peach .arti-set-head {
+  background: #fff0e3;
+  background: linear-gradient(135deg, #fff0e3 0%, #fff6ee 100%);
+  border-bottom-color: #f5ae78;
+}
+.arti-theme-peach .arti-set-sub,
+.arti-theme-peach .arti-slot { color: #c97a3a; }
+.arti-theme-peach .arti-tag { background: #fde8d4; color: #9a5a22; }
+.arti-theme-peach .arti-set-left { background: #fef9f4; }
+.arti-theme-peach .arti-chip { background: #f9f1ea; }
+.arti-theme-peach .arti-piece { border-color: #f2e3d4; }
+.arti-theme-peach .arti-piece-icon { background: #f9f1ea; }
+.arti-theme-peach .arti-stat,
+.arti-theme-peach .arti-effect { background: #fbf5ef; }
+
+/* warm / neutral */
+
+.arti-theme-yellow.arti-set { border-color: #ece4b8; }
+.arti-theme-yellow .arti-set-head {
+  background: #fff8c9;
+  background: linear-gradient(135deg, #fff8c9 0%, #fffbdf 100%);
+  border-bottom-color: #e3c320;
+}
+.arti-theme-yellow .arti-set-sub,
+.arti-theme-yellow .arti-slot { color: #a38a0a; }
+.arti-theme-yellow .arti-tag { background: #fdf2b8; color: #756300; }
+.arti-theme-yellow .arti-set-left { background: #fffdf0; }
+.arti-theme-yellow .arti-chip { background: #f8f4dc; }
+.arti-theme-yellow .arti-piece { border-color: #ece4b8; }
+.arti-theme-yellow .arti-piece-icon { background: #f8f4dc; }
+.arti-theme-yellow .arti-stat,
+.arti-theme-yellow .arti-effect { background: #faf7e6; }
+
+.arti-theme-brown.arti-set { border-color: #e0d3c6; }
+.arti-theme-brown .arti-set-head {
+  background: #eadccf;
+  background: linear-gradient(135deg, #eadccf 0%, #f2eae2 100%);
+  border-bottom-color: #8d6440;
+}
+.arti-theme-brown .arti-set-sub,
+.arti-theme-brown .arti-slot { color: #7a5232; }
+.arti-theme-brown .arti-tag { background: #e8d9ca; color: #5a3a1e; }
+.arti-theme-brown .arti-set-left { background: #f9f5f1; }
+.arti-theme-brown .arti-chip { background: #f1ebe5; }
+.arti-theme-brown .arti-piece { border-color: #e0d3c6; }
+.arti-theme-brown .arti-piece-icon { background: #f1ebe5; }
+.arti-theme-brown .arti-stat,
+.arti-theme-brown .arti-effect { background: #f5f0eb; }
+
+.arti-theme-silver.arti-set { border-color: #dde1e5; }
+.arti-theme-silver .arti-set-head {
+  background: #f1f3f5;
+  background: linear-gradient(135deg, #f1f3f5 0%, #f7f8f9 100%);
+  border-bottom-color: #a3adb7;
+}
+.arti-theme-silver .arti-set-sub,
+.arti-theme-silver .arti-slot { color: #6f7c88; }
+.arti-theme-silver .arti-tag { background: #e9ecef; color: #4f5b66; }
+.arti-theme-silver .arti-set-left { background: #f8f9fa; }
+.arti-theme-silver .arti-chip { background: #f0f2f4; }
+.arti-theme-silver .arti-piece { border-color: #dde1e5; }
+.arti-theme-silver .arti-piece-icon { background: #f0f2f4; }
+.arti-theme-silver .arti-stat,
+.arti-theme-silver .arti-effect { background: #f4f5f7; }
+
+.arti-theme-black.arti-set { border-color: #c9ced3; }
+.arti-theme-black .arti-set-head {
+  background: #c3c8ce;
+  background: linear-gradient(135deg, #c3c8ce 0%, #dbdee2 100%);
+  border-bottom-color: #2a2f35;
+}
+.arti-theme-black .arti-set-sub,
+.arti-theme-black .arti-slot { color: #2a2f35; }
+.arti-theme-black .arti-tag { background: #d3d7db; color: #1b1f24; }
+.arti-theme-black .arti-set-left { background: #f3f4f5; }
+.arti-theme-black .arti-chip { background: #e8eaec; }
+.arti-theme-black .arti-piece { border-color: #c9ced3; }
+.arti-theme-black .arti-piece-icon { background: #e8eaec; }
+.arti-theme-black .arti-stat,
+.arti-theme-black .arti-effect { background: #eff0f2; }
+
+/* gray */
+.arti-theme-gray.arti-set { border-color: #d9dfe5; }
+.arti-theme-gray .arti-set-head {
+  background: #e7ebef;
+  background: linear-gradient(135deg, #e7ebef 0%, #f3f5f7 100%);
+  border-bottom-color: #9aa7b4;
+}
+.arti-theme-gray .arti-set-sub,
+.arti-theme-gray .arti-slot { color: #5a6875; }
+.arti-theme-gray .arti-tag { background: #e2e7ec; color: #404c58; }
+.arti-theme-gray .arti-set-left { background: #f5f6f8; }
+.arti-theme-gray .arti-chip { background: #eceff2; }
+.arti-theme-gray .arti-piece { border-color: #d9dfe5; }
+.arti-theme-gray .arti-piece-icon { background: #eef0f3; }
+.arti-theme-gray .arti-stat { background: #f1f3f5; }
+
+/* ---------- special effect line, chips and gallery circles ---------- */
+
+/* special effect line under the stats */
+.arti-effect {
+  margin-top: 8px;
+  padding: 6px 10px;
+  font-size: 0.85em;
+  line-height: 1.35;
+  color: #2b3440;
+  background: #f1f6f9;
+  border-left: 3px solid #5ec8b0;
+  border-radius: 0 8px 8px 0;
+}
+.arti-effect:empty { display: none; }
+.arti-theme-purple .arti-effect { background: #f5f2fa; }
+.arti-theme-blue .arti-effect { background: #f1f5fa; }
+.arti-theme-gold .arti-effect { background: #faf6ea; }
+.arti-theme-red .arti-effect { background: #faf1f0; }
+.arti-theme-orange .arti-effect { background: #faf2eb; }
+.arti-theme-pink .arti-effect { background: #faf1f6; }
+.arti-theme-gray .arti-effect { background: #f1f3f5; }
+
+/* label-only chips: no gap after the label when there is no value */
+.arti-chip-l {
+  margin-right: 5px;
+  font-weight: normal;
+  color: #7b8a98;
+}
+.arti-chip-l:last-child { margin-right: 0; }
+
+/* tradeable / untradeable chips */
+.arti-set .arti-chip-yes {
+  background: #e3f5e8;
+  color: #1f7a3a;
+}
+.arti-set .arti-chip-no {
+  background: #fbe6e6;
+  color: #b23a3a;
+}
+
+/* white circle behind each artifact piece in the set gallery */
+.arti-set .gallerybox .thumb {
+  box-sizing: border-box;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+  padding: 3%;
+  line-height: 0;
+  background: #ffffff;
+  border: 1px solid #dbe4ec;
+  border-radius: 50%;
+}
+.arti-set .gallerybox .thumb span,
+.arti-set .gallerybox .thumb a {
+  display: block;
+  max-width: 100%;
+}
+.arti-set .gallerybox .thumb img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* a little room between the circle and the caption */
+.arti-set .gallerytext {
+  padding-top: 5px;
+}
+/* Template:EnemyInfo/styles.css */
+/* Template:EnemyInfo/styles.css. Also reuses Template:ArtifactSet/styles.css */
+
+/* infobox: smaller image side (same as WeaponInfo) */
+.enm-set .arti-set-left { flex: 0 0 34%; }
+.enm-set .arti-set-right { padding-top: 6px; }
+.enm-image {
+  text-align: center;
+  line-height: 0;
+}
+.enm-image img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* chips: World Level and Location (single-location pages like bosses) */
+.enm-set .arti-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.enm-set .arti-chip:empty { display: none; }
+.enm-chip-loc::before { content: "Location"; }
+
+/* locations, element and skill blocks (padded to line up with the chips) */
+.enm-block {
+  margin-top: 10px;
+  padding: 0 18px;
+}
+.enm-label {
+  font-size: 0.66em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b7785;
+  margin-bottom: 2px;
+}
+.enm-val {
+  font-size: 0.88em;
+  line-height: 1.5;
+}
+.enm-val p { margin: 0; }
+.enm-val img {
+  max-height: 1.4em;
+  width: auto;
+  vertical-align: middle;
+}
+
+/* tiered locations: Primary / Secondary / Tertiary
+   One shared two-column grid so every value starts at the same x
+   and wrapped lines stay in the value column. */
+.enm-tiers {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 4px;
+  align-items: baseline;
+}
+.enm-tier { display: contents; }
+.enm-tier-n {
+  font-size: 0.74em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b7785;
+  white-space: nowrap;
+}
+.enm-tier-v { min-width: 0; }
+
+/* boxes inside the card: ability, special mechanic, skill description, minions, drops */
+.enm-spec {
+  margin: 0 18px;
+  padding: 10px 0 14px;
+  border-top: 1px solid #dbe4ec;
+}
+.enm-spec-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+}
+.enm-spec-text {
+  font-size: 0.95em;
+  line-height: 1.45;
+  color: #2b3440;
+}
+.enm-spec-text p { margin: 0 0 6px; }
+.enm-spec-text p:last-child { margin-bottom: 0; }
+.enm-spec-text ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.enm-spec-text li { margin: 2px 0; }
+.enm-spec-text img { vertical-align: middle; }
+
+@media (max-width: 600px) {
+  .enm-block { padding: 0 16px; }
+  .enm-spec { margin-left: 16px; margin-right: 16px; }
+}
+
+/* custom stats table (use instead of wikitable) */
+.enm-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 10px 0 14px;
+  background: #fff;
+  border: 1px solid #dbe4ec;
+  border-radius: 10px;
+}
+.enm-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  font-size: 0.86em;
+}
+.enm-table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  color: #2b3440;
+  padding: 8px 12px;
+}
+.enm-table th {
+  background: #eef2f6;
+  color: #4a5668;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  padding: 7px 12px;
+  border-top: 1px solid #dbe4ec;
+  border-bottom: 1px solid #dbe4ec;
+}
+.enm-table td {
+  background: #fff;
+  color: #2b3440;
+  text-align: center;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-bottom: 1px solid #edf1f5;
+}
+/* merged (colspan) cell: let long text wrap instead of stretching the whole table */
+.enm-table td[colspan] {
+  white-space: normal;
+  width: 1px;
+}
+.enm-table tr:nth-child(odd) td { background: #f8fafc; }
+.enm-table tr:last-child td { border-bottom: 0; }
+.enm-table th:first-child,
+.enm-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+.enm-table td:first-child { font-weight: 700; }
+.enm-table td ul {
+  margin: 0;
+  padding-left: 1.1em;
+  text-align: left;
+}
+
+/* drops table: narrow, wrapping item column so WL columns stay visible on phones */
+.enm-drops th,
+.enm-drops td { padding: 6px 8px; }
+.enm-drops th:first-child,
+.enm-drops td:first-child {
+  position: static;
+  text-align: left;
+  white-space: normal;
+  width: 9.5em;
+  min-width: 9.5em;
+  max-width: 9.5em;
+}
+.enm-drops td:first-child { font-size: 0.92em; }
+@media (max-width: 600px) {
+  .enm-drops th:first-child,
+  .enm-drops td:first-child { width: 7.5em; min-width: 7.5em; max-width: 7.5em; }
+}
+
+.enm-drops { width: 100%; }
+.enm-drops th, .enm-drops td { padding: 5px 8px; }
+.enm-drops th:first-child, .enm-drops td:first-child {
+  position: static;
+  text-align: left;
+  white-space: normal;
+  min-width: 110px;
+}
+/* minion count */
+.enm-mcount {
+  font-size: 0.92em;
+  margin: 0 0 8px;
+  color: #2b3440;
+}</style></head><body class="skin-citizen mediawiki action-view"><header class="site-header"><details class="menu-details"><summary>☰</summary><div><h4>Site</h4><a href="../Quests/Quest.html">Quest list &amp; tracker</a><a href="../Tools/Build_Calculator.html">Tools</a><h4>Game Guide</h4><a href="Quests.html">Quests</a><a href="Items.html">Items</a><a href="Skills.html">Skills</a><a href="Locations.html">Locations</a><a href="Domains.html">Domains</a><a href="Blacksmith.html">Blacksmith</a><a href="Fishing.html">Fishing</a><h4>Stats Data</h4><a href="Weapons.html">Weapons</a><a href="Artifacts.html">Artifacts</a><a href="Enemies.html">Enemies</a><a href="Bosses.html">Bosses</a><h4>Mechanics</h4><a href="Effects.html">Effects</a><a href="Cooking.html">Cooking</a></div></details><a class="site-name" href="../index.html">Dawn Winery RPG</a><div class="site-search"><input id="site-search" type="search" placeholder="Search pages" autocomplete="off"><div id="search-results"></div></div><button id="theme-btn" type="button" aria-label="Toggle dark mode">◐</button></header><main class="mw-body" id="content"><h1 class="firstHeading">La Signora</h1><div id="bodyContent"><div id="mw-content-text" class="mw-body-content"><div class="mw-parser-output"><div class="arti-set enm-set arti-theme-crimson">
+<div class="arti-set-head"><div class="arti-set-sub">Weekly Boss</div><div class="arti-set-title">La Signora</div></div>
+<div class="arti-set-body">
+<div class="arti-set-left"><div class="arti-set-gallery enm-image"><span typeof="mw:File"><img src="../Textures/Enemies/La_Signora_Icon.webp" alt="La Signora Icon.webp" width="150" class="mw-file-element" loading="lazy" decoding="async"></span></div></div>
+<div class="arti-set-right">
+<div class="arti-chips"><div class="arti-chip arti-chip-wl">7</div><div class="arti-chip enm-chip-phase">Two Phases</div><div class="arti-chip enm-chip-loc"><a href="Locations.html#Inazuma_City" title="Locations#Inazuma City">Inazuma City</a></div></div>
+<div class="enm-block"><div class="enm-label">Element</div><div class="enm-val"><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Pyro.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Pyro.webp" alt="Element Pyro.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Pyro (First phase)<br>
+<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Cryo.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Cryo.webp" alt="Element Cryo.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span> Cryo (Second phase)</div></div><div class="enm-block"><div class="enm-label">Skills</div><div class="enm-val">Burn (<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Pyro.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Pyro.webp" alt="Element Pyro.webp" width="15" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Pyro)<br>
+<p>Freeze (<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Cryo.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Cryo.webp" alt="Element Cryo.webp" width="15" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Cryo)<br>
+Ladies First<br>
+Shatter Curse<br>
+Heal<br>
+Rewind<br>
+Reflect<br>
+Seal<br>
+Confiscate<br>
+Puppeteer<br>
+Puppet Thread<br>
+Invert Heal<br>
+"Not Yet"<br>
+"Not Finished"<br>
+Blazing Fan (<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Pyro.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Pyro.webp" alt="Element Pyro.webp" width="15" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Pyro)<br>
+Ember Butterflies (<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Pyro.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Pyro.webp" alt="Element Pyro.webp" width="15" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Pyro)<br>
+Scorching Embrace (<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Pyro.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Pyro.webp" alt="Element Pyro.webp" width="15" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Pyro)<br>
+Crimson Pyre (<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Pyro.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Pyro.webp" alt="Element Pyro.webp" width="15" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Pyro)<br>
+Frost Lash (<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Cryo.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Cryo.webp" alt="Element Cryo.webp" width="15" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Cryo)<br>
+Icicle Rain (<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Cryo.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Cryo.webp" alt="Element Cryo.webp" width="15" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Cryo)<br>
+Glacial Waltz (<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Cryo.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Cryo.webp" alt="Element Cryo.webp" width="15" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Cryo)<br>
+Absolute Zero (<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Cryo.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Cryo.webp" alt="Element Cryo.webp" width="15" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Cryo)<br></p>
+Summon</div></div>
+</div>
+</div><div class="enm-spec"><span class="arti-tag enm-spec-tag">Special Mechanic</span><div class="enm-spec-text">Cannot be frozen or leeched.<br><br>La Signora will deal 2x more damage and change her element to <span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Cryo.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Cryo.webp" alt="Element Cryo.webp" width="20" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Cryo upon reaching the second phase.</div></div><div class="enm-spec"><span class="arti-tag enm-spec-tag">Skill Description</span><div class="enm-spec-text"><b>Burn (<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Pyro.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Pyro.webp" alt="Element Pyro.webp" width="15" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Pyro)</b><br>20% chance to deal 20% of targeted player's Max HP as extra DMG.<br><br>
+<p><b>Freeze (<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Cryo.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Cryo.webp" alt="Element Cryo.webp" width="15" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Cryo)</b><br>20% chance to freeze (stun) the targeted player.<br><br>
+<b>Ladies First</b><br>Forces herself to take the first turn.<br><br>
+<b>Shatter Curse</b><br>Removes every Curse stack on herself.<br><br>
+<b>Heal</b><br>Heals herself.<br><br>
+<b>Rewind</b><br>Completely negates the damage dealt to her during that turn.<br><br>
+<b>Reflect</b><br>Reflects a spell (Stormeye) back at its caster.<br><br>
+<b>Seal</b><br>Seals a player's skills, heavy attack, or other actions for 3 turns.<br><br>
+<b>Confiscate</b><br>Takes away a player's weapon until the end of the fight.<br><br>
+<b>Puppeteer</b><br>Controls a player, forcing them to target their own teammates. They can only basic attack or skip their turn. A basic attack hits an ally, and skipping instantly defeats them.<br><br>
+<b>Puppet Thread</b><br>Controls a player's basic attack, making it hit their own teammates. They can still skip their turn or use other skills to hit the boss.<br><br>
+<b>Invert Heal</b><br>While active, all healing to allies deals damage to them instead. Lasts until her next turn.<br><br>
+<b>"Not Yet"</b><br>Puts a player's skills back on cooldown.<br><br>
+<b>"Not Finished"</b><br>Takes another turn.<br><br>
+<b>Blazing Fan (<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Pyro.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Pyro.webp" alt="Element Pyro.webp" width="15" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Pyro)</b><br>Targets a player and deals damage.<br><br>
+<b>Ember Butterflies (<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Pyro.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Pyro.webp" alt="Element Pyro.webp" width="15" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Pyro)</b><br>Deals AoE damage to all players.<br><br>
+<b>Scorching Embrace (<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Pyro.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Pyro.webp" alt="Element Pyro.webp" width="15" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Pyro)</b><br>Deals big AoE damage to all players.<br><br>
+<b>Crimson Pyre (<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Pyro.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Pyro.webp" alt="Element Pyro.webp" width="15" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Pyro)</b><br>Targets a player and deals big damage on her next turn.<br><br>
+<b>Frost Lash (<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Cryo.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Cryo.webp" alt="Element Cryo.webp" width="15" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Cryo)</b><br>Targets a player and deals big damage.<br><br>
+<b>Icicle Rain (<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Cryo.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Cryo.webp" alt="Element Cryo.webp" width="15" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Cryo)</b><br>Deals AoE damage to all players.<br><br>
+<b>Glacial Waltz (<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Cryo.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Cryo.webp" alt="Element Cryo.webp" width="15" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Cryo)</b><br>Deals big AoE damage to all players.<br><br>
+<b>Absolute Zero (<span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Elements/Element_Cryo.webp" class="mw-file-description"><img src="../Textures/Elements/Element_Cryo.webp" alt="Element Cryo.webp" width="15" class="mw-file-element" loading="lazy" decoding="async"></a></span></span>Cryo)</b><br>Charges an attack and deals massive true damage to all players on her next turn. Deal enough damage to her to break it.<br><br></p>
+<b>Summon</b><br>Summons <a href="Pyro_Slime.html" title="Pyro Slime">Pyro Slime</a> (first phase), or <a href="Cryo_Slime.html" title="Cryo Slime">Cryo Slime</a> (second phase).</div></div><div class="enm-spec"><span class="arti-tag enm-spec-tag">Minions</span><div class="enm-spec-text"><div class="eg"><span class="ec ec-red" style="--s:35"><span class="ec-i"><span class="ec-p"><span typeof="mw:File"><a href="Pyro_Slime.html" title="Pyro Slime"><img src="../Textures/Enemies/Pyro_slime.webp" alt="Pyro Slime" width="35" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="ec-e"><span class="ec-b ec-b1"><span typeof="mw:File"><img src="../Textures/Elements/Element_Pyro.webp" alt="Pyro" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span></span></span><span class="ec-n"><a href="Pyro_Slime.html" title="Pyro Slime">Pyro Slime</a></span></span><span class="ec ec-ice" style="--s:35"><span class="ec-i"><span class="ec-p"><span typeof="mw:File"><a href="Cryo_Slime.html" title="Cryo Slime"><img src="../Textures/Enemies/Cryo_20Slime_icon.webp" alt="Cryo Slime" width="35" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="ec-e"><span class="ec-b ec-b1"><span typeof="mw:File"><img src="../Textures/Elements/Element_Cryo.webp" alt="Cryo" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span></span></span><span class="ec-n"><a href="Cryo_Slime.html" title="Cryo Slime">Cryo Slime</a></span></span><span class="ec ec-red" style="--s:35"><span class="ec-i"><span class="ec-p"><span typeof="mw:File"><a href="Large_Pyro_Slime.html" title="Large Pyro Slime"><img src="../Textures/Enemies/Large_Pyro_Slime_icon.webp" alt="Large Pyro Slime" width="35" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><span class="ec-e"><span class="ec-b ec-b1"><span typeof="mw:File"><img src="../Textures/Elements/Element_Pyro.webp" alt="Pyro" width="40" class="mw-file-element" loading="lazy" decoding="async"></span></span></span></span><span class="ec-n"><a href="Large_Pyro_Slime.html" title="Large Pyro Slime">Large Pyro Slime</a></span></span></div></div></div><div class="enm-spec"><span class="arti-tag enm-spec-tag">Drops</span><div class="enm-spec-text">
+<div class="enm-scroll"><table class="enm-table enm-drops">
+<tr><th>Item</th><th>WL7</th><th>WL8</th></tr>
+<tr><td><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/mora.png" class="mw-file-description"><img src="../Textures/mora.png" alt="Mora icon.png" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Mora (page does not exist)">Mora</a></td><td>575-1575</td><td>600-1800</td></tr>
+<tr><td><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Item_Molten_Moment.webp" class="mw-file-description"><img src="../Textures/Items/Item_Molten_Moment.webp" alt="Item Molten Moment.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Molten Moment (page does not exist)">Molten Moment</a></td><td>100%<br>1x</td><td>100%<br>1-2x</td></tr>
+<tr><td><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Item_Hellfire_Butterfly.webp" class="mw-file-description"><img src="../Textures/Items/Item_Hellfire_Butterfly.webp" alt="Item Hellfire Butterfly.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Hellfire Butterfly (page does not exist)">Hellfire Butterfly</a></td><td>100%<br>1x</td><td>100%<br>1-2x</td></tr>
+<tr><td><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Items/Item_Ashen_Heart.webp" class="mw-file-description"><img src="../Textures/Items/Item_Ashen_Heart.webp" alt="Item Ashen Heart.webp" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a class="new" title="Ashen Heart (page does not exist)">Ashen Heart</a></td><td>50%<br>1x</td><td>65%<br>1x</td></tr>
+<tr><td><span style="display:inline-block; vertical-align:1px;"><span typeof="mw:File"><a href="../Textures/Artifacts/Random_Artifacts.gif" class="mw-file-description"><img src="../Textures/Artifacts/Random_Artifacts.gif" alt="Random Artifacts.gif" width="24" class="mw-file-element" loading="lazy" decoding="async"></a></span></span><a href="Artifacts.html" title="Artifacts">Random Artifacts</a></td><td>2x</td><td>2x</td></tr>
+</table></div>
+<ul><li>
+Random Artifacts favor <a href="Crimson_Witch_of_Flames_Set.html" title="Crimson Witch of Flames Set">Crimson Witch of Flames</a> and <a href="Blizzard_Strayer_Set.html" title="Blizzard Strayer Set">Blizzard Strayer</a> from WL7, and <a href="Gilded_Dreams_Set.html" title="Gilded Dreams Set">Gilded Dreams</a> from WL8.
+</li></ul>
+<p><b>Note</b>: Items are rolled for each traveler.</p>
+</div></div>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="Stats">Stats</h2></div>
+<div class="enm-scroll">
+<table class="enm-table mw-collapsible">
+<caption>Level Scaling
+</caption>
+<tr>
+<th>
+<p>WL</p>
+</th>
+<th>
+<p>HP</p>
+</th>
+<th>
+<p>ATK</p>
+</th>
+<th>
+<p>Crit Rate</p>
+</th>
+<th>
+<p>Crit Value</p>
+</th>
+<th>
+<p>DEF Rate</p>
+</th>
+<th>
+<p>DEF Value</p>
+</th>
+<th>
+<p>DEX</p>
+</th>
+<th>
+<p>AEXP</p>
+</th>
+</tr>
+<tr>
+<td>
+<p>7</p>
+</td>
+<td>
+<ul><li>
+146000-154000 (P.1)
+</li><li>
+389382-410718 (P.2)
+</li></ul>
+</td>
+<td>
+<p>1000-2000</p>
+</td>
+<td>
+<p>28%</p>
+</td>
+<td>
+<p>155</p>
+</td>
+<td>
+<p>70%</p>
+</td>
+<td>
+<p>300</p>
+</td>
+<td>
+<p>12</p>
+</td>
+<td>
+<p>664-830</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>8</p>
+</td>
+<td>
+<ul><li>
+307643-324500 (P.1)
+</li><li>
+820484-865441 (P.2)
+</li></ul>
+</td>
+<td>
+<p>1700-3400</p>
+</td>
+<td>
+<p>34%</p>
+</td>
+<td>
+<p>155</p>
+</td>
+<td>
+<p>72%</p>
+</td>
+<td>
+<p>450</p>
+</td>
+<td>
+<p>12</p>
+</td>
+<td>
+<p>972-1215</p>
+</td>
+</tr>
+</table>
+</div></div></div><div class="catlinks"><b>Categories:</b><a class="cat-pill" href="Category-Bosses.html">Bosses</a><a class="cat-pill new" href="Category-Weekly_bosses.html">Weekly bosses</a><a class="cat-pill" href="Category-Pyro.html">Pyro</a><a class="cat-pill" href="Category-Cryo.html">Cryo</a><a class="cat-pill new" href="Category-World_level_7.html">World level 7</a><a class="cat-pill new" href="Category-Enemies.html">Enemies</a></div></div></main><script src="assets/jquery.js"></script><script src="assets/site-data.js"></script><script>WIKI.page="La Signora";WIKI.main=false</script><script src="assets/shim.js"></script><script src="assets/common.js"></script><script>if(matchMedia("(max-width:720px), (pointer:coarse)").matches)document.write('<script src="assets/mobile.js"><\/script>')</script></body></html>
