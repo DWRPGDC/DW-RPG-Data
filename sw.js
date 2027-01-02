@@ -6,7 +6,7 @@
 // Icons and fonts: saved copy first, refreshed in the background.
 importScripts('App/icon-files.js');
 
-const CACHE = 'build-calc-v8';
+const CACHE = 'build-calc-v9';
 // Pictures live in their own cache, which updates don't throw away, so they are only downloaded once.
 const PICTURES = 'tool-pictures';
 const CORE = ['Tools/Build_Calculator.html', 'Tools/Skill_Calculator.html', 'Tools/Equipment_Finder.html',
@@ -14,7 +14,7 @@ const CORE = ['Tools/Build_Calculator.html', 'Tools/Skill_Calculator.html', 'Too
   'App/icon-files.js', 'App/tools-nav.js', 'App/tools-icons.js'];
 
 // Emoji used on the Build Calculator's share card.
-const SHARE_EMOJI = ['1f377', '1f525', '1f300', '1f30b', '1f311', '1f3af', '1f40c', '1f49c', '1f4a0', '1f4a5', '1f4a7', '1f4a8', '1f530', '1f536', '1f607', '1f608', '1f628', '1f6e1', '23f1', '2620', '2694', '26a1', '2744'];
+const SHARE_EMOJI = ['1f377', '1f525', '1f300', '1f30b', '1f311', '1f3af', '1f40c', '1f49c', '1f4a0', '1f4a5', '1f4a7', '1f4a8', '1f530', '1f536', '1f607', '1f608', '1f628', '1f6e1', '1fabe', '23f1', '2620', '2694', '26a1', '2744'];
 
 // Every weapon, artifact and item icon, read from the game data. A missing one must not stop the install.
 async function saveIcons(data){
